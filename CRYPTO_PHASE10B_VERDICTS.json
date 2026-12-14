@@ -1,0 +1,392 @@
+{
+  "phase": "CRYPTO_ASSISTANT_V1_PHASE_10B",
+  "title": "Capital-Constrained Prospective Profitability Validation",
+  "generated_at_utc": "2026-12-14T04:08:51Z",
+  "generated_at_beijing": "2026-12-14 12:08:51 CST (UTC+8)",
+  "mandatory_safety_constraints": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY"
+  },
+  "engineering_and_methodology_verdict": "PASS",
+  "overall_profitability_verdict": "PROFITABILITY_NOT_PROVEN",
+  "engineering_pass_never_implies_profitability_pass": true,
+  "soxl_profitability_validated": false,
+  "v1_short_strategy_promoted": false,
+  "cohort_h_disabled": false,
+  "protocol_sealed_at_utc": "2026-12-14T03:36:59Z",
+  "protocol_sha256": "2eac0ba9e07d95e748daa265e703508e89a7cb171b09f41556313e35b3077113",
+  "section_verdicts": {
+    "1_baseline_protection": "PASS",
+    "2_prospective_profitability_validation_engine": "PASS",
+    "3_capital_constrained_portfolios": "PASS",
+    "4_realistic_execution_and_costs": "PASS",
+    "5_soxl_and_rwa_isolated_research": "PASS",
+    "6_rolling_profitability_dashboard": "PASS",
+    "7_telegram_and_gemini": "PASS",
+    "8_natural_live_paper_acceptance": "PASS",
+    "9_independent_gemini_audits": "PASS",
+    "10_regression_tests": "PASS"
+  },
+  "baseline_protection_summary": {
+    "overall_status": "PASS",
+    "all_9_frozen_models_unchanged": true,
+    "cohort_g_180s_4snap_unchanged": true,
+    "cohort_h_enabled": true,
+    "synthetic_test_excluded_v1_predictions": 7
+  },
+  "headline_30k_1x_profitability_snapshot": {
+    "prospective_elapsed_hours": 22.75,
+    "strategies_with_positive_realized_net_pnl_30k_1x": [
+      "V1_SHORT",
+      "V1_12H_SHORT",
+      "COHORT_D_SPOT_PERP_DIVERGENCE"
+    ],
+    "strategies_statistically_credible": [],
+    "v1_12h_short_30k_1x": {
+      "executable_trade_count": 5,
+      "settled_executable_trades": 3,
+      "pending_executable_trades": 2,
+      "rejected_overlapping_signals": 73,
+      "rejected_other_signals": 0,
+      "win_rate_pct": 66.67,
+      "win_rate_wilson_95ci": {
+        "valid": true,
+        "n": 3,
+        "successes": 2,
+        "rate_pct": 66.67,
+        "ci_low_pct": 20.77,
+        "ci_high_pct": 93.85,
+        "width_pct": 73.08
+      },
+      "profit_factor": 8.814,
+      "profit_factor_status": "FINITE",
+      "gross_pnl_usdt": 247.7305,
+      "realized_net_pnl_usdt": 209.6141,
+      "unrealized_pnl_usdt": 54.8481,
+      "total_mtm_pnl_usdt": 264.4621,
+      "realized_roi_pct": 0.6987,
+      "mtm_roi_pct": 0.8815,
+      "max_drawdown_usdt": 340.9796,
+      "max_drawdown_pct": 1.1192,
+      "capital_utilization_pct": 61.93,
+      "active_span_utilization_pct": 65.53,
+      "trading_cost_breakdown": {
+        "exchange_fees_usdt": 29.8802,
+        "liquidation_fees_usdt": 0.0,
+        "bid_ask_spread_cost_usdt": 3.8923,
+        "orderbook_slippage_usdt": 0.7715,
+        "latency_cost_usdt": 3.3664,
+        "total_execution_friction_usdt": 37.9104,
+        "funding_pnl_usdt": -0.2061,
+        "isolated_margin_cap_adj_usdt": 0.0,
+        "algebraic_reconciliation_residual_usdt": -1e-06,
+        "turnover_notional_usdt": 60000.0
+      },
+      "execution_evidence_audit": {
+        "trades_with_missing_evidence_count": 4,
+        "missing_evidence_flag_counts": {
+          "MISSING_ENTRY_ORDERBOOK_EVIDENCE": 2,
+          "MISSING_POST_EXIT_LATENCY_TICK": 3,
+          "MISSING_POST_SIGNAL_LATENCY_TICK": 2
+        },
+        "historical_replay_admitted_trades": 5,
+        "historical_replay_settled_net_pnl_usdt": 209.6141,
+        "strictly_prospective_live_admitted_trades": 0,
+        "strictly_prospective_live_settled_net_pnl_usdt": 0,
+        "missing_entry_orderbook_trades": [
+          {
+            "signal_id": "pred_ef24459692d4467c",
+            "symbol": "BTC",
+            "frozen_at_utc": "2026-12-13T06:37:43Z"
+          },
+          {
+            "signal_id": "pred_8e45b616ede74a0c",
+            "symbol": "SOL",
+            "frozen_at_utc": "2026-12-13T06:37:44Z"
+          }
+        ]
+      }
+    },
+    "cohort_d_30k_1x": {
+      "executable_trade_count": 3,
+      "settled_executable_trades": 3,
+      "pending_executable_trades": 0,
+      "rejected_overlapping_signals": 0,
+      "rejected_other_signals": 0,
+      "win_rate_pct": 66.67,
+      "win_rate_wilson_95ci": {
+        "valid": true,
+        "n": 3,
+        "successes": 2,
+        "rate_pct": 66.67,
+        "ci_low_pct": 20.77,
+        "ci_high_pct": 93.85,
+        "width_pct": 73.08
+      },
+      "profit_factor": 2.1246,
+      "profit_factor_status": "FINITE",
+      "gross_pnl_usdt": 188.1976,
+      "realized_net_pnl_usdt": 149.8515,
+      "unrealized_pnl_usdt": 0.0,
+      "total_mtm_pnl_usdt": 149.8515,
+      "realized_roi_pct": 0.4995,
+      "mtm_roi_pct": 0.4995,
+      "max_drawdown_usdt": 36.9791,
+      "max_drawdown_pct": 0.1228,
+      "capital_utilization_pct": 23.11,
+      "active_span_utilization_pct": 26.02,
+      "trading_cost_breakdown": {
+        "exchange_fees_usdt": 29.7866,
+        "liquidation_fees_usdt": 0.0,
+        "bid_ask_spread_cost_usdt": 4.004,
+        "orderbook_slippage_usdt": 0.2834,
+        "latency_cost_usdt": 4.1002,
+        "total_execution_friction_usdt": 38.1742,
+        "funding_pnl_usdt": -0.1719,
+        "isolated_margin_cap_adj_usdt": 0.0,
+        "algebraic_reconciliation_residual_usdt": -1e-06,
+        "turnover_notional_usdt": 60000.0
+      },
+      "execution_evidence_audit": {
+        "trades_with_missing_evidence_count": 3,
+        "missing_evidence_flag_counts": {
+          "MISSING_POST_EXIT_LATENCY_TICK": 2,
+          "MISSING_POST_SIGNAL_LATENCY_TICK": 3,
+          "MISSING_EXIT_ORDERBOOK_EVIDENCE": 1
+        },
+        "historical_replay_admitted_trades": 3,
+        "historical_replay_settled_net_pnl_usdt": 149.8515,
+        "strictly_prospective_live_admitted_trades": 0,
+        "strictly_prospective_live_settled_net_pnl_usdt": 0,
+        "missing_entry_orderbook_trades": []
+      }
+    },
+    "cohort_g_30k_1x": {
+      "executable_trade_count": 6,
+      "settled_executable_trades": 6,
+      "pending_executable_trades": 0,
+      "rejected_overlapping_signals": 0,
+      "rejected_other_signals": 0,
+      "win_rate_pct": 16.67,
+      "win_rate_wilson_95ci": {
+        "valid": true,
+        "n": 6,
+        "successes": 1,
+        "rate_pct": 16.67,
+        "ci_low_pct": 3.01,
+        "ci_high_pct": 56.35,
+        "width_pct": 53.34
+      },
+      "profit_factor": 0.5496,
+      "profit_factor_status": "FINITE",
+      "gross_pnl_usdt": 8.6644,
+      "realized_net_pnl_usdt": -57.0051,
+      "unrealized_pnl_usdt": 0.0,
+      "total_mtm_pnl_usdt": -57.0051,
+      "realized_roi_pct": -0.19,
+      "mtm_roi_pct": -0.19,
+      "max_drawdown_usdt": 100.0883,
+      "max_drawdown_pct": 0.3331,
+      "capital_utilization_pct": 2.2,
+      "active_span_utilization_pct": 2.72,
+      "trading_cost_breakdown": {
+        "exchange_fees_usdt": 59.8973,
+        "liquidation_fees_usdt": 0.0,
+        "bid_ask_spread_cost_usdt": 0.2646,
+        "orderbook_slippage_usdt": 0.1742,
+        "latency_cost_usdt": 5.3334,
+        "total_execution_friction_usdt": 65.6694,
+        "funding_pnl_usdt": 0.0,
+        "isolated_margin_cap_adj_usdt": 0.0,
+        "algebraic_reconciliation_residual_usdt": -1e-06,
+        "turnover_notional_usdt": 119949.35
+      },
+      "execution_evidence_audit": {
+        "trades_with_missing_evidence_count": 6,
+        "missing_evidence_flag_counts": {
+          "MISSING_POST_EXIT_LATENCY_TICK": 5,
+          "MISSING_POST_SIGNAL_LATENCY_TICK": 5
+        },
+        "historical_replay_admitted_trades": 6,
+        "historical_replay_settled_net_pnl_usdt": -57.0051,
+        "strictly_prospective_live_admitted_trades": 0,
+        "strictly_prospective_live_settled_net_pnl_usdt": 0,
+        "missing_entry_orderbook_trades": []
+      }
+    },
+    "cohort_h_30k_1x": {
+      "executable_trade_count": 51,
+      "settled_executable_trades": 49,
+      "pending_executable_trades": 2,
+      "rejected_overlapping_signals": 0,
+      "rejected_other_signals": 0,
+      "win_rate_pct": 28.57,
+      "win_rate_wilson_95ci": {
+        "valid": true,
+        "n": 49,
+        "successes": 14,
+        "rate_pct": 28.57,
+        "ci_low_pct": 17.85,
+        "ci_high_pct": 42.41,
+        "width_pct": 24.56
+      },
+      "profit_factor": 0.2529,
+      "profit_factor_status": "FINITE",
+      "gross_pnl_usdt": -473.4526,
+      "realized_net_pnl_usdt": -1037.2174,
+      "unrealized_pnl_usdt": 9.7425,
+      "total_mtm_pnl_usdt": -1027.4749,
+      "realized_roi_pct": -3.4574,
+      "mtm_roi_pct": -3.4249,
+      "max_drawdown_usdt": 1137.6063,
+      "max_drawdown_pct": 3.7895,
+      "capital_utilization_pct": 65.72,
+      "active_span_utilization_pct": 72.92,
+      "trading_cost_breakdown": {
+        "exchange_fees_usdt": 481.2846,
+        "liquidation_fees_usdt": 0.0,
+        "bid_ask_spread_cost_usdt": 29.0928,
+        "orderbook_slippage_usdt": 3.4429,
+        "latency_cost_usdt": 49.9469,
+        "total_execution_friction_usdt": 563.7672,
+        "funding_pnl_usdt": 0.0024,
+        "isolated_margin_cap_adj_usdt": 0.0,
+        "algebraic_reconciliation_residual_usdt": 2e-06,
+        "turnover_notional_usdt": 962754.14
+      },
+      "execution_evidence_audit": {
+        "trades_with_missing_evidence_count": 51,
+        "missing_evidence_flag_counts": {
+          "MISSING_POST_EXIT_LATENCY_TICK": 47,
+          "MISSING_POST_SIGNAL_LATENCY_TICK": 44,
+          "MISSING_ENTRY_ORDERBOOK_EVIDENCE": 2,
+          "MISSING_EXIT_ORDERBOOK_EVIDENCE": 2
+        },
+        "historical_replay_admitted_trades": 51,
+        "historical_replay_settled_net_pnl_usdt": -1037.2174,
+        "strictly_prospective_live_admitted_trades": 0,
+        "strictly_prospective_live_settled_net_pnl_usdt": 0,
+        "missing_entry_orderbook_trades": [
+          {
+            "signal_id": "tr_COHORT_H_LIQ_WALL_ABSORB_CANCEL_BTC_1h_20261213T140000Z",
+            "symbol": "BTC",
+            "frozen_at_utc": "2026-12-13T14:10:22Z"
+          },
+          {
+            "signal_id": "tr_COHORT_H_LIQ_WALL_ABSORB_CANCEL_ETH_1h_20261213T140000Z",
+            "symbol": "ETH",
+            "frozen_at_utc": "2026-12-13T14:10:22Z"
+          }
+        ]
+      }
+    },
+    "phase10_all_cohorts_30k_1x": {
+      "executable_trade_count": 50,
+      "settled_executable_trades": 47,
+      "pending_executable_trades": 3,
+      "rejected_overlapping_signals": 16,
+      "rejected_other_signals": 0,
+      "win_rate_pct": 27.66,
+      "win_rate_wilson_95ci": {
+        "valid": true,
+        "n": 47,
+        "successes": 13,
+        "rate_pct": 27.66,
+        "ci_low_pct": 16.94,
+        "ci_high_pct": 41.76,
+        "width_pct": 24.82
+      },
+      "profit_factor": 0.2622,
+      "profit_factor_status": "FINITE",
+      "gross_pnl_usdt": -437.9648,
+      "realized_net_pnl_usdt": -978.1794,
+      "unrealized_pnl_usdt": -42.6086,
+      "total_mtm_pnl_usdt": -1020.788,
+      "realized_roi_pct": -3.2606,
+      "mtm_roi_pct": -3.4026,
+      "max_drawdown_usdt": 1134.3581,
+      "max_drawdown_pct": 3.7786,
+      "capital_utilization_pct": 66.6,
+      "active_span_utilization_pct": 73.9,
+      "trading_cost_breakdown": {
+        "exchange_fees_usdt": 461.1711,
+        "liquidation_fees_usdt": 0.0,
+        "bid_ask_spread_cost_usdt": 28.8887,
+        "orderbook_slippage_usdt": 2.8364,
+        "latency_cost_usdt": 47.3203,
+        "total_execution_friction_usdt": 540.2165,
+        "funding_pnl_usdt": 0.0019,
+        "isolated_margin_cap_adj_usdt": 0.0,
+        "algebraic_reconciliation_residual_usdt": -2e-06,
+        "turnover_notional_usdt": 922636.49
+      },
+      "execution_evidence_audit": {
+        "trades_with_missing_evidence_count": 50,
+        "missing_evidence_flag_counts": {
+          "MISSING_POST_EXIT_LATENCY_TICK": 44,
+          "MISSING_POST_SIGNAL_LATENCY_TICK": 43,
+          "MISSING_ENTRY_ORDERBOOK_EVIDENCE": 2,
+          "MISSING_EXIT_ORDERBOOK_EVIDENCE": 2
+        },
+        "historical_replay_admitted_trades": 50,
+        "historical_replay_settled_net_pnl_usdt": -978.1794,
+        "strictly_prospective_live_admitted_trades": 0,
+        "strictly_prospective_live_settled_net_pnl_usdt": 0,
+        "missing_entry_orderbook_trades": [
+          {
+            "signal_id": "tr_COHORT_H_LIQ_WALL_ABSORB_CANCEL_BTC_1h_20261213T140000Z",
+            "symbol": "BTC",
+            "frozen_at_utc": "2026-12-13T14:10:22Z"
+          },
+          {
+            "signal_id": "tr_COHORT_H_LIQ_WALL_ABSORB_CANCEL_ETH_1h_20261213T140000Z",
+            "symbol": "ETH",
+            "frozen_at_utc": "2026-12-13T14:10:22Z"
+          }
+        ]
+      }
+    }
+  },
+  "credentials_and_blockers": {
+    "gemini_api_key_configured": false,
+    "gemini_runtime_status": "FALLBACK_DETERMINISTIC_CREDENTIAL_MISSING",
+    "telegram_credentials_configured": false,
+    "telegram_delivery_mode": "DRY_RUN_PROBE_NO_DISPATCH",
+    "missing_execution_evidence_flags": {
+      "MISSING_ENTRY_ORDERBOOK_EVIDENCE": 4,
+      "MISSING_POST_EXIT_LATENCY_TICK": 47,
+      "MISSING_POST_SIGNAL_LATENCY_TICK": 45,
+      "MISSING_EXIT_ORDERBOOK_EVIDENCE": 2
+    },
+    "insufficient_observation_horizon_blocker": "Only 22.75h (0.948d) of prospective observation elapsed; rolling 7d/14d/30d windows are partially populated and max N_eff across strategies is 2.0 vs required 30/45/60."
+  },
+  "independent_audits": {
+    "phase10b_audit_round1_auditor_a_quant": {
+      "file": "audits/phase10b_audit_round1_auditor_a_quant.md",
+      "bytes": 3038,
+      "sha256": "fd8cf48075bbb1e51d96b35ce44e7597a4ad4dbb45284621d5c4562df3d83484",
+      "verdict": "NEEDS_REPAIR_BLOCKING"
+    },
+    "phase10b_audit_round1_auditor_b_ops": {
+      "file": "audits/phase10b_audit_round1_auditor_b_ops.md",
+      "bytes": 3689,
+      "sha256": "340c3b7276b782773f8f4d0caae4935a69289e321582b794cefb9dd4040fde69",
+      "verdict": "NEEDS_REPAIR_BLOCKING"
+    },
+    "phase10b_audit_round2_final_review": {
+      "file": "audits/phase10b_audit_round2_final_review.md",
+      "bytes": 2698,
+      "sha256": "65b12b3387848f7d8db09452d3458d66c04bec69ec90e5ec56d27f43874ae5a4",
+      "verdict": "PASS_WITH_MINOR_FINDINGS"
+    }
+  },
+  "pytest_summary": {
+    "passed": 80,
+    "failed": 0
+  }
+}

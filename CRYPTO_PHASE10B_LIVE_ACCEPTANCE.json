@@ -1,0 +1,125 @@
+{
+  "section": "PHASE_10B_SECTION_8_NATURAL_LIVE_PAPER_ACCEPTANCE",
+  "observed_at_utc": "2026-12-14T04:08:51Z",
+  "observed_at_beijing": "2026-12-14 12:08:51 CST (UTC+8)",
+  "safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY",
+    "PROJECT_ROOT": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+  },
+  "protocol_sealed_at_utc": "2026-12-14T03:36:59Z",
+  "no_fabricated_future_observations": true,
+  "no_accelerated_settlement": true,
+  "market_data_collection": {
+    "available": true,
+    "orderbook_snapshots_total": 3510,
+    "orderbook_latest_utc": "2026-12-14T04:05:31Z",
+    "orderbook_age_seconds": 200.1,
+    "funding_snapshots_total": 570,
+    "funding_latest_utc": "2026-12-14T04:05:39Z",
+    "ohlcv_1m_rows_total": 7734,
+    "ohlcv_1m_latest_bar_open_utc": "2026-12-14T04:05:00+00:00"
+  },
+  "prediction_freezing_and_settlement": {
+    "v1_ledger_integrity": "PASS",
+    "v1_clean_predictions_total": 684,
+    "v1_latest_frozen_utc": "2026-12-14T03:51:19Z",
+    "v1_frozen_after_phase10b_seal": 9,
+    "phase10_ledger_integrity": "PASS",
+    "phase10_cohorts": {
+      "forecasts_total": 9792,
+      "forecasts_latest_utc": "2026-12-14T03:52:11Z",
+      "forecasts_frozen_after_phase10b_seal": 144,
+      "trades_total": 411,
+      "trades_latest_utc": "2026-12-14T03:52:11Z",
+      "settled_forecasts": 6216,
+      "settled_trades": 372,
+      "cohort_g_post_10a_total": 90,
+      "cohort_g_post_10a_stale_skips": 0
+    },
+    "phase10a_annotation_ledger_integrity": "PASS"
+  },
+  "phase10b_portfolio_ledger_and_dashboard": {
+    "portfolio_ledger_integrity": {
+      "status": "PASS",
+      "db_path": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto/artifacts/phase10b/capital_constrained_portfolios.db",
+      "jsonl_path": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto/artifacts/phase10b/portfolio_events.jsonl",
+      "counts": {
+        "portfolio_admissions": 6,
+        "portfolio_settlements": 0,
+        "portfolio_cycle_snapshots": 2
+      },
+      "triggers_verified": 6,
+      "errors": []
+    },
+    "dashboard": {
+      "available": true,
+      "generated_at_utc": "2026-12-14T04:08:51Z",
+      "age_seconds": 0.1,
+      "rolling_windows_present": [
+        "rolling_24h",
+        "rolling_7d",
+        "rolling_14d",
+        "rolling_30d",
+        "full_prospective_lifecycle"
+      ]
+    }
+  },
+  "intelligence_freshness": {
+    "available": true,
+    "intel_status": "FRESH",
+    "effective_label_zh": "利空",
+    "raw_label_zh": "利空",
+    "stale_label_suppressed": false,
+    "collected_at_utc": "2026-12-14T03:52:25Z",
+    "report_age_seconds": 986.1,
+    "max_report_age_seconds": 7200.0,
+    "fresh_events_evaluated": 22,
+    "stale_events_excluded": 140,
+    "reason": "OK"
+  },
+  "watchdog_heartbeat_and_launchagents": {
+    "paper_heartbeat_last_ok_utc": "2026-12-14T03:51:19Z",
+    "paper_heartbeat_age_seconds": 1052.1,
+    "post_seal_paper_heartbeat_observed": true,
+    "paper_preflight_ok": true,
+    "gap_recovery": {
+      "gap_detected": false,
+      "elapsed_seconds": 1219.9,
+      "threshold_seconds": 1800.0,
+      "previous_heartbeat_utc": "2026-12-14T03:29:46Z",
+      "action_required": "NORMAL_SCHEDULE"
+    },
+    "launchagents_all_reconciled": true,
+    "zero_secrets_in_plists": true,
+    "err_log_bytes": {
+      "marketdata": 0,
+      "paper": 0,
+      "dailysummary": 0,
+      "watchdog": 0,
+      "intelligence": 0,
+      "rwa": 0
+    },
+    "all_err_logs_zero_bytes": true
+  },
+  "notifications_and_gemini": {
+    "gemini_runtime_status": "FALLBACK_DETERMINISTIC_CREDENTIAL_MISSING",
+    "telegram_delivery_mode": "DRY_RUN_PROBE_NO_DISPATCH",
+    "concise_7field_contract_verified": true,
+    "actionable_kill_switch_active": true
+  },
+  "isolated_rwa_and_soxl_verification": {
+    "strictly_isolated_from_crypto_profitability": true,
+    "soxl_profitability_validated": false,
+    "refresh_is_fresh_within_2h": true,
+    "scheduled_refresh_history_runs": 4,
+    "session_status": "WEEKEND_CLOSED",
+    "live_basis_is_contemporaneous": false,
+    "rwa_intel_status": "FRESH"
+  }
+}

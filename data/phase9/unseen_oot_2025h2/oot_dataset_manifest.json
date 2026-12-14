@@ -1,0 +1,52 @@
+{
+  "dataset_id": "UNSEEN_PRE_PERIOD_OOT_2025H2",
+  "fetched_at_utc": "2026-12-13T06:26:20Z",
+  "fetched_at_beijing": "2026-12-13 14:26:20 CST (UTC+8)",
+  "preregistered_at_utc": "2026-12-13T06:23:03Z",
+  "preregistration_sha256": "5c5f7440e6d35df4c0c5e5019bc6a1974cdc9d0cde2fa5f3186d7dadcb6c236a",
+  "strict_temporal_order_verified": true,
+  "window_utc": {
+    "start_inclusive": "2025-06-13T00:00:00+00:00",
+    "end_exclusive": "2025-12-13T00:00:00+00:00"
+  },
+  "strict_zero_overlap_with_dev": true,
+  "overall_quality_status": "PASS",
+  "feeds": {
+    "BTC": {
+      "swap_rows": 4392,
+      "swap_start_utc": "2025-06-13T00:00:00+00:00",
+      "swap_end_utc": "2025-12-12T23:00:00+00:00",
+      "swap_quality": "PASS",
+      "spot_rows": 4392,
+      "spot_quality": "PASS",
+      "funding_8h_rows": 549,
+      "funding_source": "binance_fapi_public",
+      "funding_start_utc": "2025-06-13T00:00:00+00:00",
+      "funding_end_utc": "2025-12-12T16:00:00+00:00"
+    },
+    "ETH": {
+      "swap_rows": 4392,
+      "swap_start_utc": "2025-06-13T00:00:00+00:00",
+      "swap_end_utc": "2025-12-12T23:00:00+00:00",
+      "swap_quality": "PASS",
+      "spot_rows": 4392,
+      "spot_quality": "PASS",
+      "funding_8h_rows": 549,
+      "funding_source": "binance_fapi_public",
+      "funding_start_utc": "2025-06-13T00:00:00+00:00",
+      "funding_end_utc": "2025-12-12T16:00:00+00:00"
+    },
+    "SOL": {
+      "swap_rows": 4392,
+      "swap_start_utc": "2025-06-13T00:00:00+00:00",
+      "swap_end_utc": "2025-12-12T23:00:00+00:00",
+      "swap_quality": "PASS",
+      "spot_rows": 4392,
+      "spot_quality": "PASS",
+      "funding_8h_rows": 549,
+      "funding_source": "binance_fapi_public",
+      "funding_start_utc": "2025-06-13T00:00:00+00:00",
+      "funding_end_utc": "2025-12-12T16:00:00+00:00"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "^NDX": {
+    "label": "Nasdaq 100 Index",
+    "latest_close": 26312.8496,
+    "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+    "age_hours": 52.64,
+    "freshness_status": "FRESH",
+    "ret_1d_pct": 1.281,
+    "ret_5d_pct": -2.166
+  },
+  "QQQ": {
+    "label": "Invesco QQQ Trust (Nasdaq 100 ETF)",
+    "latest_close": 640.57,
+    "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+    "age_hours": 52.64,
+    "freshness_status": "FRESH",
+    "ret_1d_pct": 1.26,
+    "ret_5d_pct": -2.115
+  },
+  "^SOX": {
+    "label": "PHLX Semiconductor Index",
+    "latest_close": 9167.8398,
+    "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+    "age_hours": 52.64,
+    "freshness_status": "FRESH",
+    "ret_1d_pct": 4.24,
+    "ret_5d_pct": -2.079
+  },
+  "SOXX": {
+    "label": "iShares Semiconductor ETF",
+    "latest_close": 133.75,
+    "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+    "age_hours": 52.64,
+    "freshness_status": "FRESH",
+    "ret_1d_pct": 3.892,
+    "ret_5d_pct": -2.798
+  },
+  "SMH": {
+    "label": "VanEck Semiconductor ETF",
+    "latest_close": 427.03,
+    "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+    "age_hours": 52.64,
+    "freshness_status": "FRESH",
+    "ret_1d_pct": 3.275,
+    "ret_5d_pct": -3.122
+  },
+  "^VIX": {
+    "label": "CBOE Volatility Index",
+    "latest_close": 23.25,
+    "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+    "age_hours": 52.64,
+    "freshness_status": "FRESH",
+    "ret_1d_pct": -11.361,
+    "ret_5d_pct": 7.291
+  },
+  "^TNX": {
+    "label": "US 10Y Treasury Yield Index",
+    "latest_close": 4.883,
+    "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+    "age_hours": 52.64,
+    "freshness_status": "FRESH",
+    "ret_1d_pct": -0.933,
+    "ret_5d_pct": -2.768
+  }
+}

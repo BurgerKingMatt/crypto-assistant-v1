@@ -1,0 +1,131 @@
+{
+  "phase": "PHASE_6_TELEGRAM_NOTIFICATIONS",
+  "generated_at_utc": "2026-12-14T04:08:57Z",
+  "telegram_credentials_configured": false,
+  "delivery_mode": "DRY_RUN_OUTBOX",
+  "actionable_kill_switch_active": true,
+  "ledger_integrity_status": "PASS",
+  "per_horizon_oos_gates": {
+    "4h": false,
+    "12h": false,
+    "24h": false
+  },
+  "oos_backtest_gate_passed": false,
+  "signals_evaluated": 9,
+  "actionable_alerts_emitted": 0,
+  "signals_rejected_by_gate": 9,
+  "sample_formatted_signal_zh": [
+    "BTC/USDT\n当前价格: 47,443.35 USDT\n方向: NO_ACTION\n研究入场区间: 观望（无研究入场区间）\n失效价格: 不适用\n止盈观察位: 不适用\n预测周期: 15m\n概率拆分: p_up=50.3% | p_down=49.7% | 概率偏向=UP | 最高EV侧=SHORT(49.7%)\n校准概率: 最高EV侧(SHORT,观望, best_side_prob) 49.7% (历史OOS校准ECE=0.039, n=2229; 非保证胜率)\n扣费后EV: -0.11% (-11.3 bps)\n外界消息: 利空\n状态: PAPER_RESEARCH_ONLY\n时间: 2026-12-14 11:51:03 CST (UTC+8)",
+    "BTC/USDT\n当前价格: 47,443.35 USDT\n方向: NO_ACTION\n研究入场区间: 观望（无研究入场区间）\n失效价格: 不适用\n止盈观察位: 不适用\n预测周期: 4h\n概率拆分: p_up=43.4% | p_down=56.6% | 概率偏向=DOWN | 最高EV侧=LONG(43.4%)\n校准概率: 最高EV侧(LONG,观望, best_side_prob) 43.4% (历史OOS校准ECE=0.026, n=3482; 非保证胜率)\n扣费后EV: -0.10% (-10.4 bps)\n外界消息: 利空\n状态: PAPER_RESEARCH_ONLY\n时间: 2026-12-14 11:51:05 CST (UTC+8)",
+    "BTC/USDT\n当前价格: 47,443.35 USDT\n方向: NO_ACTION\n研究入场区间: 观望（无研究入场区间）\n失效价格: 不适用\n止盈观察位: 不适用\n预测周期: 12h\n概率拆分: p_up=43.9% | p_down=56.1% | 概率偏向=DOWN | 最高EV侧=LONG(43.9%)\n校准概率: 最高EV侧(LONG,观望, best_side_prob) 43.9% (历史OOS校准ECE=0.043, n=3479; 非保证胜率)\n扣费后EV: -0.07% (-6.7 bps)\n外界消息: 利空\n状态: PAPER_RESEARCH_ONLY\n时间: 2026-12-14 11:51:06 CST (UTC+8)"
+  ],
+  "daily_summary_zh": "【CRYPTO_ASSISTANT_V1 每日模拟研究汇总】\n统计时间: 2026-12-14 12:08:57 CST (UTC+8)\n系统状态: PAPER_RESEARCH_ONLY | REAL_MONEY=NO | PROFITABILITY_NOT_PROVEN\n账本完整性: PASS | 外界消息综合研判: 利空\n--- 前瞻模拟账本表现（严格独立于历史回测）---\n累计冻结预测: 684 条 (可操作信号 78 / 观望 606)\n已到期核验: 522 条 | 待核验: 162 条\n前瞻方向准确率: 58.8% | 前瞻可操作胜率: 81.1%\n前瞻信号级累计净收益(含重叠信号, 每1万U名义, 非1x组合收益): +1986.06 USDT\n--- 本轮通知闸门统计 (通过 0 / 拦截 9) ---\n- 拦截 BTC/USDT (15m, NO_ACTION, EV=-11.3bps): direction_is_NO_ACTION, oos_backtest_profitability_gate_not_passed, calibrated_prob_below_gate (0.4970 < 0.5600)\n- 拦截 BTC/USDT (4h, NO_ACTION, EV=-10.4bps): direction_is_NO_ACTION, oos_backtest_profitability_gate_not_passed, calibrated_prob_below_gate (0.4344 < 0.5600)\n- 拦截 BTC/USDT (12h, NO_ACTION, EV=-6.7bps): direction_is_NO_ACTION, oos_backtest_profitability_gate_not_passed, calibrated_prob_below_gate (0.4392 < 0.5600)\n- 拦截 ETH/USDT (15m, NO_ACTION, EV=-12.2bps): direction_is_NO_ACTION, oos_backtest_profitability_gate_not_passed, calibrated_prob_below_gate (0.4954 < 0.5600)\n- 拦截 ETH/USDT (4h, NO_ACTION, EV=-12.0bps): direction_is_NO_ACTION, oos_backtest_profitability_gate_not_passed, calibrated_prob_below_gate (0.4707 < 0.5600)\n- 拦截 ETH/USDT (12h, NO_ACTION, EV=-6.3bps): direction_is_NO_ACTION, oos_backtest_profitability_gate_not_passed, net_ev_below_gate (-0.00063 < 0.00150)\n- 拦截 SOL/USDT (15m, NO_ACTION, EV=-12.2bps): direction_is_NO_ACTION, oos_backtest_profitability_gate_not_passed, calibrated_prob_below_gate (0.5302 < 0.5600)\n- 拦截 SOL/USDT (4h, NO_ACTION, EV=-8.7bps): direction_is_NO_ACTION, oos_backtest_profitability_gate_not_passed, net_ev_below_gate (-0.00087 < 0.00150)\n... 其余 1 条已记录至拦截日志",
+  "daily_summary_delivery": "SUPPRESSED_CONSOLIDATED_SUMMARY_USED",
+  "daily_summary_delivered": false,
+  "daily_summary_error": null,
+  "rejected_signal_audit": [
+    {
+      "prediction_id": "pred_e21fc12ec3f64abc",
+      "symbol": "BTC",
+      "horizon": "15m",
+      "direction": "NO_ACTION",
+      "rejection_reasons": [
+        "direction_is_NO_ACTION",
+        "oos_backtest_profitability_gate_not_passed",
+        "calibrated_prob_below_gate (0.4970 < 0.5600)",
+        "net_ev_below_gate (-0.00113 < 0.00150)"
+      ]
+    },
+    {
+      "prediction_id": "pred_fb9448266d4441d5",
+      "symbol": "BTC",
+      "horizon": "4h",
+      "direction": "NO_ACTION",
+      "rejection_reasons": [
+        "direction_is_NO_ACTION",
+        "oos_backtest_profitability_gate_not_passed",
+        "calibrated_prob_below_gate (0.4344 < 0.5600)",
+        "net_ev_below_gate (-0.00104 < 0.00150)"
+      ]
+    },
+    {
+      "prediction_id": "pred_eaeb3505a3794748",
+      "symbol": "BTC",
+      "horizon": "12h",
+      "direction": "NO_ACTION",
+      "rejection_reasons": [
+        "direction_is_NO_ACTION",
+        "oos_backtest_profitability_gate_not_passed",
+        "calibrated_prob_below_gate (0.4392 < 0.5600)",
+        "net_ev_below_gate (-0.00067 < 0.00150)"
+      ]
+    },
+    {
+      "prediction_id": "pred_9e0a0a8194e3454b",
+      "symbol": "ETH",
+      "horizon": "15m",
+      "direction": "NO_ACTION",
+      "rejection_reasons": [
+        "direction_is_NO_ACTION",
+        "oos_backtest_profitability_gate_not_passed",
+        "calibrated_prob_below_gate (0.4954 < 0.5600)",
+        "net_ev_below_gate (-0.00122 < 0.00150)"
+      ]
+    },
+    {
+      "prediction_id": "pred_92e72c923a564cdd",
+      "symbol": "ETH",
+      "horizon": "4h",
+      "direction": "NO_ACTION",
+      "rejection_reasons": [
+        "direction_is_NO_ACTION",
+        "oos_backtest_profitability_gate_not_passed",
+        "calibrated_prob_below_gate (0.4707 < 0.5600)",
+        "net_ev_below_gate (-0.00120 < 0.00150)"
+      ]
+    },
+    {
+      "prediction_id": "pred_6e8eb216301e4c72",
+      "symbol": "ETH",
+      "horizon": "12h",
+      "direction": "NO_ACTION",
+      "rejection_reasons": [
+        "direction_is_NO_ACTION",
+        "oos_backtest_profitability_gate_not_passed",
+        "net_ev_below_gate (-0.00063 < 0.00150)"
+      ]
+    },
+    {
+      "prediction_id": "pred_0d90d27aff0e4fc4",
+      "symbol": "SOL",
+      "horizon": "15m",
+      "direction": "NO_ACTION",
+      "rejection_reasons": [
+        "direction_is_NO_ACTION",
+        "oos_backtest_profitability_gate_not_passed",
+        "calibrated_prob_below_gate (0.5302 < 0.5600)",
+        "net_ev_below_gate (-0.00122 < 0.00150)"
+      ]
+    },
+    {
+      "prediction_id": "pred_60f506d155ad461e",
+      "symbol": "SOL",
+      "horizon": "4h",
+      "direction": "NO_ACTION",
+      "rejection_reasons": [
+        "direction_is_NO_ACTION",
+        "oos_backtest_profitability_gate_not_passed",
+        "net_ev_below_gate (-0.00087 < 0.00150)"
+      ]
+    },
+    {
+      "prediction_id": "pred_f07b43d87e7341b2",
+      "symbol": "SOL",
+      "horizon": "12h",
+      "direction": "SHORT",
+      "rejection_reasons": [
+        "oos_backtest_profitability_gate_not_passed"
+      ]
+    }
+  ]
+}

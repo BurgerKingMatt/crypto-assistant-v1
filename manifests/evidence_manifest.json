@@ -1,0 +1,2097 @@
+{
+  "schema_version": "1.0.0",
+  "project": "CRYPTO_ASSISTANT_V1",
+  "generated_at_utc": "2026-12-14T04:08:59Z",
+  "generated_at_beijing": "2026-12-14 12:08:59 CST (UTC+8)",
+  "safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY",
+    "PROJECT_ROOT": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "platform": "macOS-15.7.3-arm64-arm-64bit",
+    "workspace_root": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+  },
+  "summary": {
+    "total_indexed_files": 406,
+    "total_bytes": 132541749,
+    "counts_by_category": {
+      "configs": 3,
+      "source": 64,
+      "scripts": 27,
+      "tests": 12,
+      "data_core": 93,
+      "data_intel": 33,
+      "data_rwa_isolated": 23,
+      "data_phase9": 13,
+      "data_phase10": 0,
+      "ops_launchd": 6,
+      "artifacts": 96,
+      "audits": 21,
+      "deliverables_and_root": 15
+    }
+  },
+  "files": {
+    "configs": [
+      {
+        "path": "configs/default.yaml",
+        "size_bytes": 2470,
+        "sha256": "69903ce6006e632b914c5be4cddeadc29c9bd079b30814c9145d291c8a4ee133"
+      },
+      {
+        "path": "configs/instruments.yaml",
+        "size_bytes": 1463,
+        "sha256": "fff48ecce362ee69130088e64ff7888af15980eb0477b336d0fe82f99c42ad4f"
+      },
+      {
+        "path": "configs/safety_contract.yaml",
+        "size_bytes": 850,
+        "sha256": "872f1e6a3f1f078c4255e8568357ac709eee53fdb7219987a20738fa01e6f43b"
+      }
+    ],
+    "source": [
+      {
+        "path": "src/crypto_assistant_v1/__init__.py",
+        "size_bytes": 729,
+        "sha256": "3c89ee2e36369052912e5126164fae81a41b4dacfbafd1cda09c8b11cd6fa0c3"
+      },
+      {
+        "path": "src/crypto_assistant_v1/backtest/__init__.py",
+        "size_bytes": 119,
+        "sha256": "9253638a8ab351a103a6d50cdab520d191fd5a1c25a28caf852b4cb25568ff1c"
+      },
+      {
+        "path": "src/crypto_assistant_v1/backtest/costs.py",
+        "size_bytes": 3615,
+        "sha256": "d68c0f4d5071f11e74e36d8e9b26c144523483f8ea7a3c1ad8941fdf34ee684e"
+      },
+      {
+        "path": "src/crypto_assistant_v1/backtest/engine.py",
+        "size_bytes": 19003,
+        "sha256": "442bedf89cf3ef2246a63b31c03e59e7f8871284b7c7ee596abc8cf63c0a7163"
+      },
+      {
+        "path": "src/crypto_assistant_v1/backtest/margin.py",
+        "size_bytes": 6751,
+        "sha256": "f498a9132b6ee526e991bbb394ffd94b82013380d74c879e8ac281b105042ca1"
+      },
+      {
+        "path": "src/crypto_assistant_v1/backtest/metrics.py",
+        "size_bytes": 12076,
+        "sha256": "dd953ca2a35a0b1d8d7e2cc3e48455ed9d86db5cb9ba1554bf527a80ab7b2bb4"
+      },
+      {
+        "path": "src/crypto_assistant_v1/config.py",
+        "size_bytes": 4511,
+        "sha256": "44e2cfd5f2781b709e7d4b2ff9bcec6257633181758b1062000b45a4607fbe99"
+      },
+      {
+        "path": "src/crypto_assistant_v1/data/__init__.py",
+        "size_bytes": 86,
+        "sha256": "0ed28540a0c18b634e1f23788a8d28b7987b998ef920982d3d309947af1492d6"
+      },
+      {
+        "path": "src/crypto_assistant_v1/data/ingestion.py",
+        "size_bytes": 22457,
+        "sha256": "edc5a10ac26438fa11231d33f9786cc93fbc05e0faf1ed93acf634f1d06322d0"
+      },
+      {
+        "path": "src/crypto_assistant_v1/data/okx_client.py",
+        "size_bytes": 21278,
+        "sha256": "b394494b420339374d20e1b6a1343d71df5eeaf88a628579be15fd651bc4591d"
+      },
+      {
+        "path": "src/crypto_assistant_v1/data/quality.py",
+        "size_bytes": 7764,
+        "sha256": "f2b373414567c36a78cb9b138fe0bd9c43513688ed13552997ddcba19101d6cb"
+      },
+      {
+        "path": "src/crypto_assistant_v1/data/verifiers.py",
+        "size_bytes": 11949,
+        "sha256": "61590faaf265a6c042b174e603401702df5d4bf6eda66ddae7f29311f4575620"
+      },
+      {
+        "path": "src/crypto_assistant_v1/features/__init__.py",
+        "size_bytes": 67,
+        "sha256": "883ee0885984780466aa7d9a244156922d486fde6fc2eb172664fc1d96dc41eb"
+      },
+      {
+        "path": "src/crypto_assistant_v1/features/engineering.py",
+        "size_bytes": 20317,
+        "sha256": "041437db69ae1e2c05d24e0d027beded7b81806c3b24e58be7bc60fb965e2fc1"
+      },
+      {
+        "path": "src/crypto_assistant_v1/intelligence/__init__.py",
+        "size_bytes": 76,
+        "sha256": "3927011e737957c4b785e99c17e035a48e2dc922eec1713f7300a9f8d0cb692c"
+      },
+      {
+        "path": "src/crypto_assistant_v1/intelligence/gemini_review.py",
+        "size_bytes": 10370,
+        "sha256": "55f14473a760630e63e784471aee72ea90014479d8bb48df6ea3cc7d54110194"
+      },
+      {
+        "path": "src/crypto_assistant_v1/intelligence/pipeline.py",
+        "size_bytes": 29567,
+        "sha256": "1519b9860328821860241b01d8f88912ab51a559fbc2f783bcf49ca97e785a70"
+      },
+      {
+        "path": "src/crypto_assistant_v1/intelligence/sources.py",
+        "size_bytes": 19768,
+        "sha256": "8874593bb11eb06ac5ff2807b58468f20cae8921157fedc01d8f0b5eabe56a58"
+      },
+      {
+        "path": "src/crypto_assistant_v1/manifest.py",
+        "size_bytes": 4599,
+        "sha256": "791db6456ad468082edf44297b63d070ba46b9e83602798e8b01f290162d9336"
+      },
+      {
+        "path": "src/crypto_assistant_v1/models/__init__.py",
+        "size_bytes": 102,
+        "sha256": "904c478ae2be7a858ca483ce1314f2503e56ef361015996725f49a27dbfc314b"
+      },
+      {
+        "path": "src/crypto_assistant_v1/models/calibration.py",
+        "size_bytes": 5970,
+        "sha256": "cd08e09f6f9b847ad83e7a7b033de054de1575fa6a723f75fa6d186ed83fcdea"
+      },
+      {
+        "path": "src/crypto_assistant_v1/models/families.py",
+        "size_bytes": 21332,
+        "sha256": "45242dbc53a3fc21c44d7a018ad5738efd0ae2f8172513de4f10130d34cdc11b"
+      },
+      {
+        "path": "src/crypto_assistant_v1/models/targets.py",
+        "size_bytes": 6029,
+        "sha256": "9bca5a794c3710d783e5150b8e35b9d0cdc08233d7ecfc95aecb09c8a3c861d9"
+      },
+      {
+        "path": "src/crypto_assistant_v1/models/training.py",
+        "size_bytes": 42230,
+        "sha256": "5551f2b2cda5d56be1bb2fb6f10fd969f825b30d69501f28b55648166ef7eb17"
+      },
+      {
+        "path": "src/crypto_assistant_v1/notifications/__init__.py",
+        "size_bytes": 70,
+        "sha256": "5b50c5f08c7292588dbb7f54ba6508508228e38e3aee89e4b31ede741f40ec37"
+      },
+      {
+        "path": "src/crypto_assistant_v1/notifications/formatter.py",
+        "size_bytes": 11813,
+        "sha256": "ac324417cab992f1bf9b2c5b786a6d529e1beeb07e70990b20b40d239142f2fe"
+      },
+      {
+        "path": "src/crypto_assistant_v1/notifications/gates.py",
+        "size_bytes": 3075,
+        "sha256": "25da7cc34ad69b5392c64f5883ea259fe33b7110b844a32e8faa7317b8839a6e"
+      },
+      {
+        "path": "src/crypto_assistant_v1/notifications/telegram.py",
+        "size_bytes": 9846,
+        "sha256": "3a27bb4019376670bba3871b517f853456d22a386fa494bbe6d6bd07eb211c8e"
+      },
+      {
+        "path": "src/crypto_assistant_v1/paper/__init__.py",
+        "size_bytes": 99,
+        "sha256": "2d31b057f122a981ce233e4775a8e0f2c8c2d02a617f9c8f4042d44cd55c80be"
+      },
+      {
+        "path": "src/crypto_assistant_v1/paper/daemon.py",
+        "size_bytes": 1602,
+        "sha256": "df3495c4f364d376d1c0deeb7fb606ec5573e04fb711b726dcb078fe0f89395b"
+      },
+      {
+        "path": "src/crypto_assistant_v1/paper/ledger.py",
+        "size_bytes": 27918,
+        "sha256": "826bdb128c45631c3f99af1b1c7ca545368c1dbbbbdb3dede2aadddda849947b"
+      },
+      {
+        "path": "src/crypto_assistant_v1/paper/runner.py",
+        "size_bytes": 31006,
+        "sha256": "e02aaecc3082e732b47b5083d3518facb10fb5303c22649af711f0f71512092b"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase10/__init__.py",
+        "size_bytes": 105,
+        "sha256": "6ae5d680268c8ecb4a3dd524ea049113bde521c8ca7009ef2cd5b130e000764a"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase10/gemini_and_telegram.py",
+        "size_bytes": 13530,
+        "sha256": "2023a5e431a92827512fe315dc4695e5837d85b5639628d9570b72a02f2b2139"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase10/microstructure_extended.py",
+        "size_bytes": 68985,
+        "sha256": "2172bf4e9b601d96f808b3f453ce2ae2aedc9d391adca78e1569b0a6d91e4946"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase10/prospective_cohorts.py",
+        "size_bytes": 73773,
+        "sha256": "d359f2ee1343a8448cb3d3b84d16b63c17e28dd4659ee20f11593a73fa6e21e4"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase10/prospective_validation.py",
+        "size_bytes": 35389,
+        "sha256": "fed6904c05f79b6f93d0f091cb32460023a83575f911f149bdaf11af229dfac6"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase10/reports.py",
+        "size_bytes": 36759,
+        "sha256": "673110b94fa11a347f0e6d93a1075cf3a5ee57401bcfc776fb4c27acbd54cbed"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase10a/__init__.py",
+        "size_bytes": 119,
+        "sha256": "e11500f1b140b30dedf3fb41e00e828cc2bcc7ac656b8cc2f9b9ff2fdc20fed7"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase10a/dynamic_reporting.py",
+        "size_bytes": 23626,
+        "sha256": "67b09147cb8b1a093746a005e4c2a52758048e52b641fed482df5fae1be6b05b"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase10a/ops_reconciliation.py",
+        "size_bytes": 21084,
+        "sha256": "e297ea2c7158a5e810f0dd38467f9bc09b85f87143686f72d728b83cb12f168b"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase10a/portfolio_accounting.py",
+        "size_bytes": 23835,
+        "sha256": "1f6564264dea0a875ed9f576f3abdc9237dfd2214b4bd648e10c7b31dd70363a"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase10a/probability_contract.py",
+        "size_bytes": 18724,
+        "sha256": "18dc3b00697f54f027579fd72900a74dad18b56bed17ae6ffd2358ca829cf99e"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase10b/__init__.py",
+        "size_bytes": 254,
+        "sha256": "fda155daeb68b297b073eb73639f64f850c7732ae581755d12ca102050c5a751"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase10b/baseline_guard.py",
+        "size_bytes": 10804,
+        "sha256": "63e24eb08fa3d81f8280fe613af4200e7e4bc013548a72b806604981aa78620c"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase10b/execution_realism.py",
+        "size_bytes": 47909,
+        "sha256": "c63bd33f07da6122d4b9b7162772bb6177a623fe8e3900ac5a7f51096cd6d1ce"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase10b/live_ops.py",
+        "size_bytes": 24716,
+        "sha256": "ad4312a3a3b5da715289844763559aeb793985ebf73e54e4121db5c2092e2f1f"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase10b/portfolios.py",
+        "size_bytes": 79244,
+        "sha256": "511aa8811d81db67a0ce9bdb3bcbd5c93369f85bd37f97f9fcaae2d6f8ef9bec"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase10b/strategy_validation.py",
+        "size_bytes": 53918,
+        "sha256": "94fc3bd456061bcf3b0f752dfa5008acb9169a50d5bc9561435db52e99bcaa3f"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase9/__init__.py",
+        "size_bytes": 109,
+        "sha256": "fb80a95e24936e6a01ea55eb54d3bfc13cb633b34c513b06159bad8fbb090932"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase9/attribution.py",
+        "size_bytes": 35746,
+        "sha256": "7f34dce884f3a538c85311a49559a5ebf19142ed10f636bd1a11c81bc44f3c86"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase9/challengers.py",
+        "size_bytes": 53726,
+        "sha256": "bd665c85f1fee082165d07a623dcee4d29ffc5c7ecaec5e5765d2c6819cab97b"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase9/execution_exits.py",
+        "size_bytes": 32816,
+        "sha256": "ef709781e2e545171b93fbffcc1b15ed1acc5a558c4d230b563acde3046e1bca"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase9/intel_validation.py",
+        "size_bytes": 19399,
+        "sha256": "26fb96ef396cbba50c797cc5a2d3120677dd0a7b95e89b119afa16e1c64bafc8"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase9/microstructure_collector.py",
+        "size_bytes": 23094,
+        "sha256": "da4d8f95d7624332ed9087b2348331fda2dcaf55c46d8ecef1df7d3178203c1b"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase9/oot_data.py",
+        "size_bytes": 7466,
+        "sha256": "46843ed50958f5b9e08983fd3824377612b295c7aa9d6a5e0b5f02b1ba829c3d"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase9/ops_service.py",
+        "size_bytes": 24786,
+        "sha256": "c3884946fa09db61c6476cbe60e406bd1a34eb795ef84df589ffe1e5c6e75a35"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase9/preregistration.py",
+        "size_bytes": 22598,
+        "sha256": "e275dac90966ac1203216348756fe10eb1360eeedf61cb264b54dd82a439118d"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase9/reconciliation.py",
+        "size_bytes": 6870,
+        "sha256": "127bb73c11b4411fe5b4c1a49a2d4ca0350ac50e06718bb098069fe962286094"
+      },
+      {
+        "path": "src/crypto_assistant_v1/phase9/reports.py",
+        "size_bytes": 50520,
+        "sha256": "4c05f4f2b44f45df79648bcd9b1bd27a5252696a65bf3f3a106aff86c8293069"
+      },
+      {
+        "path": "src/crypto_assistant_v1/rwa/__init__.py",
+        "size_bytes": 102,
+        "sha256": "9254995002cfca820b35ced06144ee40465a41117634fb16143676cfefbf8032"
+      },
+      {
+        "path": "src/crypto_assistant_v1/rwa/cybersecurity.py",
+        "size_bytes": 45523,
+        "sha256": "deaacd53559c1caacfe565cfff89b0c5f32a61e88ad11dc0a88e7898caf7b960"
+      },
+      {
+        "path": "src/crypto_assistant_v1/rwa/phase10b_research.py",
+        "size_bytes": 11828,
+        "sha256": "8a5d492bb52a0d74b800330cc1106d7a62844d8ceec94c925857a248abb3ce56"
+      },
+      {
+        "path": "src/crypto_assistant_v1/safety.py",
+        "size_bytes": 7604,
+        "sha256": "2e8fd090b5bdd4b332c27c8334dd52fa4816e656bc0fc817191a9463dff9d40e"
+      }
+    ],
+    "scripts": [
+      {
+        "path": "scripts/build_manifest.py",
+        "size_bytes": 377,
+        "sha256": "97ea16cbc074ed7259eb0da0dcd9f341a0dc9bec2ccdb2cddef0eff52b93edda"
+      },
+      {
+        "path": "scripts/build_phase10a_final_deliverables.py",
+        "size_bytes": 44730,
+        "sha256": "b2d85f44658b1443b22bfbab244519fd6ce1d05875fc3d21deef599748fa63a3"
+      },
+      {
+        "path": "scripts/build_phase10b_final_deliverables.py",
+        "size_bytes": 47969,
+        "sha256": "b1056e37dbb67f75c610c726138a976d38e0754dc1224233f80cb490cafa8e82"
+      },
+      {
+        "path": "scripts/inspect_research_summary.py",
+        "size_bytes": 4843,
+        "sha256": "a0c8dbe1f0110449a010a6ecbf34652f89b923668850e0dcfe064bc2eade5b6d"
+      },
+      {
+        "path": "scripts/install_launchagents.sh",
+        "size_bytes": 3538,
+        "sha256": "d88058d183c56cb04964bea316d8f47afb6b799943d96575027b28b8cbec0cc0"
+      },
+      {
+        "path": "scripts/run_all_checks.sh",
+        "size_bytes": 250,
+        "sha256": "5e78c8ffd289584aedc77f8cef721c773139bf24e892a13b7c58f0bf9cbb6623"
+      },
+      {
+        "path": "scripts/run_phase10_collect_acceptance.py",
+        "size_bytes": 13506,
+        "sha256": "fb2d8162fb18e9eaf9b21c1e3779e0f10e9d44bdf6c9dbf88f36c2b1dd29fb10"
+      },
+      {
+        "path": "scripts/run_phase10a_ops_intelligence.py",
+        "size_bytes": 2846,
+        "sha256": "41094d6ea2fc52b83ea08c7179caebbc082c05c6a43d2582b39284b6294ec620"
+      },
+      {
+        "path": "scripts/run_phase10a_ops_rwa.py",
+        "size_bytes": 2553,
+        "sha256": "693dc62c28335d843b7c79670f397bae2063af104c362549b7a3f4bd3b61b70f"
+      },
+      {
+        "path": "scripts/run_phase1_ingest.py",
+        "size_bytes": 1295,
+        "sha256": "451bb81676e251efeb0d111325bfaf59a073a7540a58eb3d2e00dd005f658ad5"
+      },
+      {
+        "path": "scripts/run_phase2_intel.py",
+        "size_bytes": 923,
+        "sha256": "ec7c7016164f22d25a975a59cc7fe1e96058eec4a828246992735c3e38974a25"
+      },
+      {
+        "path": "scripts/run_phase3_4_research.py",
+        "size_bytes": 860,
+        "sha256": "9bfbeb0650943cd8a6912be8fe14ab9bd3fbe32b66dff323dd898ede04655cd3"
+      },
+      {
+        "path": "scripts/run_phase5_paper_cycle.py",
+        "size_bytes": 1031,
+        "sha256": "11b1b0765652ef561bf38c6a0acabce09f692683927478c5f7cb677cc24ce0af"
+      },
+      {
+        "path": "scripts/run_phase6_notify.py",
+        "size_bytes": 1050,
+        "sha256": "6ef1fc434c491eef58a24861110e4f4b14969557e6f8abf47a8d34da60b43589"
+      },
+      {
+        "path": "scripts/run_phase7_rwa.py",
+        "size_bytes": 1369,
+        "sha256": "e5065d6a3db5271ad663f68cd534816383b9e054574a9ab1db5608235d2cae0a"
+      },
+      {
+        "path": "scripts/run_phase9_fetch_oot.py",
+        "size_bytes": 551,
+        "sha256": "b7b035a8332703c8fed7b66d19d15c375e39ba18878bd0e01f114b3fb13b4d84"
+      },
+      {
+        "path": "scripts/run_phase9_ops_dailysummary.py",
+        "size_bytes": 1318,
+        "sha256": "f8bc8d0c09fcc4050e793505f92e23031ba48f45f10b14f8539ffa020639fd7d"
+      },
+      {
+        "path": "scripts/run_phase9_ops_marketdata.py",
+        "size_bytes": 1084,
+        "sha256": "50fa0d87aca9128818d07b3b47ec3424e64430e028b928d30d121b0a97db111a"
+      },
+      {
+        "path": "scripts/run_phase9_ops_paper.py",
+        "size_bytes": 3956,
+        "sha256": "dc6fe69ad2c296a0fadd122b4b65fd7e1c2bb2380f6527a2c4f5be86c0e91d69"
+      },
+      {
+        "path": "scripts/run_phase9_ops_watchdog.py",
+        "size_bytes": 4745,
+        "sha256": "bb1b1c1bdb153068bca95a30692ddce7c4737059118671ac7684ebd05648bcd1"
+      },
+      {
+        "path": "scripts/run_phase9_part1_attribution.py",
+        "size_bytes": 1828,
+        "sha256": "cfc6ca71f4ece67fa8fe5572f8f375af1485046f6ebf2d40eed5f3c4562f6dff"
+      },
+      {
+        "path": "scripts/run_phase9_part3_challengers_and_exits.py",
+        "size_bytes": 1950,
+        "sha256": "905affebc41b49e19def08952a4bc7d51be15ea36c14d3daec8c22cfcccc778f"
+      },
+      {
+        "path": "scripts/run_phase9_part4_intel.py",
+        "size_bytes": 1572,
+        "sha256": "21e6c1511bad393f7740a064ef50fd65ed317ddc9ef468b31cd3e3c0288f6a0e"
+      },
+      {
+        "path": "scripts/run_phase9_part5_ops_verify.py",
+        "size_bytes": 4069,
+        "sha256": "e8ef205e911f0439eeea37f5cd72505e206edc6d53a52b765ec88ab89d5d3403"
+      },
+      {
+        "path": "scripts/run_phase9_part6_build_reports.py",
+        "size_bytes": 1721,
+        "sha256": "25301ceef41aba1630c508dfa2ec32cdadfee2c8cd723993f8bfaad11bf9021b"
+      },
+      {
+        "path": "scripts/run_phase9_preregister.py",
+        "size_bytes": 867,
+        "sha256": "878cc4829e790b7f943d261abcaf22dfd7cc1e7ff96ea65e8fe03824fc00a584"
+      },
+      {
+        "path": "scripts/supplement_funding_and_clean_core.py",
+        "size_bytes": 7686,
+        "sha256": "ac672a045faf47040d3234830d6b1adc3e3fa52518688aa8471739f04980436f"
+      }
+    ],
+    "tests": [
+      {
+        "path": "tests/test_data_quality.py",
+        "size_bytes": 3082,
+        "sha256": "73e45f09b8e789eff40eaf3cf47671c795e8db1c7392a4d476e667471c960e6e"
+      },
+      {
+        "path": "tests/test_intelligence.py",
+        "size_bytes": 3821,
+        "sha256": "beb77f6728b2a64bf9c4b73183eccc72f150708f11794fd2660b87855034ab32"
+      },
+      {
+        "path": "tests/test_leakage_and_models.py",
+        "size_bytes": 8712,
+        "sha256": "7b30b19f0742e0148146be99671f48555d15ff08daf5d443fc42b8cbfb3f27fa"
+      },
+      {
+        "path": "tests/test_margin_and_backtest.py",
+        "size_bytes": 6787,
+        "sha256": "540b77a39852c3971665a9f107198b09c97f9d68b23c066e3541bd09a801b33b"
+      },
+      {
+        "path": "tests/test_notifications.py",
+        "size_bytes": 4172,
+        "sha256": "05a4bae21937027ad03b75a5f98cf2e6011c89887d07959a7e0e76ba4387a880"
+      },
+      {
+        "path": "tests/test_paper_ledger.py",
+        "size_bytes": 5855,
+        "sha256": "a4a039c2b96e70137d51d7953a5e7ea3adeb4bb1cd853d36d591c4d88aff41f7"
+      },
+      {
+        "path": "tests/test_phase10_deployment_and_cohorts.py",
+        "size_bytes": 44940,
+        "sha256": "ed479a3acc7f9fd52d346b7aaeee63723628207daa195efea7e30d023d49171d"
+      },
+      {
+        "path": "tests/test_phase10a_reliability_and_reporting.py",
+        "size_bytes": 68190,
+        "sha256": "47e03e193d18b0140f1b7a092e300aada1119a6ee0c22f82305385c58a5641a1"
+      },
+      {
+        "path": "tests/test_phase10b_profitability_validation.py",
+        "size_bytes": 41109,
+        "sha256": "ad32bf8f31b8b338d1a0696b86e93abb0e49d11438f4eeb0b46ce28259d1183a"
+      },
+      {
+        "path": "tests/test_phase9_research_and_ops.py",
+        "size_bytes": 19401,
+        "sha256": "0346bf086fc56ccbd8514c4c4329b3ccf75953405dc9bfad36b8bee2d22744cb"
+      },
+      {
+        "path": "tests/test_rwa_isolation.py",
+        "size_bytes": 5249,
+        "sha256": "554dfd8dded5ae0136ae7771c088c2898c4c39b6acedf305a0a8069a59250e44"
+      },
+      {
+        "path": "tests/test_safety_and_isolation.py",
+        "size_bytes": 4295,
+        "sha256": "39dc8de23a38ae2d56cad150ee07ad7d776b0715ab2a3e9b8b4e426409d0e91a"
+      }
+    ],
+    "data_core": [
+      {
+        "path": "data/core/api_audit_log.json",
+        "size_bytes": 877220,
+        "sha256": "435fb1d21d3420f0d18b9e02feff0d194a0b73596cc941c672f1243fae995401"
+      },
+      {
+        "path": "data/core/derivatives/BTC_basis_1h.parquet",
+        "size_bytes": 553597,
+        "sha256": "d3b26a69146d48593c8e887e3268958311c039dde03f573bf3544c2a3c2a04c2"
+      },
+      {
+        "path": "data/core/derivatives/BTC_funding_8h.parquet",
+        "size_bytes": 12067,
+        "sha256": "e256e59637358828999e373b7ffc020ee8a24b776cf185f69b2ae705b48920cc"
+      },
+      {
+        "path": "data/core/derivatives/BTC_funding_8h_combined.parquet",
+        "size_bytes": 39556,
+        "sha256": "541df85132b9c0dcefda55c3e00c510aee546569d11a114b66941983f29c69c7"
+      },
+      {
+        "path": "data/core/derivatives/BTC_index_1h.parquet",
+        "size_bytes": 381727,
+        "sha256": "95679f2377d68e49a0bbd817ac04139e9dae4c0789d4a16816036f83767b1b0a"
+      },
+      {
+        "path": "data/core/derivatives/BTC_liquidations.parquet",
+        "size_bytes": 12915,
+        "sha256": "2d12979dc69f4f155cc19d105f7d8d883d7b61cf32924ad057aa685579519ad5"
+      },
+      {
+        "path": "data/core/derivatives/BTC_mark_1h.parquet",
+        "size_bytes": 381757,
+        "sha256": "1c5e1700d1ef861e02a433baf79489c84009668d3774d2df4d36c350504fdc4e"
+      },
+      {
+        "path": "data/core/derivatives/BTC_oi_1h.parquet",
+        "size_bytes": 67927,
+        "sha256": "10930d3a7be1819b9fd73b05281fae64d357d26d50649492252a2f1d44f42253"
+      },
+      {
+        "path": "data/core/derivatives/BTC_perp_taker_1h.parquet",
+        "size_bytes": 82501,
+        "sha256": "ad29f6b0be63e286d6dd61a6eaa1b1a4b0c68c9b52832791896deec4557e51e0"
+      },
+      {
+        "path": "data/core/derivatives/BTC_perp_taker_5m.parquet",
+        "size_bytes": 81432,
+        "sha256": "e8b764164b4b45a692d3e0fe22a6b669babf4ece69e02b9af663efc177b44b3b"
+      },
+      {
+        "path": "data/core/derivatives/BTC_recent_trades.json",
+        "size_bytes": 38113,
+        "sha256": "a6d01cf02b5b5339af059f3c43ee1a437691acc1db64d13870b8b54cddd938ea"
+      },
+      {
+        "path": "data/core/derivatives/BTC_spot_taker_1h.parquet",
+        "size_bytes": 42918,
+        "sha256": "2de4e8681142554a539d5fee6730835d78846251d3444ca45694ab5435974fb3"
+      },
+      {
+        "path": "data/core/derivatives/BTC_spot_taker_5m.parquet",
+        "size_bytes": 34552,
+        "sha256": "eca96b474591aa7eed54002ca5901e0a200b6fa8d762560fc7d6f78ed6863ec3"
+      },
+      {
+        "path": "data/core/derivatives/BTC_volatility.json",
+        "size_bytes": 441,
+        "sha256": "0f5dc6715f59861c7ab717389e34eff7f935de09b8a75f95416597463d73c626"
+      },
+      {
+        "path": "data/core/derivatives/ETH_basis_1h.parquet",
+        "size_bytes": 536962,
+        "sha256": "b97d40ef0bb6f78ca10837ed9e2fa8dfdb40a54fc56292f6d6fb4fd08b19f694"
+      },
+      {
+        "path": "data/core/derivatives/ETH_funding_8h.parquet",
+        "size_bytes": 12592,
+        "sha256": "fdddb8d067dd0c966ece96c1307609a59556f734fc32613c0770ac2741efdd87"
+      },
+      {
+        "path": "data/core/derivatives/ETH_funding_8h_combined.parquet",
+        "size_bytes": 40666,
+        "sha256": "8e7d154d252801b89801ba47dfe529b84017840e459cf0dca8c7c2b9ad3d553a"
+      },
+      {
+        "path": "data/core/derivatives/ETH_index_1h.parquet",
+        "size_bytes": 365267,
+        "sha256": "a729f6a0c2e750eef39f9198fecda3e6af5575c9d9adbc71794b2c053e78fa4c"
+      },
+      {
+        "path": "data/core/derivatives/ETH_liquidations.parquet",
+        "size_bytes": 13582,
+        "sha256": "e2eb7dd3f82130caccbe0ade008b7cf105accd437c503035a094d68a9d6970b1"
+      },
+      {
+        "path": "data/core/derivatives/ETH_mark_1h.parquet",
+        "size_bytes": 365028,
+        "sha256": "084cfad154fe57308c86768bfbb674875d6e2e2163d8eec7920d388f337b4d63"
+      },
+      {
+        "path": "data/core/derivatives/ETH_oi_1h.parquet",
+        "size_bytes": 67650,
+        "sha256": "3c4d66e29d3990666082fa0e4d9612b0aa9abb5ae6d3cf42fd61f6c6c1f32e04"
+      },
+      {
+        "path": "data/core/derivatives/ETH_perp_taker_1h.parquet",
+        "size_bytes": 82501,
+        "sha256": "e4301a9e1b2ce3d1556bd4cfa0f73f87542c89736004d9348173565ee088a360"
+      },
+      {
+        "path": "data/core/derivatives/ETH_perp_taker_5m.parquet",
+        "size_bytes": 81429,
+        "sha256": "3a561e8039fa9d75c928159459d6d1124e39dcedb4bc7664f1b9bff26b5f2ded"
+      },
+      {
+        "path": "data/core/derivatives/ETH_recent_trades.json",
+        "size_bytes": 37893,
+        "sha256": "52eb02294f1b471364d46b1df59c04c32b38e756cd85892301aba03fe548f020"
+      },
+      {
+        "path": "data/core/derivatives/ETH_spot_taker_1h.parquet",
+        "size_bytes": 42944,
+        "sha256": "2617b978195f3a88819559808cf8ae98f24a8084da67904cfbe9cb529dca5aac"
+      },
+      {
+        "path": "data/core/derivatives/ETH_spot_taker_5m.parquet",
+        "size_bytes": 34095,
+        "sha256": "213d9b44f41ae306b0d01cd3bc8372818b6bd7a71ff437ec6f8896197eace012"
+      },
+      {
+        "path": "data/core/derivatives/ETH_volatility.json",
+        "size_bytes": 441,
+        "sha256": "cdc52525dbf4f69f1d09ae3fd41431a7eafc5d5649390b47b9287d6d28af43b4"
+      },
+      {
+        "path": "data/core/derivatives/SOL_basis_1h.parquet",
+        "size_bytes": 433821,
+        "sha256": "ff1a52ea646584ff2453f18a6201b768e8b0a832ee5fc653506ee1459d735b86"
+      },
+      {
+        "path": "data/core/derivatives/SOL_funding_8h.parquet",
+        "size_bytes": 11919,
+        "sha256": "94a92b82bffcd91c77f524460c4d356597d1309404f08361fc311f39392a9f11"
+      },
+      {
+        "path": "data/core/derivatives/SOL_funding_8h_combined.parquet",
+        "size_bytes": 38806,
+        "sha256": "ec3230139d4bb90f168fc5672a21b6952ba48bc6fd2e79ed33fa839f72351f68"
+      },
+      {
+        "path": "data/core/derivatives/SOL_index_1h.parquet",
+        "size_bytes": 288908,
+        "sha256": "e3d675463de3a606d3818ad79b40959fa233c0200ad4d2077b16e1f94f76063d"
+      },
+      {
+        "path": "data/core/derivatives/SOL_liquidations.parquet",
+        "size_bytes": 10236,
+        "sha256": "c741fac39db915b1819fe1fd1019617a79398dea2ae7e889e53db8161fe76581"
+      },
+      {
+        "path": "data/core/derivatives/SOL_mark_1h.parquet",
+        "size_bytes": 288602,
+        "sha256": "3f1155b6a2c0db76050880f8d0bfdb6d6c6f4dc4ab9dce06f04675e280ea2229"
+      },
+      {
+        "path": "data/core/derivatives/SOL_oi_1h.parquet",
+        "size_bytes": 65491,
+        "sha256": "7a5fd4e412bd32f66dfc3679ed845c4e81babc4c16de1923360aa6f8fb3cede0"
+      },
+      {
+        "path": "data/core/derivatives/SOL_perp_taker_1h.parquet",
+        "size_bytes": 82505,
+        "sha256": "bcdd397ca4151d024b8f4420d9a32724e6c4625af83d0a1f7a51b7e94fa8238f"
+      },
+      {
+        "path": "data/core/derivatives/SOL_perp_taker_5m.parquet",
+        "size_bytes": 81433,
+        "sha256": "a3c33256ed4ec7647b7b34a2394cd4db3b15d3b7f5c0d0bc4f9f97a01f7a1f5b"
+      },
+      {
+        "path": "data/core/derivatives/SOL_recent_trades.json",
+        "size_bytes": 37529,
+        "sha256": "843b72e734e45f0cbdfa31c10af79d8dd984afbfcc9da658e31a03f8a7b82858"
+      },
+      {
+        "path": "data/core/derivatives/SOL_spot_taker_1h.parquet",
+        "size_bytes": 42889,
+        "sha256": "c165d6c4789111cff542c11024625283cf7b18c10e4ce4c40443641f07c41cd9"
+      },
+      {
+        "path": "data/core/derivatives/SOL_spot_taker_5m.parquet",
+        "size_bytes": 34325,
+        "sha256": "3519dfedcf465c0b656d2ba611f6aef7b92729bb182d4c2255077f0bedc28239"
+      },
+      {
+        "path": "data/core/derivatives/SOL_volatility.json",
+        "size_bytes": 441,
+        "sha256": "26a0168ff8124cba96503fe0d12a7d2c51825cdf5aa37c8ca3646614b57e287c"
+      },
+      {
+        "path": "data/core/ohlcv/BTC_spot_15m.parquet",
+        "size_bytes": 412754,
+        "sha256": "4ae0d5d705d88843377b9375d354c65b8241fb3a22a97e95bda071f4a7fdde28"
+      },
+      {
+        "path": "data/core/ohlcv/BTC_spot_1d.parquet",
+        "size_bytes": 56699,
+        "sha256": "badfa76e71a7f8096480952c5c1e113c0df10a92d02398c1641ec34104d91ea0"
+      },
+      {
+        "path": "data/core/ohlcv/BTC_spot_1h.parquet",
+        "size_bytes": 637839,
+        "sha256": "979b906c56570f16ed968ec0af5c2df6537d1834530a5b4e8c81bef8c8143f5d"
+      },
+      {
+        "path": "data/core/ohlcv/BTC_spot_1m.parquet",
+        "size_bytes": 196589,
+        "sha256": "c7b150832998ec506040dd6ed9bab08ef146ef6915e6cfcb613b9366c85b9f46"
+      },
+      {
+        "path": "data/core/ohlcv/BTC_spot_4h.parquet",
+        "size_bytes": 211451,
+        "sha256": "3636f50e12ce96de51113f054ba3c4c869631f2350f7bcb90439501065d38ca7"
+      },
+      {
+        "path": "data/core/ohlcv/BTC_spot_5m.parquet",
+        "size_bytes": 204968,
+        "sha256": "02ac33903862b4f3b73f6a924fc88c035e8042ce5d6ea89a629a521142b777d9"
+      },
+      {
+        "path": "data/core/ohlcv/BTC_swap_15m.parquet",
+        "size_bytes": 396090,
+        "sha256": "48d3d556bfcb89999522b923664d938ea7433f6491a06c0c123d9aa1a36a865b"
+      },
+      {
+        "path": "data/core/ohlcv/BTC_swap_1d.parquet",
+        "size_bytes": 56020,
+        "sha256": "a0784e0b74a79cd0136d98c4159f0e8849f4a1163863b7db4475177ef5b9862d"
+      },
+      {
+        "path": "data/core/ohlcv/BTC_swap_1h.parquet",
+        "size_bytes": 620414,
+        "sha256": "8c5dbeba545dec8442bcf834cd5606f5ccae56dfaf8b2e3bb0afbf86decf76be"
+      },
+      {
+        "path": "data/core/ohlcv/BTC_swap_1m.parquet",
+        "size_bytes": 184242,
+        "sha256": "87ff06fa3d49720482fdf6abb6c3710ac9856f4655c11dc9a110df9c95041c48"
+      },
+      {
+        "path": "data/core/ohlcv/BTC_swap_4h.parquet",
+        "size_bytes": 207258,
+        "sha256": "930ea47cc74134f2bd38c6b8acfcb24701c13fa538e8034916ada4e360af3eee"
+      },
+      {
+        "path": "data/core/ohlcv/BTC_swap_5m.parquet",
+        "size_bytes": 198790,
+        "sha256": "728c6043914a806a27ea148b7f1cefd5f302799903302a79a43b51e18bbdcbec"
+      },
+      {
+        "path": "data/core/ohlcv/ETH_spot_15m.parquet",
+        "size_bytes": 399685,
+        "sha256": "4134f17585b3893596fff35944411bb7c4192bd1782d2d2becd289adb752f3c0"
+      },
+      {
+        "path": "data/core/ohlcv/ETH_spot_1d.parquet",
+        "size_bytes": 56898,
+        "sha256": "034da25aa7c9af2dc5640b001dcd58096b3ae7ec38124bf83f79d36b02741901"
+      },
+      {
+        "path": "data/core/ohlcv/ETH_spot_1h.parquet",
+        "size_bytes": 621547,
+        "sha256": "ae1b2ef36b8bcf2dd266825a6025a02c36b2a424674773e9825bc409f1b34227"
+      },
+      {
+        "path": "data/core/ohlcv/ETH_spot_1m.parquet",
+        "size_bytes": 179531,
+        "sha256": "89583586ada992e256b1f75308e6709dee6692f3f5a4f7a5b2229555c2725b5d"
+      },
+      {
+        "path": "data/core/ohlcv/ETH_spot_4h.parquet",
+        "size_bytes": 208395,
+        "sha256": "d544c2d3d997754a646ff1ef1e47b48e274b2f1437adc64a6388b962e3937c54"
+      },
+      {
+        "path": "data/core/ohlcv/ETH_spot_5m.parquet",
+        "size_bytes": 193589,
+        "sha256": "5f31603dac378b52b6fd0d7945c0f839df8165ee0d8399bb6996fc0281403956"
+      },
+      {
+        "path": "data/core/ohlcv/ETH_swap_15m.parquet",
+        "size_bytes": 378361,
+        "sha256": "eb2d8831c3929c5c2e8601f53dc26604b512d09c4129dcc7200baaddeb51939f"
+      },
+      {
+        "path": "data/core/ohlcv/ETH_swap_1d.parquet",
+        "size_bytes": 55524,
+        "sha256": "8e5d1d088c6f9bdaa802a87a14e2f158513a7c80b7614ec32b2c01f6944cd305"
+      },
+      {
+        "path": "data/core/ohlcv/ETH_swap_1h.parquet",
+        "size_bytes": 594739,
+        "sha256": "c206f89d0f42ab7a83b5ebccd4563fd82d0ed7c40d4aaff8fd49dd9add826355"
+      },
+      {
+        "path": "data/core/ohlcv/ETH_swap_1m.parquet",
+        "size_bytes": 165919,
+        "sha256": "31a23f5a73412046aff4b70e669593ad52f14f25b3de64d4ab638e5c29104d12"
+      },
+      {
+        "path": "data/core/ohlcv/ETH_swap_4h.parquet",
+        "size_bytes": 201444,
+        "sha256": "b10b461cd5a49492f85bed23314695bdb8bae5955fccae197697e40cd7723472"
+      },
+      {
+        "path": "data/core/ohlcv/ETH_swap_5m.parquet",
+        "size_bytes": 182712,
+        "sha256": "15ea684e69b99c432fbdaba8f5fa7221bb08f6d5b6dce0c2012a3a264ee41119"
+      },
+      {
+        "path": "data/core/ohlcv/SOL_spot_15m.parquet",
+        "size_bytes": 349786,
+        "sha256": "b9cf40981d337ce6cb38a44a8483ed4b4ae488f48e91a34f122e7fe89cdaf431"
+      },
+      {
+        "path": "data/core/ohlcv/SOL_spot_1d.parquet",
+        "size_bytes": 55177,
+        "sha256": "df896061a93381e01f98148b6d53d62fad92ca1413bbfec51dcd9978f315e777"
+      },
+      {
+        "path": "data/core/ohlcv/SOL_spot_1h.parquet",
+        "size_bytes": 546758,
+        "sha256": "4e44b71fb6a7666c3b09fcd2d557df54c001f8b8ff127e73642bdbcbdaf89cbe"
+      },
+      {
+        "path": "data/core/ohlcv/SOL_spot_1m.parquet",
+        "size_bytes": 150070,
+        "sha256": "19e54c5d50c0c7ae603bc44e5619bbc961d110dad294a13a152b7014f510a4df"
+      },
+      {
+        "path": "data/core/ohlcv/SOL_spot_4h.parquet",
+        "size_bytes": 197228,
+        "sha256": "8d605f77188ad1c5efed08458574cd77a70512315d5b605f872a2664773be2a3"
+      },
+      {
+        "path": "data/core/ohlcv/SOL_spot_5m.parquet",
+        "size_bytes": 166956,
+        "sha256": "03effff7b3dfd059c44d57eb962e8e870cc345e86a86d687b53ce452b58d64b7"
+      },
+      {
+        "path": "data/core/ohlcv/SOL_swap_15m.parquet",
+        "size_bytes": 324404,
+        "sha256": "7c8b489dd703f6fed574754034717bbd473b7fe2642ac43d00df5027d1e2343c"
+      },
+      {
+        "path": "data/core/ohlcv/SOL_swap_1d.parquet",
+        "size_bytes": 53555,
+        "sha256": "cafaaaebac779b288d8ba9d8b9c03253c5640d83d0f2e04b28f68f14ef4a57f8"
+      },
+      {
+        "path": "data/core/ohlcv/SOL_swap_1h.parquet",
+        "size_bytes": 513971,
+        "sha256": "f2a4d7b4dcbc7a8fe0612b35704fedc7482d184d8e237504932a389d9a5c424f"
+      },
+      {
+        "path": "data/core/ohlcv/SOL_swap_1m.parquet",
+        "size_bytes": 135706,
+        "sha256": "e60e49725e796a5546683344c31ce9f43f9eeea42b7be58715f06960fb525dbe"
+      },
+      {
+        "path": "data/core/ohlcv/SOL_swap_4h.parquet",
+        "size_bytes": 189376,
+        "sha256": "f098003c07534293705e1566d6bed3f837c25ff2e56a6910264625046c771f05"
+      },
+      {
+        "path": "data/core/ohlcv/SOL_swap_5m.parquet",
+        "size_bytes": 155501,
+        "sha256": "c3270e608c753164afcddfcb1a41e140e4e8d4c4660324f7d25614621bff6f75"
+      },
+      {
+        "path": "data/core/orderbooks/BTC_orderbook_snapshot.json",
+        "size_bytes": 17174,
+        "sha256": "15d12dbc41daaae7b8a4b7c7919b0ce2b451cfcd0b2d5600fab6db99e1bf8b4d"
+      },
+      {
+        "path": "data/core/orderbooks/ETH_orderbook_snapshot.json",
+        "size_bytes": 17120,
+        "sha256": "2fc3b0a780dbc64f51f5f603fb3b9524aab04037ffe5c7ba89dec4abf855b132"
+      },
+      {
+        "path": "data/core/orderbooks/SOL_orderbook_snapshot.json",
+        "size_bytes": 17275,
+        "sha256": "4d553a37ab8274a1cbe2408c859f512f5d242518a379e29962e9957237734612"
+      },
+      {
+        "path": "data/core/quality_report.json",
+        "size_bytes": 33650,
+        "sha256": "68c276946e80be6580a97c45e390d01a5befca4cf3adb1ba9b27e1a2955d7b7b"
+      },
+      {
+        "path": "data/core/specs/okx_instrument_specs.json",
+        "size_bytes": 227685,
+        "sha256": "b8127cd832a6a23f50352c2bef4ca4d0af9e70efd73145cc4220f2be770c73b7"
+      },
+      {
+        "path": "data/core/verification/BTC_binance_perp_1h.parquet",
+        "size_bytes": 43780,
+        "sha256": "416465339359dd473cc4c9f5e909268e198a647798d5b01d5769e630d55902ef"
+      },
+      {
+        "path": "data/core/verification/BTC_binance_spot_1h.parquet",
+        "size_bytes": 45987,
+        "sha256": "dfea99b1378185eabde953865fb98b367331f711ae5cd96ece8746701088c9d6"
+      },
+      {
+        "path": "data/core/verification/BTC_bybit_perp_1h.parquet",
+        "size_bytes": 34028,
+        "sha256": "dff209de50579334a06b2c2a6261af83c1ea60b57f9b9b84662484c08e2e5952"
+      },
+      {
+        "path": "data/core/verification/BTC_bybit_spot_1h.parquet",
+        "size_bytes": 34797,
+        "sha256": "8cb307ebfe745ff85d8bf273bd19c85c907d2be91220690c0fc6ea360dc24a90"
+      },
+      {
+        "path": "data/core/verification/ETH_binance_perp_1h.parquet",
+        "size_bytes": 43925,
+        "sha256": "6ac7aece48ba69d5ebff3414955bce68db362758b4b98eb7cc5cc6f47bdeebdc"
+      },
+      {
+        "path": "data/core/verification/ETH_binance_spot_1h.parquet",
+        "size_bytes": 44035,
+        "sha256": "513d1e576b2693800574e0f8bef2ec27e5d272b8e567fd835cba15e7de881224"
+      },
+      {
+        "path": "data/core/verification/ETH_bybit_perp_1h.parquet",
+        "size_bytes": 32611,
+        "sha256": "514d5e45308d6bdece69e75cdf9a2806b3865c643f10ca1b249625e0c618139c"
+      },
+      {
+        "path": "data/core/verification/ETH_bybit_spot_1h.parquet",
+        "size_bytes": 33581,
+        "sha256": "df5ca335f4c53a227942e7f347ccdff81b40ccdc8fef2fca98c0387ff4e51371"
+      },
+      {
+        "path": "data/core/verification/SOL_binance_perp_1h.parquet",
+        "size_bytes": 41048,
+        "sha256": "b4150ba105ffe2d40588bcb1981e43880f8e6b50cfffd25993e95f01e1160b26"
+      },
+      {
+        "path": "data/core/verification/SOL_binance_spot_1h.parquet",
+        "size_bytes": 41625,
+        "sha256": "2f0ee43b88d2e60e8302f579a3c96eca6d4168a14541f13c35983ebc12ef6e03"
+      },
+      {
+        "path": "data/core/verification/SOL_bybit_perp_1h.parquet",
+        "size_bytes": 31027,
+        "sha256": "207722895fcf4178fe776abd559743ebecfc9b9fcb63d031926a175918a33359"
+      },
+      {
+        "path": "data/core/verification/SOL_bybit_spot_1h.parquet",
+        "size_bytes": 32203,
+        "sha256": "133166473d1c32b5f0a60c3623b23dc54cc4d8082730673da526568b38a7f16d"
+      }
+    ],
+    "data_intel": [
+      {
+        "path": "data/intelligence/events_deduped 2.json",
+        "size_bytes": 172995,
+        "sha256": "69239d396522a9afe9f4e42f868463fe286185626821ca85e87c36ba12e50815"
+      },
+      {
+        "path": "data/intelligence/events_deduped.json",
+        "size_bytes": 173012,
+        "sha256": "e8fa96dd80b7a8fdf4f7a611ca5bde58ef21c50a70088051aaa16b25e4f0d193"
+      },
+      {
+        "path": "data/intelligence/fetch_audit_log 2.json",
+        "size_bytes": 7381,
+        "sha256": "73ceed984273bcf9422301df016a844b211bb8f3cafc2515fea967309eecf8e6"
+      },
+      {
+        "path": "data/intelligence/fetch_audit_log.json",
+        "size_bytes": 7382,
+        "sha256": "8ba0666937d792e8a02fa6adbf7eca79ef3091028abd96e604f95a8ecd81a774"
+      },
+      {
+        "path": "data/intelligence/freshness_status.json",
+        "size_bytes": 13652,
+        "sha256": "739161f21e01a33e7c3046403fef47d9f336d82f751d6e462792ad606dad628f"
+      },
+      {
+        "path": "data/intelligence/intelligence_report 2.json",
+        "size_bytes": 22179,
+        "sha256": "0ecedf8225e9a4a3a089194c94c4f93f1a9e30da943e8a3c4fa4018b35ffcc00"
+      },
+      {
+        "path": "data/intelligence/intelligence_report.json",
+        "size_bytes": 23815,
+        "sha256": "4cc800270df5ecb3f8f7bef6e91b7a3f6c8bc5e12a5a7c8c3b4f86a0bb1e013f"
+      },
+      {
+        "path": "data/intelligence/macro/fred_CPIAUCSL.parquet",
+        "size_bytes": 6310,
+        "sha256": "ee15f466fd5681ebb99e97ee46c1d9f0d1b711bf9bb848595538b71d06621420"
+      },
+      {
+        "path": "data/intelligence/macro/fred_DGS10.parquet",
+        "size_bytes": 35738,
+        "sha256": "e91d4fc6f6ea8bd44fcea493757cbb08a8f9e111daaa397997e1dd13c33b6231"
+      },
+      {
+        "path": "data/intelligence/macro/fred_DGS2.parquet",
+        "size_bytes": 35786,
+        "sha256": "62b673d287e951ce1bd84d7b7e06415b1e5a0bf6dd5a16498c7a61e9f2c3abd7"
+      },
+      {
+        "path": "data/intelligence/macro/fred_DTWEXBGS.parquet",
+        "size_bytes": 43197,
+        "sha256": "931704fe50f97166502e0ac6c845807a9d68e65de61efd007f7a08f71d8445a6"
+      },
+      {
+        "path": "data/intelligence/macro/fred_FEDFUNDS.parquet",
+        "size_bytes": 6065,
+        "sha256": "aa0ba5c46bb8f1d9524ef028e2d6c277c2db0e047eea6ad4115e7d2e197c2d8a"
+      },
+      {
+        "path": "data/intelligence/macro/fred_NASDAQ100.parquet",
+        "size_bytes": 41827,
+        "sha256": "6a54bd8434cd6fd0d23467af4480d31352f14a2cf0b1574e2a34ca6e6fd3adf1"
+      },
+      {
+        "path": "data/intelligence/macro/fred_PAYEMS.parquet",
+        "size_bytes": 6147,
+        "sha256": "9f86e87f0637312b2d84916770243edfd5a1cb04b1208b9bdf1a9fbf25f6093a"
+      },
+      {
+        "path": "data/intelligence/macro/fred_PPIFIS.parquet",
+        "size_bytes": 6310,
+        "sha256": "703d68a1ff917d479db91d08b8ceb63ff869c415228ed8148ab380f8a2659557"
+      },
+      {
+        "path": "data/intelligence/macro/fred_SP500.parquet",
+        "size_bytes": 41479,
+        "sha256": "14d840eb2365c4f84cba7c4302cde229c7173a5404b3b2dbfb2fa50eae6d724e"
+      },
+      {
+        "path": "data/intelligence/macro/fred_UNRATE.parquet",
+        "size_bytes": 5912,
+        "sha256": "6ca853b3f384894e59f6dc5df7de95ca944e6475284b19322d0ed66ee7c99322"
+      },
+      {
+        "path": "data/intelligence/macro/fred_VIXCLS.parquet",
+        "size_bytes": 39471,
+        "sha256": "a3424269af7e96e37d17df9e1aea59cdb0015c2f9484585660501f7dd44cfcfb"
+      },
+      {
+        "path": "data/intelligence/macro/yahoo_DX_Y_NYB.parquet",
+        "size_bytes": 32986,
+        "sha256": "94136aa33c4be6cec57fc1113e507c3c1bf7668b5809dd66c2bf8eb860a27b3c"
+      },
+      {
+        "path": "data/intelligence/macro/yahoo_ETHA.parquet",
+        "size_bytes": 39323,
+        "sha256": "e0f65e272486eaeae785a0d619a4019efaf1796c283658b53fd2655192be1e4e"
+      },
+      {
+        "path": "data/intelligence/macro/yahoo_FBTC.parquet",
+        "size_bytes": 39598,
+        "sha256": "1e84da0afd5a5d7026cd352129491c067ff8aba02e726cf80dc794b255d58c04"
+      },
+      {
+        "path": "data/intelligence/macro/yahoo_FETH.parquet",
+        "size_bytes": 39045,
+        "sha256": "c46926108c2623ec94e4b993b862dec23a8fc8d98140df7bb231c65be88bf35a"
+      },
+      {
+        "path": "data/intelligence/macro/yahoo_GBTC.parquet",
+        "size_bytes": 39548,
+        "sha256": "3bdb9dc9940ffc156f11792d23b800624abe4f0458b65122d81082d29ee5b5dd"
+      },
+      {
+        "path": "data/intelligence/macro/yahoo_IBIT.parquet",
+        "size_bytes": 39759,
+        "sha256": "e7c6aafd2a2370523b1d78c173aa938999f234b525c47b5faad3d08435cccb02"
+      },
+      {
+        "path": "data/intelligence/macro/yahoo_NDX.parquet",
+        "size_bytes": 40760,
+        "sha256": "c010ca735482cabd4a922029fce277052cc1a904ed9d2d977115dbfdc726692c"
+      },
+      {
+        "path": "data/intelligence/macro/yahoo_QQQ.parquet",
+        "size_bytes": 40150,
+        "sha256": "b7ae9f41c4d63d3d041ab972ec30cd93aad6d76557312b0fc3d381d4aca90dc1"
+      },
+      {
+        "path": "data/intelligence/macro/yahoo_SMH.parquet",
+        "size_bytes": 40191,
+        "sha256": "41c3b451fab36c000277a088c043db2ed8e040420dd0a1270627c8156341f5ba"
+      },
+      {
+        "path": "data/intelligence/macro/yahoo_SOX.parquet",
+        "size_bytes": 37145,
+        "sha256": "2c1090b2d2fdbf381e29b12097558818bd679fff71e9c2952b902f9da7e70c89"
+      },
+      {
+        "path": "data/intelligence/macro/yahoo_SOXX.parquet",
+        "size_bytes": 40441,
+        "sha256": "4f1c40b46bce83ee08d5fe2bfadd49d09fab590df8d59a8c746276eb2c63c86a"
+      },
+      {
+        "path": "data/intelligence/macro/yahoo_TNX.parquet",
+        "size_bytes": 33872,
+        "sha256": "a32a4b03cebca61514efaf2a29263e7f5305d727e26f70ba2417d2514420e7af"
+      },
+      {
+        "path": "data/intelligence/macro/yahoo_VIX.parquet",
+        "size_bytes": 33957,
+        "sha256": "19d6129e4424fd16c11ee6cfd8e614ec4379e0669a34bfe83b5d1270f4f8405b"
+      },
+      {
+        "path": "data/intelligence/macro_panel_lag_safe.parquet",
+        "size_bytes": 508725,
+        "sha256": "6ca4693127e6babb76d5ff7b3a04448e35bc26ea88ddc69ae4bd4904194704aa"
+      },
+      {
+        "path": "data/intelligence/seen_index.json",
+        "size_bytes": 8626,
+        "sha256": "a64562db6b57fd8defcf56acbee232a6e5defd5c18a9277cf67a05076c8c4ae4"
+      }
+    ],
+    "data_rwa_isolated": [
+      {
+        "path": "data/rwa/context_NDX_1d.parquet",
+        "size_bytes": 40760,
+        "sha256": "c010ca735482cabd4a922029fce277052cc1a904ed9d2d977115dbfdc726692c"
+      },
+      {
+        "path": "data/rwa/context_QQQ_1d.parquet",
+        "size_bytes": 40154,
+        "sha256": "242715920dea3da3318fd41a3a5fe412e9f62e1968ee03a45851cf51573b9802"
+      },
+      {
+        "path": "data/rwa/context_SMH_1d.parquet",
+        "size_bytes": 40191,
+        "sha256": "41c3b451fab36c000277a088c043db2ed8e040420dd0a1270627c8156341f5ba"
+      },
+      {
+        "path": "data/rwa/context_SOXX_1d.parquet",
+        "size_bytes": 40448,
+        "sha256": "684a920362d46ab72f57930627f25e2081434f200c6e12380b566a3cd6ac1a88"
+      },
+      {
+        "path": "data/rwa/context_SOX_1d.parquet",
+        "size_bytes": 37145,
+        "sha256": "2c1090b2d2fdbf381e29b12097558818bd679fff71e9c2952b902f9da7e70c89"
+      },
+      {
+        "path": "data/rwa/context_TNX_1d.parquet",
+        "size_bytes": 33872,
+        "sha256": "a32a4b03cebca61514efaf2a29263e7f5305d727e26f70ba2417d2514420e7af"
+      },
+      {
+        "path": "data/rwa/context_VIX_1d.parquet",
+        "size_bytes": 33957,
+        "sha256": "19d6129e4424fd16c11ee6cfd8e614ec4379e0669a34bfe83b5d1270f4f8405b"
+      },
+      {
+        "path": "data/rwa/equity_CRWD_1d.parquet",
+        "size_bytes": 40079,
+        "sha256": "7b56aa6a477c234129e47a1df99811336f12539dc3196fcd7a25e765e80a2df7"
+      },
+      {
+        "path": "data/rwa/equity_NET_1d.parquet",
+        "size_bytes": 39989,
+        "sha256": "22d898761c3058fd3974de33dd810f7be65bbdc993a1b905ac4aa24c5a1c393f"
+      },
+      {
+        "path": "data/rwa/equity_OKTA_1d.parquet",
+        "size_bytes": 39632,
+        "sha256": "2b578c8ff25cf7d8afc403a1d9f93440b37bc3ae38a3b2b8e72545dad8d66c46"
+      },
+      {
+        "path": "data/rwa/equity_PANW_1d.parquet",
+        "size_bytes": 39688,
+        "sha256": "c8930e0592bf20baa15ab7dff6cae9902a1642d3dabac4b7440dffa02deb5424"
+      },
+      {
+        "path": "data/rwa/equity_SOXL_1d.parquet",
+        "size_bytes": 40518,
+        "sha256": "253d9824905beda01cbed07234fbe41d89ae569225d53b8191cbde107ccd86c9"
+      },
+      {
+        "path": "data/rwa/equity_SOXX_1d.parquet",
+        "size_bytes": 40448,
+        "sha256": "684a920362d46ab72f57930627f25e2081434f200c6e12380b566a3cd6ac1a88"
+      },
+      {
+        "path": "data/rwa/okx_CRWD_USDT_SWAP_1h.parquet",
+        "size_bytes": 48569,
+        "sha256": "c8385d5cbd082b289fd44404dbacacab78146a84f7dd450902f93d509fb60cdc"
+      },
+      {
+        "path": "data/rwa/okx_NET_USDT_SWAP_1h.parquet",
+        "size_bytes": 47358,
+        "sha256": "7be8dad8c3ab39f64783bbed219c87082316b516f3cac3da31bbf2849cfebfe0"
+      },
+      {
+        "path": "data/rwa/okx_OKTA_USDT_SWAP_1h.parquet",
+        "size_bytes": 45868,
+        "sha256": "e42b5bc317841910dbd4b375ef8ed13572209db8c788bfaae8aea4f99b12c706"
+      },
+      {
+        "path": "data/rwa/okx_PANW_USDT_SWAP_1h.parquet",
+        "size_bytes": 48660,
+        "sha256": "c17e0f064095d3ecd7075b5bc4174c635d1af07d0152fd8f7ff4f9d334bf3590"
+      },
+      {
+        "path": "data/rwa/okx_SOXL_USDT_SWAP_1h.parquet",
+        "size_bytes": 50851,
+        "sha256": "307380c4c66678d01e91aae353313483c5bf2e9c0c67539903e121ccfc868432"
+      },
+      {
+        "path": "data/rwa/rwa_events_deduped.json",
+        "size_bytes": 65858,
+        "sha256": "49261bb2c8e4509a8e187d5ec7d8013b1a58a695e702f201db2f3066eaef1be1"
+      },
+      {
+        "path": "data/rwa/rwa_macro_context 2.json",
+        "size_bytes": 1758,
+        "sha256": "7dd8a0caa1184b30089a86f41fd404008dd597bd3eed0cc340dbcb070d0f4284"
+      },
+      {
+        "path": "data/rwa/rwa_macro_context.json",
+        "size_bytes": 1758,
+        "sha256": "193d2337a5e7b8f98e3a0ece44a45bd839775f4e7c8c5f91fab97a842c3cb7f9"
+      },
+      {
+        "path": "data/rwa/rwa_refresh_history.jsonl",
+        "size_bytes": 1009,
+        "sha256": "b29291022512a4d501f237ce61deb33985198f9fbd0e0b91e3876586b0f585d4"
+      },
+      {
+        "path": "data/rwa/rwa_seen_index.json",
+        "size_bytes": 2746,
+        "sha256": "d93f2d602f0b7a5d52fd7102626f557d85fe316869006edacd928fd4969988c1"
+      }
+    ],
+    "data_phase9": [
+      {
+        "path": "data/phase9/microstructure_stream 2.db-shm",
+        "size_bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "path": "data/phase9/microstructure_stream 2.db-wal",
+        "size_bytes": 4152,
+        "sha256": "cac5a005fec656a42560414714e11d8703e8798a2e5892e8f6f521cc15d2e67d"
+      },
+      {
+        "path": "data/phase9/microstructure_stream.db",
+        "size_bytes": 11169792,
+        "sha256": "11db866cbd048ce7e1174691eaa2f090f7520b6d8ec1061a9662feabdc0d7a68"
+      },
+      {
+        "path": "data/phase9/unseen_oot_2025h2/BTC_funding_8h.parquet",
+        "size_bytes": 20432,
+        "sha256": "db77e4022b056522d4e0620a19f104643487991bf4f485e7a6579b51aa5e4bae"
+      },
+      {
+        "path": "data/phase9/unseen_oot_2025h2/BTC_perp_1h.parquet",
+        "size_bytes": 309834,
+        "sha256": "e3a6c8c84de95b25fc421292d73185ba0bd6f767d5f4f55ab9c9c24d75aecae4"
+      },
+      {
+        "path": "data/phase9/unseen_oot_2025h2/BTC_spot_1h.parquet",
+        "size_bytes": 318400,
+        "sha256": "9c80154163509e8c487c42b9e0298673768067e8e1bade9d965bdd6400d5962a"
+      },
+      {
+        "path": "data/phase9/unseen_oot_2025h2/ETH_funding_8h.parquet",
+        "size_bytes": 20510,
+        "sha256": "c4c65ec6c3454b8a907ee7ab8c277b95014d46cd97dc2778d123d07591eed66f"
+      },
+      {
+        "path": "data/phase9/unseen_oot_2025h2/ETH_perp_1h.parquet",
+        "size_bytes": 304772,
+        "sha256": "64c9f24bb77503d4364c631b90f2fc33ecaa22f517d40ba21952bdd8a0345e58"
+      },
+      {
+        "path": "data/phase9/unseen_oot_2025h2/ETH_spot_1h.parquet",
+        "size_bytes": 317175,
+        "sha256": "46ad3440c6f72307daa696bb8b8501de3dc0d2318fc6c826e53e39070d10dbd5"
+      },
+      {
+        "path": "data/phase9/unseen_oot_2025h2/SOL_funding_8h.parquet",
+        "size_bytes": 20204,
+        "sha256": "e3cef5fa8b77d5a64c74208ab5e53e9f1b54339685ea976d76a972a9108369f9"
+      },
+      {
+        "path": "data/phase9/unseen_oot_2025h2/SOL_perp_1h.parquet",
+        "size_bytes": 276312,
+        "sha256": "cf7cd648b9f36d2a7347937e2d2765d49bee1ae9d78e036d69b50f016d6b0c9f"
+      },
+      {
+        "path": "data/phase9/unseen_oot_2025h2/SOL_spot_1h.parquet",
+        "size_bytes": 292748,
+        "sha256": "39010f30cc88c35cf6e8affd9732b562bf17268ddbc4e52e3b4ef1068ec20709"
+      },
+      {
+        "path": "data/phase9/unseen_oot_2025h2/oot_dataset_manifest.json",
+        "size_bytes": 1818,
+        "sha256": "31dddaed3e38c00768324c90d539c7b24eb815bd1a5842b6057772c741c0a7bf"
+      }
+    ],
+    "data_phase10": [],
+    "ops_launchd": [
+      {
+        "path": "ops/launchd/com.cryptoassistant.v1.dailysummary.plist",
+        "size_bytes": 1803,
+        "sha256": "6d285ecfd299c843a65ac7ea1e1c49929fb71aeeb30b144ca063ef98c55dc749"
+      },
+      {
+        "path": "ops/launchd/com.cryptoassistant.v1.intelligence.plist",
+        "size_bytes": 1731,
+        "sha256": "a327b33c899579ee183b77375fa978956d808993e9c9aabdd7511a74db0a6281"
+      },
+      {
+        "path": "ops/launchd/com.cryptoassistant.v1.marketdata.plist",
+        "size_bytes": 1720,
+        "sha256": "87b4662104d35eb97ee27fc65b17ada1f25436a85352e330f6e1f244701da3c2"
+      },
+      {
+        "path": "ops/launchd/com.cryptoassistant.v1.paper.plist",
+        "size_bytes": 1700,
+        "sha256": "cfa24d008667a9f2c1592565feeda78eac1825147f5fcc3a7cc05447ff8e58c7"
+      },
+      {
+        "path": "ops/launchd/com.cryptoassistant.v1.rwa.plist",
+        "size_bytes": 1695,
+        "sha256": "0c62a81413a6569de4cad61a11fce26497c22f5433a0176cc1dff4a6280110df"
+      },
+      {
+        "path": "ops/launchd/com.cryptoassistant.v1.watchdog.plist",
+        "size_bytes": 1712,
+        "sha256": "2cca4b519e4289f82d193e61dbfa71fb253caaee8712b326e7c2f202f527fda7"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "artifacts/backtest/phase4_backtest_report.json",
+        "size_bytes": 376917,
+        "sha256": "86ecc03348643844ddfcec9bea1806e9a7ef991b3e916fcf06cbb30c962204da"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_BTC_12h.parquet",
+        "size_bytes": 1337203,
+        "sha256": "7ae02348083ef4707e7a00ce525f15da367de66324ba4ad7e2adbaadb6408978"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_BTC_15m.parquet",
+        "size_bytes": 754152,
+        "sha256": "f2c94a1b07878ca5b1c3e2e4d308320d525b824373eeffeef6e723b1a3746907"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_BTC_1h.parquet",
+        "size_bytes": 1290619,
+        "sha256": "4ec87433c5dee1cd88ca96cb0a28587bba4049343a9fd0d4b74b9333eab3e079"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_BTC_24h.parquet",
+        "size_bytes": 1246213,
+        "sha256": "15ae4b4201b0bc4f64d363c2c7ffed1d97eba1ee4a4d611527a69e545c338d4e"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_BTC_4h.parquet",
+        "size_bytes": 1337818,
+        "sha256": "c0d5fc76a61aa908571f959376fbc6be47a1dca580dcd730eda05160f1941069"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_BTC_8h.parquet",
+        "size_bytes": 1303642,
+        "sha256": "8f639fa220abea49e007a01e45c3dc4114f653ef192012873f2e99b0c4ff175e"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_ETH_12h.parquet",
+        "size_bytes": 1325651,
+        "sha256": "c327057ed6053ab28e0387b4052d32eb76a060da9e9479b1d3df4823f5c5cf75"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_ETH_15m.parquet",
+        "size_bytes": 767779,
+        "sha256": "7b13de084873c3dd1d4c1af8674f7eafd56ece813cb24c8a547d65a1ccac890c"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_ETH_1h.parquet",
+        "size_bytes": 1311975,
+        "sha256": "26e1df2ef6dc5ab37ee6d6a3f7f77d3c0b85774a8c24962bb04a0bda4a3f5823"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_ETH_24h.parquet",
+        "size_bytes": 1322865,
+        "sha256": "a91239abab6cdd0fddcdcabeb4ad827063dce2e744a761c59c29f814d0942e7c"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_ETH_4h.parquet",
+        "size_bytes": 1339304,
+        "sha256": "b6a8ca8da61d585b9397a20a7d6d9b6e1f9d2866ab4dd65374d5c749bb6c289b"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_ETH_8h.parquet",
+        "size_bytes": 1341024,
+        "sha256": "24974cf3581c4f02ec7c0bb3ad9cb227fb48bac14a6f82d569203ba3a851c13d"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_SOL_12h.parquet",
+        "size_bytes": 1292908,
+        "sha256": "3401b7b893d020a8e60d43818b9b798fcbadc1a00d9ff923a96f060550b529b8"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_SOL_15m.parquet",
+        "size_bytes": 742667,
+        "sha256": "ad2fdee18bc01da65843b8af959cef66dadf62f2239f5b5eca80d15c8c9ad2c5"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_SOL_1h.parquet",
+        "size_bytes": 1283411,
+        "sha256": "c19f155307ea06d1952976ea81d31caeeb64c41533bc8fdbfffbf0e2407e09f8"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_SOL_24h.parquet",
+        "size_bytes": 1237288,
+        "sha256": "7e140bb4b2517710d218ed440b8fcacb6ffa1790187c41cba90d37f3791db0e5"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_SOL_4h.parquet",
+        "size_bytes": 1307244,
+        "sha256": "7675a6bc532165c23a43f16e86ee04e37bc0a9d5604c2423a364857603a0d9c0"
+      },
+      {
+        "path": "artifacts/backtest/wf_oos_signals_SOL_8h.parquet",
+        "size_bytes": 1303693,
+        "sha256": "42679d7cbeb803911e74ce2446457a43e616ca59f63952c29598ae1569f3dda9"
+      },
+      {
+        "path": "artifacts/models/model_BTC_12h.joblib",
+        "size_bytes": 3799856,
+        "sha256": "a00bc7e9b85c40855a343342edd35f73d68557668a9292e0680f421a51a29573"
+      },
+      {
+        "path": "artifacts/models/model_BTC_15m.joblib",
+        "size_bytes": 3408944,
+        "sha256": "16f1df889e2adfefdf3bb88394b684c5ddd50163126173bd90aefbbde2783fa4"
+      },
+      {
+        "path": "artifacts/models/model_BTC_4h.joblib",
+        "size_bytes": 3750464,
+        "sha256": "d81c7b911c8c8588829e8682445d5a1081cd483d1f6a70be7485786d8c2fe6c3"
+      },
+      {
+        "path": "artifacts/models/model_ETH_12h.joblib",
+        "size_bytes": 3752496,
+        "sha256": "bbcaf598c6253aa87a13256ddd4fbc6cd5c6ed1a38abc3ecae4713be45d64a6d"
+      },
+      {
+        "path": "artifacts/models/model_ETH_15m.joblib",
+        "size_bytes": 3482432,
+        "sha256": "1e175ffb65a04db508dcb6ededefc9377c0a84dfb6bcd9c6bc1d484ab823479d"
+      },
+      {
+        "path": "artifacts/models/model_ETH_4h.joblib",
+        "size_bytes": 3808272,
+        "sha256": "23701f8ee45847257fdd49546f2adf64efd93e748fabe6b961e9d862fbd1afa7"
+      },
+      {
+        "path": "artifacts/models/model_SOL_12h.joblib",
+        "size_bytes": 3769072,
+        "sha256": "22d14e473bfb5acda7f0e8e05e352ae859e180f994b944a845e357adbd79fbd4"
+      },
+      {
+        "path": "artifacts/models/model_SOL_15m.joblib",
+        "size_bytes": 3395200,
+        "sha256": "a46b8f51b2e104bf0581836dce49e8d7895cec9e722b91d36caa7f51080d0e39"
+      },
+      {
+        "path": "artifacts/models/model_SOL_4h.joblib",
+        "size_bytes": 3726176,
+        "sha256": "e08844090826de6d3aef356cbf378f4999ab68a469eb47757e2ab333ddb40a0e"
+      },
+      {
+        "path": "artifacts/models/phase3_modeling_report.json",
+        "size_bytes": 518449,
+        "sha256": "dfa0cfd41e142b3bd833d88aadf85e198f1a21cd5f0450de1b13b4c1aad24bb9"
+      },
+      {
+        "path": "artifacts/notifications/outbox.jsonl",
+        "size_bytes": 32474,
+        "sha256": "5e43c4ed4430e5ffb77c4f79215ece13aaff74c8a249012469d1d8af004a5bd7"
+      },
+      {
+        "path": "artifacts/notifications/phase6_notification_report.json",
+        "size_bytes": 7276,
+        "sha256": "7610beec0ec6e7fdd937e0a690eaf9a36f66d7c0a6e9b0800357e1fdd356f48f"
+      },
+      {
+        "path": "artifacts/paper/latest_paper_cycle_report.json",
+        "size_bytes": 60370,
+        "sha256": "6ab5c6d241c5db30f3b92f27c696d3f62bbdc2e51e7411d14b2d8f0fc059057d"
+      },
+      {
+        "path": "artifacts/paper/paper_ledger.db",
+        "size_bytes": 2248704,
+        "sha256": "3c1a0af72944d718461b3b0f9e04ad9763c22a1c2aea37fcee1d56a9a9489b39"
+      },
+      {
+        "path": "artifacts/paper/prospective_outcomes.jsonl",
+        "size_bytes": 416675,
+        "sha256": "47e75a2d97ff8a6886e8147e237ceba36bea15050f9cbfa8ec8c0705ed363f04"
+      },
+      {
+        "path": "artifacts/paper/prospective_predictions.jsonl",
+        "size_bytes": 1208240,
+        "sha256": "d99502fcc0df6fa40232ffc2a8830084c3cc8ec733663dd1dc7a930417c2bd28"
+      },
+      {
+        "path": "artifacts/phase10/cohort_cycle_state.json",
+        "size_bytes": 194,
+        "sha256": "9e89f276bd01433ddca9eb7c3bc2ca3fb16f2a8a567d3e0f9a377896345a4c69"
+      },
+      {
+        "path": "artifacts/phase10/cohort_forecasts.jsonl",
+        "size_bytes": 7691124,
+        "sha256": "a2e5a1f2db9fe0da4b863a5e7001cb80c3e31c18f216d947f99d327350288dbb"
+      },
+      {
+        "path": "artifacts/phase10/cohort_outcomes.jsonl",
+        "size_bytes": 5828924,
+        "sha256": "2a046e7c7303e22aa6775bd14ad0072a931a791d9f9b0d66245ebe6009e1ede2"
+      },
+      {
+        "path": "artifacts/phase10/cohort_simulated_trades.jsonl",
+        "size_bytes": 348287,
+        "sha256": "edd7809d44ecc5e86d8c133725803630e656e22f90d4dc5dc1fda6776ed67eb4"
+      },
+      {
+        "path": "artifacts/phase10/cohorts.lock",
+        "size_bytes": 55,
+        "sha256": "88209dca8c0eec2b05462817b5fa8582d0b32e0f69700eda592ff10509d7bff6"
+      },
+      {
+        "path": "artifacts/phase10/deployment_acceptance_report.json",
+        "size_bytes": 6766,
+        "sha256": "518eb196d588fe90aea04a5c6120e63fc4b96216f10b9637d5f0bb35a298d117"
+      },
+      {
+        "path": "artifacts/phase10/gemini_telegram_verification.json",
+        "size_bytes": 4545,
+        "sha256": "83662b4ed67b9f83964762243dfa403215cec7244e6996facbb3cbca69a63baf"
+      },
+      {
+        "path": "artifacts/phase10/microstructure_quality_report.json",
+        "size_bytes": 5455,
+        "sha256": "379a581055d1c955d53190a97f3ee4e30e79b409786dd11d660abc69c2b9c52f"
+      },
+      {
+        "path": "artifacts/phase10/pre_deploy_launchagents_snapshot.json",
+        "size_bytes": 10804,
+        "sha256": "89d8fc912d8f8bab0a698efa8e6bdad558b005b769d8a9b3fe80296f4f91c999"
+      },
+      {
+        "path": "artifacts/phase10/prospective_cohorts.db",
+        "size_bytes": 22212608,
+        "sha256": "7af1141cb6db834db61a88db5565646ca4b31bd48261f09ff3de01ba06196967"
+      },
+      {
+        "path": "artifacts/phase10/prospective_cohorts.db-shm",
+        "size_bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "path": "artifacts/phase10/prospective_cohorts.db-wal",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "artifacts/phase10/prospective_cohorts_preregistration.json",
+        "size_bytes": 6755,
+        "sha256": "c568df42cdb7215b307b3023fd82d26d92e98127d69a7471e7c4240c7f8022de"
+      },
+      {
+        "path": "artifacts/phase10/prospective_validation_report.json",
+        "size_bytes": 48432,
+        "sha256": "1f73112f7983e5570b411d9975b9cb766d9bd6823538bf8ac8083eccc9f5706c"
+      },
+      {
+        "path": "artifacts/phase10/storage_maintenance_report.json",
+        "size_bytes": 911,
+        "sha256": "ea00b082914cf272e8a52bdbd5b2c7bfda8a7da0ee368593762c46b9df314a74"
+      },
+      {
+        "path": "artifacts/phase10a/cohort_g_sync_telemetry.jsonl",
+        "size_bytes": 2149,
+        "sha256": "5519b5de026f7ccce288af83141e7a1359f46ddb7b3b60e180112d13ae1c66f9"
+      },
+      {
+        "path": "artifacts/phase10a/dynamic_performance_report.json",
+        "size_bytes": 36478,
+        "sha256": "5bb51da0813338d3aa70d20d28dba89d2e1185732bcbd6a064cdbb8b115fa097"
+      },
+      {
+        "path": "artifacts/phase10a/historical_correction_annotations.jsonl",
+        "size_bytes": 23190,
+        "sha256": "b6871e20ccb03f3ca705eedd7ab1bff64e58e28ffa6bbf48992d5a4f0c3e879f"
+      },
+      {
+        "path": "artifacts/phase10a/launchagents_and_credentials_audit.json",
+        "size_bytes": 5061,
+        "sha256": "4962fce0ea4062e48100ebcf4f7e0f07efac7244f6ddf3ad7d60eca2369671b0"
+      },
+      {
+        "path": "artifacts/phase10a/ops_incident_reconciliation.json",
+        "size_bytes": 7945,
+        "sha256": "5fea4273b942482861e5cf9eb6470b4f9f8aa3cc8b5e8f69a3fa29726a0ce26e"
+      },
+      {
+        "path": "artifacts/phase10a/v1_capital_constrained_accounting.json",
+        "size_bytes": 8781,
+        "sha256": "c5cabdccbff9c305392c91d11768112a30ef724d5eba070d3b29d2078ffc373e"
+      },
+      {
+        "path": "artifacts/phase10b/capital_constrained_portfolios.db",
+        "size_bytes": 61440,
+        "sha256": "a0cfc40abbd5e9c74f7ec47922d689058541a32102a2e6895ec6c873958b5d57"
+      },
+      {
+        "path": "artifacts/phase10b/capital_constrained_portfolios.db-shm",
+        "size_bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "path": "artifacts/phase10b/capital_constrained_portfolios.db-wal",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "artifacts/phase10b/gemini_telegram_phase10b_audit.json",
+        "size_bytes": 3962,
+        "sha256": "1908286a4c503b45a0e726b1ef49c2caa87533f02a008dc88416b665cb85ec75"
+      },
+      {
+        "path": "artifacts/phase10b/phase10b_dashboard_latest.json",
+        "size_bytes": 1686477,
+        "sha256": "78faae88d4d0d523372448dbeec4151dab49a937112f6134d9054c297c2957fe"
+      },
+      {
+        "path": "artifacts/phase10b/phase10b_execution_cost_audit_latest.json",
+        "size_bytes": 31458,
+        "sha256": "aac1a34f732153562304422e4b00e39fce4ecb891bbd4ac3209de1fd881dc5d5"
+      },
+      {
+        "path": "artifacts/phase10b/phase10b_portfolios.lock",
+        "size_bytes": 55,
+        "sha256": "852ae385a82a2ddfbc8d75872ccce80dedde2f20329b0c5e829049b1b9b74c87"
+      },
+      {
+        "path": "artifacts/phase10b/phase10b_preregistration.json",
+        "size_bytes": 4720,
+        "sha256": "ab0fe4b597872294359839d4872bbebeadbb155b420908d9dfaef0547c4f7a06"
+      },
+      {
+        "path": "artifacts/phase10b/phase10b_strategy_comparison_latest.csv",
+        "size_bytes": 5915,
+        "sha256": "1f47a2f04fa1cf564d991f85aad279374e27d05b7efa956a9fee9e6904326eb1"
+      },
+      {
+        "path": "artifacts/phase10b/portfolio_events.jsonl",
+        "size_bytes": 6148,
+        "sha256": "1202a4a3f98c2476122f986e91ea440f43b1506818ec065d9d40204d9bfc3ae8"
+      },
+      {
+        "path": "artifacts/phase9/challenger_research_report.json",
+        "size_bytes": 84654,
+        "sha256": "90a809b6ba756d0c24c574e240a667086a5b3557a14fd07026110a30fc1ef8de"
+      },
+      {
+        "path": "artifacts/phase9/execution_exit_research.json",
+        "size_bytes": 24350,
+        "sha256": "d9321980f1c30ff5efcee4167a66b10de1668325670a15b43e313237ce9248b5"
+      },
+      {
+        "path": "artifacts/phase9/intel_validation_report.json",
+        "size_bytes": 19772,
+        "sha256": "79fbcf9c8c2a9091ccccc0a512192a789cd79ace5760c6981c7b38ee4e7b4895"
+      },
+      {
+        "path": "artifacts/phase9/loss_attribution_report.json",
+        "size_bytes": 212362,
+        "sha256": "ea087697274fc5c8940b4731f579357b59599c8516ee0d20238d0661f27ef694"
+      },
+      {
+        "path": "artifacts/phase9/operational_readiness_report.json",
+        "size_bytes": 10696,
+        "sha256": "463c25b4b2ab11a05734e94808eef3eb207bacd386b5c39c6a3215b3e1a02921"
+      },
+      {
+        "path": "artifacts/phase9/ops/heartbeat.json",
+        "size_bytes": 847,
+        "sha256": "5b5758eab6c9af871a53dc7f879c1ac1f3ec8bb5e78c4ac4ca7568067bad651f"
+      },
+      {
+        "path": "artifacts/phase9/ops/intelligence.lock",
+        "size_bytes": 55,
+        "sha256": "5d22b769e9d5e2b09d1300b058e2a96b173b0e80244f298561b2b2a5da075fa4"
+      },
+      {
+        "path": "artifacts/phase9/ops/logs/dailysummary.err.log",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "artifacts/phase9/ops/logs/dailysummary.out.log",
+        "size_bytes": 16896,
+        "sha256": "a4a0c2398f0475ff0db51da26a5826bfcd50b3cd03b386b55fdc24dc19581a56"
+      },
+      {
+        "path": "artifacts/phase9/ops/logs/intelligence.err.log",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "artifacts/phase9/ops/logs/intelligence.out.log",
+        "size_bytes": 1824,
+        "sha256": "563d49235bf877bca8b01ddb4c81797598400df7f074a92fe284f8d1f328aa32"
+      },
+      {
+        "path": "artifacts/phase9/ops/logs/marketdata.err.log",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "artifacts/phase9/ops/logs/marketdata.out.log",
+        "size_bytes": 174507,
+        "sha256": "34d8c7bc31ff281693c778839194740f249148e6e7fc8bc4c9a1e00e76acaff7"
+      },
+      {
+        "path": "artifacts/phase9/ops/logs/paper.err.log",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "artifacts/phase9/ops/logs/paper.out.log",
+        "size_bytes": 448640,
+        "sha256": "cdd108030fca1f37edcf8d1412012e34fa47bfbd5c265ea92432a71ceafec6d6"
+      },
+      {
+        "path": "artifacts/phase9/ops/logs/rwa.err.log",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "artifacts/phase9/ops/logs/rwa.out.log",
+        "size_bytes": 1878,
+        "sha256": "674c2d2e8ad8ada256062c6b31fc80f885048e16398bd66964a3fe6f044dc511"
+      },
+      {
+        "path": "artifacts/phase9/ops/logs/watchdog.err.log",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "artifacts/phase9/ops/logs/watchdog.out.log",
+        "size_bytes": 290508,
+        "sha256": "a541f6a05bfda4724c525e1e4452924c0a8abbe30111ffc289aaef3ec1bd426d"
+      },
+      {
+        "path": "artifacts/phase9/ops/marketdata.lock",
+        "size_bytes": 55,
+        "sha256": "4e5ec6f6243af24658152c306cfd203ba77438da39761c5e3ad7db0842a66a11"
+      },
+      {
+        "path": "artifacts/phase9/ops/marketdata_orderbook.lock",
+        "size_bytes": 55,
+        "sha256": "a16b89406ddd22546aacdab157948fe094be00e6fd87e46629259563c6f6e035"
+      },
+      {
+        "path": "artifacts/phase9/ops/ops_events.jsonl",
+        "size_bytes": 29130,
+        "sha256": "f1c73c6c10df539108b117b65ed72a511c6edfba6a7b5991ac0708ef62161fd7"
+      },
+      {
+        "path": "artifacts/phase9/ops/ops_state.json",
+        "size_bytes": 110,
+        "sha256": "53591947c7d5480831e98b0de87bf437f7d67ec9c58999d0070951d7787090e2"
+      },
+      {
+        "path": "artifacts/phase9/ops/paper_cycle.lock",
+        "size_bytes": 55,
+        "sha256": "34010e6fe87de2d5fc1014f37e7b4db95665e0b7b5dde8ee92293fafb672fd3b"
+      },
+      {
+        "path": "artifacts/phase9/ops/rwa.lock",
+        "size_bytes": 55,
+        "sha256": "67d2e63b1bdc2ebcf411fe2797ff2f3a72adad09dee6bb8475c4086dc44de8ae"
+      },
+      {
+        "path": "artifacts/phase9/preregistered_hypotheses.json",
+        "size_bytes": 21231,
+        "sha256": "44bf8684f71f7e28b337b1dfd6d61cadce0f9bfc8a7a2a1c845e392494eac0fe"
+      },
+      {
+        "path": "artifacts/phase9/reconciliation_report.json",
+        "size_bytes": 6785,
+        "sha256": "4f5e17fd4226a0abb32c700a55f82d2957a85ea33c156191137b31cb2fecc539"
+      },
+      {
+        "path": "artifacts/rwa/phase10b_soxl_rwa_research_audit.json",
+        "size_bytes": 8937,
+        "sha256": "c2e3cbc500d2acb2919768345cf7dd8fc281e59ab0d4e7ee2c6c48667d996d5c"
+      },
+      {
+        "path": "artifacts/rwa/phase7_rwa_report.json",
+        "size_bytes": 40879,
+        "sha256": "d6a9ef8ac03025d8111ccfc15c2c4418d9854a6a0238bcc222ca57b6e1a92664"
+      },
+      {
+        "path": "artifacts/rwa/rwa_live_refresh_report.json",
+        "size_bytes": 44290,
+        "sha256": "24b7513642b624e0f0fbd83b88055c641ba2271cad3a5957ee9577ee842f23a7"
+      }
+    ],
+    "audits": [
+      {
+        "path": "audits/audit_round1_auditor_a.md",
+        "size_bytes": 5169,
+        "sha256": "2558d4b20b717dfcc27be30e603d4fde8dfea4509212dad14aed2dbec2de4357"
+      },
+      {
+        "path": "audits/audit_round1_auditor_b.md",
+        "size_bytes": 4715,
+        "sha256": "947520d99be0b25b19325c6a51a2be6d33bfe6e290317e52dde8d6ec1cdd0f26"
+      },
+      {
+        "path": "audits/audit_round2_auditor_a2.md",
+        "size_bytes": 2902,
+        "sha256": "06ae7e10086145e91de33856fd3802f7d833e4da2d302957ffa99c42d2e24002"
+      },
+      {
+        "path": "audits/audit_round2_auditor_b2.md",
+        "size_bytes": 2170,
+        "sha256": "b92044fdd637835232c5682edb73c460d60a5682ae3a53121462443313f5f078"
+      },
+      {
+        "path": "audits/phase10_audit_round1_microstructure_protocol.md",
+        "size_bytes": 2913,
+        "sha256": "3ed827fbbe3e8d9d0c9347a84f7dcca9d17ace0c2819da2f02cfa479b138be88"
+      },
+      {
+        "path": "audits/phase10_audit_round1_ops_deployment.md",
+        "size_bytes": 2373,
+        "sha256": "736d3c2c0d05b1d6a901951cffc69c3374a0c585a34a3bfa76b6c28a2fc6ccfa"
+      },
+      {
+        "path": "audits/phase10_audit_round2_microstructure_protocol.md",
+        "size_bytes": 9446,
+        "sha256": "0d8fa8f8c54e8ba98a84c8a702e3dcca110227b12a2cab63ebb0b19f68747db3"
+      },
+      {
+        "path": "audits/phase10_audit_round2_ops_deployment.md",
+        "size_bytes": 2802,
+        "sha256": "029e57d501bb86071f4f310491d81a40d8f70b9ac9eeb8f2dbc640806061273e"
+      },
+      {
+        "path": "audits/phase10_audit_round3_ops_deployment.md",
+        "size_bytes": 3873,
+        "sha256": "74faff09aaeb892984145f83ebea5b438ff3ce04333b9c398944e01651279d09"
+      },
+      {
+        "path": "audits/phase10a_audit_round1_ops_isolation.md",
+        "size_bytes": 4046,
+        "sha256": "863f32612c5ef98d6dcf57403fc45183d9c3b19e2283524b8d3582247d4f0b90"
+      },
+      {
+        "path": "audits/phase10a_audit_round1_quant_reporting.md",
+        "size_bytes": 5845,
+        "sha256": "5af601c69f3da671f0224d913f1123609416fc6493dc27890b68a99db9ed8ed4"
+      },
+      {
+        "path": "audits/phase10a_audit_round2_ops_isolation.md",
+        "size_bytes": 3089,
+        "sha256": "97a8ff0fb64f9a4e427bf5c832ad62c3d6caadb8a1a2cf108ab561442073adf6"
+      },
+      {
+        "path": "audits/phase10a_audit_round2_quant_reporting.md",
+        "size_bytes": 2564,
+        "sha256": "025a9312b82f90a05324c7e01b3fe3ef4e122d6d8bf1f5fdda0de6017da183a8"
+      },
+      {
+        "path": "audits/phase10a_audit_round3_final_verification.md",
+        "size_bytes": 2075,
+        "sha256": "e8109faaf3b30846dcb39fa6da91242302a5847f77c7ca909114643146da5ede"
+      },
+      {
+        "path": "audits/phase10b_audit_round1_auditor_a_quant.md",
+        "size_bytes": 3038,
+        "sha256": "fd8cf48075bbb1e51d96b35ce44e7597a4ad4dbb45284621d5c4562df3d83484"
+      },
+      {
+        "path": "audits/phase10b_audit_round1_auditor_b_ops.md",
+        "size_bytes": 3689,
+        "sha256": "340c3b7276b782773f8f4d0caae4935a69289e321582b794cefb9dd4040fde69"
+      },
+      {
+        "path": "audits/phase10b_audit_round2_final_review.md",
+        "size_bytes": 2698,
+        "sha256": "65b12b3387848f7d8db09452d3458d66c04bec69ec90e5ec56d27f43874ae5a4"
+      },
+      {
+        "path": "audits/phase9_audit_round1_ops_safety.md",
+        "size_bytes": 6176,
+        "sha256": "8f91fc346a4682461ddb991c65ba8c6e95b697e292cfdc2d098e5245ea7b6c55"
+      },
+      {
+        "path": "audits/phase9_audit_round1_quant_stats.md",
+        "size_bytes": 4615,
+        "sha256": "695cb918526b5331b4bb50a79b728286b1517d8d99dfee29717b2570bb8cbba9"
+      },
+      {
+        "path": "audits/phase9_audit_round2_ops_safety.md",
+        "size_bytes": 3528,
+        "sha256": "e4a8d7ae4d932f14e590bffb65ce28f0c866aa6f5885c55d217009dd4e6ab1c6"
+      },
+      {
+        "path": "audits/phase9_audit_round2_quant_stats.md",
+        "size_bytes": 3666,
+        "sha256": "5b812e9c79e8a91e9cda220a0505a3b1b7398462ea60d1597148ece251d5fdcd"
+      }
+    ],
+    "deliverables_and_root": [
+      {
+        "path": "CRYPTO_ASSISTANT_V1_FINAL_REPORT_ZH.md",
+        "size_bytes": 20779,
+        "sha256": "f7592d0a265d751923d47e0b11755e2af16b6a5446f1a4c0a5f3170c91679ffa"
+      },
+      {
+        "path": "CRYPTO_ASSISTANT_V1_VERDICTS.json",
+        "size_bytes": 7734,
+        "sha256": "991d4af17766ec9ec16ee1648040905f95b47805e906f07c4385f96320e98e6c"
+      },
+      {
+        "path": "CRYPTO_ASSISTANT_V1_PROFITABILITY_REPORT_ZH.md",
+        "size_bytes": 19824,
+        "sha256": "b1dac426f44aa96ff59643813528d2aaea68fe8edd3ba60d8cf74a9dedd3413c"
+      },
+      {
+        "path": "CRYPTO_PHASE9_LOSS_ATTRIBUTION_ZH.md",
+        "size_bytes": 18588,
+        "sha256": "daaa795e93485cb59cbbef0a597e6ab3f3a9d61d516604ebf0f94d2b2bf740fd"
+      },
+      {
+        "path": "CRYPTO_PHASE9_CHALLENGER_RESEARCH_ZH.md",
+        "size_bytes": 15417,
+        "sha256": "eba7cd2cb779d9d83499470aaadc81c6d28ed349cf178030a1156ec2c7e1f03d"
+      },
+      {
+        "path": "CRYPTO_PHASE9_OPERATIONAL_READINESS_ZH.md",
+        "size_bytes": 5968,
+        "sha256": "e57376f2b8bdfc3bb0818d84f9737c66e05959b8649dc9729b34d1e99e69abfe"
+      },
+      {
+        "path": "CRYPTO_PHASE9_FINAL_REPORT_ZH.md",
+        "size_bytes": 6414,
+        "sha256": "711f4790aa48831fbf5f4701951ed433d00a7465499d44ede95cb248f4542fb2"
+      },
+      {
+        "path": "CRYPTO_PHASE9_VERDICTS.json",
+        "size_bytes": 2791,
+        "sha256": "5cb1afde3e3fd19bb1a0dc972cfa47a3d84737c5b33288962f86526179be7eb8"
+      },
+      {
+        "path": "CRYPTO_PHASE10_DEPLOYMENT_ZH.md",
+        "size_bytes": 5820,
+        "sha256": "1adbee846e48b9e786deb7cd559d4841bec2fd91979322e63ce066bdbd174ebe"
+      },
+      {
+        "path": "CRYPTO_PHASE10_MICROSTRUCTURE_RESEARCH_ZH.md",
+        "size_bytes": 5611,
+        "sha256": "5c1c2509442c0cde0cb6d62a11ab523846de2f27c87403290653473132ca9297"
+      },
+      {
+        "path": "CRYPTO_PHASE10_PROSPECTIVE_PROTOCOL_ZH.md",
+        "size_bytes": 8076,
+        "sha256": "43f27cabd146ea490fb5c146ae6d7a8f0a48e2ab897bb1b2d14806fb3ae4deb7"
+      },
+      {
+        "path": "CRYPTO_PHASE10_OPERATIONAL_AUDIT_ZH.md",
+        "size_bytes": 5102,
+        "sha256": "414b646784fc1b89457c8dc8a5d3776a857da5693617937b5d658c19da611841"
+      },
+      {
+        "path": "CRYPTO_PHASE10_VERDICTS.json",
+        "size_bytes": 3518,
+        "sha256": "f084787e316c57e31bdb80bc6e8a8b72a2673435d1e85bd5d44e7342558d7900"
+      },
+      {
+        "path": "pyproject.toml",
+        "size_bytes": 954,
+        "sha256": "d0cd9e9a851bb524ac51530a14006cc543df2fb4c9733ff946958ae384a60d48"
+      },
+      {
+        "path": "requirements-lock.txt",
+        "size_bytes": 3951,
+        "sha256": "362173b2099dcc1ba2a47632bd605301a4f5da24e32bfb6377398bf092d8a1ae"
+      }
+    ]
+  }
+}

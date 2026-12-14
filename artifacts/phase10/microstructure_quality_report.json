@@ -1,0 +1,179 @@
+{
+  "section": "PHASE_10_SECTION_3_MICROSTRUCTURE_QUALITY",
+  "checked_at_utc": "2026-12-14T04:46:21Z",
+  "checked_at_beijing": "2026-12-14 12:46:21 CST (UTC+8)",
+  "db_path": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto/data/phase9/microstructure_stream.db",
+  "active_detector_version": "v4_lifecycle_50lvl_exact",
+  "sqlite_integrity_check": "ok",
+  "overall_status": "PASS",
+  "provenance": {
+    "primary_exchange": "OKX v5 Public REST API (public market/rubik/liquidation endpoints only)",
+    "independent_verifiers": [
+      "Binance Public Futures REST API",
+      "Bybit v5 Public Linear REST API"
+    ],
+    "zero_fabricated_observations": true,
+    "v1_core_ohlcv_preserved_untouched": true
+  },
+  "table_counts": {
+    "orderbook_snapshots": 3654,
+    "liquidity_wall_events": 14731,
+    "liquidity_deterioration_snapshots": 3636,
+    "liquidation_records": 3521,
+    "taker_flow_and_cvd": 6120,
+    "open_interest_snapshots": 1416,
+    "funding_and_basis_snapshots": 588,
+    "ohlcv_live": 11546
+  },
+  "wall_lifecycle_by_detector_version": {
+    "v2_side_filtered_50lvl": {
+      "WALL_ABSORBED": 3,
+      "WALL_CANCELLED_OR_SPOOFED": 19,
+      "WALL_OUT_OF_BOOK_RANGE": 7,
+      "WALL_PARTIAL_MIXED": 8,
+      "WALL_PERSISTING": 9
+    },
+    "v3_lifecycle_side_filtered_50lvl": {
+      "WALL_ABSORBED": 12,
+      "WALL_CANCELLED_OR_SPOOFED": 64,
+      "WALL_CREATED": 97,
+      "WALL_OUT_OF_BOOK_RANGE": 3,
+      "WALL_PARTIAL_MIXED": 15,
+      "WALL_PERSISTING": 48
+    },
+    "v4_lifecycle_50lvl_exact": {
+      "WALL_ABSORBED": 1087,
+      "WALL_CANCELLED_OR_SPOOFED": 3797,
+      "WALL_CREATED": 5025,
+      "WALL_OUT_OF_BOOK_RANGE": 1047,
+      "WALL_PARTIAL_MIXED": 871,
+      "WALL_PERSISTING": 2619
+    }
+  },
+  "live_ohlcv_feed_coverage": "36/36",
+  "future_timestamp_violations": 0,
+  "legacy_v1_wall_rows": 0,
+  "per_symbol": {
+    "BTC": {
+      "orderbook_snapshots": 1218,
+      "first_snapshot_utc": "2026-12-13T06:56:37Z",
+      "latest_snapshot_utc": "2026-12-14T04:42:28Z",
+      "freshness_age_seconds": 233.9,
+      "fresh_within_sla": true,
+      "mean_spread_bps": 0.021,
+      "max_imbalance_streak_observed": 6,
+      "wall_lifecycle_counts": {
+        "WALL_ABSORBED": 515,
+        "WALL_CANCELLED_OR_SPOOFED": 1255,
+        "WALL_CREATED": 2055,
+        "WALL_OUT_OF_BOOK_RANGE": 707,
+        "WALL_PARTIAL_MIXED": 403,
+        "WALL_PERSISTING": 604
+      },
+      "funding_basis_snapshots": 196,
+      "mean_perp_spot_basis_bps": -5.2705,
+      "mean_mark_index_div_bps": -5.251,
+      "max_cross_exchange_discrepancy_bps": 6.8234,
+      "cross_exchange_halt_events": 0,
+      "liquidation_records": 1906,
+      "open_interest_rows": 472,
+      "taker_flow_cvd_rows": 2040,
+      "live_ohlcv_feeds_present": 12,
+      "live_ohlcv_feeds_expected": 12,
+      "live_ohlcv_feeds": [
+        "spot_15m",
+        "spot_1d",
+        "spot_1h",
+        "spot_1m",
+        "spot_4h",
+        "spot_5m",
+        "swap_15m",
+        "swap_1d",
+        "swap_1h",
+        "swap_1m",
+        "swap_4h",
+        "swap_5m"
+      ]
+    },
+    "ETH": {
+      "orderbook_snapshots": 1218,
+      "first_snapshot_utc": "2026-12-13T06:56:38Z",
+      "latest_snapshot_utc": "2026-12-14T04:42:28Z",
+      "freshness_age_seconds": 233.9,
+      "fresh_within_sla": true,
+      "mean_spread_bps": 0.0677,
+      "max_imbalance_streak_observed": 6,
+      "wall_lifecycle_counts": {
+        "WALL_ABSORBED": 586,
+        "WALL_CANCELLED_OR_SPOOFED": 2569,
+        "WALL_CREATED": 3014,
+        "WALL_OUT_OF_BOOK_RANGE": 350,
+        "WALL_PARTIAL_MIXED": 491,
+        "WALL_PERSISTING": 1664
+      },
+      "funding_basis_snapshots": 196,
+      "mean_perp_spot_basis_bps": -5.1108,
+      "mean_mark_index_div_bps": -5.0165,
+      "max_cross_exchange_discrepancy_bps": 9.9701,
+      "cross_exchange_halt_events": 0,
+      "liquidation_records": 1225,
+      "open_interest_rows": 472,
+      "taker_flow_cvd_rows": 2040,
+      "live_ohlcv_feeds_present": 12,
+      "live_ohlcv_feeds_expected": 12,
+      "live_ohlcv_feeds": [
+        "spot_15m",
+        "spot_1d",
+        "spot_1h",
+        "spot_1m",
+        "spot_4h",
+        "spot_5m",
+        "swap_15m",
+        "swap_1d",
+        "swap_1h",
+        "swap_1m",
+        "swap_4h",
+        "swap_5m"
+      ]
+    },
+    "SOL": {
+      "orderbook_snapshots": 1218,
+      "first_snapshot_utc": "2026-12-13T06:56:38Z",
+      "latest_snapshot_utc": "2026-12-14T04:42:28Z",
+      "freshness_age_seconds": 233.9,
+      "fresh_within_sla": true,
+      "mean_spread_bps": 1.7346,
+      "max_imbalance_streak_observed": 1,
+      "wall_lifecycle_counts": {
+        "WALL_ABSORBED": 1,
+        "WALL_CANCELLED_OR_SPOOFED": 56,
+        "WALL_CREATED": 53,
+        "WALL_PERSISTING": 408
+      },
+      "funding_basis_snapshots": 196,
+      "mean_perp_spot_basis_bps": -7.1807,
+      "mean_mark_index_div_bps": -7.2006,
+      "max_cross_exchange_discrepancy_bps": 13.9094,
+      "cross_exchange_halt_events": 0,
+      "liquidation_records": 390,
+      "open_interest_rows": 472,
+      "taker_flow_cvd_rows": 2040,
+      "live_ohlcv_feeds_present": 12,
+      "live_ohlcv_feeds_expected": 12,
+      "live_ohlcv_feeds": [
+        "spot_15m",
+        "spot_1d",
+        "spot_1h",
+        "spot_1m",
+        "spot_4h",
+        "spot_5m",
+        "swap_15m",
+        "swap_1d",
+        "swap_1h",
+        "swap_1m",
+        "swap_4h",
+        "swap_5m"
+      ]
+    }
+  }
+}

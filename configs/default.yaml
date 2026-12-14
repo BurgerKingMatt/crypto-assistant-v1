@@ -1,0 +1,98 @@
+project:
+  name: CRYPTO_ASSISTANT_V1
+  version: "1.0.0"
+  internal_timezone: UTC
+  report_timezone: Asia/Shanghai
+  random_seed: 42
+
+data_collection:
+  timeframes:
+    1m:
+      target_bars: 2880      # 2 days of 1m bars
+      okx_bar: "1m"
+    5m:
+      target_bars: 2880      # 10 days of 5m bars
+      okx_bar: "5m"
+    15m:
+      target_bars: 5760      # 60 days of 15m bars
+      okx_bar: "15m"
+    1h:
+      target_bars: 8760      # 365 days of 1h bars
+      okx_bar: "1H"
+    4h:
+      target_bars: 2920      # ~486 days of 4h bars
+      okx_bar: "4H"
+    1d:
+      target_bars: 730       # 2 years of 1d bars
+      okx_bar: "1Dutc"
+  orderbook_depth: 50
+  stale_quote_threshold_seconds: 120
+  cross_exchange_divergence_warn_bps: 25.0
+  cross_exchange_divergence_halt_bps: 75.0
+  request_timeout_seconds: 20.0
+  min_request_interval_seconds: 0.12
+
+modeling:
+  horizons:
+    - "15m"
+    - "1h"
+    - "4h"
+    - "8h"
+    - "12h"
+    - "24h"
+  primary_backtest_horizons:
+    - "4h"
+    - "12h"
+    - "24h"
+  barrier_atr_multiple_tp: 1.5
+  barrier_atr_multiple_sl: 1.0
+  chronological_split:
+    train_ratio: 0.55
+    val_ratio: 0.20
+    oos_test_ratio: 0.25
+  walk_forward:
+    n_folds: 5
+    min_train_bars_1h: 2400
+    test_bars_1h: 720        # 30-day rolling OOS folds
+    purge_bars_1h: 24        # >= max horizon (24h) to prevent overlapping label leakage
+    embargo_bars_1h: 12
+    min_train_bars_15m: 1920 # 20 days
+    test_bars_15m: 672       # 7-day rolling OOS folds
+    purge_bars_15m: 96       # 24h in 15m bars
+    embargo_bars_15m: 16
+
+backtest:
+  daily_profit_target_usdt: 200.0
+  capital_scenarios_usdt:
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+    - 250000
+    - 500000
+  evaluated_leverages:
+    - 1.0
+    - 2.0
+    - 3.0
+    - 5.0
+  stress_test_leverages_unauthorized:
+    - 10.0
+    - 20.0
+  execution_delay_bars: 1    # Signal at bar t close -> fill at bar t+1 open + slippage
+  base_half_spread_bps_spot: 2.0
+  base_half_spread_bps_perp: 1.5
+  impact_coefficient_bps: 15.0
+  max_bar_volume_participation: 0.02
+  max_risk_per_trade_fraction: 0.015
+  max_concurrent_positions: 3
+  min_net_ev_threshold: 0.0010  # +10 bps minimum post-cost expected return to act
+  bootstrap_iterations: 2000
+  bootstrap_block_days: 5
+  ruin_drawdown_threshold: 0.30
+
+notifications:
+  min_calibrated_prob_to_alert: 0.56
+  min_net_ev_to_alert: 0.0015
+  max_allowed_ece: 0.06
+  require_oos_positive_ev_gate: true
+  paper_status_tag: "PAPER_RESEARCH_ONLY"

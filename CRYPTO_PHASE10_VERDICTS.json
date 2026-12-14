@@ -1,0 +1,96 @@
+{
+  "project": "CRYPTO_ASSISTANT_V1",
+  "phase": "PHASE_10",
+  "generated_at_utc": "2026-12-13T08:33:32Z",
+  "generated_at_beijing": "2026-12-13 16:33:32 CST (UTC+8)",
+  "safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_NOT_PROVEN": true
+  },
+  "section_verdicts": {
+    "section_1_baseline_verification": "PASS",
+    "section_2_continuous_paper_deployment": "DEPLOYED_ACTIVE_SHORT_DURATION_VERIFIED",
+    "section_2_long_duration_reliability": "NOT_YET_PROVEN_REQUIRES_MULTI_WEEK_RUNTIME",
+    "section_2_cross_project_launchagent_isolation": "PASS",
+    "section_3_microstructure_collection": "PASS",
+    "section_3_storage_maintenance": "PASS",
+    "section_4_prospective_cohorts_a_h_ledger": "PASS",
+    "section_5_prospective_profitability": "PROFITABILITY_NOT_PROVEN",
+    "section_6_gemini_runtime": "FALLBACK_DETERMINISTIC_CREDENTIAL_MISSING",
+    "section_7_telegram_notification": "DRY_RUN_OUTBOX",
+    "section_7_actionable_trading_signals_disabled": true,
+    "section_8_independent_audit": {
+      "round1_status": "BLOCKED_REPAIR_REQUIRED_ALL_DEFECTS_REPAIRED",
+      "round2_status": "SUPPORTS_CLOSURE_BOTH_AUDIT_TRACKS",
+      "open_blocking_defects": 0,
+      "open_major_defects": 0,
+      "audit_reports": [
+        "audits/phase10_audit_round1_ops_deployment.md",
+        "audits/phase10_audit_round1_microstructure_protocol.md",
+        "audits/phase10_audit_round2_ops_deployment.md",
+        "audits/phase10_audit_round2_microstructure_protocol.md",
+        "audits/phase10_audit_round3_ops_deployment.md"
+      ]
+    }
+  },
+  "live_launchagents": {
+    "com.cryptoassistant.v1.marketdata": {
+      "loaded_state": "ACTIVE (running)",
+      "last_exit_code": "0"
+    },
+    "com.cryptoassistant.v1.paper": {
+      "loaded_state": "ACTIVE (not running)",
+      "last_exit_code": "0"
+    },
+    "com.cryptoassistant.v1.dailysummary": {
+      "loaded_state": "ACTIVE (not running)",
+      "last_exit_code": "0"
+    },
+    "com.cryptoassistant.v1.watchdog": {
+      "loaded_state": "ACTIVE (not running)",
+      "last_exit_code": "0"
+    }
+  },
+  "microstructure_counts": {
+    "orderbook_snapshots": 198,
+    "liquidity_wall_events": 815,
+    "liquidity_deterioration_snapshots": 180,
+    "liquidation_records": 429,
+    "taker_flow_and_cvd": 4536,
+    "open_interest_snapshots": 624,
+    "funding_and_basis_snapshots": 27,
+    "ohlcv_live": 2156
+  },
+  "microstructure_detector_version": "v4_lifecycle_50lvl_exact",
+  "microstructure_ohlcv_coverage": "36/36",
+  "dual_ledger_status": {
+    "v1_paper_ledger": {
+      "integrity": "PASS",
+      "total_predictions": 72,
+      "reconciled_outcomes": 21
+    },
+    "phase10_cohorts_ledger": {
+      "integrity": "PASS",
+      "forecasts": 576,
+      "simulated_trades": 36,
+      "outcomes": 79
+    }
+  },
+  "credential_blockers": {
+    "GEMINI_API_KEY": "ENV var GEMINI_API_KEY is unset; deterministic fallback retained cleanly without fabricating API calls.",
+    "TELEGRAM_CREDENTIALS": "Missing explicitly authorized ENV vars TELEGRAM_BOT_TOKEN and/or TELEGRAM_CHAT_ID; retained DRY_RUN_OUTBOX cleanly."
+  },
+  "pytest_passed_count": 60,
+  "pytest_failed_count": 0,
+  "deliverables": [
+    "CRYPTO_PHASE10_DEPLOYMENT_ZH.md",
+    "CRYPTO_PHASE10_MICROSTRUCTURE_RESEARCH_ZH.md",
+    "CRYPTO_PHASE10_PROSPECTIVE_PROTOCOL_ZH.md",
+    "CRYPTO_PHASE10_OPERATIONAL_AUDIT_ZH.md",
+    "CRYPTO_PHASE10_VERDICTS.json"
+  ]
+}

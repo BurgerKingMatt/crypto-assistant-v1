@@ -1,0 +1,1809 @@
+{
+  "captured_at_utc": "2026-12-13T04:47:09Z",
+  "spot_count": 500,
+  "swap_count": 500,
+  "spot_trades_sample": [
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039664",
+      "px": "48007.5",
+      "sz": "0.00015456",
+      "side": "sell",
+      "ts": "1797137224014",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039663",
+      "px": "48004.6",
+      "sz": "0.00223",
+      "side": "buy",
+      "ts": "1797137222607",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039662",
+      "px": "48004.4",
+      "sz": "0.00001",
+      "side": "buy",
+      "ts": "1797137222210",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039661",
+      "px": "48002.1",
+      "sz": "0.0002616",
+      "side": "buy",
+      "ts": "1797137221397",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039660",
+      "px": "48002.1",
+      "sz": "0.0015013",
+      "side": "buy",
+      "ts": "1797137221307",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039659",
+      "px": "48000.5",
+      "sz": "0.00648919",
+      "side": "buy",
+      "ts": "1797137220893",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039658",
+      "px": "48000.4",
+      "sz": "0.00041703",
+      "side": "sell",
+      "ts": "1797137220757",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039657",
+      "px": "48006.1",
+      "sz": "0.000011",
+      "side": "sell",
+      "ts": "1797137220746",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039656",
+      "px": "48010.6",
+      "sz": "0.00001",
+      "side": "sell",
+      "ts": "1797137220702",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039655",
+      "px": "48010.7",
+      "sz": "0.0004193",
+      "side": "sell",
+      "ts": "1797137220702",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039654",
+      "px": "48013.8",
+      "sz": "0.000011",
+      "side": "sell",
+      "ts": "1797137218992",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039653",
+      "px": "48014",
+      "sz": "0.00001",
+      "side": "sell",
+      "ts": "1797137218974",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039652",
+      "px": "48007.4",
+      "sz": "0.00010435",
+      "side": "buy",
+      "ts": "1797137217454",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039651",
+      "px": "48004.5",
+      "sz": "0.00105933",
+      "side": "buy",
+      "ts": "1797137217418",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039650",
+      "px": "48004.5",
+      "sz": "0.000011",
+      "side": "buy",
+      "ts": "1797137217403",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039649",
+      "px": "48004.3",
+      "sz": "0.00001",
+      "side": "buy",
+      "ts": "1797137217394",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039648",
+      "px": "48003.5",
+      "sz": "0.00001",
+      "side": "buy",
+      "ts": "1797137215530",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039647",
+      "px": "48003.6",
+      "sz": "0.012996",
+      "side": "sell",
+      "ts": "1797137214823",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039646",
+      "px": "48003.7",
+      "sz": "0.00208317",
+      "side": "buy",
+      "ts": "1797137214343",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039645",
+      "px": "48002.7",
+      "sz": "0.00004166",
+      "side": "buy",
+      "ts": "1797137213458",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039644",
+      "px": "48002",
+      "sz": "0.00001",
+      "side": "buy",
+      "ts": "1797137212852",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039643",
+      "px": "48000.4",
+      "sz": "0.0156",
+      "side": "buy",
+      "ts": "1797137210470",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039642",
+      "px": "48000.4",
+      "sz": "0.0444",
+      "side": "buy",
+      "ts": "1797137210469",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039641",
+      "px": "48000.1",
+      "sz": "0.00573107",
+      "side": "buy",
+      "ts": "1797137210468",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039640",
+      "px": "48000.1",
+      "sz": "0.01434627",
+      "side": "buy",
+      "ts": "1797137210468",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039639",
+      "px": "48000.1",
+      "sz": "0.0338",
+      "side": "buy",
+      "ts": "1797137210468",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039638",
+      "px": "48000.1",
+      "sz": "0.000011",
+      "side": "buy",
+      "ts": "1797137210468",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039637",
+      "px": "48000.1",
+      "sz": "0.00052079",
+      "side": "buy",
+      "ts": "1797137209754",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039636",
+      "px": "48003.9",
+      "sz": "0.00001",
+      "side": "sell",
+      "ts": "1797137201241",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039635",
+      "px": "48004.4",
+      "sz": "0.00402426",
+      "side": "sell",
+      "ts": "1797137201241",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039634",
+      "px": "48004.4",
+      "sz": "0.000011",
+      "side": "sell",
+      "ts": "1797137201239",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039633",
+      "px": "48004.5",
+      "sz": "0.00001",
+      "side": "buy",
+      "ts": "1797137200244",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039632",
+      "px": "48004.5",
+      "sz": "0.00001",
+      "side": "buy",
+      "ts": "1797137199166",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039631",
+      "px": "48005.6",
+      "sz": "0.01042228",
+      "side": "sell",
+      "ts": "1797137198518",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039630",
+      "px": "48004.4",
+      "sz": "0.00001143",
+      "side": "sell",
+      "ts": "1797137186723",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039629",
+      "px": "48004.5",
+      "sz": "0.00001",
+      "side": "sell",
+      "ts": "1797137184651",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039628",
+      "px": "48004.6",
+      "sz": "0.00003053",
+      "side": "sell",
+      "ts": "1797137184651",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039627",
+      "px": "48004.7",
+      "sz": "0.00001",
+      "side": "buy",
+      "ts": "1797137184597",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039626",
+      "px": "48005.8",
+      "sz": "0.00001",
+      "side": "sell",
+      "ts": "1797137184570",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039625",
+      "px": "48006.4",
+      "sz": "0.00158481",
+      "side": "sell",
+      "ts": "1797137184569",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039624",
+      "px": "48006.4",
+      "sz": "0.00208308",
+      "side": "sell",
+      "ts": "1797137184416",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039623",
+      "px": "48006.1",
+      "sz": "0.00044169",
+      "side": "buy",
+      "ts": "1797137183748",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039622",
+      "px": "48006.5",
+      "sz": "0.00001",
+      "side": "buy",
+      "ts": "1797137181696",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039621",
+      "px": "48004.7",
+      "sz": "0.00005231",
+      "side": "buy",
+      "ts": "1797137178852",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039620",
+      "px": "48006.3",
+      "sz": "0.00001",
+      "side": "sell",
+      "ts": "1797137178082",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039619",
+      "px": "48006.5",
+      "sz": "0.00003308",
+      "side": "sell",
+      "ts": "1797137178082",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039618",
+      "px": "48006.8",
+      "sz": "0.00001",
+      "side": "sell",
+      "ts": "1797137177919",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039617",
+      "px": "48007.4",
+      "sz": "0.00006604",
+      "side": "buy",
+      "ts": "1797137175852",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039616",
+      "px": "48006.5",
+      "sz": "0.00013",
+      "side": "sell",
+      "ts": "1797137174171",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039615",
+      "px": "48006.6",
+      "sz": "0.00005315",
+      "side": "buy",
+      "ts": "1797137172852",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039614",
+      "px": "48006.6",
+      "sz": "0.00004166",
+      "side": "buy",
+      "ts": "1797137172552",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039613",
+      "px": "48010.1",
+      "sz": "0.00001",
+      "side": "sell",
+      "ts": "1797137171850",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039612",
+      "px": "48010.6",
+      "sz": "0.00003583",
+      "side": "sell",
+      "ts": "1797137171850",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039611",
+      "px": "48010.6",
+      "sz": "0.00406193",
+      "side": "sell",
+      "ts": "1797137171850",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039610",
+      "px": "48010.6",
+      "sz": "0.01038254",
+      "side": "sell",
+      "ts": "1797137169591",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039609",
+      "px": "48010.6",
+      "sz": "0.00003882",
+      "side": "sell",
+      "ts": "1797137169591",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039608",
+      "px": "48010.7",
+      "sz": "0.00001",
+      "side": "buy",
+      "ts": "1797137169320",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039607",
+      "px": "48010.7",
+      "sz": "0.00001",
+      "side": "buy",
+      "ts": "1797137167961",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039606",
+      "px": "48010.7",
+      "sz": "0.0010456",
+      "side": "buy",
+      "ts": "1797137165649",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039605",
+      "px": "48010.7",
+      "sz": "0.03069636",
+      "side": "buy",
+      "ts": "1797137165074",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039604",
+      "px": "48010.7",
+      "sz": "0.06498944",
+      "side": "buy",
+      "ts": "1797137165074",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039603",
+      "px": "48010.7",
+      "sz": "0.0886",
+      "side": "buy",
+      "ts": "1797137165074",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039602",
+      "px": "48010.7",
+      "sz": "0.0016",
+      "side": "buy",
+      "ts": "1797137165074",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039601",
+      "px": "48010.7",
+      "sz": "0.0444",
+      "side": "buy",
+      "ts": "1797137165074",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039600",
+      "px": "48010.7",
+      "sz": "0.010258",
+      "side": "buy",
+      "ts": "1797137165074",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039599",
+      "px": "48010.7",
+      "sz": "0.01274",
+      "side": "buy",
+      "ts": "1797137165074",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039598",
+      "px": "48010.7",
+      "sz": "0.010238",
+      "side": "buy",
+      "ts": "1797137165074",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039597",
+      "px": "48010.7",
+      "sz": "0.010238",
+      "side": "buy",
+      "ts": "1797137165074",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039596",
+      "px": "48012.4",
+      "sz": "0.00406515",
+      "side": "sell",
+      "ts": "1797137161508",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039595",
+      "px": "48012.4",
+      "sz": "0.01037906",
+      "side": "sell",
+      "ts": "1797137161506",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039594",
+      "px": "48012.4",
+      "sz": "0.00004205",
+      "side": "sell",
+      "ts": "1797137161506",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039593",
+      "px": "48011.7",
+      "sz": "0.00001",
+      "side": "buy",
+      "ts": "1797137153436",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039592",
+      "px": "48011.7",
+      "sz": "0.00001",
+      "side": "buy",
+      "ts": "1797137150802",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039591",
+      "px": "48013.5",
+      "sz": "0.00001",
+      "side": "sell",
+      "ts": "1797137146384",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039590",
+      "px": "48014.1",
+      "sz": "0.000305",
+      "side": "buy",
+      "ts": "1797137145898",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039589",
+      "px": "48012",
+      "sz": "0.03748219",
+      "side": "buy",
+      "ts": "1797137145890",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039588",
+      "px": "48011.7",
+      "sz": "0.06",
+      "side": "buy",
+      "ts": "1797137145890",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039587",
+      "px": "48011.6",
+      "sz": "0.06",
+      "side": "buy",
+      "ts": "1797137145890",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039586",
+      "px": "48010.8",
+      "sz": "0.0174",
+      "side": "buy",
+      "ts": "1797137145890",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039585",
+      "px": "48010.8",
+      "sz": "0.05216953",
+      "side": "buy",
+      "ts": "1797137145890",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039584",
+      "px": "48010.8",
+      "sz": "0.0886",
+      "side": "buy",
+      "ts": "1797137145890",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039583",
+      "px": "48007.3",
+      "sz": "0.00021",
+      "side": "sell",
+      "ts": "1797137141389",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039582",
+      "px": "48007.3",
+      "sz": "0.00009995",
+      "side": "sell",
+      "ts": "1797137141131",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039581",
+      "px": "48007.4",
+      "sz": "0.00001041",
+      "side": "buy",
+      "ts": "1797137140813",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039580",
+      "px": "48007.3",
+      "sz": "0.00009996",
+      "side": "sell",
+      "ts": "1797137140489",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039579",
+      "px": "48007.4",
+      "sz": "0.00022966",
+      "side": "buy",
+      "ts": "1797137140116",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039578",
+      "px": "48007.4",
+      "sz": "0.00001",
+      "side": "buy",
+      "ts": "1797137138188",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039577",
+      "px": "48007.4",
+      "sz": "0.00001",
+      "side": "buy",
+      "ts": "1797137137058",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039576",
+      "px": "48007.4",
+      "sz": "0.00025716",
+      "side": "buy",
+      "ts": "1797137136852",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039575",
+      "px": "48007.4",
+      "sz": "0.00024996",
+      "side": "buy",
+      "ts": "1797137135112",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039574",
+      "px": "48004.2",
+      "sz": "0.000011",
+      "side": "buy",
+      "ts": "1797137133975",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039573",
+      "px": "48004.2",
+      "sz": "0.0002778",
+      "side": "buy",
+      "ts": "1797137133852",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039572",
+      "px": "48008.2",
+      "sz": "0.00004556",
+      "side": "sell",
+      "ts": "1797137132284",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039571",
+      "px": "48008.2",
+      "sz": "0.01040843",
+      "side": "sell",
+      "ts": "1797137132284",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039570",
+      "px": "48008.2",
+      "sz": "0.01042142",
+      "side": "sell",
+      "ts": "1797137132281",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039569",
+      "px": "48008.3",
+      "sz": "0.00004935",
+      "side": "sell",
+      "ts": "1797137131324",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039568",
+      "px": "48008.4",
+      "sz": "0.00031163",
+      "side": "buy",
+      "ts": "1797137130852",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039567",
+      "px": "48008.3",
+      "sz": "0.0239852",
+      "side": "sell",
+      "ts": "1797137130491",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039566",
+      "px": "48010.1",
+      "sz": "0.00001",
+      "side": "sell",
+      "ts": "1797137130491",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT",
+      "tradeId": "1106039565",
+      "px": "48010.2",
+      "sz": "0.00005347",
+      "side": "sell",
+      "ts": "1797137130491",
+      "source": "0"
+    }
+  ],
+  "swap_trades_sample": [
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173327",
+      "px": "47992.4",
+      "sz": "2.08",
+      "side": "sell",
+      "ts": "1797137228713",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173326",
+      "px": "47992.4",
+      "sz": "1.73",
+      "side": "sell",
+      "ts": "1797137228271",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173325",
+      "px": "47992.4",
+      "sz": "0.94",
+      "side": "sell",
+      "ts": "1797137227447",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173324",
+      "px": "47992.5",
+      "sz": "0.22",
+      "side": "buy",
+      "ts": "1797137227050",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173323",
+      "px": "47992.4",
+      "sz": "0.09",
+      "side": "sell",
+      "ts": "1797137226956",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173322",
+      "px": "47992.4",
+      "sz": "0.05",
+      "side": "sell",
+      "ts": "1797137226956",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173321",
+      "px": "47992.4",
+      "sz": "0.05",
+      "side": "sell",
+      "ts": "1797137226956",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173320",
+      "px": "47992.5",
+      "sz": "0.05",
+      "side": "buy",
+      "ts": "1797137225958",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173319",
+      "px": "47992.5",
+      "sz": "0.62",
+      "side": "buy",
+      "ts": "1797137225957",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173318",
+      "px": "47993",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137225957",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173317",
+      "px": "47992.5",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137225957",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173316",
+      "px": "47992.4",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137225956",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173315",
+      "px": "47992.3",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137225956",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173314",
+      "px": "47992.3",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137225956",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173313",
+      "px": "47992",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137225956",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173312",
+      "px": "47991.7",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137225956",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173311",
+      "px": "47991.5",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137225956",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173310",
+      "px": "47990.8",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137225956",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173309",
+      "px": "47990.7",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137225956",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173308",
+      "px": "47990.6",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137225956",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173307",
+      "px": "47990.5",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137225956",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173306",
+      "px": "47990.3",
+      "sz": "0.03",
+      "side": "buy",
+      "ts": "1797137225955",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173305",
+      "px": "47990.2",
+      "sz": "0.03",
+      "side": "buy",
+      "ts": "1797137225954",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173304",
+      "px": "47990.2",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137225954",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173303",
+      "px": "47990.1",
+      "sz": "0.03",
+      "side": "buy",
+      "ts": "1797137225953",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173302",
+      "px": "47990",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137225953",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173301",
+      "px": "47990",
+      "sz": "0.03",
+      "side": "buy",
+      "ts": "1797137225953",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173300",
+      "px": "47990",
+      "sz": "0.02",
+      "side": "buy",
+      "ts": "1797137225953",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173299",
+      "px": "47989.9",
+      "sz": "0.02",
+      "side": "buy",
+      "ts": "1797137225953",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173298",
+      "px": "47989.9",
+      "sz": "0.06",
+      "side": "buy",
+      "ts": "1797137225953",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173297",
+      "px": "47989.9",
+      "sz": "0.03",
+      "side": "buy",
+      "ts": "1797137225953",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173296",
+      "px": "47989.9",
+      "sz": "0.33",
+      "side": "buy",
+      "ts": "1797137225953",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173295",
+      "px": "47989.9",
+      "sz": "0.04",
+      "side": "buy",
+      "ts": "1797137225953",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173294",
+      "px": "47989.9",
+      "sz": "0.02",
+      "side": "buy",
+      "ts": "1797137225953",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173293",
+      "px": "47989.9",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137225953",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173292",
+      "px": "47989.9",
+      "sz": "2.35",
+      "side": "buy",
+      "ts": "1797137225953",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173291",
+      "px": "47989.9",
+      "sz": "0.04",
+      "side": "buy",
+      "ts": "1797137225285",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173290",
+      "px": "47989.9",
+      "sz": "0.02",
+      "side": "buy",
+      "ts": "1797137225284",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173289",
+      "px": "47989.9",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137225284",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173288",
+      "px": "47989.8",
+      "sz": "3.78",
+      "side": "sell",
+      "ts": "1797137225261",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173287",
+      "px": "47989.8",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224444",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173286",
+      "px": "47989.8",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224444",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173285",
+      "px": "47989.7",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224444",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173284",
+      "px": "47989.5",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224444",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173283",
+      "px": "47989.5",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224444",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173282",
+      "px": "47989.2",
+      "sz": "0.02",
+      "side": "buy",
+      "ts": "1797137224444",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173281",
+      "px": "47989.1",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224444",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173280",
+      "px": "47989.1",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224444",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173279",
+      "px": "47988.8",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224444",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173278",
+      "px": "47988.7",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224444",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173277",
+      "px": "47988.6",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224444",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173276",
+      "px": "47988.2",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224444",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173275",
+      "px": "47988",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224444",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173274",
+      "px": "47987.7",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224444",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173273",
+      "px": "47987.7",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224444",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173272",
+      "px": "47987.7",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224444",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173271",
+      "px": "47987.6",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224443",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173270",
+      "px": "47987.4",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224443",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173269",
+      "px": "47987.3",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224443",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173268",
+      "px": "47987.2",
+      "sz": "0.02",
+      "side": "buy",
+      "ts": "1797137224443",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173267",
+      "px": "47986.9",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224443",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173266",
+      "px": "47986.7",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224443",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173265",
+      "px": "47986.6",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224443",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173264",
+      "px": "47985.8",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224443",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173263",
+      "px": "47985.6",
+      "sz": "0.02",
+      "side": "buy",
+      "ts": "1797137224443",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173262",
+      "px": "47985.4",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224443",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173261",
+      "px": "47985.3",
+      "sz": "0.03",
+      "side": "buy",
+      "ts": "1797137224442",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173260",
+      "px": "47985.2",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224442",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173259",
+      "px": "47985.2",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224442",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173258",
+      "px": "47985.2",
+      "sz": "0.02",
+      "side": "buy",
+      "ts": "1797137224442",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173257",
+      "px": "47985.1",
+      "sz": "0.33",
+      "side": "buy",
+      "ts": "1797137224441",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173256",
+      "px": "47985.1",
+      "sz": "0.15",
+      "side": "buy",
+      "ts": "1797137224441",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173255",
+      "px": "47985.1",
+      "sz": "0.29",
+      "side": "buy",
+      "ts": "1797137224441",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173254",
+      "px": "47985.1",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224441",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173253",
+      "px": "47985.1",
+      "sz": "8.15",
+      "side": "buy",
+      "ts": "1797137224441",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173252",
+      "px": "47985.1",
+      "sz": "0.94",
+      "side": "buy",
+      "ts": "1797137224440",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173251",
+      "px": "47985.1",
+      "sz": "0.03",
+      "side": "buy",
+      "ts": "1797137224440",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173250",
+      "px": "47985.1",
+      "sz": "0.02",
+      "side": "buy",
+      "ts": "1797137224440",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173249",
+      "px": "47985.1",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224440",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173248",
+      "px": "47985.1",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224439",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173247",
+      "px": "47985.1",
+      "sz": "0.33",
+      "side": "buy",
+      "ts": "1797137224439",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173246",
+      "px": "47985.1",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137224439",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173245",
+      "px": "47985.1",
+      "sz": "0.65",
+      "side": "buy",
+      "ts": "1797137224439",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173244",
+      "px": "47985",
+      "sz": "0.02",
+      "side": "sell",
+      "ts": "1797137224409",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173243",
+      "px": "47985",
+      "sz": "0.62",
+      "side": "sell",
+      "ts": "1797137224114",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173242",
+      "px": "47985.1",
+      "sz": "0.75",
+      "side": "buy",
+      "ts": "1797137223142",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173241",
+      "px": "47985.1",
+      "sz": "0.02",
+      "side": "buy",
+      "ts": "1797137223142",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173240",
+      "px": "47985.1",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137223142",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173239",
+      "px": "47985.1",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137223018",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173238",
+      "px": "47985.1",
+      "sz": "2.68",
+      "side": "buy",
+      "ts": "1797137222861",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173237",
+      "px": "47985.1",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137222861",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173236",
+      "px": "47985",
+      "sz": "10.04",
+      "side": "sell",
+      "ts": "1797137222452",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173235",
+      "px": "47985",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137222212",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173234",
+      "px": "47985",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137222212",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173233",
+      "px": "47985",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137222212",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173232",
+      "px": "47985",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137222212",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173231",
+      "px": "47984.8",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137222212",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173230",
+      "px": "47984.5",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137222212",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173229",
+      "px": "47984.4",
+      "sz": "0.03",
+      "side": "buy",
+      "ts": "1797137222212",
+      "source": "0"
+    },
+    {
+      "instId": "BTC-USDT-SWAP",
+      "tradeId": "3279173228",
+      "px": "47984.4",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137222212",
+      "source": "0"
+    }
+  ]
+}

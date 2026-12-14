@@ -1,0 +1,248 @@
+{
+  "section": "PHASE_10B_SECTION_5_ISOLATED_SOXL_AND_RWA_RESEARCH",
+  "evaluated_at_utc": "2026-12-14T04:08:51Z",
+  "evaluated_at_beijing": "2026-12-14 12:08:51 CST (UTC+8)",
+  "safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY",
+    "PROJECT_ROOT": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+  },
+  "isolation_and_epistemic_guards": {
+    "strictly_isolated_from_crypto_profitability": true,
+    "mixed_into_btc_eth_sol_models_or_portfolios": false,
+    "soxl_profitability_validated": false,
+    "independent_prospective_soxl_evidence_exists": false,
+    "previous_close_premium_treated_as_executable_basis": false,
+    "status_label": "UNVALIDATED_ISOLATED_RESEARCH_ONLY"
+  },
+  "refresh_freshness": {
+    "source_report_refreshed_at_utc": "2026-12-14T03:51:15Z",
+    "age_seconds": 1056.1,
+    "is_fresh_within_2h": true,
+    "scheduled_refresh_history_runs": 4
+  },
+  "underlying_us_market_session": {
+    "session_status": "WEEKEND_CLOSED",
+    "observed_at_et": "2026-12-13 22:51:15 EST",
+    "is_regular_trading": false,
+    "is_extended_hours": false,
+    "is_weekend": true,
+    "is_us_holiday": false,
+    "basis_regime_label": "CLOSED_MARKET_DRIFT"
+  },
+  "soxl_perpetual_vs_underlying_etf": {
+    "okx_inst_id": "SOXL-USDT-SWAP",
+    "okx_observed_at_utc": "2026-12-14T03:51:18Z",
+    "okx_last": 33.94,
+    "okx_bid": 33.93,
+    "okx_ask": 33.94,
+    "okx_mark_price": 33.94,
+    "okx_index_price": 33.93,
+    "swap_vs_okx_index_bps": 2.95,
+    "underlying_etf_prior_regular_close_usd": 33.73,
+    "underlying_etf_close_date_utc": "2026-12-11",
+    "live_basis_reference_type": "PRIOR_REGULAR_CLOSE_T_MINUS_1",
+    "live_basis_is_contemporaneous": false,
+    "basis_epistemic_verdict": "NON_CONTEMPORANEOUS_STALE_T_MINUS_1_CLOSE_DRIFT_NOT_EXECUTABLE_BASIS",
+    "live_okx_last_vs_prior_us_close_bps": 62.26,
+    "live_okx_mark_vs_prior_us_close_bps": 62.26,
+    "contemporaneous_vs_closed_divergence_30d": {
+      "simultaneous_us_close_basis_bps": {
+        "bars": 19,
+        "median_abs_bps": 19.63,
+        "p95_abs_bps": 54.0,
+        "max_abs_bps": 115.62
+      },
+      "weekday_overnight_closed_drift_bps": {
+        "bars": 238,
+        "median_abs_bps": 472.48,
+        "p95_abs_bps": 1331.93,
+        "max_abs_bps": 1724.07
+      },
+      "full_weekend_holiday_closed_drift_bps": {
+        "bars": 352,
+        "median_abs_bps": 400.52,
+        "p95_abs_bps": 1344.82,
+        "max_abs_bps": 3808.29
+      },
+      "divergence_interpretation": "Simultaneous US-close basis is tight (median 19.63 bps), whereas weekday overnight (472.48 bps) and weekend/holiday (400.52 bps) deviations reflect price discovery while US equity markets are closed — NOT riskless executable arbitrage."
+    },
+    "funding_liquidity_and_oi": {
+      "funding_rate_current": 0.0,
+      "funding_rate_settled_prev": 0.0,
+      "spread_bps": 2.95,
+      "top10_bid_depth_usdt": 908838.75,
+      "top10_ask_depth_usdt": 1376698.54,
+      "top10_total_depth_usdt": 2285537.3,
+      "vol_24h_notional_usdt": 254718286.4,
+      "open_interest_usd": 47081159.95
+    },
+    "underlying_structural_risks": {
+      "annualized_vol_pct": 142.04,
+      "max_drawdown_pct": 89.84,
+      "large_overnight_gaps_ge_5pct_count": 167,
+      "weekend_gap_p95_abs_pct": 13.197,
+      "weekend_gap_worst_negative_pct": -16.656,
+      "compounding_drag_vs_naive_3x_soxx_pct": -235.59
+    }
+  },
+  "nasdaq_and_semiconductor_context": {
+    "^NDX": {
+      "label": "Nasdaq 100 Index",
+      "latest_close": 26312.8496,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "age_hours": 54.35,
+      "freshness_status": "FRESH",
+      "ret_1d_pct": 1.281,
+      "ret_5d_pct": -2.166
+    },
+    "QQQ": {
+      "label": "Invesco QQQ Trust (Nasdaq 100 ETF)",
+      "latest_close": 640.57,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "age_hours": 54.35,
+      "freshness_status": "FRESH",
+      "ret_1d_pct": 1.26,
+      "ret_5d_pct": -2.115
+    },
+    "^SOX": {
+      "label": "PHLX Semiconductor Index",
+      "latest_close": 9167.8398,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "age_hours": 54.35,
+      "freshness_status": "FRESH",
+      "ret_1d_pct": 4.24,
+      "ret_5d_pct": -2.079
+    },
+    "SOXX": {
+      "label": "iShares Semiconductor ETF",
+      "latest_close": 133.75,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "age_hours": 54.35,
+      "freshness_status": "FRESH",
+      "ret_1d_pct": 3.892,
+      "ret_5d_pct": -2.798
+    },
+    "SMH": {
+      "label": "VanEck Semiconductor ETF",
+      "latest_close": 427.03,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "age_hours": 54.35,
+      "freshness_status": "FRESH",
+      "ret_1d_pct": 3.275,
+      "ret_5d_pct": -3.122
+    },
+    "^VIX": {
+      "label": "CBOE Volatility Index",
+      "latest_close": 23.25,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "age_hours": 54.35,
+      "freshness_status": "FRESH",
+      "ret_1d_pct": -11.361,
+      "ret_5d_pct": 7.291
+    },
+    "^TNX": {
+      "label": "US 10Y Treasury Yield Index",
+      "latest_close": 4.883,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "age_hours": 54.35,
+      "freshness_status": "FRESH",
+      "ret_1d_pct": -0.933,
+      "ret_5d_pct": -2.768
+    }
+  },
+  "cybersecurity_rwa_instruments": {
+    "CRWD": {
+      "okx_last": 232.29,
+      "okx_mark": 232.39,
+      "okx_index": 232.05,
+      "underlying_prior_regular_close_usd": 231.4,
+      "underlying_close_date_utc": "2026-12-11",
+      "live_basis_vs_prior_close_bps": 38.46,
+      "live_basis_is_contemporaneous": false,
+      "trailing_30d_simultaneous_close_median_abs_bps": 12.83,
+      "trailing_30d_overnight_closed_median_abs_bps": 142.76,
+      "trailing_30d_weekend_closed_median_abs_bps": 76.34,
+      "funding_rate_current": 0.0,
+      "spread_bps": 9.9,
+      "top10_total_depth_usdt": 14155.0,
+      "vol_24h_notional_usdt": 102358.59,
+      "open_interest_usd": 330934.27,
+      "liquidity_tier_assessment": "THIN_LIQUIDITY_HIGH_SLIPPAGE_RISK"
+    },
+    "PANW": {
+      "okx_last": 442.7,
+      "okx_mark": 442.71,
+      "okx_index": 443.53,
+      "underlying_prior_regular_close_usd": 439.82,
+      "underlying_close_date_utc": "2026-12-11",
+      "live_basis_vs_prior_close_bps": 65.48,
+      "live_basis_is_contemporaneous": false,
+      "trailing_30d_simultaneous_close_median_abs_bps": 8.99,
+      "trailing_30d_overnight_closed_median_abs_bps": 128.27,
+      "trailing_30d_weekend_closed_median_abs_bps": 137.47,
+      "funding_rate_current": 0.0,
+      "spread_bps": 4.97,
+      "top10_total_depth_usdt": 7787.06,
+      "vol_24h_notional_usdt": 172205.87,
+      "open_interest_usd": 714874.06,
+      "liquidity_tier_assessment": "THIN_LIQUIDITY_HIGH_SLIPPAGE_RISK"
+    },
+    "OKTA": {
+      "okx_last": 195.19,
+      "okx_mark": 195.67,
+      "okx_index": 195.8,
+      "underlying_prior_regular_close_usd": 195.5,
+      "underlying_close_date_utc": "2026-12-11",
+      "live_basis_vs_prior_close_bps": -15.86,
+      "live_basis_is_contemporaneous": false,
+      "trailing_30d_simultaneous_close_median_abs_bps": 14.9,
+      "trailing_30d_overnight_closed_median_abs_bps": 122.54,
+      "trailing_30d_weekend_closed_median_abs_bps": 93.51,
+      "funding_rate_current": 0.0,
+      "spread_bps": 23.51,
+      "top10_total_depth_usdt": 2334.81,
+      "vol_24h_notional_usdt": 7319.62,
+      "open_interest_usd": 167326.63,
+      "liquidity_tier_assessment": "THIN_LIQUIDITY_HIGH_SLIPPAGE_RISK"
+    },
+    "NET": {
+      "okx_last": 311.38,
+      "okx_mark": 310.94,
+      "okx_index": 310.79,
+      "underlying_prior_regular_close_usd": 309.43,
+      "underlying_close_date_utc": "2026-12-11",
+      "live_basis_vs_prior_close_bps": 63.02,
+      "live_basis_is_contemporaneous": false,
+      "trailing_30d_simultaneous_close_median_abs_bps": 11.44,
+      "trailing_30d_overnight_closed_median_abs_bps": 172.55,
+      "trailing_30d_weekend_closed_median_abs_bps": 140.92,
+      "funding_rate_current": 0.0,
+      "spread_bps": 21.56,
+      "top10_total_depth_usdt": 17990.32,
+      "vol_24h_notional_usdt": 81519.28,
+      "open_interest_usd": 240562.85,
+      "liquidity_tier_assessment": "THIN_LIQUIDITY_HIGH_SLIPPAGE_RISK"
+    }
+  },
+  "external_intelligence_freshness": {
+    "status": "FRESH",
+    "fresh_verified_events_count": 30,
+    "stale_or_unverified_events_excluded": 26,
+    "dedup_stats": {
+      "raw_items": 60,
+      "deduped_items": 56,
+      "duplicates_removed": 4,
+      "unverified_or_future_ts": 0,
+      "breaking_new": 1,
+      "recent_new": 29,
+      "stale_old": 26,
+      "source_specific_thresholds_applied": true
+    }
+  }
+}

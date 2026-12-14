@@ -1,0 +1,342 @@
+{
+  "captured_at_utc": "2026-12-13T07:34:57Z",
+  "count": 84,
+  "files": {
+    "com.ashare.assistant.scheduler.plist": {
+      "size": 735,
+      "mtime_ns": 1784004884324831385
+    },
+    "com.ashare.assistant.server.plist": {
+      "size": 723,
+      "mtime_ns": 1784004884311832062
+    },
+    "com.ashare.assistant.v2-shadow.plist": {
+      "size": 2258,
+      "mtime_ns": 1787979282166291216
+    },
+    "com.betting.collect500-daily.plist.bak-api-free-20261023-213057": {
+      "size": 1811,
+      "mtime_ns": 1792592364959686192
+    },
+    "com.betting.collect500-daily.plist.bak-notif-enable-20260920": {
+      "size": 1286,
+      "mtime_ns": 1789901390556114167
+    },
+    "com.betting.collect500-daily.plist.bak-t30unify-20260920": {
+      "size": 1210,
+      "mtime_ns": 1789899008129026305
+    },
+    "com.bettingassistant.mainland-odds-1730.plist": {
+      "size": 1714,
+      "mtime_ns": 1787124284174731627
+    },
+    "com.bettingassistant.mainland-odds-2245.plist": {
+      "size": 1714,
+      "mtime_ns": 1788456541848615069
+    },
+    "com.bettingassistant.mainland-odds-2315.plist.disabled-20260904": {
+      "size": 1714,
+      "mtime_ns": 1787124284175050295
+    },
+    "com.bettingassistant.per-event-t30-shadow.plist": {
+      "size": 1552,
+      "mtime_ns": 1789300705401565661
+    },
+    "com.bettingassistant.per-event-t30-shadow.plist.bak-glm53-recovery-20260913": {
+      "size": 1552,
+      "mtime_ns": 1789300705404202005
+    },
+    "com.bettingassistant.safe-shadow-health.plist": {
+      "size": 1534,
+      "mtime_ns": 1786322799951964034
+    },
+    "com.bettingassistant.safe-shadow-v1-1800.plist.bak-20260812-214038": {
+      "size": 1535,
+      "mtime_ns": 1786542038729665239
+    },
+    "com.bettingassistant.safe-shadow-v1-1800.plist.bak-glm53-recovery-20260913": {
+      "size": 1711,
+      "mtime_ns": 1789303802191535301
+    },
+    "com.bettingassistant.safe-shadow-v1-2300.plist.bak-glm53-recovery-20260913": {
+      "size": 1711,
+      "mtime_ns": 1789300705416095220
+    },
+    "com.bettingassistant.safe-shadow-v1-2300.plist.bak-notif-enable-20260920": {
+      "size": 1783,
+      "mtime_ns": 1789901390558655156
+    },
+    "com.bettingassistant.safe-shadow-v1-2300.plist.bak-single-notifier-20260914": {
+      "size": 1711,
+      "mtime_ns": 1789300705414001754
+    },
+    "com.bettingassistant.safe-shadow-v1-2330.plist.bak-20260812-214038": {
+      "size": 1536,
+      "mtime_ns": 1786542038757316475
+    },
+    "com.bettingassistant.safe-shadow-v1-2330.plist.disabled-20260904": {
+      "size": 1535,
+      "mtime_ns": 1786542038761751704
+    },
+    "com.bettingassistant.safe-shadow-v1-report.plist": {
+      "size": 1490,
+      "mtime_ns": 1788456528657188795
+    },
+    "com.bettingassistant.safe-shadow-v1-settle.plist": {
+      "size": 1490,
+      "mtime_ns": 1788456528647989424
+    },
+    "com.bettingassistant.telegram-2300-final-summary.plist.disabled-20260923-p0authority": {
+      "size": 1760,
+      "mtime_ns": 1788456921863126187
+    },
+    "com.bettingassistant.telegram-2330-final-summary.plist.retired-20260904": {
+      "size": 1761,
+      "mtime_ns": 1788362236598464190
+    },
+    "com.bettingassistant.v2-bd-t30-20260906.plist.disabled-20260923-p0authority": {
+      "size": 3357,
+      "mtime_ns": 1788672105048986645
+    },
+    "com.bettingassistant.v2-daily-notifier-2300.plist.bak-pre-retirement-20260914": {
+      "size": 1813,
+      "mtime_ns": 1788456153693437566
+    },
+    "com.bettingassistant.v2-daily-notifier-2300.plist.disabled-20260923-p0authority": {
+      "size": 1806,
+      "mtime_ns": 1789878161785705841
+    },
+    "com.bettingassistant.v2-real-forward-final-2300.plist.disabled-20260923-p0authority": {
+      "size": 1805,
+      "mtime_ns": 1788456153692940401
+    },
+    "com.bettingassistant.v2-real-forward-preview-1800.plist.disabled-20260923-p0authority": {
+      "size": 1811,
+      "mtime_ns": 1788456153691681033
+    },
+    "com.bettingassistant.v3-daily-notification.plist.disabled-20260923-p0authority": {
+      "size": 1599,
+      "mtime_ns": 1788456706351797051
+    },
+    "com.bettingassistant.v3-forward-finalizer.plist": {
+      "size": 2171,
+      "mtime_ns": 1787124402047764440
+    },
+    "com.bettingassistant.v3-forward-hourly.plist": {
+      "size": 1579,
+      "mtime_ns": 1787124395555030452
+    },
+    "com.bettingassistant.v3-prospective-collector.plist": {
+      "size": 2009,
+      "mtime_ns": 1787120504596484584
+    },
+    "com.bettingassistant.v6-audit-tick.plist.disabled-20260923-p0authority": {
+      "size": 1332,
+      "mtime_ns": 1788456917667156786
+    },
+    "com.bettingassistant.v6-settle-1230.plist.disabled-20260923-p0authority": {
+      "size": 1432,
+      "mtime_ns": 1788456917667241952
+    },
+    "com.bettingassistant.v6-slot-1500.plist.disabled-20260923-p0authority": {
+      "size": 1635,
+      "mtime_ns": 1789360489746860546
+    },
+    "com.bettingassistant.v6-slot-1700.plist.disabled-20260923-p0authority": {
+      "size": 1635,
+      "mtime_ns": 1789360489770790834
+    },
+    "com.bettingassistant.v6-slot-1900.plist.disabled-20260923-p0authority": {
+      "size": 1635,
+      "mtime_ns": 1789360489793062743
+    },
+    "com.bettingassistant.v6-slot-2100.plist.disabled-20260923-p0authority": {
+      "size": 1635,
+      "mtime_ns": 1789360489815850667
+    },
+    "com.bettingassistant.v6-slot-2245.plist.disabled-20260923-p0authority": {
+      "size": 1636,
+      "mtime_ns": 1789360489838248038
+    },
+    "com.bettingassistant.v6-slot-2300.plist.disabled-20260923-p0authority": {
+      "size": 1635,
+      "mtime_ns": 1789360489859990683
+    },
+    "com.bettingassistant.v6-slot-2315.plist.retired-20260904": {
+      "size": 1525,
+      "mtime_ns": 1787818610048573834
+    },
+    "com.bettingassistant.v6-slot-2330.plist.retired-20260904": {
+      "size": 1525,
+      "mtime_ns": 1787818610048672250
+    },
+    "com.citrix.CitrixEpaAgent.plist": {
+      "size": 886,
+      "mtime_ns": 1791371779610782676
+    },
+    "com.football.phase4i-multibook-research-20261203.plist": {
+      "size": 2407,
+      "mtime_ns": 1796342243738650169
+    },
+    "com.football.research-v4-day.plist": {
+      "size": 1205,
+      "mtime_ns": 1794896771938942223
+    },
+    "com.football.research-v4-night-batch.plist": {
+      "size": 1241,
+      "mtime_ns": 1794713988609128455
+    },
+    "com.football.research-v4-telegram.plist": {
+      "size": 1476,
+      "mtime_ns": 1795243463269133356
+    },
+    "com.football.shadow-v3-20261129.plist": {
+      "size": 2061,
+      "mtime_ns": 1796216006851868986
+    },
+    "com.launchkeeper.MicrosoftSystem64.plist": {
+      "size": 884,
+      "mtime_ns": 1783119490396522841
+    },
+    "com.local.ashare.c7-prospective-shadow.plist": {
+      "size": 2352,
+      "mtime_ns": 1796543321492976361
+    },
+    "com.local.ashare.f5.forward-research.plist": {
+      "size": 2936,
+      "mtime_ns": 1796079921610485794
+    },
+    "com.local.ashare.forward-v1.calendar.plist": {
+      "size": 1057,
+      "mtime_ns": 1786328303845258571
+    },
+    "com.local.ashare.forward-v1.decision.plist": {
+      "size": 1049,
+      "mtime_ns": 1786328303855143929
+    },
+    "com.local.ashare.forward-v1.integrity.plist": {
+      "size": 1049,
+      "mtime_ns": 1786328303864701780
+    },
+    "com.local.ashare.forward-v1.performance.plist": {
+      "size": 1056,
+      "mtime_ns": 1786328303874138297
+    },
+    "com.local.ashare.forward-v1.settlement.plist": {
+      "size": 1052,
+      "mtime_ns": 1786328303883398851
+    },
+    "com.local.ashare.phase6-prospective-shadow.plist": {
+      "size": 2823,
+      "mtime_ns": 1796176417952245024
+    },
+    "com.local.ashare.research.forward-execution.plist": {
+      "size": 1380,
+      "mtime_ns": 1791346226578285288
+    },
+    "com.local.ashare.v2.intraday-pit-collector.plist": {
+      "size": 5107,
+      "mtime_ns": 1795935899732563141
+    },
+    "com.local.ashare.wechat.icloud-exporter.plist": {
+      "size": 807,
+      "mtime_ns": 1791430901773937553
+    },
+    "com.local.ashare.wechat.icloud-publisher.plist": {
+      "size": 904,
+      "mtime_ns": 1791432117696714978
+    },
+    "com.local.research.phase6-daily-monitor.plist": {
+      "size": 1996,
+      "mtime_ns": 1795963652231284404
+    },
+    "com.mattli.ai-sec.api.plist": {
+      "size": 1151,
+      "mtime_ns": 1786327656143923597
+    },
+    "com.mattli.ai-sec.ui.plist": {
+      "size": 1350,
+      "mtime_ns": 1786327656164319583
+    },
+    "com.mattli.ai-sec.ui.plist.backup": {
+      "size": 1350,
+      "mtime_ns": 1787062165188455602
+    },
+    "com.mattli.basketball.accuracy-report.plist": {
+      "size": 1308,
+      "mtime_ns": 1788168298576986946
+    },
+    "com.mattli.basketball.daily-icloud-sync.plist": {
+      "size": 1273,
+      "mtime_ns": 1788168298575079045
+    },
+    "com.mattli.basketball.daily-report.plist": {
+      "size": 1152,
+      "mtime_ns": 1788168298573501350
+    },
+    "com.mattli.basketball.league-t30.plist": {
+      "size": 1677,
+      "mtime_ns": 1790389803353571401
+    },
+    "com.mattli.basketball.nbl-history-refresh.plist": {
+      "size": 1742,
+      "mtime_ns": 1796391899078807394
+    },
+    "com.mattli.basketball.phase5-daily-observation.plist": {
+      "size": 1771,
+      "mtime_ns": 1796376530778338982
+    },
+    "com.mattli.basketball.phase5i-health-monitor.plist": {
+      "size": 2019,
+      "mtime_ns": 1796376530772293358
+    },
+    "com.mattli.basketball.v1-afternoon-settlement.plist": {
+      "size": 1708,
+      "mtime_ns": 1796079921646694071
+    },
+    "com.mattli.basketball.v1-icloud-sync.plist": {
+      "size": 1362,
+      "mtime_ns": 1788161971256949873
+    },
+    "com.mattli.basketball.v1-second-shadow.plist": {
+      "size": 1452,
+      "mtime_ns": 1788158497308982889
+    },
+    "com.mattli.basketball.v13-afternoon-settlement.plist": {
+      "size": 1663,
+      "mtime_ns": 1796079921632981535
+    },
+    "com.mattli.basketball.v13-forward-shadow.plist": {
+      "size": 1585,
+      "mtime_ns": 1796376530757681640
+    },
+    "com.mattli.basketball.v13-incremental-recovery.plist": {
+      "size": 2100,
+      "mtime_ns": 1796376530766075938
+    },
+    "com.mattli.basketball.v14-forward-shadow.plist": {
+      "size": 1359,
+      "mtime_ns": 1788056535510497060
+    },
+    "com.mattli.research.basketball.phase3.bridge.plist": {
+      "size": 916,
+      "mtime_ns": 1796292585294881214
+    },
+    "com.mattli.research.basketball.phase3.health.plist": {
+      "size": 512,
+      "mtime_ns": 1796292704753929553
+    },
+    "com.mattli.research.basketball.phase4.archive.plist": {
+      "size": 797,
+      "mtime_ns": 1796304293039680097
+    },
+    "homebrew.mxcl.postgresql@14.plist": {
+      "size": 929,
+      "mtime_ns": 1783142805048790803
+    },
+    "homebrew.mxcl.v2raya.plist": {
+      "size": 956,
+      "mtime_ns": 1715399167703297242
+    }
+  }
+}

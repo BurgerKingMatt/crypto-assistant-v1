@@ -1,0 +1,218 @@
+{
+  "section": "PHASE_9_SECTION_1_RECONCILIATION",
+  "reconciled_at_utc": "2026-12-13T06:21:24Z",
+  "reconciled_at_beijing": "2026-12-13 14:21:24 CST (UTC+8)",
+  "safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY",
+    "PROJECT_ROOT": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+  },
+  "manifest_verification": {
+    "manifest_path": "manifests/evidence_manifest.json",
+    "expected_files": 234,
+    "verified_exact_sha256": 234,
+    "missing_files": [],
+    "mismatched_files": [],
+    "status": "PASS"
+  },
+  "frozen_models_and_ledger": {
+    "frozen_joblib_models_preserved": 9,
+    "ledger_integrity": {
+      "status": "PASS",
+      "predictions_count": 18,
+      "outcomes_count": 3,
+      "chain_head_predictions": "6d07289286b22297b7c0a50c8750195c9ea46214c5671de4940f903df5438bcb",
+      "chain_head_outcomes": "7f819e63c12ca0932542c8999166a39ec68dd8fb49a27a561a0677f7de6d4a02",
+      "errors": []
+    },
+    "prospective_performance": {
+      "record_scope": "PROSPECTIVE_PAPER_ONLY_SEPARATE_FROM_BACKTEST",
+      "total_frozen_predictions": 18,
+      "actionable_predictions": 0,
+      "no_action_predictions": 18,
+      "reconciled_total": 3,
+      "reconciled_actionable": 0,
+      "pending_maturity": 15,
+      "prospective_directional_accuracy_pct": 66.67,
+      "prospective_actionable_win_rate_pct": null,
+      "prospective_cumulative_pnl_per_10k_usdt": 0,
+      "sufficient_evidence_to_prove_profitability": false
+    }
+  },
+  "phase4_wf_reproduction": {
+    "strategies_checked": 15,
+    "all_exact_reproduced": true,
+    "details": [
+      {
+        "strategy": "WF|4h|spot_1x",
+        "reported_net_usdt": -862.03,
+        "reproduced_net_usdt": -862.03,
+        "net_diff_usdt": 0.0,
+        "reported_trades": 13,
+        "reproduced_trades": 13,
+        "reported_sharpe": -2.363,
+        "reproduced_sharpe": -2.363,
+        "exact_match": true
+      },
+      {
+        "strategy": "WF|4h|perp_1x",
+        "reported_net_usdt": -7989.26,
+        "reproduced_net_usdt": -7989.26,
+        "net_diff_usdt": 0.0,
+        "reported_trades": 419,
+        "reproduced_trades": 419,
+        "reported_sharpe": -2.78,
+        "reproduced_sharpe": -2.78,
+        "exact_match": true
+      },
+      {
+        "strategy": "WF|4h|perp_2x",
+        "reported_net_usdt": -15047.83,
+        "reproduced_net_usdt": -15047.83,
+        "net_diff_usdt": 0.0,
+        "reported_trades": 420,
+        "reproduced_trades": 420,
+        "reported_sharpe": -2.79,
+        "reproduced_sharpe": -2.79,
+        "exact_match": true
+      },
+      {
+        "strategy": "WF|4h|perp_3x",
+        "reported_net_usdt": -21282.32,
+        "reproduced_net_usdt": -21282.32,
+        "net_diff_usdt": 0.0,
+        "reported_trades": 420,
+        "reproduced_trades": 420,
+        "reported_sharpe": -2.821,
+        "reproduced_sharpe": -2.821,
+        "exact_match": true
+      },
+      {
+        "strategy": "WF|4h|perp_5x",
+        "reported_net_usdt": -31164.1,
+        "reproduced_net_usdt": -31164.1,
+        "net_diff_usdt": 0.0,
+        "reported_trades": 420,
+        "reproduced_trades": 420,
+        "reported_sharpe": -2.865,
+        "reproduced_sharpe": -2.865,
+        "exact_match": true
+      },
+      {
+        "strategy": "WF|12h|spot_1x",
+        "reported_net_usdt": -9556.26,
+        "reproduced_net_usdt": -9556.26,
+        "net_diff_usdt": 0.0,
+        "reported_trades": 109,
+        "reproduced_trades": 109,
+        "reported_sharpe": -2.67,
+        "reproduced_sharpe": -2.67,
+        "exact_match": true
+      },
+      {
+        "strategy": "WF|12h|perp_1x",
+        "reported_net_usdt": -12916.6,
+        "reproduced_net_usdt": -12916.6,
+        "net_diff_usdt": 0.0,
+        "reported_trades": 597,
+        "reproduced_trades": 597,
+        "reported_sharpe": -2.814,
+        "reproduced_sharpe": -2.814,
+        "exact_match": true
+      },
+      {
+        "strategy": "WF|12h|perp_2x",
+        "reported_net_usdt": -23229.02,
+        "reproduced_net_usdt": -23229.02,
+        "net_diff_usdt": 0.0,
+        "reported_trades": 597,
+        "reproduced_trades": 597,
+        "reported_sharpe": -2.835,
+        "reproduced_sharpe": -2.835,
+        "exact_match": true
+      },
+      {
+        "strategy": "WF|12h|perp_3x",
+        "reported_net_usdt": -31135.99,
+        "reproduced_net_usdt": -31135.99,
+        "net_diff_usdt": 0.0,
+        "reported_trades": 597,
+        "reproduced_trades": 597,
+        "reported_sharpe": -2.848,
+        "reproduced_sharpe": -2.848,
+        "exact_match": true
+      },
+      {
+        "strategy": "WF|12h|perp_5x",
+        "reported_net_usdt": -41212.92,
+        "reproduced_net_usdt": -41212.92,
+        "net_diff_usdt": 0.0,
+        "reported_trades": 596,
+        "reproduced_trades": 596,
+        "reported_sharpe": -2.853,
+        "reproduced_sharpe": -2.853,
+        "exact_match": true
+      },
+      {
+        "strategy": "WF|24h|spot_1x",
+        "reported_net_usdt": -3786.03,
+        "reproduced_net_usdt": -3786.03,
+        "net_diff_usdt": 0.0,
+        "reported_trades": 99,
+        "reproduced_trades": 99,
+        "reported_sharpe": -1.013,
+        "reproduced_sharpe": -1.013,
+        "exact_match": true
+      },
+      {
+        "strategy": "WF|24h|perp_1x",
+        "reported_net_usdt": -4726.08,
+        "reproduced_net_usdt": -4726.08,
+        "net_diff_usdt": 0.0,
+        "reported_trades": 287,
+        "reproduced_trades": 287,
+        "reported_sharpe": -0.911,
+        "reproduced_sharpe": -0.911,
+        "exact_match": true
+      },
+      {
+        "strategy": "WF|24h|perp_2x",
+        "reported_net_usdt": -10042.57,
+        "reproduced_net_usdt": -10042.57,
+        "net_diff_usdt": 0.0,
+        "reported_trades": 287,
+        "reproduced_trades": 287,
+        "reported_sharpe": -0.928,
+        "reproduced_sharpe": -0.928,
+        "exact_match": true
+      },
+      {
+        "strategy": "WF|24h|perp_3x",
+        "reported_net_usdt": -15586.18,
+        "reproduced_net_usdt": -15586.18,
+        "net_diff_usdt": 0.0,
+        "reported_trades": 287,
+        "reproduced_trades": 287,
+        "reported_sharpe": -0.941,
+        "reproduced_sharpe": -0.941,
+        "exact_match": true
+      },
+      {
+        "strategy": "WF|24h|perp_5x",
+        "reported_net_usdt": -26278.99,
+        "reproduced_net_usdt": -26278.99,
+        "net_diff_usdt": 0.0,
+        "reported_trades": 287,
+        "reproduced_trades": 287,
+        "reported_sharpe": -0.962,
+        "reproduced_sharpe": -0.962,
+        "exact_match": true
+      }
+    ]
+  }
+}

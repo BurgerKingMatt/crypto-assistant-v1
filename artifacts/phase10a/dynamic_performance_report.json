@@ -1,0 +1,1011 @@
+{
+  "section": "PHASE_10A_SECTION_6_DYNAMIC_PERFORMANCE_REPORT",
+  "refreshed_at_utc": "2026-12-14T04:47:21Z",
+  "refreshed_at_beijing": "2026-12-14 12:47:21 CST (UTC+8)",
+  "safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY",
+    "PROJECT_ROOT": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+  },
+  "governance_guards": {
+    "v1_short_strategy_promoted": false,
+    "v1_short_promotion_block_reason": "Small prospective sample and overlapping 15m-cadence 12h signals (low independent signal count and N_eff); promotion strictly prohibited.",
+    "cohort_h_disabled": false,
+    "cohort_h_retention_reason": "Cohort H retained unmodified per preregistered Phase 10 sequential protocol; current settled trade sample is far below statistical futility/decision threshold.",
+    "overall_profitability_verdict": "PROFITABILITY_NOT_PROVEN"
+  },
+  "v1_prospective_performance": {
+    "separated_from_phase10": true,
+    "lifetime": {
+      "total_frozen_predictions": 711,
+      "actionable_frozen_predictions": 81,
+      "settled_forecasts": 549,
+      "pending_forecasts": 162,
+      "directional_accuracy_pct": 58.29,
+      "brier_score": 0.23903,
+      "log_loss": 0.67064,
+      "accuracy_by_asset": {
+        "BTC": {
+          "settled": 183,
+          "correct": 103,
+          "accuracy_pct": 56.28
+        },
+        "ETH": {
+          "settled": 183,
+          "correct": 117,
+          "accuracy_pct": 63.93
+        },
+        "SOL": {
+          "settled": 183,
+          "correct": 100,
+          "accuracy_pct": 54.64
+        }
+      },
+      "accuracy_by_horizon": {
+        "12h": {
+          "settled": 114,
+          "correct": 80,
+          "accuracy_pct": 70.18
+        },
+        "15m": {
+          "settled": 234,
+          "correct": 118,
+          "accuracy_pct": 50.43
+        },
+        "4h": {
+          "settled": 201,
+          "correct": 122,
+          "accuracy_pct": 60.7
+        }
+      },
+      "accuracy_by_direction": {
+        "NO_ACTION": {
+          "settled": 512,
+          "correct": 289,
+          "accuracy_pct": 56.45
+        },
+        "SHORT": {
+          "settled": 37,
+          "correct": 31,
+          "accuracy_pct": 83.78
+        }
+      },
+      "settled_actionable_trades": 37,
+      "actionable_win_rate_pct": 81.08,
+      "raw_signal_level_gross_pnl_usdt": 2523.93,
+      "raw_signal_level_cost_and_funding_usdt": 537.87,
+      "raw_signal_level_net_pnl_usdt": 1986.06,
+      "raw_signal_level_warning": "Raw signal-level sum includes overlapping 15m-cadence signals; see capital_constrained_portfolio_accounting for 1x portfolio-executable returns.",
+      "dependence_adjusted_sample": {
+        "raw_observations": 549,
+        "unique_day_clusters": 2,
+        "mean_assets_per_cluster": 3.0,
+        "vif_cross_asset": 2.7266,
+        "vif_serial_bartlett": 1.0,
+        "n_eff_independent_clusters": 2.0
+      }
+    },
+    "last_24h": {
+      "total_frozen_predictions": 711,
+      "actionable_frozen_predictions": 81,
+      "settled_forecasts": 549,
+      "pending_forecasts": 162,
+      "directional_accuracy_pct": 58.29,
+      "brier_score": 0.23903,
+      "log_loss": 0.67064,
+      "accuracy_by_asset": {
+        "BTC": {
+          "settled": 183,
+          "correct": 103,
+          "accuracy_pct": 56.28
+        },
+        "ETH": {
+          "settled": 183,
+          "correct": 117,
+          "accuracy_pct": 63.93
+        },
+        "SOL": {
+          "settled": 183,
+          "correct": 100,
+          "accuracy_pct": 54.64
+        }
+      },
+      "accuracy_by_horizon": {
+        "12h": {
+          "settled": 114,
+          "correct": 80,
+          "accuracy_pct": 70.18
+        },
+        "15m": {
+          "settled": 234,
+          "correct": 118,
+          "accuracy_pct": 50.43
+        },
+        "4h": {
+          "settled": 201,
+          "correct": 122,
+          "accuracy_pct": 60.7
+        }
+      },
+      "accuracy_by_direction": {
+        "NO_ACTION": {
+          "settled": 512,
+          "correct": 289,
+          "accuracy_pct": 56.45
+        },
+        "SHORT": {
+          "settled": 37,
+          "correct": 31,
+          "accuracy_pct": 83.78
+        }
+      },
+      "settled_actionable_trades": 37,
+      "actionable_win_rate_pct": 81.08,
+      "raw_signal_level_gross_pnl_usdt": 2523.93,
+      "raw_signal_level_cost_and_funding_usdt": 537.87,
+      "raw_signal_level_net_pnl_usdt": 1986.06,
+      "raw_signal_level_warning": "Raw signal-level sum includes overlapping 15m-cadence signals; see capital_constrained_portfolio_accounting for 1x portfolio-executable returns.",
+      "dependence_adjusted_sample": {
+        "raw_observations": 549,
+        "unique_day_clusters": 2,
+        "mean_assets_per_cluster": 3.0,
+        "vif_cross_asset": 2.7266,
+        "vif_serial_bartlett": 1.0,
+        "n_eff_independent_clusters": 2.0
+      }
+    },
+    "capital_constrained_portfolio_accounting": {
+      "independent_signal_count_total": 5,
+      "skipped_overlapping_signals_total": 76,
+      "overlap_inflation_factor": 16.2,
+      "raw_overlapping_signal_ledger": {
+        "total_signals": 81,
+        "settled_trades": 37,
+        "pending_trades": 44,
+        "wins": 30,
+        "win_rate_pct": 81.08,
+        "directional_accuracy_pct": 83.78,
+        "gross_pnl_usdt": 2523.93,
+        "fees_usdt": 370.0,
+        "slippage_usdt": 150.25,
+        "execution_cost_usdt": 520.25,
+        "funding_pnl_usdt": -17.62,
+        "net_pnl_usdt": 1986.06,
+        "turnover_notional_usdt": 740000.0,
+        "warning": "OVERLAPPING_HYPOTHETICAL_SIGNALS_ONLY: V1 freezes every 15 minutes on 12h horizons; do NOT interpret summed per-10k PnL as 1x portfolio-executable return."
+      },
+      "full_stack_funded_overlapping_portfolio": {
+        "trades_included": 81,
+        "settled_trades": 37,
+        "pending_trades": 44,
+        "terminal_open_positions": 44,
+        "peak_concurrent_positions": 44,
+        "peak_concurrent_positions_by_symbol": {
+          "BTC": 37,
+          "SOL": 22
+        },
+        "peak_concurrent_exposure_usdt": 440000.0,
+        "actual_required_simulated_capital_usdt": 440000.0,
+        "mean_concurrent_exposure_usdt": 306604.06,
+        "capital_utilization_pct": 69.68,
+        "realized_net_pnl_usdt": 1986.06,
+        "open_unrealized_mtm_pnl_usdt": 2209.24,
+        "total_mtm_pnl_usdt": 4195.3,
+        "terminal_curve_mtm_pnl_usdt": 4195.3,
+        "mtm_max_drawdown_usdt": 7099.67,
+        "mtm_max_drawdown_pct": 1.586,
+        "capital_constrained_realized_roi_pct": 0.451,
+        "capital_constrained_mtm_roi_pct": 0.953,
+        "timeline_minutes_evaluated": 1331
+      },
+      "non_overlapping_portfolio_executable_30k": {
+        "policy": "MAX_1_OPEN_POSITION_PER_SYMBOL_10K_NOTIONAL_30K_ALLOCATED_EQUITY_1X",
+        "trade_performance": {
+          "total_signals": 5,
+          "settled_trades": 3,
+          "pending_trades": 2,
+          "wins": 2,
+          "win_rate_pct": 66.67,
+          "directional_accuracy_pct": 66.67,
+          "gross_pnl_usdt": 247.66,
+          "fees_usdt": 30.0,
+          "slippage_usdt": 12.18,
+          "execution_cost_usdt": 42.18,
+          "funding_pnl_usdt": -0.55,
+          "net_pnl_usdt": 204.93,
+          "turnover_notional_usdt": 60000.0
+        },
+        "portfolio_mtm_and_capital": {
+          "trades_included": 5,
+          "settled_trades": 3,
+          "pending_trades": 2,
+          "terminal_open_positions": 2,
+          "peak_concurrent_positions": 2,
+          "peak_concurrent_positions_by_symbol": {
+            "BTC": 1,
+            "SOL": 1
+          },
+          "peak_concurrent_exposure_usdt": 20000.0,
+          "actual_required_simulated_capital_usdt": 30000.0,
+          "mean_concurrent_exposure_usdt": 19691.96,
+          "capital_utilization_pct": 65.64,
+          "realized_net_pnl_usdt": 204.93,
+          "open_unrealized_mtm_pnl_usdt": 79.81,
+          "total_mtm_pnl_usdt": 284.74,
+          "terminal_curve_mtm_pnl_usdt": 284.74,
+          "mtm_max_drawdown_usdt": 340.93,
+          "mtm_max_drawdown_pct": 1.119,
+          "capital_constrained_realized_roi_pct": 0.683,
+          "capital_constrained_mtm_roi_pct": 0.949,
+          "timeline_minutes_evaluated": 1331
+        },
+        "peak_deployed_capital_roi_pct": 1.025,
+        "peak_deployed_capital_mtm_roi_pct": 1.424
+      }
+    },
+    "probability_contract_audit": {
+      "contract_version": "prob_contract_v2",
+      "calibrated_prob_labeled_as_p_up": false,
+      "historical_records_mutated": 0,
+      "annotation_ledger_status": "PASS",
+      "annotated_legacy_probability_records": 9,
+      "annotated_synthetic_test_exclusions": 7,
+      "annotations_total": 16,
+      "excluded_synthetic_test_predictions_count": 7,
+      "latest_9_forecasts_v2": [
+        {
+          "prediction_id": "pred_2849340818144a0b",
+          "frozen_at_utc": "2026-12-14T04:46:07Z",
+          "frozen_at_beijing": "2026-12-14 12:46:07 CST (UTC+8)",
+          "symbol": "BTC",
+          "horizon": "15m",
+          "observed_price_okx": 47205.649999999994,
+          "verified_price_binance": 47205.55,
+          "verified_price_bybit": 47203.55,
+          "entry_zone_low": 47158.4443,
+          "entry_zone_high": 47252.8556,
+          "invalidation_price": 47441.6782,
+          "take_profit_price": 46851.6076,
+          "net_ev_after_costs": -0.0010229125461282934,
+          "external_intel_label_zh": "利空",
+          "probability_contract": {
+            "actionable_decision": "NO_ACTION",
+            "best_ev_side": "SHORT",
+            "best_ev_side_contradicts_p_up": true,
+            "best_side_probability": 0.497041,
+            "contract_version": "prob_contract_v2",
+            "legacy_calibrated_prob_field": 0.497041,
+            "legacy_calibrated_prob_is_not_p_up": true,
+            "legacy_calibrated_prob_meaning": "P(best_ev_side) — NEVER interpret calibrated_prob as p_up",
+            "legacy_mismatch_detected": false,
+            "p_down": 0.497041,
+            "p_up": 0.502959,
+            "probability_implied_direction": "UP"
+          },
+          "compatibility_source": "NATIVE_V2",
+          "p_up": 0.502959,
+          "p_down": 0.497041,
+          "probability_implied_direction": "UP",
+          "best_ev_side": "SHORT",
+          "best_side_probability": 0.497041,
+          "actionable_decision": "NO_ACTION"
+        },
+        {
+          "prediction_id": "pred_8f7e41aec41a4185",
+          "frozen_at_utc": "2026-12-14T04:46:09Z",
+          "frozen_at_beijing": "2026-12-14 12:46:09 CST (UTC+8)",
+          "symbol": "BTC",
+          "horizon": "4h",
+          "observed_price_okx": 47205.649999999994,
+          "verified_price_binance": 47205.55,
+          "verified_price_bybit": 47203.55,
+          "entry_zone_low": 47158.4443,
+          "entry_zone_high": 47252.8556,
+          "invalidation_price": 46696.6773,
+          "take_profit_price": 47969.1091,
+          "net_ev_after_costs": -0.0005192992430322889,
+          "external_intel_label_zh": "利空",
+          "probability_contract": {
+            "actionable_decision": "NO_ACTION",
+            "best_ev_side": "LONG",
+            "best_ev_side_contradicts_p_up": true,
+            "best_side_probability": 0.450939,
+            "contract_version": "prob_contract_v2",
+            "legacy_calibrated_prob_field": 0.450939,
+            "legacy_calibrated_prob_is_not_p_up": true,
+            "legacy_calibrated_prob_meaning": "P(best_ev_side) — NEVER interpret calibrated_prob as p_up",
+            "legacy_mismatch_detected": false,
+            "p_down": 0.549061,
+            "p_up": 0.450939,
+            "probability_implied_direction": "DOWN"
+          },
+          "compatibility_source": "NATIVE_V2",
+          "p_up": 0.450939,
+          "p_down": 0.549061,
+          "probability_implied_direction": "DOWN",
+          "best_ev_side": "LONG",
+          "best_side_probability": 0.450939,
+          "actionable_decision": "NO_ACTION"
+        },
+        {
+          "prediction_id": "pred_9f168d0665794bd4",
+          "frozen_at_utc": "2026-12-14T04:46:13Z",
+          "frozen_at_beijing": "2026-12-14 12:46:13 CST (UTC+8)",
+          "symbol": "BTC",
+          "horizon": "12h",
+          "observed_price_okx": 47205.649999999994,
+          "verified_price_binance": 47205.55,
+          "verified_price_bybit": 47203.55,
+          "entry_zone_low": 47158.4443,
+          "entry_zone_high": 47252.8556,
+          "invalidation_price": 48087.2166,
+          "take_profit_price": 45883.3001,
+          "net_ev_after_costs": -2.8630687227356604e-05,
+          "external_intel_label_zh": "利空",
+          "probability_contract": {
+            "actionable_decision": "NO_ACTION",
+            "best_ev_side": "SHORT",
+            "best_ev_side_contradicts_p_up": false,
+            "best_side_probability": 0.623933,
+            "contract_version": "prob_contract_v2",
+            "legacy_calibrated_prob_field": 0.623933,
+            "legacy_calibrated_prob_is_not_p_up": true,
+            "legacy_calibrated_prob_meaning": "P(best_ev_side) — NEVER interpret calibrated_prob as p_up",
+            "legacy_mismatch_detected": false,
+            "p_down": 0.623933,
+            "p_up": 0.376067,
+            "probability_implied_direction": "DOWN"
+          },
+          "compatibility_source": "NATIVE_V2",
+          "p_up": 0.376067,
+          "p_down": 0.623933,
+          "probability_implied_direction": "DOWN",
+          "best_ev_side": "SHORT",
+          "best_side_probability": 0.623933,
+          "actionable_decision": "NO_ACTION"
+        },
+        {
+          "prediction_id": "pred_d77f40e8f14d424a",
+          "frozen_at_utc": "2026-12-14T04:46:17Z",
+          "frozen_at_beijing": "2026-12-14 12:46:17 CST (UTC+8)",
+          "symbol": "ETH",
+          "horizon": "15m",
+          "observed_price_okx": 1469.4450000000002,
+          "verified_price_binance": 1469.3850000000002,
+          "verified_price_bybit": 1469.315,
+          "entry_zone_low": 1467.9756,
+          "entry_zone_high": 1470.9144,
+          "invalidation_price": 1476.7922,
+          "take_profit_price": 1458.4242,
+          "net_ev_after_costs": -0.0013796384319525487,
+          "external_intel_label_zh": "利空",
+          "probability_contract": {
+            "actionable_decision": "NO_ACTION",
+            "best_ev_side": "SHORT",
+            "best_ev_side_contradicts_p_up": true,
+            "best_side_probability": 0.496588,
+            "contract_version": "prob_contract_v2",
+            "legacy_calibrated_prob_field": 0.496588,
+            "legacy_calibrated_prob_is_not_p_up": true,
+            "legacy_calibrated_prob_meaning": "P(best_ev_side) — NEVER interpret calibrated_prob as p_up",
+            "legacy_mismatch_detected": false,
+            "p_down": 0.496588,
+            "p_up": 0.503412,
+            "probability_implied_direction": "UP"
+          },
+          "compatibility_source": "NATIVE_V2",
+          "p_up": 0.503412,
+          "p_down": 0.496588,
+          "probability_implied_direction": "UP",
+          "best_ev_side": "SHORT",
+          "best_side_probability": 0.496588,
+          "actionable_decision": "NO_ACTION"
+        },
+        {
+          "prediction_id": "pred_b7df6fc3f94849bb",
+          "frozen_at_utc": "2026-12-14T04:46:22Z",
+          "frozen_at_beijing": "2026-12-14 12:46:22 CST (UTC+8)",
+          "symbol": "ETH",
+          "horizon": "4h",
+          "observed_price_okx": 1469.4450000000002,
+          "verified_price_binance": 1469.3850000000002,
+          "verified_price_bybit": 1469.315,
+          "entry_zone_low": 1467.9756,
+          "entry_zone_high": 1470.9144,
+          "invalidation_price": 1486.1088,
+          "take_profit_price": 1444.4493,
+          "net_ev_after_costs": -0.001297539237706275,
+          "external_intel_label_zh": "利空",
+          "probability_contract": {
+            "actionable_decision": "NO_ACTION",
+            "best_ev_side": "SHORT",
+            "best_ev_side_contradicts_p_up": false,
+            "best_side_probability": 0.529253,
+            "contract_version": "prob_contract_v2",
+            "legacy_calibrated_prob_field": 0.529253,
+            "legacy_calibrated_prob_is_not_p_up": true,
+            "legacy_calibrated_prob_meaning": "P(best_ev_side) — NEVER interpret calibrated_prob as p_up",
+            "legacy_mismatch_detected": false,
+            "p_down": 0.529253,
+            "p_up": 0.470747,
+            "probability_implied_direction": "DOWN"
+          },
+          "compatibility_source": "NATIVE_V2",
+          "p_up": 0.470747,
+          "p_down": 0.529253,
+          "probability_implied_direction": "DOWN",
+          "best_ev_side": "SHORT",
+          "best_side_probability": 0.529253,
+          "actionable_decision": "NO_ACTION"
+        },
+        {
+          "prediction_id": "pred_806d3ab1fea14d86",
+          "frozen_at_utc": "2026-12-14T04:46:30Z",
+          "frozen_at_beijing": "2026-12-14 12:46:30 CST (UTC+8)",
+          "symbol": "ETH",
+          "horizon": "12h",
+          "observed_price_okx": 1469.4450000000002,
+          "verified_price_binance": 1469.3850000000002,
+          "verified_price_bybit": 1469.315,
+          "entry_zone_low": 1467.9756,
+          "entry_zone_high": 1470.9144,
+          "invalidation_price": 1498.3076,
+          "take_profit_price": 1426.1511,
+          "net_ev_after_costs": -0.0005104999052314457,
+          "external_intel_label_zh": "利空",
+          "probability_contract": {
+            "actionable_decision": "NO_ACTION",
+            "best_ev_side": "SHORT",
+            "best_ev_side_contradicts_p_up": false,
+            "best_side_probability": 0.592105,
+            "contract_version": "prob_contract_v2",
+            "legacy_calibrated_prob_field": 0.592105,
+            "legacy_calibrated_prob_is_not_p_up": true,
+            "legacy_calibrated_prob_meaning": "P(best_ev_side) — NEVER interpret calibrated_prob as p_up",
+            "legacy_mismatch_detected": false,
+            "p_down": 0.592105,
+            "p_up": 0.407895,
+            "probability_implied_direction": "DOWN"
+          },
+          "compatibility_source": "NATIVE_V2",
+          "p_up": 0.407895,
+          "p_down": 0.592105,
+          "probability_implied_direction": "DOWN",
+          "best_ev_side": "SHORT",
+          "best_side_probability": 0.592105,
+          "actionable_decision": "NO_ACTION"
+        },
+        {
+          "prediction_id": "pred_06fdc0b7ee53451c",
+          "frozen_at_utc": "2026-12-14T04:46:33Z",
+          "frozen_at_beijing": "2026-12-14 12:46:33 CST (UTC+8)",
+          "symbol": "SOL",
+          "horizon": "15m",
+          "observed_price_okx": 57.815,
+          "verified_price_binance": 57.825,
+          "verified_price_bybit": 57.825,
+          "entry_zone_low": 57.7572,
+          "entry_zone_high": 57.8728,
+          "invalidation_price": 58.1041,
+          "take_profit_price": 57.3814,
+          "net_ev_after_costs": -0.0012330360005185024,
+          "external_intel_label_zh": "利空",
+          "probability_contract": {
+            "actionable_decision": "NO_ACTION",
+            "best_ev_side": "SHORT",
+            "best_ev_side_contradicts_p_up": false,
+            "best_side_probability": 0.529578,
+            "contract_version": "prob_contract_v2",
+            "legacy_calibrated_prob_field": 0.529578,
+            "legacy_calibrated_prob_is_not_p_up": true,
+            "legacy_calibrated_prob_meaning": "P(best_ev_side) — NEVER interpret calibrated_prob as p_up",
+            "legacy_mismatch_detected": false,
+            "p_down": 0.529578,
+            "p_up": 0.470422,
+            "probability_implied_direction": "DOWN"
+          },
+          "compatibility_source": "NATIVE_V2",
+          "p_up": 0.470422,
+          "p_down": 0.529578,
+          "probability_implied_direction": "DOWN",
+          "best_ev_side": "SHORT",
+          "best_side_probability": 0.529578,
+          "actionable_decision": "NO_ACTION"
+        },
+        {
+          "prediction_id": "pred_08467926ff6c4e06",
+          "frozen_at_utc": "2026-12-14T04:46:35Z",
+          "frozen_at_beijing": "2026-12-14 12:46:35 CST (UTC+8)",
+          "symbol": "SOL",
+          "horizon": "4h",
+          "observed_price_okx": 57.815,
+          "verified_price_binance": 57.825,
+          "verified_price_bybit": 57.825,
+          "entry_zone_low": 57.7572,
+          "entry_zone_high": 57.8728,
+          "invalidation_price": 58.5081,
+          "take_profit_price": 56.7754,
+          "net_ev_after_costs": -0.0008131030542131434,
+          "external_intel_label_zh": "利空",
+          "probability_contract": {
+            "actionable_decision": "NO_ACTION",
+            "best_ev_side": "SHORT",
+            "best_ev_side_contradicts_p_up": false,
+            "best_side_probability": 0.577839,
+            "contract_version": "prob_contract_v2",
+            "legacy_calibrated_prob_field": 0.577839,
+            "legacy_calibrated_prob_is_not_p_up": true,
+            "legacy_calibrated_prob_meaning": "P(best_ev_side) — NEVER interpret calibrated_prob as p_up",
+            "legacy_mismatch_detected": false,
+            "p_down": 0.577839,
+            "p_up": 0.422161,
+            "probability_implied_direction": "DOWN"
+          },
+          "compatibility_source": "NATIVE_V2",
+          "p_up": 0.422161,
+          "p_down": 0.577839,
+          "probability_implied_direction": "DOWN",
+          "best_ev_side": "SHORT",
+          "best_side_probability": 0.577839,
+          "actionable_decision": "NO_ACTION"
+        },
+        {
+          "prediction_id": "pred_e22aac6a49554efe",
+          "frozen_at_utc": "2026-12-14T04:46:38Z",
+          "frozen_at_beijing": "2026-12-14 12:46:38 CST (UTC+8)",
+          "symbol": "SOL",
+          "horizon": "12h",
+          "observed_price_okx": 57.815,
+          "verified_price_binance": 57.825,
+          "verified_price_bybit": 57.825,
+          "entry_zone_low": 57.7572,
+          "entry_zone_high": 57.8728,
+          "invalidation_price": 59.0154,
+          "take_profit_price": 56.0143,
+          "net_ev_after_costs": 0.0031111406836359526,
+          "external_intel_label_zh": "利空",
+          "probability_contract": {
+            "actionable_decision": "SHORT",
+            "best_ev_side": "SHORT",
+            "best_ev_side_contradicts_p_up": false,
+            "best_side_probability": 0.612141,
+            "contract_version": "prob_contract_v2",
+            "legacy_calibrated_prob_field": 0.612141,
+            "legacy_calibrated_prob_is_not_p_up": true,
+            "legacy_calibrated_prob_meaning": "P(best_ev_side) — NEVER interpret calibrated_prob as p_up",
+            "legacy_mismatch_detected": false,
+            "p_down": 0.612141,
+            "p_up": 0.387859,
+            "probability_implied_direction": "DOWN"
+          },
+          "compatibility_source": "NATIVE_V2",
+          "p_up": 0.387859,
+          "p_down": 0.612141,
+          "probability_implied_direction": "DOWN",
+          "best_ev_side": "SHORT",
+          "best_side_probability": 0.612141,
+          "actionable_decision": "SHORT"
+        }
+      ]
+    }
+  },
+  "phase10_prospective_performance": {
+    "separated_from_v1": true,
+    "prospective_validation_generated_at_utc": "2026-12-14T04:47:25Z",
+    "overall_prospective_profitability_verdict": "PROFITABILITY_NOT_PROVEN",
+    "lifetime": {
+      "total_frozen_forecasts": 10224,
+      "total_frozen_trades_all_horizons": 430,
+      "settled_forecasts_total": 6552,
+      "settled_ready_directional_forecasts": 1010,
+      "ready_directional_accuracy_pct": 42.57,
+      "accuracy_by_asset": {
+        "BTC": {
+          "settled": 474,
+          "correct": 197,
+          "accuracy_pct": 41.56
+        },
+        "ETH": {
+          "settled": 391,
+          "correct": 155,
+          "accuracy_pct": 39.64
+        },
+        "SOL": {
+          "settled": 145,
+          "correct": 78,
+          "accuracy_pct": 53.79
+        }
+      },
+      "accuracy_by_horizon": {
+        "12h": {
+          "settled": 113,
+          "correct": 52,
+          "accuracy_pct": 46.02
+        },
+        "15m": {
+          "settled": 260,
+          "correct": 103,
+          "accuracy_pct": 39.62
+        },
+        "1h": {
+          "settled": 251,
+          "correct": 107,
+          "accuracy_pct": 42.63
+        },
+        "4h": {
+          "settled": 220,
+          "correct": 93,
+          "accuracy_pct": 42.27
+        },
+        "8h": {
+          "settled": 166,
+          "correct": 75,
+          "accuracy_pct": 45.18
+        }
+      },
+      "accuracy_by_direction": {
+        "LONG": {
+          "settled": 604,
+          "correct": 201,
+          "accuracy_pct": 33.28
+        },
+        "SHORT": {
+          "settled": 406,
+          "correct": 229,
+          "accuracy_pct": 56.4
+        }
+      },
+      "cohort_g_stale_book_telemetry": {
+        "total_forecasts": 1278,
+        "stale_book_skipped": 504,
+        "ready_forecasts": 774,
+        "stale_rate_pct": 39.44
+      },
+      "settled_trades_all_horizons_audit": 387,
+      "primary_horizon_strategy_summary": {
+        "COHORT_A_SHORT_SQUEEZE_CONT": {
+          "primary_horizon": "4h",
+          "frozen_primary_trades": 0,
+          "settled_primary_trades": 0,
+          "win_rate_pct": null,
+          "gross_pnl_usdt": 0.0,
+          "execution_cost_usdt": 0.0,
+          "funding_pnl_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "max_drawdown_pct": 0.0,
+          "n_eff_independent_clusters": 0.0,
+          "all_6_horizons_audit_frozen": 0,
+          "all_6_horizons_audit_settled": 0
+        },
+        "COHORT_B_SHORT_SQUEEZE_EXHAUST": {
+          "primary_horizon": "12h",
+          "frozen_primary_trades": 0,
+          "settled_primary_trades": 0,
+          "win_rate_pct": null,
+          "gross_pnl_usdt": 0.0,
+          "execution_cost_usdt": 0.0,
+          "funding_pnl_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "max_drawdown_pct": 0.0,
+          "n_eff_independent_clusters": 0.0,
+          "all_6_horizons_audit_frozen": 0,
+          "all_6_horizons_audit_settled": 0
+        },
+        "COHORT_C_LONG_LIQ_CASCADE_EXHAUST": {
+          "primary_horizon": "4h",
+          "frozen_primary_trades": 4,
+          "settled_primary_trades": 2,
+          "win_rate_pct": 50.0,
+          "gross_pnl_usdt": -18.44,
+          "execution_cost_usdt": 29.34,
+          "funding_pnl_usdt": 0.35,
+          "net_pnl_usdt": -47.43,
+          "max_drawdown_pct": 0.158,
+          "n_eff_independent_clusters": 1.0,
+          "all_6_horizons_audit_frozen": 23,
+          "all_6_horizons_audit_settled": 15
+        },
+        "COHORT_D_SPOT_PERP_DIVERGENCE": {
+          "primary_horizon": "12h",
+          "frozen_primary_trades": 3,
+          "settled_primary_trades": 1,
+          "win_rate_pct": 100.0,
+          "gross_pnl_usdt": 131.5,
+          "execution_cost_usdt": 13.27,
+          "funding_pnl_usdt": 0.0,
+          "net_pnl_usdt": 118.23,
+          "max_drawdown_pct": 0.0,
+          "n_eff_independent_clusters": 1.0,
+          "all_6_horizons_audit_frozen": 111,
+          "all_6_horizons_audit_settled": 102
+        },
+        "COHORT_E_BREAKOUT_RETEST": {
+          "primary_horizon": "24h",
+          "frozen_primary_trades": 2,
+          "settled_primary_trades": 0,
+          "win_rate_pct": null,
+          "gross_pnl_usdt": 0.0,
+          "execution_cost_usdt": 0.0,
+          "funding_pnl_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "max_drawdown_pct": 0.0,
+          "n_eff_independent_clusters": 0.0,
+          "all_6_horizons_audit_frozen": 17,
+          "all_6_horizons_audit_settled": 15
+        },
+        "COHORT_F_RESISTANCE_REJECTION": {
+          "primary_horizon": "12h",
+          "frozen_primary_trades": 0,
+          "settled_primary_trades": 0,
+          "win_rate_pct": null,
+          "gross_pnl_usdt": 0.0,
+          "execution_cost_usdt": 0.0,
+          "funding_pnl_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "max_drawdown_pct": 0.0,
+          "n_eff_independent_clusters": 0.0,
+          "all_6_horizons_audit_frozen": 0,
+          "all_6_horizons_audit_settled": 0
+        },
+        "COHORT_G_PERSISTENT_OB_IMBALANCE": {
+          "primary_horizon": "15m",
+          "frozen_primary_trades": 7,
+          "settled_primary_trades": 6,
+          "win_rate_pct": 16.67,
+          "gross_pnl_usdt": 8.72,
+          "execution_cost_usdt": 80.82,
+          "funding_pnl_usdt": 0.0,
+          "net_pnl_usdt": -72.09,
+          "max_drawdown_pct": 0.24,
+          "n_eff_independent_clusters": 1.0,
+          "all_6_horizons_audit_frozen": 25,
+          "all_6_horizons_audit_settled": 17
+        },
+        "COHORT_H_LIQ_WALL_ABSORB_CANCEL": {
+          "primary_horizon": "1h",
+          "frozen_primary_trades": 53,
+          "settled_primary_trades": 51,
+          "win_rate_pct": 27.45,
+          "gross_pnl_usdt": -528.46,
+          "execution_cost_usdt": 696.42,
+          "funding_pnl_usdt": 0.0,
+          "net_pnl_usdt": -1224.88,
+          "max_drawdown_pct": 4.083,
+          "n_eff_independent_clusters": 2.0,
+          "all_6_horizons_audit_frozen": 254,
+          "all_6_horizons_audit_settled": 238
+        }
+      }
+    },
+    "last_24h": {
+      "total_frozen_forecasts": 10224,
+      "total_frozen_trades_all_horizons": 430,
+      "settled_forecasts_total": 6552,
+      "settled_ready_directional_forecasts": 1010,
+      "ready_directional_accuracy_pct": 42.57,
+      "accuracy_by_asset": {
+        "BTC": {
+          "settled": 474,
+          "correct": 197,
+          "accuracy_pct": 41.56
+        },
+        "ETH": {
+          "settled": 391,
+          "correct": 155,
+          "accuracy_pct": 39.64
+        },
+        "SOL": {
+          "settled": 145,
+          "correct": 78,
+          "accuracy_pct": 53.79
+        }
+      },
+      "accuracy_by_horizon": {
+        "12h": {
+          "settled": 113,
+          "correct": 52,
+          "accuracy_pct": 46.02
+        },
+        "15m": {
+          "settled": 260,
+          "correct": 103,
+          "accuracy_pct": 39.62
+        },
+        "1h": {
+          "settled": 251,
+          "correct": 107,
+          "accuracy_pct": 42.63
+        },
+        "4h": {
+          "settled": 220,
+          "correct": 93,
+          "accuracy_pct": 42.27
+        },
+        "8h": {
+          "settled": 166,
+          "correct": 75,
+          "accuracy_pct": 45.18
+        }
+      },
+      "accuracy_by_direction": {
+        "LONG": {
+          "settled": 604,
+          "correct": 201,
+          "accuracy_pct": 33.28
+        },
+        "SHORT": {
+          "settled": 406,
+          "correct": 229,
+          "accuracy_pct": 56.4
+        }
+      },
+      "cohort_g_stale_book_telemetry": {
+        "total_forecasts": 1278,
+        "stale_book_skipped": 504,
+        "ready_forecasts": 774,
+        "stale_rate_pct": 39.44
+      },
+      "settled_trades_all_horizons_audit": 387,
+      "primary_horizon_strategy_summary": {
+        "COHORT_A_SHORT_SQUEEZE_CONT": {
+          "primary_horizon": "4h",
+          "frozen_primary_trades": 0,
+          "settled_primary_trades": 0,
+          "win_rate_pct": null,
+          "gross_pnl_usdt": 0.0,
+          "execution_cost_usdt": 0.0,
+          "funding_pnl_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "max_drawdown_pct": 0.0,
+          "n_eff_independent_clusters": 0.0,
+          "all_6_horizons_audit_frozen": 0,
+          "all_6_horizons_audit_settled": 0
+        },
+        "COHORT_B_SHORT_SQUEEZE_EXHAUST": {
+          "primary_horizon": "12h",
+          "frozen_primary_trades": 0,
+          "settled_primary_trades": 0,
+          "win_rate_pct": null,
+          "gross_pnl_usdt": 0.0,
+          "execution_cost_usdt": 0.0,
+          "funding_pnl_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "max_drawdown_pct": 0.0,
+          "n_eff_independent_clusters": 0.0,
+          "all_6_horizons_audit_frozen": 0,
+          "all_6_horizons_audit_settled": 0
+        },
+        "COHORT_C_LONG_LIQ_CASCADE_EXHAUST": {
+          "primary_horizon": "4h",
+          "frozen_primary_trades": 4,
+          "settled_primary_trades": 2,
+          "win_rate_pct": 50.0,
+          "gross_pnl_usdt": -18.44,
+          "execution_cost_usdt": 29.34,
+          "funding_pnl_usdt": 0.35,
+          "net_pnl_usdt": -47.43,
+          "max_drawdown_pct": 0.158,
+          "n_eff_independent_clusters": 1.0,
+          "all_6_horizons_audit_frozen": 23,
+          "all_6_horizons_audit_settled": 15
+        },
+        "COHORT_D_SPOT_PERP_DIVERGENCE": {
+          "primary_horizon": "12h",
+          "frozen_primary_trades": 3,
+          "settled_primary_trades": 1,
+          "win_rate_pct": 100.0,
+          "gross_pnl_usdt": 131.5,
+          "execution_cost_usdt": 13.27,
+          "funding_pnl_usdt": 0.0,
+          "net_pnl_usdt": 118.23,
+          "max_drawdown_pct": 0.0,
+          "n_eff_independent_clusters": 1.0,
+          "all_6_horizons_audit_frozen": 111,
+          "all_6_horizons_audit_settled": 102
+        },
+        "COHORT_E_BREAKOUT_RETEST": {
+          "primary_horizon": "24h",
+          "frozen_primary_trades": 2,
+          "settled_primary_trades": 0,
+          "win_rate_pct": null,
+          "gross_pnl_usdt": 0.0,
+          "execution_cost_usdt": 0.0,
+          "funding_pnl_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "max_drawdown_pct": 0.0,
+          "n_eff_independent_clusters": 0.0,
+          "all_6_horizons_audit_frozen": 17,
+          "all_6_horizons_audit_settled": 15
+        },
+        "COHORT_F_RESISTANCE_REJECTION": {
+          "primary_horizon": "12h",
+          "frozen_primary_trades": 0,
+          "settled_primary_trades": 0,
+          "win_rate_pct": null,
+          "gross_pnl_usdt": 0.0,
+          "execution_cost_usdt": 0.0,
+          "funding_pnl_usdt": 0.0,
+          "net_pnl_usdt": 0.0,
+          "max_drawdown_pct": 0.0,
+          "n_eff_independent_clusters": 0.0,
+          "all_6_horizons_audit_frozen": 0,
+          "all_6_horizons_audit_settled": 0
+        },
+        "COHORT_G_PERSISTENT_OB_IMBALANCE": {
+          "primary_horizon": "15m",
+          "frozen_primary_trades": 7,
+          "settled_primary_trades": 6,
+          "win_rate_pct": 16.67,
+          "gross_pnl_usdt": 8.72,
+          "execution_cost_usdt": 80.82,
+          "funding_pnl_usdt": 0.0,
+          "net_pnl_usdt": -72.09,
+          "max_drawdown_pct": 0.24,
+          "n_eff_independent_clusters": 1.0,
+          "all_6_horizons_audit_frozen": 25,
+          "all_6_horizons_audit_settled": 17
+        },
+        "COHORT_H_LIQ_WALL_ABSORB_CANCEL": {
+          "primary_horizon": "1h",
+          "frozen_primary_trades": 53,
+          "settled_primary_trades": 51,
+          "win_rate_pct": 27.45,
+          "gross_pnl_usdt": -528.46,
+          "execution_cost_usdt": 696.42,
+          "funding_pnl_usdt": 0.0,
+          "net_pnl_usdt": -1224.88,
+          "max_drawdown_pct": 4.083,
+          "n_eff_independent_clusters": 2.0,
+          "all_6_horizons_audit_frozen": 254,
+          "all_6_horizons_audit_settled": 238
+        }
+      }
+    },
+    "cohort_g_latest_cycle_status": {
+      "available": true,
+      "latest_cycle_utc": "2026-12-14T04:47:15Z",
+      "total_rows": 18,
+      "stale_book_skipped": 0,
+      "ready_rows": 18
+    }
+  },
+  "operational_freshness_telemetry": {
+    "external_intelligence": {
+      "available": true,
+      "intel_status": "FRESH",
+      "effective_label_zh": "利空",
+      "raw_label_zh": "利空",
+      "stale_label_suppressed": false,
+      "collected_at_utc": "2026-12-14T04:22:56Z",
+      "report_age_seconds": 1465.4,
+      "max_report_age_seconds": 7200.0,
+      "fresh_events_evaluated": 22,
+      "stale_events_excluded": 140,
+      "reason": "OK"
+    },
+    "isolated_rwa_soxl": {
+      "available": true,
+      "status": "FRESH",
+      "refreshed_at_utc": "2026-12-14T04:22:07Z",
+      "age_seconds": 1514.4,
+      "us_exchange_session": "WEEKEND_CLOSED",
+      "instruments_refreshed": 5,
+      "tickers_refreshed": [
+        "SOXL",
+        "CRWD",
+        "PANW",
+        "OKTA",
+        "NET"
+      ],
+      "soxl_okx_last": 33.78,
+      "soxl_basis_bps": 14.82,
+      "isolated_from_crypto_models": true,
+      "soxl_profitability_validated": false
+    }
+  }
+}

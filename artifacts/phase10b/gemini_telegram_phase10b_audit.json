@@ -1,0 +1,63 @@
+{
+  "section": "PHASE_10B_SECTION_7_TELEGRAM_AND_GEMINI_VERIFICATION",
+  "verified_at_utc": "2026-12-14T04:08:57Z",
+  "verified_at_beijing": "2026-12-14 12:08:57 CST (UTC+8)",
+  "safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY",
+    "PROJECT_ROOT": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+  },
+  "credentials_governance": {
+    "secrets_exposed_or_logged": false,
+    "copied_from_unrelated_projects": false,
+    "gemini_api_key_configured": false,
+    "telegram_bot_token_configured": false,
+    "telegram_chat_id_configured": false
+  },
+  "gemini_runtime": {
+    "gemini_api_key_configured": false,
+    "runtime_status": "FALLBACK_DETERMINISTIC_CREDENTIAL_MISSING",
+    "exact_blocker": "ENV var GEMINI_API_KEY is unset; deterministic fallback retained cleanly without fabricating API calls.",
+    "contract_checks": {
+      "official_generativelanguage_endpoint": true,
+      "uses_x_goog_api_key_header_only": true,
+      "quantitative_inference_kept_100pct_deterministic": true,
+      "anti_hallucination_no_invented_prices": true,
+      "redacts_secrets_on_error": true
+    },
+    "all_contract_checks_pass": true,
+    "intel_review_probe": {
+      "reviewer_engine": "gemini_deterministic_evidence_fallback",
+      "gemini_live_api_used": false,
+      "reason_if_fallback": "GEMINI_API_KEY not configured in environment",
+      "sentiment_label_zh": "中性"
+    },
+    "summary_review_probe": {
+      "reviewed_at_utc": "2026-12-14T04:08:57Z",
+      "reviewer_engine": "gemini_deterministic_summary_fallback",
+      "gemini_live_api_used": false,
+      "quantitative_inference_deterministic": true,
+      "blocker": "ENV var GEMINI_API_KEY is not configured; retained deterministic fallback without inventing API calls.",
+      "review_note_zh": "确定性摘要核对通过：严格标注 PAPER_RESEARCH_ONLY 与 PROFITABILITY_NOT_PROVEN，未包含实盘交易指令。"
+    }
+  },
+  "telegram_notification": {
+    "delivery_mode": "DRY_RUN_PROBE_NO_DISPATCH",
+    "delivered": false,
+    "exact_blocker": "Missing explicitly authorized ENV vars TELEGRAM_BOT_TOKEN and/or TELEGRAM_CHAT_ID; retained DRY_RUN_OUTBOX cleanly.",
+    "actionable_trading_signals_enabled": false,
+    "actionable_kill_switch_active": true,
+    "paper_research_summaries_only": true,
+    "concise_7field_contract_verified": true,
+    "concise_research_notification_samples": [
+      "[RESEARCH SIGNAL ONLY — NOT AN AUTHORIZED TRADE RECOMMENDATION]\nInstrument: SOL/USDT\nResearch direction: NO_ACTION (Research observation only)\nObserved price: 57.735 USDT\nPrediction horizon: 15m\nCalibrated probability: P(SHORT)=53.0% [p_up=47.0%, p_down=53.0%]\nExpected net return: -0.12% (-12.2 bps)\nValidation status: PROFITABILITY_NOT_PROVEN | PAPER_RESEARCH_ONLY | REAL_MONEY=NO | EXECUTION_AUTHORIZED=false",
+      "[RESEARCH SIGNAL ONLY — NOT AN AUTHORIZED TRADE RECOMMENDATION]\nInstrument: SOL/USDT\nResearch direction: NO_ACTION (Research observation only)\nObserved price: 57.735 USDT\nPrediction horizon: 4h\nCalibrated probability: P(SHORT)=59.0% [p_up=41.0%, p_down=59.0%]\nExpected net return: -0.09% (-8.7 bps)\nValidation status: PROFITABILITY_NOT_PROVEN | PAPER_RESEARCH_ONLY | REAL_MONEY=NO | EXECUTION_AUTHORIZED=false",
+      "[RESEARCH SIGNAL ONLY — NOT AN AUTHORIZED TRADE RECOMMENDATION]\nInstrument: SOL/USDT\nResearch direction: SHORT (Research observation only — NOT an authorized trade recommendation)\nObserved price: 57.735 USDT\nPrediction horizon: 12h\nCalibrated probability: P(SHORT)=62.4% [p_up=37.6%, p_down=62.4%]\nExpected net return: +0.29% (+28.6 bps)\nValidation status: PROFITABILITY_NOT_PROVEN | PAPER_RESEARCH_ONLY | REAL_MONEY=NO | EXECUTION_AUTHORIZED=false"
+    ]
+  }
+}

@@ -1,0 +1,1809 @@
+{
+  "captured_at_utc": "2026-12-13T04:59:08Z",
+  "spot_count": 500,
+  "swap_count": 500,
+  "spot_trades_sample": [
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495140",
+      "px": "57.84",
+      "sz": "1.814744",
+      "side": "buy",
+      "ts": "1797137944276",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495139",
+      "px": "57.84",
+      "sz": "8.558699",
+      "side": "buy",
+      "ts": "1797137944276",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495138",
+      "px": "57.83",
+      "sz": "8.136565",
+      "side": "sell",
+      "ts": "1797137944224",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495137",
+      "px": "57.83",
+      "sz": "8.25",
+      "side": "sell",
+      "ts": "1797137944224",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495136",
+      "px": "57.83",
+      "sz": "10.875",
+      "side": "sell",
+      "ts": "1797137944224",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495135",
+      "px": "57.83",
+      "sz": "0.241356",
+      "side": "sell",
+      "ts": "1797137944224",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495134",
+      "px": "57.83",
+      "sz": "0.100203",
+      "side": "sell",
+      "ts": "1797137944224",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495133",
+      "px": "57.84",
+      "sz": "0.836618",
+      "side": "buy",
+      "ts": "1797137936120",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495132",
+      "px": "57.84",
+      "sz": "1.204683",
+      "side": "buy",
+      "ts": "1797137934418",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495131",
+      "px": "57.84",
+      "sz": "0.891529",
+      "side": "sell",
+      "ts": "1797137932055",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495130",
+      "px": "57.84",
+      "sz": "0.310753",
+      "side": "sell",
+      "ts": "1797137932055",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495129",
+      "px": "57.85",
+      "sz": "0.17286",
+      "side": "buy",
+      "ts": "1797137926006",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495128",
+      "px": "57.84",
+      "sz": "3.530263",
+      "side": "sell",
+      "ts": "1797137906267",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495127",
+      "px": "57.84",
+      "sz": "3.491044",
+      "side": "sell",
+      "ts": "1797137906266",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495126",
+      "px": "57.84",
+      "sz": "0.23765",
+      "side": "sell",
+      "ts": "1797137906266",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495125",
+      "px": "57.84",
+      "sz": "8.112327",
+      "side": "sell",
+      "ts": "1797137906266",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495124",
+      "px": "57.85",
+      "sz": "0.242005",
+      "side": "buy",
+      "ts": "1797137900542",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495123",
+      "px": "57.85",
+      "sz": "0.278997",
+      "side": "buy",
+      "ts": "1797137890191",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495122",
+      "px": "57.85",
+      "sz": "0.028522",
+      "side": "buy",
+      "ts": "1797137882217",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495121",
+      "px": "57.84",
+      "sz": "0.964436",
+      "side": "sell",
+      "ts": "1797137879788",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495120",
+      "px": "57.84",
+      "sz": "2.655296",
+      "side": "sell",
+      "ts": "1797137879788",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495119",
+      "px": "57.85",
+      "sz": "0.859403",
+      "side": "buy",
+      "ts": "1797137879715",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495118",
+      "px": "57.84",
+      "sz": "5.696704",
+      "side": "sell",
+      "ts": "1797137869087",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495117",
+      "px": "57.85",
+      "sz": "0.353783",
+      "side": "buy",
+      "ts": "1797137861489",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495116",
+      "px": "57.84",
+      "sz": "2.248",
+      "side": "sell",
+      "ts": "1797137858701",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495115",
+      "px": "57.84",
+      "sz": "0.378157",
+      "side": "sell",
+      "ts": "1797137828102",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495114",
+      "px": "57.84",
+      "sz": "3",
+      "side": "sell",
+      "ts": "1797137828102",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495113",
+      "px": "57.84",
+      "sz": "0.33",
+      "side": "sell",
+      "ts": "1797137828102",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495112",
+      "px": "57.84",
+      "sz": "0.015",
+      "side": "sell",
+      "ts": "1797137828102",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495111",
+      "px": "57.84",
+      "sz": "29.35",
+      "side": "sell",
+      "ts": "1797137828102",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495110",
+      "px": "57.84",
+      "sz": "0.100203",
+      "side": "sell",
+      "ts": "1797137828102",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495109",
+      "px": "57.84",
+      "sz": "8.25",
+      "side": "sell",
+      "ts": "1797137828102",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495108",
+      "px": "57.84",
+      "sz": "8.52664",
+      "side": "sell",
+      "ts": "1797137828102",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495107",
+      "px": "57.84",
+      "sz": "2.00336",
+      "side": "sell",
+      "ts": "1797137824361",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495106",
+      "px": "57.86",
+      "sz": "0.691972",
+      "side": "buy",
+      "ts": "1797137821017",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495105",
+      "px": "57.85",
+      "sz": "1.108038",
+      "side": "sell",
+      "ts": "1797137819591",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495104",
+      "px": "57.84",
+      "sz": "0.07",
+      "side": "sell",
+      "ts": "1797137810788",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495103",
+      "px": "57.84",
+      "sz": "0.38",
+      "side": "sell",
+      "ts": "1797137810788",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495102",
+      "px": "57.84",
+      "sz": "1.35",
+      "side": "sell",
+      "ts": "1797137810785",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495101",
+      "px": "57.85",
+      "sz": "2.999997",
+      "side": "buy",
+      "ts": "1797137807033",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495100",
+      "px": "57.85",
+      "sz": "0.100203",
+      "side": "buy",
+      "ts": "1797137807033",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495099",
+      "px": "57.84",
+      "sz": "1.133125",
+      "side": "sell",
+      "ts": "1797137800662",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495098",
+      "px": "57.84",
+      "sz": "0.03646",
+      "side": "buy",
+      "ts": "1797137800661",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495097",
+      "px": "57.84",
+      "sz": "0.100203",
+      "side": "buy",
+      "ts": "1797137800661",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495096",
+      "px": "57.84",
+      "sz": "0.015",
+      "side": "buy",
+      "ts": "1797137800661",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495095",
+      "px": "57.83",
+      "sz": "0.000079",
+      "side": "buy",
+      "ts": "1797137800307",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495094",
+      "px": "57.83",
+      "sz": "4.493218",
+      "side": "buy",
+      "ts": "1797137800306",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495093",
+      "px": "57.83",
+      "sz": "0.100203",
+      "side": "buy",
+      "ts": "1797137800306",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495092",
+      "px": "57.83",
+      "sz": "27.011979",
+      "side": "buy",
+      "ts": "1797137800306",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495091",
+      "px": "57.83",
+      "sz": "2.338021",
+      "side": "buy",
+      "ts": "1797137795627",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495090",
+      "px": "57.82",
+      "sz": "3.030384",
+      "side": "sell",
+      "ts": "1797137786669",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495089",
+      "px": "57.83",
+      "sz": "0.220536",
+      "side": "buy",
+      "ts": "1797137779519",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495088",
+      "px": "57.82",
+      "sz": "0.88106",
+      "side": "sell",
+      "ts": "1797137774965",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495087",
+      "px": "57.82",
+      "sz": "0.160045",
+      "side": "sell",
+      "ts": "1797137774965",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495086",
+      "px": "57.82",
+      "sz": "0.03646",
+      "side": "sell",
+      "ts": "1797137774965",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495085",
+      "px": "57.82",
+      "sz": "0.081203",
+      "side": "sell",
+      "ts": "1797137774965",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495084",
+      "px": "57.83",
+      "sz": "0.003655",
+      "side": "sell",
+      "ts": "1797137774960",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495083",
+      "px": "57.83",
+      "sz": "0.179797",
+      "side": "sell",
+      "ts": "1797137774960",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495082",
+      "px": "57.83",
+      "sz": "0.100203",
+      "side": "sell",
+      "ts": "1797137774960",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495081",
+      "px": "57.84",
+      "sz": "0.001886",
+      "side": "sell",
+      "ts": "1797137769487",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495080",
+      "px": "57.84",
+      "sz": "0.081079",
+      "side": "sell",
+      "ts": "1797137769487",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495079",
+      "px": "57.84",
+      "sz": "0.298718",
+      "side": "sell",
+      "ts": "1797137769487",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495078",
+      "px": "57.84",
+      "sz": "0.100203",
+      "side": "sell",
+      "ts": "1797137769487",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495077",
+      "px": "57.85",
+      "sz": "0.179919",
+      "side": "sell",
+      "ts": "1797137766070",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495076",
+      "px": "57.85",
+      "sz": "1.296283",
+      "side": "sell",
+      "ts": "1797137758653",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495075",
+      "px": "57.85",
+      "sz": "0.015",
+      "side": "buy",
+      "ts": "1797137758597",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495074",
+      "px": "57.85",
+      "sz": "0.100203",
+      "side": "buy",
+      "ts": "1797137758597",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495073",
+      "px": "57.84",
+      "sz": "0.015",
+      "side": "buy",
+      "ts": "1797137750374",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495072",
+      "px": "57.84",
+      "sz": "0.100203",
+      "side": "buy",
+      "ts": "1797137750374",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495071",
+      "px": "57.83",
+      "sz": "1.309771",
+      "side": "buy",
+      "ts": "1797137747970",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495070",
+      "px": "57.83",
+      "sz": "0.860387",
+      "side": "buy",
+      "ts": "1797137747836",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495069",
+      "px": "57.83",
+      "sz": "0.860387",
+      "side": "buy",
+      "ts": "1797137746736",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495068",
+      "px": "57.83",
+      "sz": "10.6",
+      "side": "sell",
+      "ts": "1797137743664",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495067",
+      "px": "57.83",
+      "sz": "10.875",
+      "side": "sell",
+      "ts": "1797137743664",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495066",
+      "px": "57.83",
+      "sz": "0.791017",
+      "side": "sell",
+      "ts": "1797137743664",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495065",
+      "px": "57.83",
+      "sz": "1.07",
+      "side": "sell",
+      "ts": "1797137743664",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495064",
+      "px": "57.83",
+      "sz": "0.233438",
+      "side": "sell",
+      "ts": "1797137743664",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495063",
+      "px": "57.83",
+      "sz": "0.330932",
+      "side": "sell",
+      "ts": "1797137742780",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495062",
+      "px": "57.83",
+      "sz": "0.569811",
+      "side": "sell",
+      "ts": "1797137742780",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495061",
+      "px": "57.83",
+      "sz": "0.500189",
+      "side": "sell",
+      "ts": "1797137729698",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495060",
+      "px": "57.84",
+      "sz": "1.708397",
+      "side": "buy",
+      "ts": "1797137729110",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495059",
+      "px": "57.83",
+      "sz": "1.078333",
+      "side": "sell",
+      "ts": "1797137723314",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495058",
+      "px": "57.83",
+      "sz": "0.22828",
+      "side": "sell",
+      "ts": "1797137722083",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495057",
+      "px": "57.83",
+      "sz": "35.718566",
+      "side": "sell",
+      "ts": "1797137722083",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495056",
+      "px": "57.83",
+      "sz": "0.011",
+      "side": "buy",
+      "ts": "1797137711414",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495055",
+      "px": "57.82",
+      "sz": "0.019",
+      "side": "sell",
+      "ts": "1797137699569",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495054",
+      "px": "57.83",
+      "sz": "2.164521",
+      "side": "sell",
+      "ts": "1797137699561",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495053",
+      "px": "57.83",
+      "sz": "15.29946",
+      "side": "sell",
+      "ts": "1797137699561",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495052",
+      "px": "57.83",
+      "sz": "22.94",
+      "side": "sell",
+      "ts": "1797137699560",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495051",
+      "px": "57.83",
+      "sz": "9.002178",
+      "side": "sell",
+      "ts": "1797137699560",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495050",
+      "px": "57.83",
+      "sz": "0.007822",
+      "side": "sell",
+      "ts": "1797137699560",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495049",
+      "px": "57.83",
+      "sz": "0.16714",
+      "side": "sell",
+      "ts": "1797137699560",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495048",
+      "px": "57.83",
+      "sz": "0.02274",
+      "side": "sell",
+      "ts": "1797137699560",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495047",
+      "px": "57.83",
+      "sz": "0.029917",
+      "side": "sell",
+      "ts": "1797137699560",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495046",
+      "px": "57.83",
+      "sz": "0.100203",
+      "side": "sell",
+      "ts": "1797137699560",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495045",
+      "px": "57.84",
+      "sz": "0.268312",
+      "side": "buy",
+      "ts": "1797137696942",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495044",
+      "px": "57.84",
+      "sz": "0.634263",
+      "side": "buy",
+      "ts": "1797137687442",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495043",
+      "px": "57.84",
+      "sz": "0.372819",
+      "side": "buy",
+      "ts": "1797137687442",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495042",
+      "px": "57.84",
+      "sz": "0.697181",
+      "side": "buy",
+      "ts": "1797137682668",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT",
+      "tradeId": "474495041",
+      "px": "57.84",
+      "sz": "0.971676",
+      "side": "buy",
+      "ts": "1797137682668",
+      "source": "0"
+    }
+  ],
+  "swap_trades_sample": [
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350549",
+      "px": "57.79",
+      "sz": "0.46",
+      "side": "sell",
+      "ts": "1797137946109",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350548",
+      "px": "57.79",
+      "sz": "4",
+      "side": "sell",
+      "ts": "1797137945979",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350547",
+      "px": "57.79",
+      "sz": "4",
+      "side": "sell",
+      "ts": "1797137945977",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350546",
+      "px": "57.79",
+      "sz": "4",
+      "side": "sell",
+      "ts": "1797137945977",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350545",
+      "px": "57.79",
+      "sz": "4",
+      "side": "sell",
+      "ts": "1797137945977",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350544",
+      "px": "57.79",
+      "sz": "4",
+      "side": "sell",
+      "ts": "1797137945977",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350543",
+      "px": "57.79",
+      "sz": "4",
+      "side": "sell",
+      "ts": "1797137945977",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350542",
+      "px": "57.79",
+      "sz": "4",
+      "side": "sell",
+      "ts": "1797137945977",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350541",
+      "px": "57.79",
+      "sz": "4",
+      "side": "sell",
+      "ts": "1797137945977",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350540",
+      "px": "57.79",
+      "sz": "4",
+      "side": "sell",
+      "ts": "1797137945977",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350539",
+      "px": "57.79",
+      "sz": "4",
+      "side": "sell",
+      "ts": "1797137945977",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350538",
+      "px": "57.79",
+      "sz": "4",
+      "side": "sell",
+      "ts": "1797137945977",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350537",
+      "px": "57.79",
+      "sz": "4",
+      "side": "sell",
+      "ts": "1797137945977",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350536",
+      "px": "57.79",
+      "sz": "4",
+      "side": "sell",
+      "ts": "1797137945976",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350535",
+      "px": "57.79",
+      "sz": "4",
+      "side": "sell",
+      "ts": "1797137945976",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350534",
+      "px": "57.79",
+      "sz": "4",
+      "side": "sell",
+      "ts": "1797137945976",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350533",
+      "px": "57.79",
+      "sz": "4",
+      "side": "sell",
+      "ts": "1797137945976",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350532",
+      "px": "57.79",
+      "sz": "3.98",
+      "side": "sell",
+      "ts": "1797137945976",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350531",
+      "px": "57.79",
+      "sz": "0.02",
+      "side": "sell",
+      "ts": "1797137945976",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350530",
+      "px": "57.8",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137945969",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350529",
+      "px": "57.8",
+      "sz": "2.27",
+      "side": "sell",
+      "ts": "1797137945969",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350528",
+      "px": "57.8",
+      "sz": "0.22",
+      "side": "sell",
+      "ts": "1797137945969",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350527",
+      "px": "57.8",
+      "sz": "0.07",
+      "side": "sell",
+      "ts": "1797137945969",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350526",
+      "px": "57.8",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137945969",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350525",
+      "px": "57.8",
+      "sz": "0.02",
+      "side": "sell",
+      "ts": "1797137945969",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350524",
+      "px": "57.8",
+      "sz": "58.77",
+      "side": "sell",
+      "ts": "1797137945969",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350523",
+      "px": "57.81",
+      "sz": "2.54",
+      "side": "buy",
+      "ts": "1797137941073",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350522",
+      "px": "57.81",
+      "sz": "3.85",
+      "side": "buy",
+      "ts": "1797137941073",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350521",
+      "px": "57.8",
+      "sz": "0.54",
+      "side": "sell",
+      "ts": "1797137937046",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350520",
+      "px": "57.8",
+      "sz": "0.55",
+      "side": "sell",
+      "ts": "1797137936046",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350519",
+      "px": "57.8",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137935568",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350518",
+      "px": "57.8",
+      "sz": "1.73",
+      "side": "buy",
+      "ts": "1797137935568",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350517",
+      "px": "57.8",
+      "sz": "23.55",
+      "side": "buy",
+      "ts": "1797137935568",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350516",
+      "px": "57.8",
+      "sz": "0.02",
+      "side": "buy",
+      "ts": "1797137935568",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350515",
+      "px": "57.8",
+      "sz": "0.05",
+      "side": "buy",
+      "ts": "1797137935568",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350514",
+      "px": "57.8",
+      "sz": "2.65",
+      "side": "buy",
+      "ts": "1797137935568",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350513",
+      "px": "57.8",
+      "sz": "0.24",
+      "side": "buy",
+      "ts": "1797137935568",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350512",
+      "px": "57.8",
+      "sz": "17.59",
+      "side": "buy",
+      "ts": "1797137935568",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350511",
+      "px": "57.79",
+      "sz": "36.5",
+      "side": "sell",
+      "ts": "1797137934712",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350510",
+      "px": "57.79",
+      "sz": "50.73",
+      "side": "sell",
+      "ts": "1797137934712",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350509",
+      "px": "57.79",
+      "sz": "1.57",
+      "side": "sell",
+      "ts": "1797137934712",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350508",
+      "px": "57.8",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137934712",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350507",
+      "px": "57.8",
+      "sz": "1.73",
+      "side": "sell",
+      "ts": "1797137934712",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350506",
+      "px": "57.8",
+      "sz": "0.02",
+      "side": "sell",
+      "ts": "1797137934712",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350505",
+      "px": "57.8",
+      "sz": "0.02",
+      "side": "sell",
+      "ts": "1797137934712",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350504",
+      "px": "57.8",
+      "sz": "58.77",
+      "side": "sell",
+      "ts": "1797137934712",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350503",
+      "px": "57.8",
+      "sz": "106.96",
+      "side": "sell",
+      "ts": "1797137934712",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350502",
+      "px": "57.8",
+      "sz": "50.73",
+      "side": "sell",
+      "ts": "1797137934712",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350501",
+      "px": "57.8",
+      "sz": "1.57",
+      "side": "sell",
+      "ts": "1797137934712",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350500",
+      "px": "57.8",
+      "sz": "31.32",
+      "side": "sell",
+      "ts": "1797137934712",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350499",
+      "px": "57.8",
+      "sz": "160",
+      "side": "sell",
+      "ts": "1797137934712",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350498",
+      "px": "57.8",
+      "sz": "0.02",
+      "side": "sell",
+      "ts": "1797137934712",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350497",
+      "px": "57.8",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137934712",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350496",
+      "px": "57.8",
+      "sz": "0.04",
+      "side": "sell",
+      "ts": "1797137934712",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350495",
+      "px": "57.8",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137934502",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350494",
+      "px": "57.81",
+      "sz": "12.38",
+      "side": "buy",
+      "ts": "1797137934126",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350493",
+      "px": "57.81",
+      "sz": "0.06",
+      "side": "buy",
+      "ts": "1797137933292",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350492",
+      "px": "57.8",
+      "sz": "0.04",
+      "side": "sell",
+      "ts": "1797137932720",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350491",
+      "px": "57.81",
+      "sz": "21.1",
+      "side": "sell",
+      "ts": "1797137932051",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350490",
+      "px": "57.81",
+      "sz": "0.02",
+      "side": "sell",
+      "ts": "1797137932051",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350489",
+      "px": "57.81",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137932051",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350488",
+      "px": "57.81",
+      "sz": "0.95",
+      "side": "sell",
+      "ts": "1797137932051",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350487",
+      "px": "57.81",
+      "sz": "2.76",
+      "side": "sell",
+      "ts": "1797137932051",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350486",
+      "px": "57.81",
+      "sz": "0.88",
+      "side": "sell",
+      "ts": "1797137932051",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350485",
+      "px": "57.81",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137932051",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350484",
+      "px": "57.81",
+      "sz": "0.79",
+      "side": "sell",
+      "ts": "1797137932051",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350483",
+      "px": "57.81",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137932051",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350482",
+      "px": "57.81",
+      "sz": "0.12",
+      "side": "sell",
+      "ts": "1797137932051",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350481",
+      "px": "57.81",
+      "sz": "0.02",
+      "side": "sell",
+      "ts": "1797137932051",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350480",
+      "px": "57.81",
+      "sz": "1.42",
+      "side": "sell",
+      "ts": "1797137929049",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350479",
+      "px": "57.82",
+      "sz": "0.39",
+      "side": "buy",
+      "ts": "1797137928618",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350478",
+      "px": "57.81",
+      "sz": "0.71",
+      "side": "sell",
+      "ts": "1797137926349",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350477",
+      "px": "57.81",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137924670",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350476",
+      "px": "57.81",
+      "sz": "0.04",
+      "side": "sell",
+      "ts": "1797137923237",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350475",
+      "px": "57.81",
+      "sz": "0.03",
+      "side": "sell",
+      "ts": "1797137923209",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350474",
+      "px": "57.82",
+      "sz": "2.09",
+      "side": "buy",
+      "ts": "1797137923098",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350473",
+      "px": "57.81",
+      "sz": "2.1",
+      "side": "sell",
+      "ts": "1797137920882",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350472",
+      "px": "57.82",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137919474",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350471",
+      "px": "57.81",
+      "sz": "20.04",
+      "side": "buy",
+      "ts": "1797137917050",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350470",
+      "px": "57.81",
+      "sz": "0.02",
+      "side": "buy",
+      "ts": "1797137917050",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350469",
+      "px": "57.81",
+      "sz": "1.05",
+      "side": "buy",
+      "ts": "1797137917050",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350468",
+      "px": "57.81",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137917050",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350467",
+      "px": "57.81",
+      "sz": "31.22",
+      "side": "buy",
+      "ts": "1797137917050",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350466",
+      "px": "57.81",
+      "sz": "0.01",
+      "side": "buy",
+      "ts": "1797137917046",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350465",
+      "px": "57.81",
+      "sz": "58.11",
+      "side": "buy",
+      "ts": "1797137917045",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350464",
+      "px": "57.81",
+      "sz": "17.94",
+      "side": "buy",
+      "ts": "1797137917045",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350463",
+      "px": "57.81",
+      "sz": "0.78",
+      "side": "buy",
+      "ts": "1797137917045",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350462",
+      "px": "57.81",
+      "sz": "0.12",
+      "side": "buy",
+      "ts": "1797137917045",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350461",
+      "px": "57.81",
+      "sz": "0.92",
+      "side": "buy",
+      "ts": "1797137917045",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350460",
+      "px": "57.81",
+      "sz": "0.02",
+      "side": "buy",
+      "ts": "1797137917045",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350459",
+      "px": "57.81",
+      "sz": "1.03",
+      "side": "buy",
+      "ts": "1797137917045",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350458",
+      "px": "57.81",
+      "sz": "6.89",
+      "side": "buy",
+      "ts": "1797137917045",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350457",
+      "px": "57.81",
+      "sz": "28.11",
+      "side": "buy",
+      "ts": "1797137917045",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350456",
+      "px": "57.81",
+      "sz": "3.01",
+      "side": "buy",
+      "ts": "1797137917045",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350455",
+      "px": "57.81",
+      "sz": "2.43",
+      "side": "buy",
+      "ts": "1797137917045",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350454",
+      "px": "57.81",
+      "sz": "2.47",
+      "side": "buy",
+      "ts": "1797137917045",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350453",
+      "px": "57.81",
+      "sz": "1.69",
+      "side": "buy",
+      "ts": "1797137917045",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350452",
+      "px": "57.81",
+      "sz": "0.1",
+      "side": "buy",
+      "ts": "1797137917045",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350451",
+      "px": "57.81",
+      "sz": "0.02",
+      "side": "buy",
+      "ts": "1797137917045",
+      "source": "0"
+    },
+    {
+      "instId": "SOL-USDT-SWAP",
+      "tradeId": "1721350450",
+      "px": "57.81",
+      "sz": "1.6",
+      "side": "buy",
+      "ts": "1797137917045",
+      "source": "0"
+    }
+  ]
+}

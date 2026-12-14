@@ -1,0 +1,1110 @@
+{
+  "phase": "PHASE_1_MARKET_DATA",
+  "ingested_at_utc": "2026-12-13T04:43:10Z",
+  "ingested_at_beijing": "2026-12-13 12:43:10 CST (UTC+8)",
+  "primary_exchange": "okx",
+  "verification_exchanges": [
+    "binance",
+    "bybit"
+  ],
+  "no_fabricated_orderbook_or_heatmap": true,
+  "fee_schedule": {
+    "okx_spot_maker": 0.0008,
+    "okx_spot_taker": 0.001,
+    "okx_perp_maker": 0.0002,
+    "okx_perp_taker": 0.0005,
+    "liquidation_fee_rate": 0.0005
+  },
+  "instruments": {
+    "BTC": {
+      "okx_spot": "BTC-USDT",
+      "okx_swap": "BTC-USDT-SWAP",
+      "ohlcv": {
+        "spot_1m": {
+          "status": "PASS",
+          "row_count": 2880,
+          "start_utc": "2026-12-11T04:43:00+00:00",
+          "end_utc": "2026-12-13T04:42:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_1m": {
+          "status": "PASS",
+          "row_count": 2880,
+          "start_utc": "2026-12-11T04:43:00+00:00",
+          "end_utc": "2026-12-13T04:42:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "spot_5m": {
+          "status": "PASS",
+          "row_count": 2880,
+          "start_utc": "2026-12-03T04:40:00+00:00",
+          "end_utc": "2026-12-13T04:35:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_5m": {
+          "status": "PASS",
+          "row_count": 2880,
+          "start_utc": "2026-12-03T04:40:00+00:00",
+          "end_utc": "2026-12-13T04:35:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "spot_15m": {
+          "status": "PASS",
+          "row_count": 5760,
+          "start_utc": "2026-10-14T04:30:00+00:00",
+          "end_utc": "2026-12-13T04:15:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_15m": {
+          "status": "PASS",
+          "row_count": 5760,
+          "start_utc": "2026-10-14T04:30:00+00:00",
+          "end_utc": "2026-12-13T04:15:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "spot_1h": {
+          "status": "PASS",
+          "row_count": 8760,
+          "start_utc": "2025-12-13T04:00:00+00:00",
+          "end_utc": "2026-12-13T03:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_1h": {
+          "status": "PASS",
+          "row_count": 8760,
+          "start_utc": "2025-12-13T04:00:00+00:00",
+          "end_utc": "2026-12-13T03:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "spot_4h": {
+          "status": "PASS",
+          "row_count": 2920,
+          "start_utc": "2025-08-13T12:00:00+00:00",
+          "end_utc": "2026-12-13T00:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_4h": {
+          "status": "PASS",
+          "row_count": 2920,
+          "start_utc": "2025-08-13T12:00:00+00:00",
+          "end_utc": "2026-12-13T00:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "spot_1d": {
+          "status": "PASS",
+          "row_count": 730,
+          "start_utc": "2024-12-13T00:00:00+00:00",
+          "end_utc": "2026-12-12T00:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_1d": {
+          "status": "PASS",
+          "row_count": 730,
+          "start_utc": "2024-12-13T00:00:00+00:00",
+          "end_utc": "2026-12-12T00:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        }
+      },
+      "orderbooks": {
+        "spot": {
+          "status": "PASS",
+          "ts_ms": 1797137213851,
+          "age_seconds": -0.85,
+          "bid_levels": 50,
+          "ask_levels": 50,
+          "best_bid": 48003.6,
+          "best_ask": 48003.7,
+          "mid": 48003.649999999994,
+          "spread_bps": 0.0208,
+          "imbalance_top5": 0.252287,
+          "imbalance_top20": -0.046841,
+          "imbalance_top50": 0.073666,
+          "bid_notional_top20": 80518.61,
+          "ask_notional_top20": 88432.53,
+          "bid_notional_top50": 164165.19,
+          "ask_notional_top50": 141637.98,
+          "issues": []
+        },
+        "swap": {
+          "status": "PASS",
+          "ts_ms": 1797137214151,
+          "age_seconds": -1.15,
+          "bid_levels": 50,
+          "ask_levels": 50,
+          "best_bid": 47980.1,
+          "best_ask": 47980.2,
+          "mid": 47980.149999999994,
+          "spread_bps": 0.0208,
+          "imbalance_top5": 0.774183,
+          "imbalance_top20": 0.54356,
+          "imbalance_top50": 0.663825,
+          "bid_notional_top20": 452405.96,
+          "ask_notional_top20": 133779.23,
+          "bid_notional_top50": 738251.71,
+          "ask_notional_top50": 149163.63,
+          "issues": []
+        }
+      },
+      "derivatives": {
+        "basis_1h": {
+          "rows": 8760,
+          "latest_perp_spot_basis_bps": -3.6278,
+          "latest_mark_index_div_bps": -4.7117
+        },
+        "taker_volume_cvd": {
+          "spot_1h_rows": 720,
+          "perp_1h_rows": 1440,
+          "spot_5m_rows": 575,
+          "perp_5m_rows": 1440,
+          "recent_spot_trades": 500,
+          "recent_swap_trades": 500
+        },
+        "open_interest": {
+          "snapshot": {
+            "instId": "BTC-USDT-SWAP",
+            "instType": "SWAP",
+            "oi": "3324745.74000001052",
+            "oiCcy": "33247.4574000001052",
+            "oiUsd": "1595715042.65874504908452",
+            "ts": "1797137230079"
+          },
+          "history_1h_rows": 1440
+        },
+        "funding_rate": {
+          "current": {
+            "formulaType": "withRate",
+            "fundingRate": "-0.0000318221416463",
+            "fundingTime": "1797148800000",
+            "impactValue": "20000.0000000000000000",
+            "instId": "BTC-USDT-SWAP",
+            "instType": "SWAP",
+            "interestRate": "0.0001000000000000",
+            "maxFundingRate": "0.00375",
+            "method": "current_period",
+            "minFundingRate": "-0.00375",
+            "nextFundingRate": "",
+            "nextFundingTime": "1797177600000",
+            "premium": "-0.0004624296721539",
+            "prevFundingTime": "1797120000000",
+            "settFundingRate": "-0.0000326397619351",
+            "settState": "settled",
+            "ts": "1797137222752"
+          },
+          "history_rows": 287,
+          "history_start_utc": "2026-09-08T16:00:00+00:00",
+          "history_end_utc": "2026-12-13T00:00:00+00:00"
+        },
+        "actual_liquidations": {
+          "records_collected": 400,
+          "heatmap_fabricated": false
+        }
+      },
+      "volatility": {
+        "historical_volatility": {
+          "available": true,
+          "rv_24h_ann": 0.271421,
+          "rv_7d_ann": 0.735445,
+          "rv_30d_ann": 0.814651,
+          "garman_klass_30d_ann": 0.88949
+        },
+        "implied_volatility": {
+          "available": true,
+          "fabricated": false,
+          "contracts_quoted": 1706,
+          "median_mark_iv": 0.643409,
+          "atm_median_iv": 0.585823,
+          "call_median_iv": 0.643409,
+          "put_median_iv": 0.643409,
+          "put_call_iv_skew": 0.0
+        }
+      }
+    },
+    "ETH": {
+      "okx_spot": "ETH-USDT",
+      "okx_swap": "ETH-USDT-SWAP",
+      "ohlcv": {
+        "spot_1m": {
+          "status": "PASS",
+          "row_count": 2880,
+          "start_utc": "2026-12-11T04:47:00+00:00",
+          "end_utc": "2026-12-13T04:46:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_1m": {
+          "status": "PASS",
+          "row_count": 2880,
+          "start_utc": "2026-12-11T04:47:00+00:00",
+          "end_utc": "2026-12-13T04:46:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "spot_5m": {
+          "status": "PASS",
+          "row_count": 2880,
+          "start_utc": "2026-12-03T04:45:00+00:00",
+          "end_utc": "2026-12-13T04:40:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_5m": {
+          "status": "PASS",
+          "row_count": 2880,
+          "start_utc": "2026-12-03T04:45:00+00:00",
+          "end_utc": "2026-12-13T04:40:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "spot_15m": {
+          "status": "PASS",
+          "row_count": 5760,
+          "start_utc": "2026-10-14T04:45:00+00:00",
+          "end_utc": "2026-12-13T04:30:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_15m": {
+          "status": "PASS",
+          "row_count": 5760,
+          "start_utc": "2026-10-14T04:45:00+00:00",
+          "end_utc": "2026-12-13T04:30:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "spot_1h": {
+          "status": "PASS",
+          "row_count": 8760,
+          "start_utc": "2025-12-13T04:00:00+00:00",
+          "end_utc": "2026-12-13T03:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_1h": {
+          "status": "PASS",
+          "row_count": 8760,
+          "start_utc": "2025-12-13T04:00:00+00:00",
+          "end_utc": "2026-12-13T03:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "spot_4h": {
+          "status": "PASS",
+          "row_count": 2920,
+          "start_utc": "2025-08-13T12:00:00+00:00",
+          "end_utc": "2026-12-13T00:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_4h": {
+          "status": "PASS",
+          "row_count": 2920,
+          "start_utc": "2025-08-13T12:00:00+00:00",
+          "end_utc": "2026-12-13T00:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "spot_1d": {
+          "status": "PASS",
+          "row_count": 730,
+          "start_utc": "2024-12-13T00:00:00+00:00",
+          "end_utc": "2026-12-12T00:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_1d": {
+          "status": "PASS",
+          "row_count": 730,
+          "start_utc": "2024-12-13T00:00:00+00:00",
+          "end_utc": "2026-12-12T00:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        }
+      },
+      "orderbooks": {
+        "spot": {
+          "status": "PASS",
+          "ts_ms": 1797137588258,
+          "age_seconds": -0.26,
+          "bid_levels": 50,
+          "ask_levels": 50,
+          "best_bid": 1474.75,
+          "best_ask": 1474.76,
+          "mid": 1474.755,
+          "spread_bps": 0.0678,
+          "imbalance_top5": 0.066349,
+          "imbalance_top20": 0.230063,
+          "imbalance_top50": 0.186755,
+          "bid_notional_top20": 41645.84,
+          "ask_notional_top20": 26067.5,
+          "bid_notional_top50": 151246.46,
+          "ask_notional_top50": 103644.41,
+          "issues": []
+        },
+        "swap": {
+          "status": "PASS",
+          "ts_ms": 1797137588558,
+          "age_seconds": -0.56,
+          "bid_levels": 50,
+          "ask_levels": 50,
+          "best_bid": 1474.0,
+          "best_ask": 1474.01,
+          "mid": 1474.005,
+          "spread_bps": 0.0678,
+          "imbalance_top5": -0.818612,
+          "imbalance_top20": -0.827912,
+          "imbalance_top50": 0.007838,
+          "bid_notional_top20": 69899.56,
+          "ask_notional_top20": 742471.77,
+          "bid_notional_top50": 1267179.57,
+          "ask_notional_top50": 1247470.4,
+          "issues": []
+        }
+      },
+      "derivatives": {
+        "basis_1h": {
+          "rows": 8760,
+          "latest_perp_spot_basis_bps": -5.0983,
+          "latest_mark_index_div_bps": -5.506
+        },
+        "taker_volume_cvd": {
+          "spot_1h_rows": 720,
+          "perp_1h_rows": 1440,
+          "spot_5m_rows": 576,
+          "perp_5m_rows": 1440,
+          "recent_spot_trades": 500,
+          "recent_swap_trades": 500
+        },
+        "open_interest": {
+          "snapshot": {
+            "instId": "ETH-USDT-SWAP",
+            "instType": "SWAP",
+            "oi": "6925816.5900000154",
+            "oiCcy": "692581.65900000154",
+            "oiUsd": "1021031584.9641622703296",
+            "ts": "1797137608896"
+          },
+          "history_1h_rows": 1440
+        },
+        "funding_rate": {
+          "current": {
+            "formulaType": "withRate",
+            "fundingRate": "-0.0000142106821934",
+            "fundingTime": "1797148800000",
+            "impactValue": "20000.0000000000000000",
+            "instId": "ETH-USDT-SWAP",
+            "instType": "SWAP",
+            "interestRate": "0.0001000000000000",
+            "maxFundingRate": "0.0075",
+            "method": "current_period",
+            "minFundingRate": "-0.0075",
+            "nextFundingRate": "",
+            "nextFundingTime": "1797177600000",
+            "premium": "-0.0006238260881358",
+            "prevFundingTime": "1797120000000",
+            "settFundingRate": "-0.0000264876016730",
+            "settState": "settled",
+            "ts": "1797137591741"
+          },
+          "history_rows": 288,
+          "history_start_utc": "2026-09-08T08:00:00+00:00",
+          "history_end_utc": "2026-12-13T00:00:00+00:00"
+        },
+        "actual_liquidations": {
+          "records_collected": 400,
+          "heatmap_fabricated": false
+        }
+      },
+      "volatility": {
+        "historical_volatility": {
+          "available": true,
+          "rv_24h_ann": 0.248764,
+          "rv_7d_ann": 0.68078,
+          "rv_30d_ann": 0.862666,
+          "garman_klass_30d_ann": 0.918169
+        },
+        "implied_volatility": {
+          "available": true,
+          "fabricated": false,
+          "contracts_quoted": 1308,
+          "median_mark_iv": 0.697085,
+          "atm_median_iv": 0.598463,
+          "call_median_iv": 0.697085,
+          "put_median_iv": 0.697085,
+          "put_call_iv_skew": 0.0
+        }
+      }
+    },
+    "SOL": {
+      "okx_spot": "SOL-USDT",
+      "okx_swap": "SOL-USDT-SWAP",
+      "ohlcv": {
+        "spot_1m": {
+          "status": "PASS",
+          "row_count": 2880,
+          "start_utc": "2026-12-11T04:53:00+00:00",
+          "end_utc": "2026-12-13T04:52:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_1m": {
+          "status": "PASS",
+          "row_count": 2880,
+          "start_utc": "2026-12-11T04:54:00+00:00",
+          "end_utc": "2026-12-13T04:53:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "spot_5m": {
+          "status": "PASS",
+          "row_count": 2880,
+          "start_utc": "2026-12-03T04:50:00+00:00",
+          "end_utc": "2026-12-13T04:45:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_5m": {
+          "status": "PASS",
+          "row_count": 2880,
+          "start_utc": "2026-12-03T04:50:00+00:00",
+          "end_utc": "2026-12-13T04:45:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "spot_15m": {
+          "status": "PASS",
+          "row_count": 5760,
+          "start_utc": "2026-10-14T04:45:00+00:00",
+          "end_utc": "2026-12-13T04:30:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_15m": {
+          "status": "PASS",
+          "row_count": 5760,
+          "start_utc": "2026-10-14T04:45:00+00:00",
+          "end_utc": "2026-12-13T04:30:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "spot_1h": {
+          "status": "PASS",
+          "row_count": 8760,
+          "start_utc": "2025-12-13T04:00:00+00:00",
+          "end_utc": "2026-12-13T03:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_1h": {
+          "status": "PASS",
+          "row_count": 8760,
+          "start_utc": "2025-12-13T04:00:00+00:00",
+          "end_utc": "2026-12-13T03:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "spot_4h": {
+          "status": "PASS",
+          "row_count": 2920,
+          "start_utc": "2025-08-13T12:00:00+00:00",
+          "end_utc": "2026-12-13T00:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_4h": {
+          "status": "PASS",
+          "row_count": 2920,
+          "start_utc": "2025-08-13T12:00:00+00:00",
+          "end_utc": "2026-12-13T00:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "spot_1d": {
+          "status": "PASS",
+          "row_count": 730,
+          "start_utc": "2024-12-13T00:00:00+00:00",
+          "end_utc": "2026-12-12T00:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        },
+        "swap_1d": {
+          "status": "PASS",
+          "row_count": 730,
+          "start_utc": "2024-12-13T00:00:00+00:00",
+          "end_utc": "2026-12-12T00:00:00+00:00",
+          "is_monotonic_unique": true,
+          "gap_count": 0,
+          "missing_bars_total": 0,
+          "future_bars": 0,
+          "ohlc_violations": 0,
+          "nan_count": 0,
+          "issues": []
+        }
+      },
+      "orderbooks": {
+        "spot": {
+          "status": "PASS",
+          "ts_ms": 1797137926708,
+          "age_seconds": 0.29,
+          "bid_levels": 50,
+          "ask_levels": 50,
+          "best_bid": 57.84,
+          "best_ask": 57.85,
+          "mid": 57.845,
+          "spread_bps": 1.7288,
+          "imbalance_top5": -0.048446,
+          "imbalance_top20": 0.125087,
+          "imbalance_top50": -0.048322,
+          "bid_notional_top20": 457512.81,
+          "ask_notional_top20": 355780.65,
+          "bid_notional_top50": 1291355.6,
+          "ask_notional_top50": 1422493.99,
+          "issues": []
+        },
+        "swap": {
+          "status": "PASS",
+          "ts_ms": 1797137927008,
+          "age_seconds": -0.01,
+          "bid_levels": 50,
+          "ask_levels": 50,
+          "best_bid": 57.81,
+          "best_ask": 57.82,
+          "mid": 57.815,
+          "spread_bps": 1.7297,
+          "imbalance_top5": 0.015402,
+          "imbalance_top20": -0.060569,
+          "imbalance_top50": -0.042392,
+          "bid_notional_top20": 2072577.11,
+          "ask_notional_top20": 2339834.21,
+          "bid_notional_top50": 5498469.57,
+          "ask_notional_top50": 5985287.53,
+          "issues": []
+        }
+      },
+      "derivatives": {
+        "basis_1h": {
+          "rows": 8760,
+          "latest_perp_spot_basis_bps": -6.9493,
+          "latest_mark_index_div_bps": -5.2129
+        },
+        "taker_volume_cvd": {
+          "spot_1h_rows": 720,
+          "perp_1h_rows": 1440,
+          "spot_5m_rows": 576,
+          "perp_5m_rows": 1440,
+          "recent_spot_trades": 500,
+          "recent_swap_trades": 500
+        },
+        "open_interest": {
+          "snapshot": {
+            "instId": "SOL-USDT-SWAP",
+            "instType": "SWAP",
+            "oi": "2732745.29000000112",
+            "oiCcy": "2732745.29000000112",
+            "oiUsd": "157952677.762000064736",
+            "ts": "1797137948802"
+          },
+          "history_1h_rows": 1440
+        },
+        "funding_rate": {
+          "current": {
+            "formulaType": "withRate",
+            "fundingRate": "0.0000499897433970",
+            "fundingTime": "1797148800000",
+            "impactValue": "20000.0000000000000000",
+            "instId": "SOL-USDT-SWAP",
+            "instType": "SWAP",
+            "interestRate": "0.0001000000000000",
+            "maxFundingRate": "0.0075",
+            "method": "current_period",
+            "minFundingRate": "-0.0075",
+            "nextFundingRate": "",
+            "nextFundingTime": "1797177600000",
+            "premium": "-0.0002261885781037",
+            "prevFundingTime": "1797120000000",
+            "settFundingRate": "0.0000304326492409",
+            "settState": "settled",
+            "ts": "1797137953769"
+          },
+          "history_rows": 287,
+          "history_start_utc": "2026-09-08T16:00:00+00:00",
+          "history_end_utc": "2026-12-13T00:00:00+00:00"
+        },
+        "actual_liquidations": {
+          "records_collected": 219,
+          "heatmap_fabricated": false
+        }
+      },
+      "volatility": {
+        "historical_volatility": {
+          "available": true,
+          "rv_24h_ann": 0.298147,
+          "rv_7d_ann": 0.711126,
+          "rv_30d_ann": 0.896359,
+          "garman_klass_30d_ann": 0.967467
+        },
+        "implied_volatility": {
+          "available": true,
+          "fabricated": false,
+          "contracts_quoted": 134,
+          "median_mark_iv": 0.819743,
+          "atm_median_iv": 0.768084,
+          "call_median_iv": 0.819743,
+          "put_median_iv": 0.819743,
+          "put_call_iv_skew": 0.0
+        }
+      }
+    }
+  },
+  "cross_exchange_verification": {
+    "BTC": {
+      "okx_spot_mid": 48003.649999999994,
+      "okx_swap_mid": 47980.149999999994,
+      "binance_spot_live": {
+        "available": true,
+        "status": "PASS",
+        "okx_price": 48003.65,
+        "ref_price": 48015.295,
+        "diff_bps": 2.4259
+      },
+      "binance_perp_live": {
+        "available": true,
+        "status": "PASS",
+        "okx_price": 47980.15,
+        "ref_price": 47998.85,
+        "diff_bps": 3.8974
+      },
+      "bybit_spot_live": {
+        "available": true,
+        "status": "PASS",
+        "okx_price": 48003.65,
+        "ref_price": 48025.25,
+        "diff_bps": 4.4997
+      },
+      "bybit_perp_live": {
+        "available": true,
+        "status": "PASS",
+        "okx_price": 47980.15,
+        "ref_price": 48000.35,
+        "diff_bps": 4.2101
+      },
+      "binance_spot_1h_history": {
+        "available": true,
+        "overlap_bars": 499,
+        "median_abs_diff_bps": 0.4616,
+        "p95_abs_diff_bps": 1.4975,
+        "max_abs_diff_bps": 5.0178,
+        "status": "PASS"
+      },
+      "binance_perp_1h_history": {
+        "available": true,
+        "overlap_bars": 499,
+        "median_abs_diff_bps": 0.533,
+        "p95_abs_diff_bps": 1.6357,
+        "max_abs_diff_bps": 3.3883,
+        "status": "PASS"
+      },
+      "bybit_spot_1h_history": {
+        "available": true,
+        "overlap_bars": 499,
+        "median_abs_diff_bps": 0.4735,
+        "p95_abs_diff_bps": 1.607,
+        "max_abs_diff_bps": 4.9376,
+        "status": "PASS"
+      },
+      "bybit_perp_1h_history": {
+        "available": true,
+        "overlap_bars": 499,
+        "median_abs_diff_bps": 0.5373,
+        "p95_abs_diff_bps": 1.6371,
+        "max_abs_diff_bps": 2.8277,
+        "status": "PASS"
+      },
+      "binance_perp_funding": 3.198e-05,
+      "bybit_perp_funding": 5.329e-05,
+      "okx_perp_funding": -3.18221416463e-05
+    },
+    "ETH": {
+      "okx_spot_mid": 1474.755,
+      "okx_swap_mid": 1474.005,
+      "binance_spot_live": {
+        "available": true,
+        "status": "PASS",
+        "okx_price": 1474.755,
+        "ref_price": 1474.575,
+        "diff_bps": 1.2205
+      },
+      "binance_perp_live": {
+        "available": true,
+        "status": "PASS",
+        "okx_price": 1474.005,
+        "ref_price": 1473.805,
+        "diff_bps": 1.3568
+      },
+      "bybit_spot_live": {
+        "available": true,
+        "status": "PASS",
+        "okx_price": 1474.755,
+        "ref_price": 1474.505,
+        "diff_bps": 1.6952
+      },
+      "bybit_perp_live": {
+        "available": true,
+        "status": "PASS",
+        "okx_price": 1474.005,
+        "ref_price": 1473.815,
+        "diff_bps": 1.289
+      },
+      "binance_spot_1h_history": {
+        "available": true,
+        "overlap_bars": 499,
+        "median_abs_diff_bps": 0.5346,
+        "p95_abs_diff_bps": 1.689,
+        "max_abs_diff_bps": 5.2488,
+        "status": "PASS"
+      },
+      "binance_perp_1h_history": {
+        "available": true,
+        "overlap_bars": 499,
+        "median_abs_diff_bps": 0.6076,
+        "p95_abs_diff_bps": 1.8161,
+        "max_abs_diff_bps": 3.6472,
+        "status": "PASS"
+      },
+      "bybit_spot_1h_history": {
+        "available": true,
+        "overlap_bars": 499,
+        "median_abs_diff_bps": 0.5225,
+        "p95_abs_diff_bps": 1.8506,
+        "max_abs_diff_bps": 5.2295,
+        "status": "PASS"
+      },
+      "bybit_perp_1h_history": {
+        "available": true,
+        "overlap_bars": 499,
+        "median_abs_diff_bps": 0.522,
+        "p95_abs_diff_bps": 1.5126,
+        "max_abs_diff_bps": 3.7577,
+        "status": "PASS"
+      },
+      "binance_perp_funding": 2.657e-05,
+      "bybit_perp_funding": 4.398e-05,
+      "okx_perp_funding": -1.42106821934e-05
+    },
+    "SOL": {
+      "okx_spot_mid": 57.845,
+      "okx_swap_mid": 57.815,
+      "binance_spot_live": {
+        "available": true,
+        "status": "PASS",
+        "okx_price": 57.845,
+        "ref_price": 57.845,
+        "diff_bps": 0.0
+      },
+      "binance_perp_live": {
+        "available": true,
+        "status": "PASS",
+        "okx_price": 57.815,
+        "ref_price": 57.805,
+        "diff_bps": 1.7297
+      },
+      "bybit_spot_live": {
+        "available": true,
+        "status": "PASS",
+        "okx_price": 57.845,
+        "ref_price": 57.835,
+        "diff_bps": 1.7288
+      },
+      "bybit_perp_live": {
+        "available": true,
+        "status": "PASS",
+        "okx_price": 57.815,
+        "ref_price": 57.805,
+        "diff_bps": 1.7297
+      },
+      "binance_spot_1h_history": {
+        "available": true,
+        "overlap_bars": 499,
+        "median_abs_diff_bps": 1.3782,
+        "p95_abs_diff_bps": 2.83,
+        "max_abs_diff_bps": 5.3286,
+        "status": "PASS"
+      },
+      "binance_perp_1h_history": {
+        "available": true,
+        "overlap_bars": 499,
+        "median_abs_diff_bps": 1.4067,
+        "p95_abs_diff_bps": 3.3955,
+        "max_abs_diff_bps": 5.3447,
+        "status": "PASS"
+      },
+      "bybit_spot_1h_history": {
+        "available": true,
+        "overlap_bars": 499,
+        "median_abs_diff_bps": 1.3858,
+        "p95_abs_diff_bps": 3.0768,
+        "max_abs_diff_bps": 6.4788,
+        "status": "PASS"
+      },
+      "bybit_perp_1h_history": {
+        "available": true,
+        "overlap_bars": 499,
+        "median_abs_diff_bps": 1.4015,
+        "p95_abs_diff_bps": 2.9662,
+        "max_abs_diff_bps": 4.3643,
+        "status": "PASS"
+      },
+      "binance_perp_funding": 6.527e-05,
+      "bybit_perp_funding": 2.839e-05,
+      "okx_perp_funding": 4.9989743397e-05
+    }
+  },
+  "quality_summary": {
+    "ohlcv_tables_total": 36,
+    "ohlcv_pass": 36,
+    "ohlcv_warn": 0,
+    "ohlcv_fail": 0,
+    "orderbooks_total": 6,
+    "orderbooks_pass": 6,
+    "orderbooks_warn": 0,
+    "orderbooks_fail": 0,
+    "overall_status": "PASS"
+  },
+  "okx_server_time_ms": 1797136992027,
+  "okx_server_time_utc": "2026-12-13T04:43:12.027000+00:00",
+  "api_audit_stats": {
+    "okx_total_calls": 2125,
+    "okx_errors": 6,
+    "binance_total_calls": 18,
+    "binance_ok_calls": 18,
+    "bybit_total_calls": 12,
+    "bybit_ok_calls": 12
+  },
+  "funding_historical_backfill_provenance": {
+    "BTC": {
+      "okx_records": 287,
+      "binance_backfill_pre_okx_records": 809,
+      "combined_records": 1096,
+      "combined_start_utc": "2025-12-13T00:00:00+00:00",
+      "combined_end_utc": "2026-12-13T00:00:00+00:00",
+      "okx_vs_binance_overlap": {
+        "overlap_records": 287,
+        "median_abs_diff_bps": 0.195,
+        "p95_abs_diff_bps": 0.6812,
+        "corr": 0.6636
+      }
+    },
+    "ETH": {
+      "okx_records": 288,
+      "binance_backfill_pre_okx_records": 808,
+      "combined_records": 1096,
+      "combined_start_utc": "2025-12-13T00:00:00+00:00",
+      "combined_end_utc": "2026-12-13T00:00:00+00:00",
+      "okx_vs_binance_overlap": {
+        "overlap_records": 288,
+        "median_abs_diff_bps": 0.2351,
+        "p95_abs_diff_bps": 0.7319,
+        "corr": 0.6913
+      }
+    },
+    "SOL": {
+      "okx_records": 287,
+      "binance_backfill_pre_okx_records": 809,
+      "combined_records": 1096,
+      "combined_start_utc": "2025-12-13T00:00:00+00:00",
+      "combined_end_utc": "2026-12-13T00:00:00+00:00",
+      "okx_vs_binance_overlap": {
+        "overlap_records": 287,
+        "median_abs_diff_bps": 0.1958,
+        "p95_abs_diff_bps": 0.8174,
+        "corr": 0.7802
+      }
+    }
+  }
+}

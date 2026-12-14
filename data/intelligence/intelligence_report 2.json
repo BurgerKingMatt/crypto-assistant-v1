@@ -1,0 +1,692 @@
+{
+  "phase": "PHASE_2_EXTERNAL_INTELLIGENCE",
+  "collected_at_utc": "2026-12-14T02:08:50Z",
+  "collected_at_beijing": "2026-12-14 10:08:50 CST (UTC+8)",
+  "observed_at_utc": "2026-12-14T02:08:50Z",
+  "freshness_status": "FRESH",
+  "intelligence_freshness": {
+    "evaluated_at_utc": "2026-12-14T02:08:50Z",
+    "evaluated_at_beijing": "2026-12-14 10:08:50 CST (UTC+8)",
+    "overall_status": "FRESH",
+    "source_thresholds_hours": {
+      "crypto_news_rss": {
+        "breaking_hours": 6.0,
+        "max_item_age_hours": 12.0,
+        "max_fetch_age_hours": 2.0
+      },
+      "official_rss": {
+        "breaking_hours": 24.0,
+        "max_item_age_hours": 168.0,
+        "max_fetch_age_hours": 2.0
+      },
+      "security_registry": {
+        "breaking_hours": 24.0,
+        "max_item_age_hours": 72.0,
+        "max_fetch_age_hours": 2.0
+      },
+      "yahoo_daily": {
+        "max_obs_age_hours": 96.0,
+        "max_fetch_age_hours": 6.0
+      },
+      "fred_daily": {
+        "max_obs_age_hours": 144.0,
+        "max_fetch_age_hours": 6.0
+      },
+      "fred_monthly": {
+        "max_obs_age_hours": 1560.0,
+        "max_fetch_age_hours": 24.0
+      },
+      "report_sentiment": {
+        "max_report_age_hours": 2.0
+      }
+    },
+    "fresh_crypto_news_feeds": 3,
+    "total_crypto_news_feeds": 3,
+    "ok_event_feeds": 8,
+    "total_event_feeds": 8,
+    "fresh_macro_series": 22,
+    "total_macro_series": 24,
+    "valid_fresh_events_count": 24,
+    "stale_or_unverified_events_rejected": 138,
+    "per_source_freshness": {
+      "fed_monetary": {
+        "profile": "official_rss",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:44Z",
+        "fetch_age_hours": 0.002,
+        "max_fetch_age_hours": 2.0,
+        "latest_published_at_utc": "2026-12-09T19:00:00Z",
+        "latest_item_age_hours": 103.15,
+        "max_item_age_hours": 168.0,
+        "verified_items": 11,
+        "fresh_items": 2,
+        "status": "FRESH"
+      },
+      "fed_all": {
+        "profile": "official_rss",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:45Z",
+        "fetch_age_hours": 0.001,
+        "max_fetch_age_hours": 2.0,
+        "latest_published_at_utc": "2026-12-11T16:00:00Z",
+        "latest_item_age_hours": 58.15,
+        "max_item_age_hours": 168.0,
+        "verified_items": 15,
+        "fresh_items": 2,
+        "status": "FRESH"
+      },
+      "bls_latest": {
+        "profile": "official_rss",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:45Z",
+        "fetch_age_hours": 0.001,
+        "max_fetch_age_hours": 2.0,
+        "latest_published_at_utc": "2026-12-11T15:01:02Z",
+        "latest_item_age_hours": 59.13,
+        "max_item_age_hours": 168.0,
+        "verified_items": 1,
+        "fresh_items": 1,
+        "status": "FRESH"
+      },
+      "sec_press": {
+        "profile": "official_rss",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:46Z",
+        "fetch_age_hours": 0.001,
+        "max_fetch_age_hours": 2.0,
+        "latest_published_at_utc": "2026-12-11T19:00:00Z",
+        "latest_item_age_hours": 55.15,
+        "max_item_age_hours": 168.0,
+        "verified_items": 25,
+        "fresh_items": 9,
+        "status": "FRESH"
+      },
+      "coindesk": {
+        "profile": "crypto_news_rss",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:47Z",
+        "fetch_age_hours": 0.001,
+        "max_fetch_age_hours": 2.0,
+        "latest_published_at_utc": "2026-12-13T19:30:00Z",
+        "latest_item_age_hours": 6.65,
+        "max_item_age_hours": 12.0,
+        "verified_items": 25,
+        "fresh_items": 5,
+        "status": "FRESH"
+      },
+      "cointelegraph": {
+        "profile": "crypto_news_rss",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:47Z",
+        "fetch_age_hours": 0.001,
+        "max_fetch_age_hours": 2.0,
+        "latest_published_at_utc": "2026-12-14T00:02:43Z",
+        "latest_item_age_hours": 2.1,
+        "max_item_age_hours": 12.0,
+        "verified_items": 30,
+        "fresh_items": 3,
+        "status": "FRESH"
+      },
+      "theblock": {
+        "profile": "crypto_news_rss",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:48Z",
+        "fetch_age_hours": 0.001,
+        "max_fetch_age_hours": 2.0,
+        "latest_published_at_utc": "2026-12-13T19:49:19Z",
+        "latest_item_age_hours": 6.33,
+        "max_item_age_hours": 12.0,
+        "verified_items": 20,
+        "fresh_items": 2,
+        "status": "FRESH"
+      },
+      "defillama_hacks": {
+        "profile": "security_registry",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:48Z",
+        "fetch_age_hours": 0.001,
+        "max_fetch_age_hours": 2.0,
+        "latest_published_at_utc": "2026-12-11T00:00:00Z",
+        "latest_item_age_hours": 74.15,
+        "max_item_age_hours": 72.0,
+        "verified_items": 35,
+        "fresh_items": 0,
+        "status": "QUIET_NO_RECENT_RELEASE"
+      },
+      "yahoo:^NDX": {
+        "profile": "yahoo_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:35Z",
+        "latest_published_at_utc": "2026-12-11T21:30:00+00:00",
+        "latest_item_age_hours": 52.65,
+        "max_item_age_hours": 96.0,
+        "status": "FRESH"
+      },
+      "yahoo:QQQ": {
+        "profile": "yahoo_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:36Z",
+        "latest_published_at_utc": "2026-12-11T21:30:00+00:00",
+        "latest_item_age_hours": 52.65,
+        "max_item_age_hours": 96.0,
+        "status": "FRESH"
+      },
+      "yahoo:^SOX": {
+        "profile": "yahoo_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:37Z",
+        "latest_published_at_utc": "2026-12-11T21:30:00+00:00",
+        "latest_item_age_hours": 52.65,
+        "max_item_age_hours": 96.0,
+        "status": "FRESH"
+      },
+      "yahoo:SOXX": {
+        "profile": "yahoo_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:38Z",
+        "latest_published_at_utc": "2026-12-11T21:30:00+00:00",
+        "latest_item_age_hours": 52.65,
+        "max_item_age_hours": 96.0,
+        "status": "FRESH"
+      },
+      "yahoo:SMH": {
+        "profile": "yahoo_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:38Z",
+        "latest_published_at_utc": "2026-12-11T21:30:00+00:00",
+        "latest_item_age_hours": 52.65,
+        "max_item_age_hours": 96.0,
+        "status": "FRESH"
+      },
+      "yahoo:^VIX": {
+        "profile": "yahoo_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:39Z",
+        "latest_published_at_utc": "2026-12-11T21:30:00+00:00",
+        "latest_item_age_hours": 52.65,
+        "max_item_age_hours": 96.0,
+        "status": "FRESH"
+      },
+      "yahoo:DX-Y.NYB": {
+        "profile": "yahoo_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:39Z",
+        "latest_published_at_utc": "2026-12-11T22:30:00+00:00",
+        "latest_item_age_hours": 51.65,
+        "max_item_age_hours": 96.0,
+        "status": "FRESH"
+      },
+      "yahoo:^TNX": {
+        "profile": "yahoo_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:40Z",
+        "latest_published_at_utc": "2026-12-11T21:30:00+00:00",
+        "latest_item_age_hours": 52.65,
+        "max_item_age_hours": 96.0,
+        "status": "FRESH"
+      },
+      "yahoo:IBIT": {
+        "profile": "yahoo_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:41Z",
+        "latest_published_at_utc": "2026-12-11T21:30:00+00:00",
+        "latest_item_age_hours": 52.65,
+        "max_item_age_hours": 96.0,
+        "status": "FRESH"
+      },
+      "yahoo:FBTC": {
+        "profile": "yahoo_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:42Z",
+        "latest_published_at_utc": "2026-12-11T21:30:00+00:00",
+        "latest_item_age_hours": 52.65,
+        "max_item_age_hours": 96.0,
+        "status": "FRESH"
+      },
+      "yahoo:GBTC": {
+        "profile": "yahoo_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:42Z",
+        "latest_published_at_utc": "2026-12-11T21:30:00+00:00",
+        "latest_item_age_hours": 52.65,
+        "max_item_age_hours": 96.0,
+        "status": "FRESH"
+      },
+      "yahoo:ETHA": {
+        "profile": "yahoo_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:43Z",
+        "latest_published_at_utc": "2026-12-11T21:30:00+00:00",
+        "latest_item_age_hours": 52.65,
+        "max_item_age_hours": 96.0,
+        "status": "FRESH"
+      },
+      "yahoo:FETH": {
+        "profile": "yahoo_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:44Z",
+        "latest_published_at_utc": "2026-12-11T21:30:00+00:00",
+        "latest_item_age_hours": 52.65,
+        "max_item_age_hours": 96.0,
+        "status": "FRESH"
+      },
+      "fred:CPIAUCSL": {
+        "profile": "fred_monthly",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:16Z",
+        "latest_published_at_utc": "2026-11-01T00:00:00+00:00",
+        "latest_effective_utc": "2026-12-16T13:30:00+00:00",
+        "latest_item_age_hours": 1034.15,
+        "max_item_age_hours": 1560.0,
+        "status": "FRESH"
+      },
+      "fred:PPIFIS": {
+        "profile": "fred_monthly",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:18Z",
+        "latest_published_at_utc": "2026-10-01T00:00:00+00:00",
+        "latest_effective_utc": "2026-11-16T13:30:00+00:00",
+        "latest_item_age_hours": 1778.15,
+        "max_item_age_hours": 1560.0,
+        "status": "STALE"
+      },
+      "fred:UNRATE": {
+        "profile": "fred_monthly",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:19Z",
+        "latest_published_at_utc": "2026-11-01T00:00:00+00:00",
+        "latest_effective_utc": "2026-12-09T13:30:00+00:00",
+        "latest_item_age_hours": 1034.15,
+        "max_item_age_hours": 1560.0,
+        "status": "FRESH"
+      },
+      "fred:PAYEMS": {
+        "profile": "fred_monthly",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:20Z",
+        "latest_published_at_utc": "2026-11-01T00:00:00+00:00",
+        "latest_effective_utc": "2026-12-09T13:30:00+00:00",
+        "latest_item_age_hours": 1034.15,
+        "max_item_age_hours": 1560.0,
+        "status": "FRESH"
+      },
+      "fred:FEDFUNDS": {
+        "profile": "fred_monthly",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:21Z",
+        "latest_published_at_utc": "2026-11-01T00:00:00+00:00",
+        "latest_effective_utc": "2026-12-06T13:30:00+00:00",
+        "latest_item_age_hours": 1034.15,
+        "max_item_age_hours": 1560.0,
+        "status": "FRESH"
+      },
+      "fred:DGS10": {
+        "profile": "fred_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:22Z",
+        "latest_published_at_utc": "2026-12-10T00:00:00+00:00",
+        "latest_effective_utc": "2026-12-11T22:00:00+00:00",
+        "latest_item_age_hours": 98.15,
+        "max_item_age_hours": 144.0,
+        "status": "FRESH"
+      },
+      "fred:DGS2": {
+        "profile": "fred_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:23Z",
+        "latest_published_at_utc": "2026-12-10T00:00:00+00:00",
+        "latest_effective_utc": "2026-12-11T22:00:00+00:00",
+        "latest_item_age_hours": 98.15,
+        "max_item_age_hours": 144.0,
+        "status": "FRESH"
+      },
+      "fred:DTWEXBGS": {
+        "profile": "fred_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:23Z",
+        "latest_published_at_utc": "2026-12-04T00:00:00+00:00",
+        "latest_effective_utc": "2026-12-08T22:00:00+00:00",
+        "latest_item_age_hours": 242.15,
+        "max_item_age_hours": 144.0,
+        "status": "STALE"
+      },
+      "fred:NASDAQ100": {
+        "profile": "fred_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:27Z",
+        "latest_published_at_utc": "2026-12-11T00:00:00+00:00",
+        "latest_effective_utc": "2026-12-14T22:00:00+00:00",
+        "latest_item_age_hours": 74.15,
+        "max_item_age_hours": 144.0,
+        "status": "FRESH"
+      },
+      "fred:VIXCLS": {
+        "profile": "fred_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:32Z",
+        "latest_published_at_utc": "2026-12-10T00:00:00+00:00",
+        "latest_effective_utc": "2026-12-11T22:00:00+00:00",
+        "latest_item_age_hours": 98.15,
+        "max_item_age_hours": 144.0,
+        "status": "FRESH"
+      },
+      "fred:SP500": {
+        "profile": "fred_daily",
+        "fetch_ok": true,
+        "observed_at_utc": "2026-12-14T02:08:33Z",
+        "latest_published_at_utc": "2026-12-11T00:00:00+00:00",
+        "latest_effective_utc": "2026-12-14T22:00:00+00:00",
+        "latest_item_age_hours": 74.15,
+        "max_item_age_hours": 144.0,
+        "status": "FRESH"
+      }
+    }
+  },
+  "frozen_strategy_contract_unchanged": true,
+  "lookahead_protection": {
+    "fred_explicit_release_lags": true,
+    "fred_daily_h15_next_business_day_2200_utc": true,
+    "yahoo_us_close_2130_utc_dxy_2230_utc": true,
+    "forward_fill_only_no_backfill": true,
+    "future_timestamps_rejected": true,
+    "source_specific_freshness_thresholds_enforced": true
+  },
+  "macro_panel_rows": 2543,
+  "fred_series_loaded": [
+    "CPIAUCSL",
+    "DGS10",
+    "DGS2",
+    "DTWEXBGS",
+    "FEDFUNDS",
+    "NASDAQ100",
+    "PAYEMS",
+    "PPIFIS",
+    "SP500",
+    "UNRATE",
+    "VIXCLS"
+  ],
+  "yahoo_series_loaded": [
+    "DX-Y.NYB",
+    "ETHA",
+    "FBTC",
+    "FETH",
+    "GBTC",
+    "IBIT",
+    "QQQ",
+    "SMH",
+    "SOXX",
+    "^NDX",
+    "^SOX",
+    "^TNX",
+    "^VIX"
+  ],
+  "macro_snapshot": {
+    "^NDX": {
+      "category": "equities_semis_risk",
+      "label": "Nasdaq 100 Index",
+      "latest_close": 26312.8496,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "ret_1d_pct": 1.281,
+      "ret_5d_pct": -2.166,
+      "rows": 501
+    },
+    "QQQ": {
+      "category": "equities_semis_risk",
+      "label": "Invesco QQQ Trust (NDX ETF)",
+      "latest_close": 640.57,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "ret_1d_pct": 1.26,
+      "ret_5d_pct": -2.115,
+      "rows": 501
+    },
+    "^SOX": {
+      "category": "equities_semis_risk",
+      "label": "PHLX Semiconductor Index / SOXX Proxy",
+      "latest_close": 9167.8398,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "ret_1d_pct": 4.24,
+      "ret_5d_pct": -2.079,
+      "rows": 501
+    },
+    "SOXX": {
+      "category": "equities_semis_risk",
+      "label": "iShares Semiconductor ETF",
+      "latest_close": 133.75,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "ret_1d_pct": 3.892,
+      "ret_5d_pct": -2.798,
+      "rows": 501
+    },
+    "SMH": {
+      "category": "equities_semis_risk",
+      "label": "VanEck Semiconductor ETF",
+      "latest_close": 427.03,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "ret_1d_pct": 3.275,
+      "ret_5d_pct": -3.122,
+      "rows": 501
+    },
+    "^VIX": {
+      "category": "equities_semis_risk",
+      "label": "CBOE Volatility Index",
+      "latest_close": 23.25,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "ret_1d_pct": -11.361,
+      "ret_5d_pct": 7.291,
+      "rows": 505
+    },
+    "DX-Y.NYB": {
+      "category": "usd_treasury",
+      "label": "ICE US Dollar Index (DXY)",
+      "latest_close": 105.51,
+      "latest_effective_utc": "2026-12-11T22:30:00+00:00",
+      "ret_1d_pct": -0.151,
+      "ret_5d_pct": 0.582,
+      "rows": 502
+    },
+    "^TNX": {
+      "category": "usd_treasury",
+      "label": "US 10Y Treasury Yield Index",
+      "latest_close": 4.883,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "ret_1d_pct": -0.933,
+      "ret_5d_pct": -2.768,
+      "rows": 502
+    },
+    "IBIT": {
+      "category": "crypto_etf_flows",
+      "label": "iShares Bitcoin Trust ETF",
+      "latest_close": 26.28,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "ret_1d_pct": -1.775,
+      "ret_5d_pct": -4.61,
+      "rows": 501
+    },
+    "FBTC": {
+      "category": "crypto_etf_flows",
+      "label": "Fidelity Wise Origin Bitcoin Fund",
+      "latest_close": 40.4,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "ret_1d_pct": -1.775,
+      "ret_5d_pct": -4.582,
+      "rows": 501
+    },
+    "GBTC": {
+      "category": "crypto_etf_flows",
+      "label": "Grayscale Bitcoin Trust",
+      "latest_close": 35.78,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "ret_1d_pct": -1.838,
+      "ret_5d_pct": -4.638,
+      "rows": 501
+    },
+    "ETHA": {
+      "category": "crypto_etf_flows",
+      "label": "iShares Ethereum Trust ETF",
+      "latest_close": 32.45,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "ret_1d_pct": -1.964,
+      "ret_5d_pct": -6.511,
+      "rows": 501
+    },
+    "FETH": {
+      "category": "crypto_etf_flows",
+      "label": "Fidelity Ethereum Fund",
+      "latest_close": 14.33,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "ret_1d_pct": -1.849,
+      "ret_5d_pct": -6.401,
+      "rows": 501
+    },
+    "CPIAUCSL": {
+      "category": "macro_releases",
+      "label": "US CPI All Urban Consumers",
+      "release_lag_days": 45,
+      "latest_value": 337.196,
+      "latest_obs_utc": "2026-11-01T00:00:00+00:00",
+      "latest_effective_utc": "2026-12-16T13:30:00+00:00",
+      "rows": 58
+    },
+    "PPIFIS": {
+      "category": "macro_releases",
+      "label": "US PPI Final Demand",
+      "release_lag_days": 46,
+      "latest_value": 160.254,
+      "latest_obs_utc": "2026-10-01T00:00:00+00:00",
+      "latest_effective_utc": "2026-11-16T13:30:00+00:00",
+      "rows": 58
+    },
+    "UNRATE": {
+      "category": "macro_releases",
+      "label": "US Unemployment Rate",
+      "release_lag_days": 38,
+      "latest_value": 4.0,
+      "latest_obs_utc": "2026-11-01T00:00:00+00:00",
+      "latest_effective_utc": "2026-12-09T13:30:00+00:00",
+      "rows": 58
+    },
+    "PAYEMS": {
+      "category": "macro_releases",
+      "label": "US Nonfarm Payrolls",
+      "release_lag_days": 38,
+      "latest_value": 159209.0,
+      "latest_obs_utc": "2026-11-01T00:00:00+00:00",
+      "latest_effective_utc": "2026-12-09T13:30:00+00:00",
+      "rows": 59
+    },
+    "FEDFUNDS": {
+      "category": "fed_policy",
+      "label": "Effective Federal Funds Rate",
+      "release_lag_days": 35,
+      "latest_value": 3.88,
+      "latest_obs_utc": "2026-11-01T00:00:00+00:00",
+      "latest_effective_utc": "2026-12-06T13:30:00+00:00",
+      "rows": 59
+    },
+    "DGS10": {
+      "category": "usd_treasury",
+      "label": "US 10Y Treasury Yield",
+      "release_lag_days": 1,
+      "latest_value": 4.93,
+      "latest_obs_utc": "2026-12-10T00:00:00+00:00",
+      "latest_effective_utc": "2026-12-11T22:00:00+00:00",
+      "rows": 1245
+    },
+    "DGS2": {
+      "category": "usd_treasury",
+      "label": "US 2Y Treasury Yield",
+      "release_lag_days": 1,
+      "latest_value": 4.78,
+      "latest_obs_utc": "2026-12-10T00:00:00+00:00",
+      "latest_effective_utc": "2026-12-11T22:00:00+00:00",
+      "rows": 1245
+    },
+    "DTWEXBGS": {
+      "category": "usd_treasury",
+      "label": "Nominal Broad USD Index",
+      "release_lag_days": 2,
+      "latest_value": 124.5892,
+      "latest_obs_utc": "2026-12-04T00:00:00+00:00",
+      "latest_effective_utc": "2026-12-08T22:00:00+00:00",
+      "rows": 1242
+    },
+    "NASDAQ100": {
+      "category": "equities_semis_risk",
+      "label": "NASDAQ 100 Index (FRED)",
+      "release_lag_days": 1,
+      "latest_value": 26312.85,
+      "latest_obs_utc": "2026-12-11T00:00:00+00:00",
+      "latest_effective_utc": "2026-12-14T22:00:00+00:00",
+      "rows": 1252
+    },
+    "VIXCLS": {
+      "category": "equities_semis_risk",
+      "label": "CBOE Volatility Index VIX (FRED)",
+      "release_lag_days": 1,
+      "latest_value": 26.23,
+      "latest_obs_utc": "2026-12-10T00:00:00+00:00",
+      "latest_effective_utc": "2026-12-11T22:00:00+00:00",
+      "rows": 1285
+    },
+    "SP500": {
+      "category": "equities_semis_risk",
+      "label": "S&P 500 Index (FRED)",
+      "release_lag_days": 1,
+      "latest_value": 7066.17,
+      "latest_obs_utc": "2026-12-11T00:00:00+00:00",
+      "latest_effective_utc": "2026-12-14T22:00:00+00:00",
+      "rows": 1252
+    }
+  },
+  "event_stats": {
+    "raw_items": 171,
+    "deduped_items": 162,
+    "duplicates_removed": 9,
+    "unverified_or_future_ts": 0,
+    "breaking_new": 2,
+    "recent_new": 22,
+    "stale_old": 138,
+    "source_specific_thresholds_applied": true
+  },
+  "events_by_category": {
+    "crypto_news": 53,
+    "regulatory_exchange": 35,
+    "security_institutional": 40,
+    "crypto_etf_flows": 2,
+    "macro_releases": 3,
+    "fed_policy": 26,
+    "equities_semis_risk": 3
+  },
+  "gemini_review": {
+    "reviewed_at_utc": "2026-12-14T02:08:50Z",
+    "reviewer_engine": "gemini_deterministic_evidence_fallback",
+    "gemini_live_api_used": false,
+    "reason_if_fallback": "GEMINI_API_KEY not configured in environment",
+    "never_invents_prices": true,
+    "replaces_quant_model": false,
+    "intel_status": "FRESH",
+    "sentiment_label_zh": "利空",
+    "sentiment_score": -0.4059,
+    "fresh_events_evaluated": 24,
+    "stale_events_excluded": 138,
+    "cited_item_ids": [
+      "ev_26987c9b33018d98",
+      "ev_775bfc5faa46671d"
+    ],
+    "bullish_evidence": [],
+    "bearish_evidence": [
+      "[ev_26987c9b33018d98] Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee ",
+      "[ev_775bfc5faa46671d] SEC Charges 26 Individuals and 8 Foreign and U.S.-based Entities in Ongoing Cross-Border Effort to P"
+    ],
+    "macro_context_notes": [
+      "NDX 5日涨跌幅=-2.17%",
+      "DXY 5日变化=+0.58%",
+      "IBIT 5日变动=-4.61%"
+    ]
+  },
+  "fetch_log_summary": {
+    "total_requests": 32,
+    "succeeded": 32,
+    "failed": 0
+  }
+}

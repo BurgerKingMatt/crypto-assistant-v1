@@ -1,0 +1,240 @@
+{
+  "protocol_version": "CRYPTO_ASSISTANT_V1_PHASE10_COHORTS_PREREG_V1",
+  "preregistered_at_utc": "2026-12-13T07:34:57Z",
+  "preregistered_at_beijing": "2026-12-13 15:34:57 CST (UTC+8)",
+  "safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY",
+    "PROJECT_ROOT": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+  },
+  "epistemic_rules": {
+    "subjective_commentary_is_never_a_trading_signal": true,
+    "record_all_eligible_signals_including_losers": true,
+    "retrospective_cherry_picking_prohibited": true,
+    "separate_forecasts_from_simulated_trades": true,
+    "no_optimization_against_previously_inspected_sets": true
+  },
+  "horizons_evaluated": [
+    "15m",
+    "1h",
+    "4h",
+    "8h",
+    "12h",
+    "24h"
+  ],
+  "simulated_execution_rules": {
+    "market_type": "perp",
+    "leverage": 1.0,
+    "notional_per_trade_usdt": 10000.0,
+    "entry_fee_rate": 0.0005,
+    "exit_fee_rate": 0.0005,
+    "base_half_spread_bps": 1.5,
+    "impact_coefficient_bps": 15.0,
+    "sl_slippage_multiplier": 1.5,
+    "intrabar_ordering": "CONSERVATIVE_SL_BEFORE_TP",
+    "overlapping_positions_per_cohort_symbol_horizon": "PROHIBITED"
+  },
+  "cohorts": [
+    {
+      "cohort_id": "COHORT_A_SHORT_SQUEEZE_CONT",
+      "letter": "A",
+      "name": "Short Squeeze Continuation",
+      "name_zh": "空头挤压延续",
+      "direction_mode": "LONG_ONLY",
+      "entry_conditions": {
+        "funding_rate_max": -5e-05,
+        "ret_4h_atr_min": 0.65,
+        "perp_taker_buy_ratio_min": 0.54,
+        "oi_change_4h_max": -0.004
+      },
+      "invalidation_sl_atr_mult": 1.5,
+      "target_tp_atr_mult": 2.5,
+      "horizons": [
+        "15m",
+        "1h",
+        "4h",
+        "8h",
+        "12h",
+        "24h"
+      ],
+      "primary_horizon": "4h"
+    },
+    {
+      "cohort_id": "COHORT_B_SHORT_SQUEEZE_EXHAUST",
+      "letter": "B",
+      "name": "Short Squeeze Exhaustion and Reversal",
+      "name_zh": "空头挤压衰竭与反转",
+      "direction_mode": "SHORT_ONLY",
+      "entry_conditions": {
+        "ret_12h_atr_min": 2.2,
+        "oi_change_12h_max": -0.015,
+        "perp_taker_buy_ratio_max": 0.48,
+        "upper_wick_fraction_min": 0.3
+      },
+      "invalidation_sl_atr_mult": 1.5,
+      "target_tp_atr_mult": 2.2,
+      "horizons": [
+        "15m",
+        "1h",
+        "4h",
+        "8h",
+        "12h",
+        "24h"
+      ],
+      "primary_horizon": "12h"
+    },
+    {
+      "cohort_id": "COHORT_C_LONG_LIQ_CASCADE_EXHAUST",
+      "letter": "C",
+      "name": "Long Liquidation Cascade Exhaustion",
+      "name_zh": "多头强平瀑布衰竭反转",
+      "direction_mode": "LONG_ONLY",
+      "entry_conditions": {
+        "min_liq_baseline_hours": 12,
+        "trailing_1h_long_liq_multiple_min": 3.0,
+        "recent_15m_liq_decay_ratio_max": 0.35,
+        "price_reclaims_prev_15m_low": true
+      },
+      "invalidation_sl_atr_mult": 1.25,
+      "target_tp_atr_mult": 2.25,
+      "horizons": [
+        "15m",
+        "1h",
+        "4h",
+        "8h",
+        "12h",
+        "24h"
+      ],
+      "primary_horizon": "4h"
+    },
+    {
+      "cohort_id": "COHORT_D_SPOT_PERP_DIVERGENCE",
+      "letter": "D",
+      "name": "Persistent Spot/Perpetual Divergence",
+      "name_zh": "持续现货/永续流量背离",
+      "direction_mode": "LONG_AND_SHORT",
+      "entry_conditions": {
+        "cvd_window_1h_bars": 12,
+        "spot_minus_perp_cvd_z_abs_min": 1.25,
+        "min_consecutive_divergent_bars": 2
+      },
+      "invalidation_sl_atr_mult": 1.5,
+      "target_tp_atr_mult": 2.2,
+      "horizons": [
+        "15m",
+        "1h",
+        "4h",
+        "8h",
+        "12h",
+        "24h"
+      ],
+      "primary_horizon": "12h"
+    },
+    {
+      "cohort_id": "COHORT_E_BREAKOUT_RETEST",
+      "letter": "E",
+      "name": "Breakout with Confirmed Retest",
+      "name_zh": "突破与回踩确认",
+      "direction_mode": "LONG_AND_SHORT",
+      "entry_conditions": {
+        "donchian_window_1h": 48,
+        "retest_lookback_1h_bars": 6,
+        "retest_tolerance_atr": 0.35,
+        "vol_confirm_mult": 1.1,
+        "uses_true_broken_level_ffill": true
+      },
+      "invalidation_sl_atr_mult": 1.5,
+      "target_tp_atr_mult": 3.0,
+      "horizons": [
+        "15m",
+        "1h",
+        "4h",
+        "8h",
+        "12h",
+        "24h"
+      ],
+      "primary_horizon": "24h"
+    },
+    {
+      "cohort_id": "COHORT_F_RESISTANCE_REJECTION",
+      "letter": "F",
+      "name": "Resistance / Support Rejection",
+      "name_zh": "关键阻力/支撑位拒绝",
+      "direction_mode": "LONG_AND_SHORT",
+      "entry_conditions": {
+        "range_window_1h": 48,
+        "min_sweep_atr": 0.15,
+        "min_rejection_wick_fraction": 0.35
+      },
+      "invalidation_sl_atr_mult": 1.25,
+      "target_tp_atr_mult": 2.25,
+      "horizons": [
+        "15m",
+        "1h",
+        "4h",
+        "8h",
+        "12h",
+        "24h"
+      ],
+      "primary_horizon": "12h"
+    },
+    {
+      "cohort_id": "COHORT_G_PERSISTENT_OB_IMBALANCE",
+      "letter": "G",
+      "name": "Persistent Order Book Imbalance",
+      "name_zh": "持续盘口深度失衡",
+      "direction_mode": "LONG_AND_SHORT",
+      "entry_conditions": {
+        "top10_imbalance_abs_min": 0.35,
+        "min_consecutive_snapshots": 4,
+        "max_snapshot_age_seconds": 180
+      },
+      "invalidation_sl_atr_mult": 1.0,
+      "target_tp_atr_mult": 1.8,
+      "horizons": [
+        "15m",
+        "1h",
+        "4h",
+        "8h",
+        "12h",
+        "24h"
+      ],
+      "primary_horizon": "15m"
+    },
+    {
+      "cohort_id": "COHORT_H_LIQ_WALL_ABSORB_CANCEL",
+      "letter": "H",
+      "name": "Liquidity Wall Absorption and Cancellation",
+      "name_zh": "流动性挂单墙吸收与撤单",
+      "direction_mode": "LONG_AND_SHORT",
+      "entry_conditions": {
+        "detector_version_required": "v2_or_v3_side_filtered_50lvl",
+        "lookback_minutes": 15,
+        "absorbed_ask_wall_bias": "LONG",
+        "absorbed_bid_wall_bias": "SHORT",
+        "cancelled_bid_wall_bias": "SHORT",
+        "cancelled_ask_wall_bias": "LONG",
+        "min_wall_notional_btc_eth_usdt": 25000.0,
+        "min_wall_notional_sol_usdt": 10000.0
+      },
+      "invalidation_sl_atr_mult": 1.0,
+      "target_tp_atr_mult": 1.8,
+      "horizons": [
+        "15m",
+        "1h",
+        "4h",
+        "8h",
+        "12h",
+        "24h"
+      ],
+      "primary_horizon": "1h"
+    }
+  ],
+  "total_cohorts": 8,
+  "preregistration_sha256": "d552fa79105af48f95a3c9a9712fb7e02250a807d10384a52332905167c66509"
+}

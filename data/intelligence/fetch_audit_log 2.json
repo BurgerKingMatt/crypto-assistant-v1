@@ -1,0 +1,282 @@
+[
+  {
+    "source": "fred",
+    "series_id": "CPIAUCSL",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 588.4,
+    "fetched_at_utc": "2026-12-14T02:08:16Z"
+  },
+  {
+    "source": "fred",
+    "series_id": "PPIFIS",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PPIFIS",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 160.3,
+    "fetched_at_utc": "2026-12-14T02:08:18Z"
+  },
+  {
+    "source": "fred",
+    "series_id": "UNRATE",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 515.7,
+    "fetched_at_utc": "2026-12-14T02:08:19Z"
+  },
+  {
+    "source": "fred",
+    "series_id": "PAYEMS",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 292.1,
+    "fetched_at_utc": "2026-12-14T02:08:20Z"
+  },
+  {
+    "source": "fred",
+    "series_id": "FEDFUNDS",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 384.4,
+    "fetched_at_utc": "2026-12-14T02:08:21Z"
+  },
+  {
+    "source": "fred",
+    "series_id": "DGS10",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 382.0,
+    "fetched_at_utc": "2026-12-14T02:08:22Z"
+  },
+  {
+    "source": "fred",
+    "series_id": "DGS2",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 460.1,
+    "fetched_at_utc": "2026-12-14T02:08:23Z"
+  },
+  {
+    "source": "fred",
+    "series_id": "DTWEXBGS",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 146.4,
+    "fetched_at_utc": "2026-12-14T02:08:23Z"
+  },
+  {
+    "source": "fred",
+    "series_id": "NASDAQ100",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQ100",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 689.2,
+    "fetched_at_utc": "2026-12-14T02:08:27Z"
+  },
+  {
+    "source": "fred",
+    "series_id": "VIXCLS",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 353.6,
+    "fetched_at_utc": "2026-12-14T02:08:32Z"
+  },
+  {
+    "source": "fred",
+    "series_id": "SP500",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 287.0,
+    "fetched_at_utc": "2026-12-14T02:08:33Z"
+  },
+  {
+    "source": "yahoo_chart",
+    "symbol": "^NDX",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/^NDX",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 1574.7,
+    "fetched_at_utc": "2026-12-14T02:08:35Z"
+  },
+  {
+    "source": "yahoo_chart",
+    "symbol": "QQQ",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 698.4,
+    "fetched_at_utc": "2026-12-14T02:08:36Z"
+  },
+  {
+    "source": "yahoo_chart",
+    "symbol": "^SOX",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/^SOX",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 505.1,
+    "fetched_at_utc": "2026-12-14T02:08:37Z"
+  },
+  {
+    "source": "yahoo_chart",
+    "symbol": "SOXX",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SOXX",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 775.3,
+    "fetched_at_utc": "2026-12-14T02:08:38Z"
+  },
+  {
+    "source": "yahoo_chart",
+    "symbol": "SMH",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SMH",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 454.9,
+    "fetched_at_utc": "2026-12-14T02:08:38Z"
+  },
+  {
+    "source": "yahoo_chart",
+    "symbol": "^VIX",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/^VIX",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 454.0,
+    "fetched_at_utc": "2026-12-14T02:08:39Z"
+  },
+  {
+    "source": "yahoo_chart",
+    "symbol": "DX-Y.NYB",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 448.3,
+    "fetched_at_utc": "2026-12-14T02:08:39Z"
+  },
+  {
+    "source": "yahoo_chart",
+    "symbol": "^TNX",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/^TNX",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 466.7,
+    "fetched_at_utc": "2026-12-14T02:08:40Z"
+  },
+  {
+    "source": "yahoo_chart",
+    "symbol": "IBIT",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/IBIT",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 511.4,
+    "fetched_at_utc": "2026-12-14T02:08:41Z"
+  },
+  {
+    "source": "yahoo_chart",
+    "symbol": "FBTC",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FBTC",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 712.0,
+    "fetched_at_utc": "2026-12-14T02:08:42Z"
+  },
+  {
+    "source": "yahoo_chart",
+    "symbol": "GBTC",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/GBTC",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 451.3,
+    "fetched_at_utc": "2026-12-14T02:08:42Z"
+  },
+  {
+    "source": "yahoo_chart",
+    "symbol": "ETHA",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/ETHA",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 706.3,
+    "fetched_at_utc": "2026-12-14T02:08:43Z"
+  },
+  {
+    "source": "yahoo_chart",
+    "symbol": "FETH",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FETH",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 670.4,
+    "fetched_at_utc": "2026-12-14T02:08:44Z"
+  },
+  {
+    "source": "fed_monetary",
+    "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 617.9,
+    "fetched_at_utc": "2026-12-14T02:08:44Z"
+  },
+  {
+    "source": "fed_all",
+    "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 131.0,
+    "fetched_at_utc": "2026-12-14T02:08:45Z"
+  },
+  {
+    "source": "bls_latest",
+    "url": "https://www.bls.gov/feed/bls_latest.rss",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 666.7,
+    "fetched_at_utc": "2026-12-14T02:08:45Z"
+  },
+  {
+    "source": "sec_press",
+    "url": "https://www.sec.gov/news/pressreleases.rss",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 489.9,
+    "fetched_at_utc": "2026-12-14T02:08:46Z"
+  },
+  {
+    "source": "coindesk",
+    "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 595.3,
+    "fetched_at_utc": "2026-12-14T02:08:47Z"
+  },
+  {
+    "source": "cointelegraph",
+    "url": "https://cointelegraph.com/rss",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 497.5,
+    "fetched_at_utc": "2026-12-14T02:08:47Z"
+  },
+  {
+    "source": "theblock",
+    "url": "https://www.theblock.co/rss.xml",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 443.8,
+    "fetched_at_utc": "2026-12-14T02:08:48Z"
+  },
+  {
+    "source": "defillama_hacks",
+    "url": "https://api.llama.fi/hacks",
+    "status_code": 200,
+    "ok": true,
+    "latency_ms": 658.1,
+    "fetched_at_utc": "2026-12-14T02:08:48Z"
+  }
+]

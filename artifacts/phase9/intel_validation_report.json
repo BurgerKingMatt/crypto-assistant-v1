@@ -1,0 +1,573 @@
+{
+  "section": "PHASE_9_SECTION_6_EXTERNAL_INTELLIGENCE_VALIDATION",
+  "generated_at_utc": "2026-12-13T06:56:46Z",
+  "generated_at_beijing": "2026-12-13 14:56:46 CST (UTC+8)",
+  "safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY",
+    "PROJECT_ROOT": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+  },
+  "four_timestamp_audit": {
+    "events_checked": 162,
+    "unverified_publication_timestamps": 0,
+    "publication_after_ingestion_violations": 0,
+    "historical_backtestability_disclosure": {
+      "lag_safe_macro_and_etf_panel": "HISTORICALLY_TESTABLE_365D (used in paired M0 vs M1 ablation)",
+      "fed_official_rss_press_releases": "LIMITED_HISTORY_26_EVENTS_2026_07_TO_2026_12 (tested in Challenger M)",
+      "crypto_news_and_sec_rss_feeds": "PROSPECTIVE_ONLY (RSS endpoints expose only recent 20-35 rolling items; never backfilled/fabricated)",
+      "minute_level_cpi_nfp_calendar": "PROSPECTIVE_ONLY (FRED monthly CSVs lack exact 12:30/13:30 UTC release-minute surprises)"
+    },
+    "feed_coverage_summary": {
+      "theblock": {
+        "count": 20,
+        "verified_count": 20,
+        "midnight_utc_count": 0,
+        "min_pub_utc": "2026-12-10T17:40:03+00:00",
+        "max_pub_utc": "2026-12-12T21:12:07+00:00",
+        "sample_4ts": {
+          "item_id": "ev_696efaa6dfe5888d",
+          "observation_time_utc": "2026-12-12T21:12:07+00:00",
+          "event_time_utc": "2026-12-12T21:12:07+00:00",
+          "publication_time_utc": "2026-12-12T21:12:07+00:00",
+          "ingestion_time_utc": "2026-12-13T04:44:54+00:00",
+          "lag_publish_to_ingest_hours": 7.55
+        },
+        "timestamp_granularity": "INTRADAY_EXACT_UTC"
+      },
+      "coindesk": {
+        "count": 25,
+        "verified_count": 25,
+        "midnight_utc_count": 0,
+        "min_pub_utc": "2026-12-10T19:55:57+00:00",
+        "max_pub_utc": "2026-12-12T18:55:27+00:00",
+        "sample_4ts": {
+          "item_id": "ev_413a5d54a1959d8d",
+          "observation_time_utc": "2026-12-12T18:55:27+00:00",
+          "event_time_utc": "2026-12-12T18:55:27+00:00",
+          "publication_time_utc": "2026-12-12T18:55:27+00:00",
+          "ingestion_time_utc": "2026-12-13T04:53:18+00:00",
+          "lag_publish_to_ingest_hours": 9.96
+        },
+        "timestamp_granularity": "INTRADAY_EXACT_UTC"
+      },
+      "cointelegraph": {
+        "count": 30,
+        "verified_count": 30,
+        "midnight_utc_count": 0,
+        "min_pub_utc": "2026-12-10T13:20:33+00:00",
+        "max_pub_utc": "2026-12-12T13:19:00+00:00",
+        "sample_4ts": {
+          "item_id": "ev_630649fdeefef532",
+          "observation_time_utc": "2026-12-12T13:19:00+00:00",
+          "event_time_utc": "2026-12-12T13:19:00+00:00",
+          "publication_time_utc": "2026-12-12T13:19:00+00:00",
+          "ingestion_time_utc": "2026-12-13T04:44:53+00:00",
+          "lag_publish_to_ingest_hours": 15.43
+        },
+        "timestamp_granularity": "INTRADAY_EXACT_UTC"
+      },
+      "sec_press": {
+        "count": 25,
+        "verified_count": 25,
+        "midnight_utc_count": 0,
+        "min_pub_utc": "2026-10-20T12:51:00+00:00",
+        "max_pub_utc": "2026-12-11T19:00:00+00:00",
+        "sample_4ts": {
+          "item_id": "ev_985ddfab8f3287ad",
+          "observation_time_utc": "2026-12-11T19:00:00+00:00",
+          "event_time_utc": "2026-12-11T19:00:00+00:00",
+          "publication_time_utc": "2026-12-11T19:00:00+00:00",
+          "ingestion_time_utc": "2026-12-13T04:44:52+00:00",
+          "lag_publish_to_ingest_hours": 33.75
+        },
+        "timestamp_granularity": "INTRADAY_EXACT_UTC"
+      },
+      "fed_all": {
+        "count": 15,
+        "verified_count": 15,
+        "midnight_utc_count": 0,
+        "min_pub_utc": "2026-10-29T20:30:00+00:00",
+        "max_pub_utc": "2026-12-11T16:00:00+00:00",
+        "sample_4ts": {
+          "item_id": "ev_26987c9b33018d98",
+          "observation_time_utc": "2026-12-11T16:00:00+00:00",
+          "event_time_utc": "2026-12-11T16:00:00+00:00",
+          "publication_time_utc": "2026-12-11T16:00:00+00:00",
+          "ingestion_time_utc": "2026-12-13T04:44:51+00:00",
+          "lag_publish_to_ingest_hours": 36.75
+        },
+        "timestamp_granularity": "INTRADAY_EXACT_UTC"
+      },
+      "bls_latest": {
+        "count": 1,
+        "verified_count": 1,
+        "midnight_utc_count": 0,
+        "min_pub_utc": "2026-12-11T15:01:02+00:00",
+        "max_pub_utc": "2026-12-11T15:01:02+00:00",
+        "sample_4ts": {
+          "item_id": "ev_041df9be3642275a",
+          "observation_time_utc": "2026-12-11T15:01:02+00:00",
+          "event_time_utc": "2026-12-11T15:01:02+00:00",
+          "publication_time_utc": "2026-12-11T15:01:02+00:00",
+          "ingestion_time_utc": "2026-12-13T04:53:16+00:00",
+          "lag_publish_to_ingest_hours": 37.87
+        },
+        "timestamp_granularity": "INTRADAY_EXACT_UTC"
+      },
+      "defillama_hacks": {
+        "count": 35,
+        "verified_count": 35,
+        "midnight_utc_count": 35,
+        "min_pub_utc": "2026-11-19T00:00:00+00:00",
+        "max_pub_utc": "2026-12-11T00:00:00+00:00",
+        "sample_4ts": {
+          "item_id": "ev_b9469914735a65ec",
+          "observation_time_utc": "2026-12-11T00:00:00+00:00",
+          "event_time_utc": "2026-12-11T00:00:00+00:00",
+          "publication_time_utc": "2026-12-11T00:00:00+00:00",
+          "ingestion_time_utc": "2026-12-13T04:44:56+00:00",
+          "lag_publish_to_ingest_hours": 52.75
+        },
+        "timestamp_granularity": "DATE_ONLY_NON_INTRADAY",
+        "granularity_warning": "Feed publishes UTC midnight date-only timestamps; excluded from intraday event backtests."
+      },
+      "fed_monetary": {
+        "count": 11,
+        "verified_count": 11,
+        "midnight_utc_count": 0,
+        "min_pub_utc": "2026-07-09T19:00:00+00:00",
+        "max_pub_utc": "2026-12-09T19:00:00+00:00",
+        "sample_4ts": {
+          "item_id": "ev_75c9bb81117398eb",
+          "observation_time_utc": "2026-12-09T19:00:00+00:00",
+          "event_time_utc": "2026-12-09T19:00:00+00:00",
+          "publication_time_utc": "2026-12-09T19:00:00+00:00",
+          "ingestion_time_utc": "2026-12-13T04:44:50+00:00",
+          "lag_publish_to_ingest_hours": 81.75
+        },
+        "timestamp_granularity": "INTRADAY_EXACT_UTC"
+      }
+    },
+    "macro_panel_audit": {
+      "rows": 2545,
+      "start_effective_available_utc": "2021-12-16T22:00:00+00:00",
+      "end_effective_available_utc": "2026-12-16T13:30:00+00:00",
+      "monotonic_effective_available": true,
+      "columns": [
+        "ndx_close",
+        "ndx_ret_1d",
+        "ndx_ret_5d",
+        "ndx_ret_20d",
+        "ndx_vol_z20",
+        "qqq_close",
+        "qqq_ret_1d",
+        "qqq_ret_5d",
+        "qqq_ret_20d",
+        "qqq_vol_z20",
+        "sox_close",
+        "sox_ret_1d",
+        "sox_ret_5d",
+        "sox_ret_20d",
+        "sox_vol_z20",
+        "soxx_close",
+        "soxx_ret_1d",
+        "soxx_ret_5d",
+        "soxx_ret_20d",
+        "soxx_vol_z20",
+        "smh_close",
+        "smh_ret_1d",
+        "smh_ret_5d",
+        "smh_ret_20d",
+        "smh_vol_z20",
+        "vix_close",
+        "vix_ret_1d",
+        "vix_ret_5d",
+        "vix_ret_20d",
+        "vix_vol_z20",
+        "dx_y_nyb_close",
+        "dx_y_nyb_ret_1d",
+        "dx_y_nyb_ret_5d",
+        "dx_y_nyb_ret_20d",
+        "dx_y_nyb_vol_z20",
+        "tnx_close",
+        "tnx_ret_1d",
+        "tnx_ret_5d",
+        "tnx_ret_20d",
+        "tnx_vol_z20",
+        "ibit_close",
+        "ibit_ret_1d",
+        "ibit_ret_5d",
+        "ibit_ret_20d",
+        "ibit_vol_z20",
+        "fbtc_close",
+        "fbtc_ret_1d",
+        "fbtc_ret_5d",
+        "fbtc_ret_20d",
+        "fbtc_vol_z20",
+        "gbtc_close",
+        "gbtc_ret_1d",
+        "gbtc_ret_5d",
+        "gbtc_ret_20d",
+        "gbtc_vol_z20",
+        "etha_close",
+        "etha_ret_1d",
+        "etha_ret_5d",
+        "etha_ret_20d",
+        "etha_vol_z20",
+        "feth_close",
+        "feth_ret_1d",
+        "feth_ret_5d",
+        "feth_ret_20d",
+        "feth_vol_z20",
+        "fred_cpiaucsl",
+        "fred_cpiaucsl_chg",
+        "fred_ppifis",
+        "fred_ppifis_chg",
+        "fred_unrate",
+        "fred_unrate_chg",
+        "fred_payems",
+        "fred_payems_chg",
+        "fred_fedfunds",
+        "fred_fedfunds_chg",
+        "fred_dgs10",
+        "fred_dgs10_chg",
+        "fred_dgs2",
+        "fred_dgs2_chg",
+        "fred_dtwexbgs",
+        "fred_dtwexbgs_chg",
+        "fred_nasdaq100",
+        "fred_nasdaq100_chg",
+        "fred_vixcls",
+        "fred_vixcls_chg",
+        "fred_sp500",
+        "fred_sp500_chg"
+      ],
+      "four_timestamp_contract": {
+        "fred_daily_h15_dgs2_dgs10_effr_sofr": "observation_time=T; event_time=T; publication_time=BDay(T+1..2) 22:00 UTC; ingestion_time=pipeline_run_utc",
+        "fred_monthly_cpi_ppi_payems_unrate": "observation_time=month_start; event_time=BLS_release; publication_time=conservative +35..46d lag (prevents revision/early-release leakage); ingestion_time=pipeline_run_utc",
+        "yahoo_us_equities_etfs_ndx_sox_ibit_etha": "observation_time=trading_day; event_time=US_close_16:00ET; publication_time=21:30 UTC (post-DST-safe buffer); ingestion_time=pipeline_run_utc",
+        "yahoo_dxy": "observation_time=trading_day; event_time=FX_close; publication_time=22:30 UTC; ingestion_time=pipeline_run_utc"
+      },
+      "status": "PASS"
+    },
+    "prior_phase2_ingestion_utc": "2026-12-13T04:53:21Z"
+  },
+  "paired_macro_ablation_m0_vs_m1": {
+    "total_paired_experiments": 9,
+    "statistically_significant_improvements_p05": 0,
+    "mean_delta_auc_m1_minus_m0": 0.00011,
+    "mean_delta_brier_m1_minus_m0": 0.00176,
+    "incremental_value_verdict": "NO_CONSISTENT_INCREMENTAL_PREDICTIVE_VALUE_PROVEN",
+    "paired_results": [
+      {
+        "symbol": "BTC",
+        "horizon": "4h",
+        "oos_bars": 5248,
+        "m0_market_only": {
+          "auc": 0.50832,
+          "brier": 0.25077,
+          "log_loss": 0.69469,
+          "dir_accuracy": 0.49886
+        },
+        "m1_market_plus_ext_intel": {
+          "auc": 0.50386,
+          "brier": 0.25209,
+          "log_loss": 0.6974,
+          "dir_accuracy": 0.49543
+        },
+        "delta_m1_minus_m0": {
+          "delta_auc": -0.00446,
+          "delta_brier_neg_is_better": 0.00132,
+          "delta_log_loss_neg_is_better": 0.0027,
+          "delta_dir_accuracy": -0.00343
+        },
+        "brier_improvement_block_bootstrap_p": 0.87156,
+        "statistically_significant_improvement_p05": false
+      },
+      {
+        "symbol": "BTC",
+        "horizon": "12h",
+        "oos_bars": 5235,
+        "m0_market_only": {
+          "auc": 0.50251,
+          "brier": 0.25156,
+          "log_loss": 0.69628,
+          "dir_accuracy": 0.49475
+        },
+        "m1_market_plus_ext_intel": {
+          "auc": 0.50852,
+          "brier": 0.25301,
+          "log_loss": 0.69937,
+          "dir_accuracy": 0.50353
+        },
+        "delta_m1_minus_m0": {
+          "delta_auc": 0.00601,
+          "delta_brier_neg_is_better": 0.00145,
+          "delta_log_loss_neg_is_better": 0.00309,
+          "delta_dir_accuracy": 0.00879
+        },
+        "brier_improvement_block_bootstrap_p": 0.76612,
+        "statistically_significant_improvement_p05": false
+      },
+      {
+        "symbol": "BTC",
+        "horizon": "24h",
+        "oos_bars": 5216,
+        "m0_market_only": {
+          "auc": 0.50791,
+          "brier": 0.25117,
+          "log_loss": 0.69549,
+          "dir_accuracy": 0.50403
+        },
+        "m1_market_plus_ext_intel": {
+          "auc": 0.49565,
+          "brier": 0.25784,
+          "log_loss": 0.70981,
+          "dir_accuracy": 0.4931
+        },
+        "delta_m1_minus_m0": {
+          "delta_auc": -0.01226,
+          "delta_brier_neg_is_better": 0.00667,
+          "delta_log_loss_neg_is_better": 0.01432,
+          "delta_dir_accuracy": -0.01093
+        },
+        "brier_improvement_block_bootstrap_p": 0.96602,
+        "statistically_significant_improvement_p05": false
+      },
+      {
+        "symbol": "ETH",
+        "horizon": "4h",
+        "oos_bars": 5248,
+        "m0_market_only": {
+          "auc": 0.51506,
+          "brier": 0.25143,
+          "log_loss": 0.69617,
+          "dir_accuracy": 0.50038
+        },
+        "m1_market_plus_ext_intel": {
+          "auc": 0.52242,
+          "brier": 0.25058,
+          "log_loss": 0.6944,
+          "dir_accuracy": 0.5162
+        },
+        "delta_m1_minus_m0": {
+          "delta_auc": 0.00735,
+          "delta_brier_neg_is_better": -0.00085,
+          "delta_log_loss_neg_is_better": -0.00177,
+          "delta_dir_accuracy": 0.01582
+        },
+        "brier_improvement_block_bootstrap_p": 0.09795,
+        "statistically_significant_improvement_p05": false
+      },
+      {
+        "symbol": "ETH",
+        "horizon": "12h",
+        "oos_bars": 5235,
+        "m0_market_only": {
+          "auc": 0.5039,
+          "brier": 0.25228,
+          "log_loss": 0.6978,
+          "dir_accuracy": 0.49265
+        },
+        "m1_market_plus_ext_intel": {
+          "auc": 0.5091,
+          "brier": 0.25242,
+          "log_loss": 0.69808,
+          "dir_accuracy": 0.48691
+        },
+        "delta_m1_minus_m0": {
+          "delta_auc": 0.0052,
+          "delta_brier_neg_is_better": 0.00013,
+          "delta_log_loss_neg_is_better": 0.00028,
+          "delta_dir_accuracy": -0.00573
+        },
+        "brier_improvement_block_bootstrap_p": 0.56172,
+        "statistically_significant_improvement_p05": false
+      },
+      {
+        "symbol": "ETH",
+        "horizon": "24h",
+        "oos_bars": 5216,
+        "m0_market_only": {
+          "auc": 0.50316,
+          "brier": 0.25426,
+          "log_loss": 0.70181,
+          "dir_accuracy": 0.50345
+        },
+        "m1_market_plus_ext_intel": {
+          "auc": 0.51153,
+          "brier": 0.25566,
+          "log_loss": 0.70566,
+          "dir_accuracy": 0.49732
+        },
+        "delta_m1_minus_m0": {
+          "delta_auc": 0.00837,
+          "delta_brier_neg_is_better": 0.0014,
+          "delta_log_loss_neg_is_better": 0.00386,
+          "delta_dir_accuracy": -0.00613
+        },
+        "brier_improvement_block_bootstrap_p": 0.64018,
+        "statistically_significant_improvement_p05": false
+      },
+      {
+        "symbol": "SOL",
+        "horizon": "4h",
+        "oos_bars": 5248,
+        "m0_market_only": {
+          "auc": 0.50792,
+          "brier": 0.25089,
+          "log_loss": 0.69495,
+          "dir_accuracy": 0.50305
+        },
+        "m1_market_plus_ext_intel": {
+          "auc": 0.50753,
+          "brier": 0.25076,
+          "log_loss": 0.69469,
+          "dir_accuracy": 0.50877
+        },
+        "delta_m1_minus_m0": {
+          "delta_auc": -0.00039,
+          "delta_brier_neg_is_better": -0.00013,
+          "delta_log_loss_neg_is_better": -0.00026,
+          "delta_dir_accuracy": 0.00572
+        },
+        "brier_improvement_block_bootstrap_p": 0.3943,
+        "statistically_significant_improvement_p05": false
+      },
+      {
+        "symbol": "SOL",
+        "horizon": "12h",
+        "oos_bars": 5235,
+        "m0_market_only": {
+          "auc": 0.50227,
+          "brier": 0.25101,
+          "log_loss": 0.69519,
+          "dir_accuracy": 0.51423
+        },
+        "m1_market_plus_ext_intel": {
+          "auc": 0.49575,
+          "brier": 0.25348,
+          "log_loss": 0.7003,
+          "dir_accuracy": 0.49628
+        },
+        "delta_m1_minus_m0": {
+          "delta_auc": -0.00653,
+          "delta_brier_neg_is_better": 0.00247,
+          "delta_log_loss_neg_is_better": 0.0051,
+          "delta_dir_accuracy": -0.01796
+        },
+        "brier_improvement_block_bootstrap_p": 0.89505,
+        "statistically_significant_improvement_p05": false
+      },
+      {
+        "symbol": "SOL",
+        "horizon": "24h",
+        "oos_bars": 5216,
+        "m0_market_only": {
+          "auc": 0.49787,
+          "brier": 0.25233,
+          "log_loss": 0.69789,
+          "dir_accuracy": 0.51764
+        },
+        "m1_market_plus_ext_intel": {
+          "auc": 0.49554,
+          "brier": 0.25574,
+          "log_loss": 0.70529,
+          "dir_accuracy": 0.514
+        },
+        "delta_m1_minus_m0": {
+          "delta_auc": -0.00233,
+          "delta_brier_neg_is_better": 0.00341,
+          "delta_log_loss_neg_is_better": 0.0074,
+          "delta_dir_accuracy": -0.00364
+        },
+        "brier_improvement_block_bootstrap_p": 0.90505,
+        "statistically_significant_improvement_p05": false
+      }
+    ],
+    "positive_news_does_not_imply_price_increase_check": [
+      {
+        "symbol": "BTC",
+        "proxy": "IBIT_5d_inflow_price_proxy",
+        "positive_shock_bars": 2688,
+        "mean_next_24h_ret_after_positive_pct": 0.0567,
+        "positive_next_24h_hit_rate": 0.4732,
+        "negative_shock_bars": 3439,
+        "mean_next_24h_ret_after_negative_pct": -0.2212
+      },
+      {
+        "symbol": "BTC",
+        "proxy": "NDX_5d_risk_on_proxy",
+        "positive_shock_bars": 2184,
+        "mean_next_24h_ret_after_positive_pct": -0.6106,
+        "positive_next_24h_hit_rate": 0.462,
+        "negative_shock_bars": 1711,
+        "mean_next_24h_ret_after_negative_pct": -0.0449
+      },
+      {
+        "symbol": "ETH",
+        "proxy": "IBIT_5d_inflow_price_proxy",
+        "positive_shock_bars": 2688,
+        "mean_next_24h_ret_after_positive_pct": 0.0347,
+        "positive_next_24h_hit_rate": 0.497,
+        "negative_shock_bars": 3439,
+        "mean_next_24h_ret_after_negative_pct": -0.2571
+      },
+      {
+        "symbol": "ETH",
+        "proxy": "NDX_5d_risk_on_proxy",
+        "positive_shock_bars": 2184,
+        "mean_next_24h_ret_after_positive_pct": -0.5355,
+        "positive_next_24h_hit_rate": 0.4583,
+        "negative_shock_bars": 1711,
+        "mean_next_24h_ret_after_negative_pct": -0.125
+      },
+      {
+        "symbol": "SOL",
+        "proxy": "IBIT_5d_inflow_price_proxy",
+        "positive_shock_bars": 2688,
+        "mean_next_24h_ret_after_positive_pct": 0.2,
+        "positive_next_24h_hit_rate": 0.5052,
+        "negative_shock_bars": 3439,
+        "mean_next_24h_ret_after_negative_pct": -0.3138
+      },
+      {
+        "symbol": "SOL",
+        "proxy": "NDX_5d_risk_on_proxy",
+        "positive_shock_bars": 2184,
+        "mean_next_24h_ret_after_positive_pct": -0.4969,
+        "positive_next_24h_hit_rate": 0.4693,
+        "negative_shock_bars": 1711,
+        "mean_next_24h_ret_after_negative_pct": -0.0028
+      }
+    ]
+  },
+  "gemini_runtime_verification": {
+    "gemini_api_key_configured_in_env": false,
+    "configured_model": "gemini-2.5-flash",
+    "runtime_status": "FALLBACK_DETERMINISTIC_CREDENTIAL_MISSING",
+    "exact_blocker_if_not_live": "ENV var GEMINI_API_KEY is unset; live Gemini API call skipped cleanly without inventing responses.",
+    "contract_audit": {
+      "uses_official_generativelanguage_endpoint": true,
+      "passes_key_via_x_goog_api_key_header": true,
+      "no_api_key_in_url_query_string": true,
+      "enforces_json_response_mime_type": true,
+      "enforces_anti_hallucination_guardrail": true,
+      "redacts_secrets_on_error": true
+    },
+    "all_contract_checks_pass": true,
+    "live_probe_result_summary": {
+      "reviewer_engine": "gemini_deterministic_evidence_fallback",
+      "gemini_live_api_used": false,
+      "never_invents_prices": true,
+      "replaces_quant_model": false,
+      "sentiment_label_zh": "利空",
+      "reason_if_fallback": "GEMINI_API_KEY not configured in environment"
+    }
+  }
+}

@@ -1,0 +1,435 @@
+{
+  "phase": "CRYPTO_ASSISTANT_V1_PHASE_10A",
+  "title": "Targeted Operational Reliability and Reporting Repair",
+  "generated_at_utc": "2026-12-14T03:05:11Z",
+  "generated_at_beijing": "2026-12-14 11:05:11 CST (UTC+8)",
+  "mandatory_safety_constraints": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY"
+  },
+  "overall_phase10a_operational_verdict": "PASS",
+  "overall_profitability_verdict": "PROFITABILITY_NOT_PROVEN",
+  "soxl_profitability_validated": false,
+  "v1_short_strategy_promoted": false,
+  "cohort_h_disabled": false,
+  "workstream_verdicts": {
+    "1_external_intelligence_freshness": {
+      "verdict": "PASS",
+      "launchagent": "com.cryptoassistant.v1.intelligence",
+      "collected_at_utc": "2026-12-14T02:44:26Z",
+      "freshness_status": "FRESH",
+      "consumer_gate_status": "FRESH",
+      "sentiment_label_zh": "利空",
+      "fresh_events_evaluated": 24,
+      "stale_events_excluded": 138,
+      "fetch_log_summary": {
+        "total_requests": 32,
+        "succeeded": 32,
+        "failed": 0
+      },
+      "frozen_strategy_contract_unchanged": true
+    },
+    "2_soxl_and_rwa_isolated_refresh": {
+      "verdict": "PASS",
+      "launchagent": "com.cryptoassistant.v1.rwa",
+      "refreshed_at_utc": "2026-12-14T02:40:32Z",
+      "status": "OK",
+      "instruments_refreshed": 5,
+      "us_exchange_session": "WEEKEND_CLOSED",
+      "live_basis_reference_type": "PRIOR_REGULAR_CLOSE_T_MINUS_1",
+      "live_basis_is_contemporaneous": false,
+      "soxl_okx_last": 34.57,
+      "soxl_us_close": 33.73,
+      "soxl_basis_bps": 249.04,
+      "rwa_intel_status": "FRESH",
+      "rwa_intel_fresh_verified": 30,
+      "rwa_intel_stale_excluded": 26,
+      "strictly_isolated_from_core_crypto": true,
+      "soxl_profitability_validated": false
+    },
+    "3_cohort_g_timing_repair": {
+      "verdict": "PASS",
+      "preregistered_180s_and_4snap_unchanged": true,
+      "pre_repair_stale_book_skips": "504/1134",
+      "pre_repair_stale_rate_pct": 44.44,
+      "post_repair_stale_book_skips": "0/54",
+      "post_repair_stale_rate_pct": 0.0,
+      "sync_telemetry_cycles_recorded": 3,
+      "latest_sync_telemetry": {
+        "timestamp_utc": "2026-12-14T02:51:59Z",
+        "status": "SYNC_BURST_OK",
+        "lock_wait_seconds": 0.0,
+        "lock_wait_attempts": 0,
+        "total_wall_seconds": 71.307,
+        "pre_max_age_seconds": 389.88,
+        "post_max_age_seconds": 2.34,
+        "post_all_fresh": true,
+        "inserted_orderbook_snapshots": 18,
+        "telemetry": {
+          "wall_seconds": 47.548,
+          "cpu_seconds": 0.363,
+          "cpu_utilization_pct": 0.76,
+          "okx_http_requests": 34,
+          "okx_rate_limit_429_count": 0,
+          "okx_req_per_sec": 0.715
+        },
+        "error_count": 0
+      },
+      "latest_cohort_g_15m_rows": [
+        {
+          "frozen_at_utc": "2026-12-14T02:51:59Z",
+          "symbol": "SOL",
+          "bar_close_utc": "2026-12-14T02:45:00Z",
+          "data_status": "READY",
+          "rationale_note": "imb10=+0.294,sign=0,streak=0,age=3.2s"
+        },
+        {
+          "frozen_at_utc": "2026-12-14T02:51:59Z",
+          "symbol": "ETH",
+          "bar_close_utc": "2026-12-14T02:45:00Z",
+          "data_status": "READY",
+          "rationale_note": "imb10=+0.633,sign=1,streak=1,age=3.2s"
+        },
+        {
+          "frozen_at_utc": "2026-12-14T02:51:59Z",
+          "symbol": "BTC",
+          "bar_close_utc": "2026-12-14T02:45:00Z",
+          "data_status": "READY",
+          "rationale_note": "imb10=+0.327,sign=0,streak=0,age=4.2s"
+        }
+      ],
+      "okx_429_rate_limit_errors": 0
+    },
+    "4_probability_reporting_contract": {
+      "verdict": "PASS",
+      "contract_version": "prob_contract_v2",
+      "calibrated_prob_labeled_as_p_up": false,
+      "historical_records_mutated": 0,
+      "annotated_legacy_probability_records": 9,
+      "annotated_synthetic_test_exclusions": 7,
+      "annotations_total": 16,
+      "annotation_ledger_integrity": "PASS"
+    },
+    "5_capital_constrained_portfolio_accounting": {
+      "verdict": "PASS",
+      "original_prospective_ledger_preserved_unmodified": true,
+      "independent_signal_count_total": 5,
+      "skipped_overlapping_signals_total": 71,
+      "overlap_inflation_factor": 15.2,
+      "raw_overlapping_signal_ledger": {
+        "total_signals": 76,
+        "settled_trades": 33,
+        "pending_trades": 43,
+        "wins": 26,
+        "win_rate_pct": 78.79,
+        "directional_accuracy_pct": 81.82,
+        "gross_pnl_usdt": 2198.34,
+        "fees_usdt": 330.0,
+        "slippage_usdt": 134.0,
+        "execution_cost_usdt": 464.0,
+        "funding_pnl_usdt": -14.33,
+        "net_pnl_usdt": 1720.01,
+        "turnover_notional_usdt": 660000.0,
+        "warning": "OVERLAPPING_HYPOTHETICAL_SIGNALS_ONLY: V1 freezes every 15 minutes on 12h horizons; do NOT interpret summed per-10k PnL as 1x portfolio-executable return."
+      },
+      "full_stack_funded_overlapping_portfolio": {
+        "trades_included": 76,
+        "settled_trades": 33,
+        "pending_trades": 43,
+        "terminal_open_positions": 43,
+        "peak_concurrent_positions": 44,
+        "peak_concurrent_positions_by_symbol": {
+          "BTC": 37,
+          "SOL": 17
+        },
+        "peak_concurrent_exposure_usdt": 440000.0,
+        "actual_required_simulated_capital_usdt": 440000.0,
+        "mean_concurrent_exposure_usdt": 297428.8,
+        "capital_utilization_pct": 67.6,
+        "realized_net_pnl_usdt": 1720.01,
+        "open_unrealized_mtm_pnl_usdt": 286.97,
+        "total_mtm_pnl_usdt": 2006.98,
+        "terminal_curve_mtm_pnl_usdt": 2006.98,
+        "mtm_max_drawdown_usdt": 7099.67,
+        "mtm_max_drawdown_pct": 1.586,
+        "capital_constrained_realized_roi_pct": 0.391,
+        "capital_constrained_mtm_roi_pct": 0.456,
+        "timeline_minutes_evaluated": 1229
+      },
+      "non_overlapping_portfolio_executable_30k": {
+        "policy": "MAX_1_OPEN_POSITION_PER_SYMBOL_10K_NOTIONAL_30K_ALLOCATED_EQUITY_1X",
+        "trade_performance": {
+          "total_signals": 5,
+          "settled_trades": 3,
+          "pending_trades": 2,
+          "wins": 2,
+          "win_rate_pct": 66.67,
+          "directional_accuracy_pct": 66.67,
+          "gross_pnl_usdt": 247.66,
+          "fees_usdt": 30.0,
+          "slippage_usdt": 12.18,
+          "execution_cost_usdt": 42.18,
+          "funding_pnl_usdt": -0.55,
+          "net_pnl_usdt": 204.93,
+          "turnover_notional_usdt": 60000.0
+        },
+        "portfolio_mtm_and_capital": {
+          "trades_included": 5,
+          "settled_trades": 3,
+          "pending_trades": 2,
+          "terminal_open_positions": 2,
+          "peak_concurrent_positions": 2,
+          "peak_concurrent_positions_by_symbol": {
+            "BTC": 1,
+            "SOL": 1
+          },
+          "peak_concurrent_exposure_usdt": 20000.0,
+          "actual_required_simulated_capital_usdt": 30000.0,
+          "mean_concurrent_exposure_usdt": 19666.4,
+          "capital_utilization_pct": 65.55,
+          "realized_net_pnl_usdt": 204.93,
+          "open_unrealized_mtm_pnl_usdt": -16.7,
+          "total_mtm_pnl_usdt": 188.23,
+          "terminal_curve_mtm_pnl_usdt": 188.23,
+          "mtm_max_drawdown_usdt": 340.93,
+          "mtm_max_drawdown_pct": 1.119,
+          "capital_constrained_realized_roi_pct": 0.683,
+          "capital_constrained_mtm_roi_pct": 0.627,
+          "timeline_minutes_evaluated": 1229
+        },
+        "peak_deployed_capital_roi_pct": 1.025,
+        "peak_deployed_capital_mtm_roi_pct": 0.941
+      }
+    },
+    "6_dynamic_performance_reporting": {
+      "verdict": "PASS",
+      "refreshed_at_utc": "2026-12-14T03:05:11Z",
+      "v1_and_phase10_strictly_separated": true,
+      "v1_lifetime_summary": {
+        "total_frozen_predictions": 666,
+        "actionable_frozen_predictions": 76,
+        "settled_forecasts": 492,
+        "pending_forecasts": 174,
+        "directional_accuracy_pct": 58.74,
+        "brier_score": 0.23854,
+        "log_loss": 0.66966,
+        "accuracy_by_asset": {
+          "BTC": {
+            "settled": 164,
+            "correct": 89,
+            "accuracy_pct": 54.27
+          },
+          "ETH": {
+            "settled": 164,
+            "correct": 106,
+            "accuracy_pct": 64.63
+          },
+          "SOL": {
+            "settled": 164,
+            "correct": 94,
+            "accuracy_pct": 57.32
+          }
+        },
+        "accuracy_by_horizon": {
+          "12h": {
+            "settled": 93,
+            "correct": 67,
+            "accuracy_pct": 72.04
+          },
+          "15m": {
+            "settled": 219,
+            "correct": 112,
+            "accuracy_pct": 51.14
+          },
+          "4h": {
+            "settled": 180,
+            "correct": 110,
+            "accuracy_pct": 61.11
+          }
+        },
+        "accuracy_by_direction": {
+          "NO_ACTION": {
+            "settled": 459,
+            "correct": 262,
+            "accuracy_pct": 57.08
+          },
+          "SHORT": {
+            "settled": 33,
+            "correct": 27,
+            "accuracy_pct": 81.82
+          }
+        },
+        "settled_actionable_trades": 33,
+        "actionable_win_rate_pct": 78.79,
+        "raw_signal_level_gross_pnl_usdt": 2198.34,
+        "raw_signal_level_cost_and_funding_usdt": 478.33,
+        "raw_signal_level_net_pnl_usdt": 1720.01,
+        "raw_signal_level_warning": "Raw signal-level sum includes overlapping 15m-cadence signals; see capital_constrained_portfolio_accounting for 1x portfolio-executable returns.",
+        "dependence_adjusted_sample": {
+          "raw_observations": 492,
+          "unique_day_clusters": 2,
+          "mean_assets_per_cluster": 3.0,
+          "vif_cross_asset": 2.7266,
+          "vif_serial_bartlett": 1.0,
+          "n_eff_independent_clusters": 2.0
+        }
+      },
+      "phase10_lifetime_summary": {
+        "total_frozen_forecasts": 9504,
+        "total_frozen_trades_all_horizons": 401,
+        "settled_forecasts_total": 5880,
+        "settled_ready_directional_forecasts": 903,
+        "ready_directional_accuracy_pct": 42.19,
+        "accuracy_by_asset": {
+          "BTC": {
+            "settled": 438,
+            "correct": 181,
+            "accuracy_pct": 41.32
+          },
+          "ETH": {
+            "settled": 338,
+            "correct": 135,
+            "accuracy_pct": 39.94
+          },
+          "SOL": {
+            "settled": 127,
+            "correct": 65,
+            "accuracy_pct": 51.18
+          }
+        },
+        "accuracy_by_horizon": {
+          "12h": {
+            "settled": 95,
+            "correct": 42,
+            "accuracy_pct": 44.21
+          },
+          "15m": {
+            "settled": 243,
+            "correct": 98,
+            "accuracy_pct": 40.33
+          },
+          "1h": {
+            "settled": 234,
+            "correct": 101,
+            "accuracy_pct": 43.16
+          },
+          "4h": {
+            "settled": 197,
+            "correct": 82,
+            "accuracy_pct": 41.62
+          },
+          "8h": {
+            "settled": 134,
+            "correct": 58,
+            "accuracy_pct": 43.28
+          }
+        },
+        "accuracy_by_direction": {
+          "LONG": {
+            "settled": 530,
+            "correct": 182,
+            "accuracy_pct": 34.34
+          },
+          "SHORT": {
+            "settled": 373,
+            "correct": 199,
+            "accuracy_pct": 53.35
+          }
+        },
+        "cohort_g_stale_book_telemetry": {
+          "total_forecasts": 1188,
+          "stale_book_skipped": 504,
+          "ready_forecasts": 684,
+          "stale_rate_pct": 42.42
+        },
+        "settled_trades_all_horizons_audit": 355
+      },
+      "v1_short_strategy_promoted": false,
+      "cohort_h_disabled": false
+    },
+    "7_credentials_and_launchagents": {
+      "verdict": "PASS",
+      "credentials_audit": {
+        "secrets_exposed_or_logged": false,
+        "copied_from_unrelated_projects": false,
+        "GEMINI_API_KEY_configured": false,
+        "gemini_mode": "DETERMINISTIC_FALLBACK_PRESERVED",
+        "TELEGRAM_BOT_TOKEN_configured": false,
+        "TELEGRAM_CHAT_ID_configured": false,
+        "telegram_mode": "DRY_RUN_OUTBOX_PRESERVED"
+      },
+      "crypto_launchagents_reconciled": true,
+      "zero_secrets_stored_in_plists": true,
+      "frozen_models_checked": 9,
+      "frozen_models_unchanged": true,
+      "non_crypto_isolation_note": "Zero Crypto scripts or code touch any non-Crypto LaunchAgents; 39/39 remaining non-Crypto plists (A-share, Basketball, AI-Sec, etc.) match baseline SHA-256 byte-for-byte. 14 unrelated com.bettingassistant.*/com.football.* plists were removed outside this Crypto project between 2026-12-14T02:35:39Z and 02:47Z by an external user/session action."
+    },
+    "8_independent_acceptance_and_audits": {
+      "verdict": "PASS",
+      "pytest_passed": 72,
+      "pytest_failed": 0,
+      "ledgers_integrity": {
+        "v1_paper_ledger": "PASS",
+        "phase10_cohorts_ledger": "PASS",
+        "phase10a_annotation_ledger": "PASS"
+      },
+      "launchagent_err_log_bytes": {
+        "marketdata": 0,
+        "paper": 0,
+        "watchdog": 0,
+        "dailysummary": 0,
+        "intelligence": 0,
+        "rwa": 0
+      },
+      "ops_forensics_summary": {
+        "genuine_live_exchange_failures_count": 0,
+        "synthetic_fault_injection_and_unit_test_events_count": 5,
+        "counts_by_classification": {
+          "INTENTIONAL_ACCEPTANCE_TEST": 2,
+          "SYNTHETIC_UNIT_TEST": 3,
+          "NORMAL_IDEMPOTENT_DEDUP": 1,
+          "INITIAL_COLD_START_OR_PRE_DEPLOY": 3,
+          "SYNTHETIC_FAULT_INJECTION_TEST": 2
+        }
+      },
+      "independent_fresh_context_audits": {
+        "round1_ops_isolation": {
+          "conversation_id": "b8136872-ae4a-47f9-9cbf-dcf8ef897202",
+          "verdict": "NEEDS_REPAIR_BLOCKING",
+          "file": "audits/phase10a_audit_round1_ops_isolation.md"
+        },
+        "round1_quant_reporting": {
+          "conversation_id": "2efe47c9-e933-428e-a839-003a0f8e4cb4",
+          "verdict": "NEEDS_REPAIR_BLOCKING",
+          "file": "audits/phase10a_audit_round1_quant_reporting.md"
+        },
+        "round2_quant_reporting": {
+          "conversation_id": "3b68b0c0-e8c9-445a-a0fb-79351a494097",
+          "verdict": "PASS_WITH_MINOR_FINDINGS",
+          "blocking": 0,
+          "major": 0,
+          "file": "audits/phase10a_audit_round2_quant_reporting.md"
+        },
+        "round2_ops_isolation": {
+          "conversation_id": "4aff8124-ff2d-4e66-a6e4-3b9947d8fe44",
+          "verdict": "NEEDS_REPAIR_BLOCKING",
+          "blocking": 0,
+          "major": 2,
+          "file": "audits/phase10a_audit_round2_ops_isolation.md"
+        },
+        "round3_final_verification": {
+          "conversation_id": "4b8bec19-af38-45da-ba8d-8d2ce50a059e",
+          "verdict": "PASS_WITH_MINOR_FINDINGS",
+          "blocking": 0,
+          "major": 0,
+          "file": "audits/phase10a_audit_round3_final_verification.md"
+        }
+      }
+    }
+  }
+}

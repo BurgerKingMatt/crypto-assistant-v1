@@ -1,0 +1,999 @@
+{
+  "section": "PHASE_10A_ISOLATED_SOXL_AND_RWA_SCHEDULED_REFRESH",
+  "status": "OK",
+  "refreshed_at_utc": "2026-12-14T04:52:45Z",
+  "refreshed_at_beijing": "2026-12-14 12:52:45 CST (UTC+8)",
+  "safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY",
+    "PROJECT_ROOT": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+  },
+  "isolation_guarantees": {
+    "strictly_isolated_from_core_btc_eth_sol": true,
+    "core_training_data_mixed": false,
+    "soxl_profitability_validated": false,
+    "unvalidated_research_only": true
+  },
+  "us_exchange_session": {
+    "observed_at_utc": "2026-12-14T04:52:45Z",
+    "observed_at_beijing": "2026-12-14 12:52:45 CST (UTC+8)",
+    "observed_at_et": "2026-12-13 23:52:45 EST",
+    "us_trade_date_et": "2026-12-13",
+    "session_status": "WEEKEND_CLOSED",
+    "is_regular_trading": false,
+    "is_extended_hours": false,
+    "is_weekend": true,
+    "is_us_holiday": false,
+    "is_early_close_day": false,
+    "basis_regime_label": "CLOSED_MARKET_DRIFT"
+  },
+  "instruments_refreshed": 5,
+  "instruments_expected": 5,
+  "separate_soxl_module": {
+    "isolated_from_cybersecurity_and_core_crypto": true,
+    "soxl_profitability_validated": false,
+    "unvalidated_research_only": true,
+    "soxl_data": {
+      "symbol": "SOXL",
+      "module_group": "SEPARATE_SOXL",
+      "underlying_regular_close_usd": 33.73,
+      "underlying_close_date_utc": "2026-12-11",
+      "underlying_effective_available_utc": "2026-12-11T21:30:00+00:00",
+      "session_status": "WEEKEND_CLOSED",
+      "live_basis_reference_type": "PRIOR_REGULAR_CLOSE_T_MINUS_1",
+      "live_basis_is_contemporaneous": false,
+      "basis_regime_label": "CLOSED_MARKET_DRIFT",
+      "okx_swap_last_vs_us_close_bps": 38.54,
+      "okx_swap_mark_vs_us_close_bps": 35.58,
+      "okx_perp_snapshot": {
+        "instId": "SOXL-USDT-SWAP",
+        "observed_at_utc": "2026-12-14T04:52:48Z",
+        "exchange_ts_ms": 1797223966966,
+        "last": 33.86,
+        "bid": 33.85,
+        "ask": 33.86,
+        "mid": 33.855,
+        "open24h": 34.68,
+        "high24h": 35.88,
+        "low24h": 33.35,
+        "mark_price": 33.85,
+        "okx_index_price": 33.79,
+        "swap_vs_okx_index_bps": 20.72,
+        "mark_vs_okx_index_bps": 17.76,
+        "funding_rate_current": 0.0,
+        "funding_rate_settled_prev": 0.0,
+        "funding_premium": 0.0008910008910009,
+        "next_funding_time_ms": 1797235200000,
+        "liquidity": {
+          "spread_bps": 2.95,
+          "top10_bid_depth_usdt": 1365371.88,
+          "top10_ask_depth_usdt": 860367.94,
+          "top10_total_depth_usdt": 2225739.83,
+          "vol_24h_notional_usdt": 264742778.16
+        },
+        "open_interest": {
+          "oi_contracts": 1389903.97,
+          "oi_ccy": 1389903.97,
+          "oi_usd": 46964855.15
+        },
+        "okx_1h_bars_collected": 720
+      },
+      "basis_and_weekend_stats": {
+        "available": true,
+        "latest_us_equity_close_usd": 33.73,
+        "latest_us_equity_close_date": "2026-12-11",
+        "live_okx_swap_vs_us_close_bps": 38.54,
+        "live_okx_swap_spread_bps": 2.95,
+        "live_okx_swap_24h_notional_usd": 264742778.16,
+        "trailing_30d_basis_stats": {
+          "alignment_methodology": "OKX 1h bar_close_utc aligned to DST-aware America/New_York regular close (16:00 ET / 13:00 ET half-days)",
+          "us_close_simultaneous_basis_bps": {
+            "bars": 19,
+            "median_abs_bps": 19.63,
+            "p95_abs_bps": 54.0,
+            "max_abs_bps": 115.62
+          },
+          "weekday_overnight_closed_drift_bps": {
+            "bars": 238,
+            "median_abs_bps": 472.48,
+            "p95_abs_bps": 1331.93,
+            "max_abs_bps": 1724.07
+          },
+          "full_weekend_holiday_closed_drift_bps": {
+            "bars": 352,
+            "median_abs_bps": 399.16,
+            "p95_abs_bps": 1344.82,
+            "max_abs_bps": 3808.29
+          }
+        }
+      },
+      "underlying_risk_stats": {
+        "symbol": "SOXL",
+        "available": true,
+        "rows": 501,
+        "total_transitions_accounted": 500,
+        "start_date_utc": "2024-12-12",
+        "end_date_utc": "2026-12-11",
+        "latest_close_usd": 33.73,
+        "period_total_return_pct": 18.52,
+        "annualized_vol_pct": 142.04,
+        "max_drawdown_pct": 89.84,
+        "large_overnight_gaps_ge_5pct_count": 167,
+        "weekday_overnight_gap_stats_pct": {
+          "count": 388,
+          "median_abs": 2.985,
+          "p95_abs": 13.644,
+          "max_abs": 21.535
+        },
+        "midweek_holiday_gap_stats_pct": {
+          "count": 8,
+          "median_abs": 2.728,
+          "p95_abs": 8.814,
+          "max_abs": 9.588,
+          "worst_negative_gap": -3.711,
+          "largest_positive_gap": 9.588
+        },
+        "weekend_holiday_gap_stats_pct": {
+          "count": 104,
+          "median_abs": 3.685,
+          "p95_abs": 13.197,
+          "max_abs": 45.142,
+          "worst_negative_gap": -16.656,
+          "largest_positive_gap": 45.142
+        }
+      }
+    },
+    "leveraged_etf_compounding_risk": {
+      "available": true,
+      "overlap_days": 501,
+      "soxx_cumulative_return_pct": 84.7,
+      "naive_3x_soxx_return_pct": 254.11,
+      "actual_soxl_return_pct": 18.52,
+      "path_dependency_compounding_gap_pct": -235.59,
+      "unvalidated_research_warning": "UNVALIDATED_RESEARCH_ONLY: SOXL is a 3x daily-reset leveraged semiconductor ETF; profitability is NOT validated."
+    }
+  },
+  "cybersecurity_rwa_module": {
+    "symbols": [
+      "CRWD",
+      "PANW",
+      "OKTA",
+      "NET"
+    ],
+    "instruments": {
+      "CRWD": {
+        "symbol": "CRWD",
+        "module_group": "CYBERSECURITY_RWA",
+        "underlying_regular_close_usd": 231.4,
+        "underlying_close_date_utc": "2026-12-11",
+        "underlying_effective_available_utc": "2026-12-11T21:30:00+00:00",
+        "session_status": "WEEKEND_CLOSED",
+        "live_basis_reference_type": "PRIOR_REGULAR_CLOSE_T_MINUS_1",
+        "live_basis_is_contemporaneous": false,
+        "basis_regime_label": "CLOSED_MARKET_DRIFT",
+        "okx_swap_last_vs_us_close_bps": 43.65,
+        "okx_swap_mark_vs_us_close_bps": 47.1,
+        "okx_perp_snapshot": {
+          "instId": "CRWD-USDT-SWAP",
+          "observed_at_utc": "2026-12-14T04:52:51Z",
+          "exchange_ts_ms": 1797223970077,
+          "last": 232.41,
+          "bid": 232.37,
+          "ask": 232.5,
+          "mid": 232.435,
+          "open24h": 232.83,
+          "high24h": 234.63,
+          "low24h": 231.39,
+          "mark_price": 232.49,
+          "okx_index_price": 232.23,
+          "swap_vs_okx_index_bps": 7.75,
+          "mark_vs_okx_index_bps": 11.2,
+          "funding_rate_current": 0.0,
+          "funding_rate_settled_prev": 0.0,
+          "funding_premium": 0.0008652181081816,
+          "next_funding_time_ms": 1797235200000,
+          "liquidity": {
+            "spread_bps": 5.59,
+            "top10_bid_depth_usdt": 1866.84,
+            "top10_ask_depth_usdt": 1964.18,
+            "top10_total_depth_usdt": 3831.03,
+            "vol_24h_notional_usdt": 109551.1
+          },
+          "open_interest": {
+            "oi_contracts": 1444.48,
+            "oi_ccy": 1444.48,
+            "oi_usd": 335711.6
+          },
+          "okx_1h_bars_collected": 720
+        },
+        "basis_and_weekend_stats": {
+          "available": true,
+          "latest_us_equity_close_usd": 231.4,
+          "latest_us_equity_close_date": "2026-12-11",
+          "live_okx_swap_vs_us_close_bps": 43.65,
+          "live_okx_swap_spread_bps": 5.59,
+          "live_okx_swap_24h_notional_usd": 109551.1,
+          "trailing_30d_basis_stats": {
+            "alignment_methodology": "OKX 1h bar_close_utc aligned to DST-aware America/New_York regular close (16:00 ET / 13:00 ET half-days)",
+            "us_close_simultaneous_basis_bps": {
+              "bars": 19,
+              "median_abs_bps": 12.83,
+              "p95_abs_bps": 26.03,
+              "max_abs_bps": 27.98
+            },
+            "weekday_overnight_closed_drift_bps": {
+              "bars": 238,
+              "median_abs_bps": 142.76,
+              "p95_abs_bps": 608.53,
+              "max_abs_bps": 904.91
+            },
+            "full_weekend_holiday_closed_drift_bps": {
+              "bars": 352,
+              "median_abs_bps": 75.46,
+              "p95_abs_bps": 486.07,
+              "max_abs_bps": 808.05
+            }
+          }
+        },
+        "underlying_risk_stats": {
+          "symbol": "CRWD",
+          "available": true,
+          "rows": 501,
+          "total_transitions_accounted": 500,
+          "start_date_utc": "2024-12-12",
+          "end_date_utc": "2026-12-11",
+          "latest_close_usd": 231.4,
+          "period_total_return_pct": 153.24,
+          "annualized_vol_pct": 54.66,
+          "max_drawdown_pct": 37.18,
+          "large_overnight_gaps_ge_5pct_count": 14,
+          "weekday_overnight_gap_stats_pct": {
+            "count": 388,
+            "median_abs": 0.715,
+            "p95_abs": 3.98,
+            "max_abs": 10.08
+          },
+          "midweek_holiday_gap_stats_pct": {
+            "count": 8,
+            "median_abs": 0.716,
+            "p95_abs": 1.22,
+            "max_abs": 1.274,
+            "worst_negative_gap": -1.062,
+            "largest_positive_gap": 1.274
+          },
+          "weekend_holiday_gap_stats_pct": {
+            "count": 104,
+            "median_abs": 1.051,
+            "p95_abs": 3.123,
+            "max_abs": 6.706,
+            "worst_negative_gap": -6.706,
+            "largest_positive_gap": 5.93
+          }
+        }
+      },
+      "PANW": {
+        "symbol": "PANW",
+        "module_group": "CYBERSECURITY_RWA",
+        "underlying_regular_close_usd": 439.82,
+        "underlying_close_date_utc": "2026-12-11",
+        "underlying_effective_available_utc": "2026-12-11T21:30:00+00:00",
+        "session_status": "WEEKEND_CLOSED",
+        "live_basis_reference_type": "PRIOR_REGULAR_CLOSE_T_MINUS_1",
+        "live_basis_is_contemporaneous": false,
+        "basis_regime_label": "CLOSED_MARKET_DRIFT",
+        "okx_swap_last_vs_us_close_bps": 61.84,
+        "okx_swap_mark_vs_us_close_bps": 64.8,
+        "okx_perp_snapshot": {
+          "instId": "PANW-USDT-SWAP",
+          "observed_at_utc": "2026-12-14T04:52:54Z",
+          "exchange_ts_ms": 1797223973870,
+          "last": 442.54,
+          "bid": 442.59,
+          "ask": 442.92,
+          "mid": 442.755,
+          "open24h": 444.5,
+          "high24h": 447.39,
+          "low24h": 441.5,
+          "mark_price": 442.67,
+          "okx_index_price": 442.9,
+          "swap_vs_okx_index_bps": -8.13,
+          "mark_vs_okx_index_bps": -5.19,
+          "funding_rate_current": 0.0,
+          "funding_rate_settled_prev": 0.0,
+          "funding_premium": -6.77583286279e-05,
+          "next_funding_time_ms": 1797235200000,
+          "liquidity": {
+            "spread_bps": 7.45,
+            "top10_bid_depth_usdt": 4825.79,
+            "top10_ask_depth_usdt": 10879.92,
+            "top10_total_depth_usdt": 15705.71,
+            "vol_24h_notional_usdt": 179011.86
+          },
+          "open_interest": {
+            "oi_contracts": 1627.48,
+            "oi_ccy": 1627.48,
+            "oi_usd": 720225.0
+          },
+          "okx_1h_bars_collected": 720
+        },
+        "basis_and_weekend_stats": {
+          "available": true,
+          "latest_us_equity_close_usd": 439.82,
+          "latest_us_equity_close_date": "2026-12-11",
+          "live_okx_swap_vs_us_close_bps": 61.84,
+          "live_okx_swap_spread_bps": 7.45,
+          "live_okx_swap_24h_notional_usd": 179011.86,
+          "trailing_30d_basis_stats": {
+            "alignment_methodology": "OKX 1h bar_close_utc aligned to DST-aware America/New_York regular close (16:00 ET / 13:00 ET half-days)",
+            "us_close_simultaneous_basis_bps": {
+              "bars": 19,
+              "median_abs_bps": 8.99,
+              "p95_abs_bps": 16.49,
+              "max_abs_bps": 16.89
+            },
+            "weekday_overnight_closed_drift_bps": {
+              "bars": 238,
+              "median_abs_bps": 128.27,
+              "p95_abs_bps": 890.28,
+              "max_abs_bps": 1105.1
+            },
+            "full_weekend_holiday_closed_drift_bps": {
+              "bars": 352,
+              "median_abs_bps": 136.74,
+              "p95_abs_bps": 333.95,
+              "max_abs_bps": 526.2
+            }
+          }
+        },
+        "underlying_risk_stats": {
+          "symbol": "PANW",
+          "available": true,
+          "rows": 501,
+          "total_transitions_accounted": 500,
+          "start_date_utc": "2024-12-12",
+          "end_date_utc": "2026-12-11",
+          "latest_close_usd": 439.82,
+          "period_total_return_pct": 119.79,
+          "annualized_vol_pct": 46.63,
+          "max_drawdown_pct": 36.01,
+          "large_overnight_gaps_ge_5pct_count": 9,
+          "weekday_overnight_gap_stats_pct": {
+            "count": 388,
+            "median_abs": 0.64,
+            "p95_abs": 3.828,
+            "max_abs": 10.334
+          },
+          "midweek_holiday_gap_stats_pct": {
+            "count": 8,
+            "median_abs": 0.616,
+            "p95_abs": 2.806,
+            "max_abs": 3.566,
+            "worst_negative_gap": -3.566,
+            "largest_positive_gap": 1.396
+          },
+          "weekend_holiday_gap_stats_pct": {
+            "count": 104,
+            "median_abs": 0.737,
+            "p95_abs": 3.231,
+            "max_abs": 5.389,
+            "worst_negative_gap": -3.907,
+            "largest_positive_gap": 5.389
+          }
+        }
+      },
+      "OKTA": {
+        "symbol": "OKTA",
+        "module_group": "CYBERSECURITY_RWA",
+        "underlying_regular_close_usd": 195.5,
+        "underlying_close_date_utc": "2026-12-11",
+        "underlying_effective_available_utc": "2026-12-11T21:30:00+00:00",
+        "session_status": "WEEKEND_CLOSED",
+        "live_basis_reference_type": "PRIOR_REGULAR_CLOSE_T_MINUS_1",
+        "live_basis_is_contemporaneous": false,
+        "basis_regime_label": "CLOSED_MARKET_DRIFT",
+        "okx_swap_last_vs_us_close_bps": -3.07,
+        "okx_swap_mark_vs_us_close_bps": 7.16,
+        "okx_perp_snapshot": {
+          "instId": "OKTA-USDT-SWAP",
+          "observed_at_utc": "2026-12-14T04:52:58Z",
+          "exchange_ts_ms": 1797223976040,
+          "last": 195.44,
+          "bid": 195.44,
+          "ask": 195.85,
+          "mid": 195.645,
+          "open24h": 194.98,
+          "high24h": 196.26,
+          "low24h": 194.75,
+          "mark_price": 195.64,
+          "okx_index_price": 195.69,
+          "swap_vs_okx_index_bps": -12.78,
+          "mark_vs_okx_index_bps": -2.56,
+          "funding_rate_current": 0.0,
+          "funding_rate_settled_prev": 0.0,
+          "funding_premium": 0.0,
+          "next_funding_time_ms": 1797235200000,
+          "liquidity": {
+            "spread_bps": 20.96,
+            "top10_bid_depth_usdt": 892.29,
+            "top10_ask_depth_usdt": 1263.58,
+            "top10_total_depth_usdt": 2155.86,
+            "vol_24h_notional_usdt": 6498.38
+          },
+          "open_interest": {
+            "oi_contracts": 857.25,
+            "oi_ccy": 857.25,
+            "oi_usd": 167540.94
+          },
+          "okx_1h_bars_collected": 720
+        },
+        "basis_and_weekend_stats": {
+          "available": true,
+          "latest_us_equity_close_usd": 195.5,
+          "latest_us_equity_close_date": "2026-12-11",
+          "live_okx_swap_vs_us_close_bps": -3.07,
+          "live_okx_swap_spread_bps": 20.96,
+          "live_okx_swap_24h_notional_usd": 6498.38,
+          "trailing_30d_basis_stats": {
+            "alignment_methodology": "OKX 1h bar_close_utc aligned to DST-aware America/New_York regular close (16:00 ET / 13:00 ET half-days)",
+            "us_close_simultaneous_basis_bps": {
+              "bars": 19,
+              "median_abs_bps": 14.9,
+              "p95_abs_bps": 48.69,
+              "max_abs_bps": 49.53
+            },
+            "weekday_overnight_closed_drift_bps": {
+              "bars": 238,
+              "median_abs_bps": 122.54,
+              "p95_abs_bps": 779.62,
+              "max_abs_bps": 904.11
+            },
+            "full_weekend_holiday_closed_drift_bps": {
+              "bars": 352,
+              "median_abs_bps": 93.51,
+              "p95_abs_bps": 331.35,
+              "max_abs_bps": 723.91
+            }
+          }
+        },
+        "underlying_risk_stats": {
+          "symbol": "OKTA",
+          "available": true,
+          "rows": 501,
+          "total_transitions_accounted": 500,
+          "start_date_utc": "2024-12-12",
+          "end_date_utc": "2026-12-11",
+          "latest_close_usd": 195.5,
+          "period_total_return_pct": 132.99,
+          "annualized_vol_pct": 62.22,
+          "max_drawdown_pct": 50.57,
+          "large_overnight_gaps_ge_5pct_count": 12,
+          "weekday_overnight_gap_stats_pct": {
+            "count": 388,
+            "median_abs": 0.606,
+            "p95_abs": 3.815,
+            "max_abs": 23.605
+          },
+          "midweek_holiday_gap_stats_pct": {
+            "count": 8,
+            "median_abs": 0.574,
+            "p95_abs": 1.61,
+            "max_abs": 1.613,
+            "worst_negative_gap": -1.603,
+            "largest_positive_gap": 1.613
+          },
+          "weekend_holiday_gap_stats_pct": {
+            "count": 104,
+            "median_abs": 0.911,
+            "p95_abs": 2.699,
+            "max_abs": 7.767,
+            "worst_negative_gap": -3.9,
+            "largest_positive_gap": 7.767
+          }
+        }
+      },
+      "NET": {
+        "symbol": "NET",
+        "module_group": "CYBERSECURITY_RWA",
+        "underlying_regular_close_usd": 309.43,
+        "underlying_close_date_utc": "2026-12-11",
+        "underlying_effective_available_utc": "2026-12-11T21:30:00+00:00",
+        "session_status": "WEEKEND_CLOSED",
+        "live_basis_reference_type": "PRIOR_REGULAR_CLOSE_T_MINUS_1",
+        "live_basis_is_contemporaneous": false,
+        "basis_regime_label": "CLOSED_MARKET_DRIFT",
+        "okx_swap_last_vs_us_close_bps": 17.13,
+        "okx_swap_mark_vs_us_close_bps": 28.44,
+        "okx_perp_snapshot": {
+          "instId": "NET-USDT-SWAP",
+          "observed_at_utc": "2026-12-14T04:53:02Z",
+          "exchange_ts_ms": 1797223980564,
+          "last": 309.96,
+          "bid": 309.92,
+          "ask": 310.52,
+          "mid": 310.22,
+          "open24h": 315.65,
+          "high24h": 318.29,
+          "low24h": 309.94,
+          "mark_price": 310.31,
+          "okx_index_price": 309.86,
+          "swap_vs_okx_index_bps": 3.23,
+          "mark_vs_okx_index_bps": 14.52,
+          "funding_rate_current": 0.0,
+          "funding_rate_settled_prev": 0.0,
+          "funding_premium": 0.0005808887598025,
+          "next_funding_time_ms": 1797235200000,
+          "liquidity": {
+            "spread_bps": 19.34,
+            "top10_bid_depth_usdt": 2909.81,
+            "top10_ask_depth_usdt": 3434.2,
+            "top10_total_depth_usdt": 6344.01,
+            "vol_24h_notional_usdt": 91416.5
+          },
+          "open_interest": {
+            "oi_contracts": 789.85,
+            "oi_ccy": 789.85,
+            "oi_usd": 244821.91
+          },
+          "okx_1h_bars_collected": 720
+        },
+        "basis_and_weekend_stats": {
+          "available": true,
+          "latest_us_equity_close_usd": 309.43,
+          "latest_us_equity_close_date": "2026-12-11",
+          "live_okx_swap_vs_us_close_bps": 17.13,
+          "live_okx_swap_spread_bps": 19.34,
+          "live_okx_swap_24h_notional_usd": 91416.5,
+          "trailing_30d_basis_stats": {
+            "alignment_methodology": "OKX 1h bar_close_utc aligned to DST-aware America/New_York regular close (16:00 ET / 13:00 ET half-days)",
+            "us_close_simultaneous_basis_bps": {
+              "bars": 19,
+              "median_abs_bps": 11.44,
+              "p95_abs_bps": 29.63,
+              "max_abs_bps": 35.5
+            },
+            "weekday_overnight_closed_drift_bps": {
+              "bars": 238,
+              "median_abs_bps": 172.55,
+              "p95_abs_bps": 536.02,
+              "max_abs_bps": 1164.92
+            },
+            "full_weekend_holiday_closed_drift_bps": {
+              "bars": 352,
+              "median_abs_bps": 140.92,
+              "p95_abs_bps": 419.75,
+              "max_abs_bps": 589.18
+            }
+          }
+        },
+        "underlying_risk_stats": {
+          "symbol": "NET",
+          "available": true,
+          "rows": 501,
+          "total_transitions_accounted": 500,
+          "start_date_utc": "2024-12-12",
+          "end_date_utc": "2026-12-11",
+          "latest_close_usd": 309.43,
+          "period_total_return_pct": 169.33,
+          "annualized_vol_pct": 62.39,
+          "max_drawdown_pct": 45.0,
+          "large_overnight_gaps_ge_5pct_count": 22,
+          "weekday_overnight_gap_stats_pct": {
+            "count": 388,
+            "median_abs": 0.812,
+            "p95_abs": 4.39,
+            "max_abs": 17.365
+          },
+          "midweek_holiday_gap_stats_pct": {
+            "count": 8,
+            "median_abs": 0.756,
+            "p95_abs": 5.499,
+            "max_abs": 6.334,
+            "worst_negative_gap": -3.95,
+            "largest_positive_gap": 6.334
+          },
+          "weekend_holiday_gap_stats_pct": {
+            "count": 104,
+            "median_abs": 1.101,
+            "p95_abs": 4.039,
+            "max_abs": 8.747,
+            "worst_negative_gap": -6.289,
+            "largest_positive_gap": 8.747
+          }
+        }
+      }
+    }
+  },
+  "nasdaq_and_semiconductor_context": {
+    "^NDX": {
+      "label": "Nasdaq 100 Index",
+      "latest_close": 26312.8496,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "age_hours": 55.38,
+      "freshness_status": "FRESH",
+      "ret_1d_pct": 1.281,
+      "ret_5d_pct": -2.166
+    },
+    "QQQ": {
+      "label": "Invesco QQQ Trust (Nasdaq 100 ETF)",
+      "latest_close": 640.57,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "age_hours": 55.38,
+      "freshness_status": "FRESH",
+      "ret_1d_pct": 1.26,
+      "ret_5d_pct": -2.115
+    },
+    "^SOX": {
+      "label": "PHLX Semiconductor Index",
+      "latest_close": 9167.8398,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "age_hours": 55.38,
+      "freshness_status": "FRESH",
+      "ret_1d_pct": 4.24,
+      "ret_5d_pct": -2.079
+    },
+    "SOXX": {
+      "label": "iShares Semiconductor ETF",
+      "latest_close": 133.75,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "age_hours": 55.38,
+      "freshness_status": "FRESH",
+      "ret_1d_pct": 3.892,
+      "ret_5d_pct": -2.798
+    },
+    "SMH": {
+      "label": "VanEck Semiconductor ETF",
+      "latest_close": 427.03,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "age_hours": 55.38,
+      "freshness_status": "FRESH",
+      "ret_1d_pct": 3.275,
+      "ret_5d_pct": -3.122
+    },
+    "^VIX": {
+      "label": "CBOE Volatility Index",
+      "latest_close": 23.25,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "age_hours": 55.38,
+      "freshness_status": "FRESH",
+      "ret_1d_pct": -11.361,
+      "ret_5d_pct": 7.291
+    },
+    "^TNX": {
+      "label": "US 10Y Treasury Yield Index",
+      "latest_close": 4.883,
+      "latest_effective_utc": "2026-12-11T21:30:00+00:00",
+      "age_hours": 55.38,
+      "freshness_status": "FRESH",
+      "ret_1d_pct": -0.933,
+      "ret_5d_pct": -2.768
+    }
+  },
+  "external_intelligence": {
+    "status": "FRESH",
+    "dedup_stats": {
+      "raw_items": 60,
+      "deduped_items": 56,
+      "duplicates_removed": 4,
+      "unverified_or_future_ts": 0,
+      "breaking_new": 1,
+      "recent_new": 29,
+      "stale_old": 26,
+      "source_specific_thresholds_applied": true
+    },
+    "fresh_verified_events_count": 30,
+    "stale_or_unverified_events_excluded": 26,
+    "latest_verified_events": [
+      {
+        "item_id": "ev_e5870ba0687155fb",
+        "category": "cybersecurity",
+        "source": "BleepingComputer",
+        "feed_id": "bleepingcomputer",
+        "source_threshold_profile": "rwa_cyber_news_rss",
+        "source_max_item_age_hours": 48.0,
+        "title": "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2",
+        "summary": "Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites. [...]",
+        "url": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
+        "published_at_utc": "2026-12-13T15:26:13Z",
+        "observed_at_utc": "2026-12-14T04:53:16Z",
+        "first_seen_at_utc": "2026-12-14T02:09:20Z",
+        "effective_available_utc": "2026-12-13T15:26:13Z",
+        "age_hours": 13.44,
+        "freshness": "BREAKING_NEW",
+        "timestamp_verified": true,
+        "is_novel_since_last_run": false,
+        "title_fingerprint": "cloudflare stop its dns service belgium january"
+      },
+      {
+        "item_id": "ev_d929c36bfed9f0ba",
+        "category": "security_institutional",
+        "source": "BleepingComputer",
+        "feed_id": "bleepingcomputer",
+        "source_threshold_profile": "rwa_cyber_news_rss",
+        "source_max_item_age_hours": 48.0,
+        "title": "EVE Online data breach exposes players' real-world identities",
+        "summary": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities. [...]",
+        "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+        "published_at_utc": "2026-12-12T17:50:56Z",
+        "observed_at_utc": "2026-12-14T04:53:16Z",
+        "first_seen_at_utc": "2026-12-14T02:09:20Z",
+        "effective_available_utc": "2026-12-12T17:50:56Z",
+        "age_hours": 35.03,
+        "freshness": "RECENT_NEW",
+        "timestamp_verified": true,
+        "is_novel_since_last_run": false,
+        "title_fingerprint": "eve online data breach exposes players real world identities"
+      },
+      {
+        "item_id": "ev_719bb813093dd92d",
+        "category": "cybersecurity",
+        "source": "BleepingComputer",
+        "feed_id": "bleepingcomputer",
+        "source_threshold_profile": "rwa_cyber_news_rss",
+        "source_max_item_age_hours": 48.0,
+        "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+        "summary": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks. [...]",
+        "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+        "published_at_utc": "2026-12-12T15:16:54Z",
+        "observed_at_utc": "2026-12-14T04:53:16Z",
+        "first_seen_at_utc": "2026-12-14T02:09:20Z",
+        "effective_available_utc": "2026-12-12T15:16:54Z",
+        "age_hours": 37.6,
+        "freshness": "RECENT_NEW",
+        "timestamp_verified": true,
+        "is_novel_since_last_run": false,
+        "title_fingerprint": "powered cyberattacks can disrupted tetris breakout"
+      },
+      {
+        "item_id": "ev_f730d45ce81f7c74",
+        "category": "cybersecurity",
+        "source": "BleepingComputer",
+        "feed_id": "bleepingcomputer",
+        "source_threshold_profile": "rwa_cyber_news_rss",
+        "source_max_item_age_hours": 48.0,
+        "title": "Mobile Apps Are on the Front Line of Financial Cybercrime",
+        "summary": "AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections must extend beyond development and into deployed apps. [...]",
+        "url": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/",
+        "published_at_utc": "2026-12-12T14:10:19Z",
+        "observed_at_utc": "2026-12-14T04:53:16Z",
+        "first_seen_at_utc": "2026-12-14T02:09:20Z",
+        "effective_available_utc": "2026-12-12T14:10:19Z",
+        "age_hours": 38.71,
+        "freshness": "RECENT_NEW",
+        "timestamp_verified": true,
+        "is_novel_since_last_run": false,
+        "title_fingerprint": "mobile apps are the front line financial cybercrime"
+      },
+      {
+        "item_id": "ev_985ddfab8f3287ad",
+        "category": "regulatory_exchange",
+        "source": "US SEC",
+        "feed_id": "sec_press_rwa",
+        "source_threshold_profile": "rwa_official_rss",
+        "source_max_item_age_hours": 168.0,
+        "title": "SEC Proposes Amendments to Reduce Burdens and Streamline Reporting of Securities Loans, Short Positions",
+        "summary": "The Securities and Exchange Commission today proposed amendments to Exchange Act Rule 10c-1a to simplify and reduce the burdens associated with reporting information about covered securities loans to a registered national securities association (RNSA).…",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+        "published_at_utc": "2026-12-11T19:00:00Z",
+        "observed_at_utc": "2026-12-14T04:53:17Z",
+        "first_seen_at_utc": "2026-12-14T02:09:21Z",
+        "effective_available_utc": "2026-12-11T19:00:00Z",
+        "age_hours": 57.88,
+        "freshness": "RECENT_NEW",
+        "timestamp_verified": true,
+        "is_novel_since_last_run": false,
+        "title_fingerprint": "sec proposes amendments reduce burdens and streamline reporting securities loans short positions"
+      },
+      {
+        "item_id": "ev_3109f878c150c330",
+        "category": "regulatory_exchange",
+        "source": "US SEC",
+        "feed_id": "sec_press_rwa",
+        "source_threshold_profile": "rwa_official_rss",
+        "source_max_item_age_hours": 168.0,
+        "title": "SEC Seeks Candidates for Membership on the Investor Advisory Committee",
+        "summary": "The Securities and Exchange Commission is seeking candidates for appointment as members of the SEC’s&nbsp;Investor Advisory Committee, established pursuant to Section 39 of the Securities Exchange Act of 1934, to help protect investors and improve…",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-130-sec-seeks-candidates-membership-investor-advisory-committee",
+        "published_at_utc": "2026-12-11T17:39:07Z",
+        "observed_at_utc": "2026-12-14T04:53:17Z",
+        "first_seen_at_utc": "2026-12-14T02:09:21Z",
+        "effective_available_utc": "2026-12-11T17:39:07Z",
+        "age_hours": 59.23,
+        "freshness": "RECENT_NEW",
+        "timestamp_verified": true,
+        "is_novel_since_last_run": false,
+        "title_fingerprint": "sec seeks candidates for membership the investor advisory committee"
+      },
+      {
+        "item_id": "ev_40f32255809bbeca",
+        "category": "regulatory_exchange",
+        "source": "US SEC",
+        "feed_id": "sec_press_rwa",
+        "source_threshold_profile": "rwa_official_rss",
+        "source_max_item_age_hours": 168.0,
+        "title": "SEC Appoints Steven D. Laughton to Second Term on PCAOB",
+        "summary": "The Securities and Exchange Commission today announced the appointment of Steven D. Laughton to a second term as a Board Member of the Public Company Accounting Oversight Board (PCAOB). Mr. Laughton joined the Board on Feb. 10, 2026, filling the…",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-129-sec-appoints-steven-d-laughton-second-term-pcaob",
+        "published_at_utc": "2026-12-11T16:18:00Z",
+        "observed_at_utc": "2026-12-14T04:53:17Z",
+        "first_seen_at_utc": "2026-12-14T02:09:21Z",
+        "effective_available_utc": "2026-12-11T16:18:00Z",
+        "age_hours": 60.58,
+        "freshness": "RECENT_NEW",
+        "timestamp_verified": true,
+        "is_novel_since_last_run": false,
+        "title_fingerprint": "sec appoints steven laughton second term pcaob"
+      },
+      {
+        "item_id": "ev_903c07f47c8a06dd",
+        "category": "regulatory_exchange",
+        "source": "US SEC",
+        "feed_id": "sec_press_rwa",
+        "source_threshold_profile": "rwa_official_rss",
+        "source_max_item_age_hours": 168.0,
+        "title": "SEC Publishes Staff Report on Capital-Raising Dynamics",
+        "summary": "The Securities and Exchange Commission’s&nbsp;Office of the Advocate for Small Business Capital Formation today published and delivered to Congress its&nbsp;2026 staff report that serves as a comprehensive and data-rich resource on capital-raising…",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-128-sec-publishes-staff-report-capital-raising-dynamics",
+        "published_at_utc": "2026-12-11T15:20:46Z",
+        "observed_at_utc": "2026-12-14T04:53:17Z",
+        "first_seen_at_utc": "2026-12-14T02:09:21Z",
+        "effective_available_utc": "2026-12-11T15:20:46Z",
+        "age_hours": 61.53,
+        "freshness": "RECENT_NEW",
+        "timestamp_verified": true,
+        "is_novel_since_last_run": false,
+        "title_fingerprint": "sec publishes staff report capital raising dynamics"
+      },
+      {
+        "item_id": "ev_cb0c402a74ad6d65",
+        "category": "security_institutional",
+        "source": "US CISA",
+        "feed_id": "cisa_advisories",
+        "source_threshold_profile": "rwa_official_rss",
+        "source_max_item_age_hours": 168.0,
+        "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+        "summary": "<p>CISA has added one new vulnerability to its&nbsp;<a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\">Known Exploited Vulnerabilities (KEV) Catalog</a>, based on evidence of active exploitation.</p>\n<ul type=\"disc\">\n<li><a class=\"Hyperlink SCXW132809344 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-140097\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-140097</u></a>&nbsp;Vite Improper Encoding or Escaping of Output Vulnerability</li>\n</ul>\n<p>This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
+        "published_at_utc": "2026-12-11T12:00:00Z",
+        "observed_at_utc": "2026-12-14T04:53:15Z",
+        "first_seen_at_utc": "2026-12-14T02:09:19Z",
+        "effective_available_utc": "2026-12-11T12:00:00Z",
+        "age_hours": 64.88,
+        "freshness": "RECENT_NEW",
+        "timestamp_verified": true,
+        "is_novel_since_last_run": false,
+        "title_fingerprint": "cisa adds one known exploited vulnerability catalog"
+      },
+      {
+        "item_id": "ev_9d45535dc340f2e7",
+        "category": "regulatory_exchange",
+        "source": "US SEC",
+        "feed_id": "sec_press_rwa",
+        "source_threshold_profile": "rwa_official_rss",
+        "source_max_item_age_hours": 168.0,
+        "title": "SEC Proposes Amendments to Modernize Investment Adviser Recordkeeping Rule and Address Off-Channel Communications by Investment Advisers, Broker-Dealers, and Other Registrants",
+        "summary": "The Securities and Exchange Commission today proposed amendments to modernize the recordkeeping rule under the Investment Advisers Act of 1940 to better reflect current business practices and technological capabilities. The Commission also proposed a…",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-127-sec-proposes-amendments-modernize-investment-adviser-recordkeeping-rule-address-channel",
+        "published_at_utc": "2026-12-10T14:57:00Z",
+        "observed_at_utc": "2026-12-14T04:53:17Z",
+        "first_seen_at_utc": "2026-12-14T02:09:21Z",
+        "effective_available_utc": "2026-12-10T14:57:00Z",
+        "age_hours": 85.93,
+        "freshness": "RECENT_NEW",
+        "timestamp_verified": true,
+        "is_novel_since_last_run": false,
+        "title_fingerprint": "sec proposes amendments modernize investment adviser recordkeeping rule and address off channel"
+      },
+      {
+        "item_id": "ev_d6529ae078c7dcd0",
+        "category": "security_institutional",
+        "source": "US CISA",
+        "feed_id": "cisa_advisories",
+        "source_threshold_profile": "rwa_official_rss",
+        "source_max_item_age_hours": 168.0,
+        "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+        "summary": "<div class=\"OutlineElement Ltr SCXW266414493 BCX8\">\n<p>CISA has added four new vulnerabilities to its <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog\"><u>Known Exploited Vulnerabilities (KEV) Catalog</u></a>, based on evidence of active exploitation.</p>\n<ul>\n<li><a class=\"Hyperlink SCXW260445617 BCX8\" href=\"https://www.cve.org/CVERecord?id=CVE-2026-0342\" rel=\"noreferrer noopener\" target=\"_blank\"><u>CVE-2026-0342</u></a> Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability&nbsp;</li>\n<li><a class=\"Hyperlink SCXW260445617 BCX8\" href=\"https://www.",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+        "published_at_utc": "2026-12-10T12:00:00Z",
+        "observed_at_utc": "2026-12-14T04:53:15Z",
+        "first_seen_at_utc": "2026-12-14T02:09:19Z",
+        "effective_available_utc": "2026-12-10T12:00:00Z",
+        "age_hours": 88.88,
+        "freshness": "RECENT_NEW",
+        "timestamp_verified": true,
+        "is_novel_since_last_run": false,
+        "title_fingerprint": "cisa adds four known exploited vulnerabilities catalog"
+      },
+      {
+        "item_id": "ev_b3c8ef08bf4610c6",
+        "category": "security_institutional",
+        "source": "US CISA",
+        "feed_id": "cisa_advisories",
+        "source_threshold_profile": "rwa_official_rss",
+        "source_max_item_age_hours": 168.0,
+        "title": "Systerel S2OPC",
+        "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-06.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of this vulnerability may allow an attacker to forge a discovery entry.</strong></p>\n<p>The following versions of Systerel S2OPC are affected:</p>\n<ul>\n<li>S2OPC &gt;=1.0.0|&lt;1.7.4 (CVE-2026-142466)</li>\n</ul>\n<div class=\"csaf-table\">\n<table class=\"tablesaw tablesaw-stack\">\n<thead>\n<tr>\n<th>CVSS</th>\n<th>Vendor</th>\n<th>Equipment</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>v3 6.5</td>\n<td>Systerel</td>\n<td>S2OPC",
+        "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-06",
+        "published_at_utc": "2026-12-10T12:00:00Z",
+        "observed_at_utc": "2026-12-14T04:53:15Z",
+        "first_seen_at_utc": "2026-12-14T02:09:19Z",
+        "effective_available_utc": "2026-12-10T12:00:00Z",
+        "age_hours": 88.88,
+        "freshness": "RECENT_NEW",
+        "timestamp_verified": true,
+        "is_novel_since_last_run": false,
+        "title_fingerprint": "systerel s2opc"
+      },
+      {
+        "item_id": "ev_9686164b187e8fe6",
+        "category": "security_institutional",
+        "source": "US CISA",
+        "feed_id": "cisa_advisories",
+        "source_threshold_profile": "rwa_official_rss",
+        "source_max_item_age_hours": 168.0,
+        "title": "Sunhillo Sureline",
+        "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-05.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could result in unauthenticated access, execution of arbitrary commands, and data exfiltration on the target device.</strong></p>\n<p>The following versions of Sunhillo Sureline are affected:</p>\n<ul>\n<li>Sureline &lt;9.1.5 (CVE-2026-105819, CVE-2026-112350, CVE-2026-112351, CVE-2026-112352, CVE-2026-119676, CVE-2026-91031)</li>\n</ul>\n<div class=\"csaf-table\">\n<table class=\"tablesaw t",
+        "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-05",
+        "published_at_utc": "2026-12-10T12:00:00Z",
+        "observed_at_utc": "2026-12-14T04:53:15Z",
+        "first_seen_at_utc": "2026-12-14T02:09:19Z",
+        "effective_available_utc": "2026-12-10T12:00:00Z",
+        "age_hours": 88.88,
+        "freshness": "RECENT_NEW",
+        "timestamp_verified": true,
+        "is_novel_since_last_run": false,
+        "title_fingerprint": "sunhillo sureline"
+      },
+      {
+        "item_id": "ev_1ccdd9b611825c6d",
+        "category": "security_institutional",
+        "source": "US CISA",
+        "feed_id": "cisa_advisories",
+        "source_threshold_profile": "rwa_official_rss",
+        "source_max_item_age_hours": 168.0,
+        "title": "Cirrus Link Solutions, LLC. MQTT Engine module for Inductive Automation Ignition",
+        "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-01.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow an attacker to cause a denial-of-service condition.</strong></p>\n<p>The following versions of Cirrus Link Solutions, LLC. MQTT Engine module for Inductive Automation Ignition are affected:</p>\n<ul>\n<li>AWS Injector (Kinesis / DynamoDB) &gt;=4.0.17|&lt;=4.0.36, &gt;=5.0.0|&lt;=5.0.4 (CVE-2026-129747, CVE-2026-134908, CVE-2026-129747, CVE-2026-134908)</li>\n<li>Azure Inject",
+        "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-01",
+        "published_at_utc": "2026-12-10T12:00:00Z",
+        "observed_at_utc": "2026-12-14T04:53:15Z",
+        "first_seen_at_utc": "2026-12-14T02:09:19Z",
+        "effective_available_utc": "2026-12-10T12:00:00Z",
+        "age_hours": 88.88,
+        "freshness": "RECENT_NEW",
+        "timestamp_verified": true,
+        "is_novel_since_last_run": false,
+        "title_fingerprint": "cirrus link solutions llc mqtt engine module for inductive automation ignition"
+      },
+      {
+        "item_id": "ev_40fe02acf35a5496",
+        "category": "security_institutional",
+        "source": "US CISA",
+        "feed_id": "cisa_advisories",
+        "source_threshold_profile": "rwa_official_rss",
+        "source_max_item_age_hours": 168.0,
+        "title": "Dynon SkyView HDX EFIS",
+        "summary": "<p><a href=\"https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-03.json\"><strong>View CSAF</strong></a></p>\n<h2>Summary</h2>\n<p><strong>Successful exploitation of these vulnerabilities could allow an attacker to execute unauthorized commands, which would impact the confidentiality, integrity, and availability of the product.</strong></p>\n<p>The following versions of Dynon SkyView HDX EFIS are affected:</p>\n<ul>\n<li>SkyView HDX SV-HDX1100 &lt;=16.7.2.12073 (CVE-2026-126927, CVE-2026-126928, CVE-2026-126929, CVE-2026-126930)</li>\n<li>SkyView HDX SV-HDX800 &lt;=16.7.",
+        "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-03",
+        "published_at_utc": "2026-12-10T12:00:00Z",
+        "observed_at_utc": "2026-12-14T04:53:15Z",
+        "first_seen_at_utc": "2026-12-14T02:09:19Z",
+        "effective_available_utc": "2026-12-10T12:00:00Z",
+        "age_hours": 88.88,
+        "freshness": "RECENT_NEW",
+        "timestamp_verified": true,
+        "is_novel_since_last_run": false,
+        "title_fingerprint": "dynon skyview hdx efis"
+      }
+    ]
+  },
+  "fetch_log_summary": {
+    "total": 16,
+    "succeeded": 16,
+    "failed": 0
+  },
+  "errors": []
+}

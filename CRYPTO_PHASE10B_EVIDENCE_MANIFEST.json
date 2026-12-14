@@ -1,0 +1,335 @@
+{
+  "manifest_version": "CRYPTO_ASSISTANT_V1_PHASE10B_EVIDENCE_MANIFEST_V1",
+  "generated_at_utc": "2026-12-14T04:08:51Z",
+  "generated_at_beijing": "2026-12-14 12:08:51 CST (UTC+8)",
+  "safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY",
+    "PROJECT_ROOT": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+  },
+  "protocol_sha256": "2eac0ba9e07d95e748daa265e703508e89a7cb171b09f41556313e35b3077113",
+  "indexed_files_count": 63,
+  "total_bytes": 37031010,
+  "files": [
+    {
+      "path": "CRYPTO_PHASE10A_FINAL_REPORT_ZH.md",
+      "bytes": 15665,
+      "sha256": "64ce57741f9a0a8df9cc1e67773c472cc1fc0a6120246ecddd1cb6ed9c7f3c85"
+    },
+    {
+      "path": "CRYPTO_PHASE10A_VERDICTS.json",
+      "bytes": 15232,
+      "sha256": "a8b8791e0424a2d139c0008180b48072ce75a5f338cb8df752990657ee373331"
+    },
+    {
+      "path": "CRYPTO_PHASE10B_EXECUTION_COST_AUDIT.json",
+      "bytes": 31458,
+      "sha256": "aac1a34f732153562304422e4b00e39fce4ecb891bbd4ac3209de1fd881dc5d5"
+    },
+    {
+      "path": "CRYPTO_PHASE10B_FINAL_REPORT_ZH.md",
+      "bytes": 19754,
+      "sha256": "4d3c467575ea875dbfacfd6bb39e8f9cac0f0df8f7003d111793eb7cece34dcc"
+    },
+    {
+      "path": "CRYPTO_PHASE10B_LIVE_ACCEPTANCE.json",
+      "bytes": 4378,
+      "sha256": "4b4d21a53312b351be6e62c0fd839b394ebcf189a857a9b26aa1231a3e002982"
+    },
+    {
+      "path": "CRYPTO_PHASE10B_PORTFOLIO_PERFORMANCE.json",
+      "bytes": 1686477,
+      "sha256": "78faae88d4d0d523372448dbeec4151dab49a937112f6134d9054c297c2957fe"
+    },
+    {
+      "path": "CRYPTO_PHASE10B_PROSPECTIVE_PROTOCOL.md",
+      "bytes": 9563,
+      "sha256": "95ae3088571c90642dec993af6f7d86043b6c269ddbb313cf15d8c24ab9a9126"
+    },
+    {
+      "path": "CRYPTO_PHASE10B_STRATEGY_COMPARISON.csv",
+      "bytes": 5915,
+      "sha256": "1f47a2f04fa1cf564d991f85aad279374e27d05b7efa956a9fee9e6904326eb1"
+    },
+    {
+      "path": "CRYPTO_PHASE10B_VERDICTS.json",
+      "bytes": 14401,
+      "sha256": "38577979a68b43e7721721f52a8d7829348adb0e8380c3547e2802b8602d31c9"
+    },
+    {
+      "path": "artifacts/models/model_BTC_12h.joblib",
+      "bytes": 3799856,
+      "sha256": "a00bc7e9b85c40855a343342edd35f73d68557668a9292e0680f421a51a29573"
+    },
+    {
+      "path": "artifacts/models/model_BTC_15m.joblib",
+      "bytes": 3408944,
+      "sha256": "16f1df889e2adfefdf3bb88394b684c5ddd50163126173bd90aefbbde2783fa4"
+    },
+    {
+      "path": "artifacts/models/model_BTC_4h.joblib",
+      "bytes": 3750464,
+      "sha256": "d81c7b911c8c8588829e8682445d5a1081cd483d1f6a70be7485786d8c2fe6c3"
+    },
+    {
+      "path": "artifacts/models/model_ETH_12h.joblib",
+      "bytes": 3752496,
+      "sha256": "bbcaf598c6253aa87a13256ddd4fbc6cd5c6ed1a38abc3ecae4713be45d64a6d"
+    },
+    {
+      "path": "artifacts/models/model_ETH_15m.joblib",
+      "bytes": 3482432,
+      "sha256": "1e175ffb65a04db508dcb6ededefc9377c0a84dfb6bcd9c6bc1d484ab823479d"
+    },
+    {
+      "path": "artifacts/models/model_ETH_4h.joblib",
+      "bytes": 3808272,
+      "sha256": "23701f8ee45847257fdd49546f2adf64efd93e748fabe6b961e9d862fbd1afa7"
+    },
+    {
+      "path": "artifacts/models/model_SOL_12h.joblib",
+      "bytes": 3769072,
+      "sha256": "22d14e473bfb5acda7f0e8e05e352ae859e180f994b944a845e357adbd79fbd4"
+    },
+    {
+      "path": "artifacts/models/model_SOL_15m.joblib",
+      "bytes": 3395200,
+      "sha256": "a46b8f51b2e104bf0581836dce49e8d7895cec9e722b91d36caa7f51080d0e39"
+    },
+    {
+      "path": "artifacts/models/model_SOL_4h.joblib",
+      "bytes": 3726176,
+      "sha256": "e08844090826de6d3aef356cbf378f4999ab68a469eb47757e2ab333ddb40a0e"
+    },
+    {
+      "path": "artifacts/phase10a/historical_correction_annotations.jsonl",
+      "bytes": 23190,
+      "sha256": "b6871e20ccb03f3ca705eedd7ab1bff64e58e28ffa6bbf48992d5a4f0c3e879f"
+    },
+    {
+      "path": "artifacts/phase10b/capital_constrained_portfolios.db",
+      "bytes": 61440,
+      "sha256": "a0cfc40abbd5e9c74f7ec47922d689058541a32102a2e6895ec6c873958b5d57"
+    },
+    {
+      "path": "artifacts/phase10b/gemini_telegram_phase10b_audit.json",
+      "bytes": 3962,
+      "sha256": "1908286a4c503b45a0e726b1ef49c2caa87533f02a008dc88416b665cb85ec75"
+    },
+    {
+      "path": "artifacts/phase10b/phase10b_dashboard_latest.json",
+      "bytes": 1686477,
+      "sha256": "78faae88d4d0d523372448dbeec4151dab49a937112f6134d9054c297c2957fe"
+    },
+    {
+      "path": "artifacts/phase10b/phase10b_execution_cost_audit_latest.json",
+      "bytes": 31458,
+      "sha256": "aac1a34f732153562304422e4b00e39fce4ecb891bbd4ac3209de1fd881dc5d5"
+    },
+    {
+      "path": "artifacts/phase10b/phase10b_preregistration.json",
+      "bytes": 4720,
+      "sha256": "ab0fe4b597872294359839d4872bbebeadbb155b420908d9dfaef0547c4f7a06"
+    },
+    {
+      "path": "artifacts/phase10b/phase10b_strategy_comparison_latest.csv",
+      "bytes": 5915,
+      "sha256": "1f47a2f04fa1cf564d991f85aad279374e27d05b7efa956a9fee9e6904326eb1"
+    },
+    {
+      "path": "artifacts/phase10b/portfolio_events.jsonl",
+      "bytes": 6148,
+      "sha256": "1202a4a3f98c2476122f986e91ea440f43b1506818ec065d9d40204d9bfc3ae8"
+    },
+    {
+      "path": "artifacts/rwa/phase10b_soxl_rwa_research_audit.json",
+      "bytes": 8937,
+      "sha256": "c2e3cbc500d2acb2919768345cf7dd8fc281e59ab0d4e7ee2c6c48667d996d5c"
+    },
+    {
+      "path": "artifacts/rwa/rwa_live_refresh_report.json",
+      "bytes": 44290,
+      "sha256": "24b7513642b624e0f0fbd83b88055c641ba2271cad3a5957ee9577ee842f23a7"
+    },
+    {
+      "path": "audits/audit_round1_auditor_a.md",
+      "bytes": 5169,
+      "sha256": "2558d4b20b717dfcc27be30e603d4fde8dfea4509212dad14aed2dbec2de4357"
+    },
+    {
+      "path": "audits/audit_round1_auditor_b.md",
+      "bytes": 4715,
+      "sha256": "947520d99be0b25b19325c6a51a2be6d33bfe6e290317e52dde8d6ec1cdd0f26"
+    },
+    {
+      "path": "audits/audit_round2_auditor_a2.md",
+      "bytes": 2902,
+      "sha256": "06ae7e10086145e91de33856fd3802f7d833e4da2d302957ffa99c42d2e24002"
+    },
+    {
+      "path": "audits/audit_round2_auditor_b2.md",
+      "bytes": 2170,
+      "sha256": "b92044fdd637835232c5682edb73c460d60a5682ae3a53121462443313f5f078"
+    },
+    {
+      "path": "audits/phase10_audit_round1_microstructure_protocol.md",
+      "bytes": 2913,
+      "sha256": "3ed827fbbe3e8d9d0c9347a84f7dcca9d17ace0c2819da2f02cfa479b138be88"
+    },
+    {
+      "path": "audits/phase10_audit_round1_ops_deployment.md",
+      "bytes": 2373,
+      "sha256": "736d3c2c0d05b1d6a901951cffc69c3374a0c585a34a3bfa76b6c28a2fc6ccfa"
+    },
+    {
+      "path": "audits/phase10_audit_round2_microstructure_protocol.md",
+      "bytes": 9446,
+      "sha256": "0d8fa8f8c54e8ba98a84c8a702e3dcca110227b12a2cab63ebb0b19f68747db3"
+    },
+    {
+      "path": "audits/phase10_audit_round2_ops_deployment.md",
+      "bytes": 2802,
+      "sha256": "029e57d501bb86071f4f310491d81a40d8f70b9ac9eeb8f2dbc640806061273e"
+    },
+    {
+      "path": "audits/phase10_audit_round3_ops_deployment.md",
+      "bytes": 3873,
+      "sha256": "74faff09aaeb892984145f83ebea5b438ff3ce04333b9c398944e01651279d09"
+    },
+    {
+      "path": "audits/phase10a_audit_round1_ops_isolation.md",
+      "bytes": 4046,
+      "sha256": "863f32612c5ef98d6dcf57403fc45183d9c3b19e2283524b8d3582247d4f0b90"
+    },
+    {
+      "path": "audits/phase10a_audit_round1_quant_reporting.md",
+      "bytes": 5845,
+      "sha256": "5af601c69f3da671f0224d913f1123609416fc6493dc27890b68a99db9ed8ed4"
+    },
+    {
+      "path": "audits/phase10a_audit_round2_ops_isolation.md",
+      "bytes": 3089,
+      "sha256": "97a8ff0fb64f9a4e427bf5c832ad62c3d6caadb8a1a2cf108ab561442073adf6"
+    },
+    {
+      "path": "audits/phase10a_audit_round2_quant_reporting.md",
+      "bytes": 2564,
+      "sha256": "025a9312b82f90a05324c7e01b3fe3ef4e122d6d8bf1f5fdda0de6017da183a8"
+    },
+    {
+      "path": "audits/phase10a_audit_round3_final_verification.md",
+      "bytes": 2075,
+      "sha256": "e8109faaf3b30846dcb39fa6da91242302a5847f77c7ca909114643146da5ede"
+    },
+    {
+      "path": "audits/phase10b_audit_round1_auditor_a_quant.md",
+      "bytes": 3038,
+      "sha256": "fd8cf48075bbb1e51d96b35ce44e7597a4ad4dbb45284621d5c4562df3d83484"
+    },
+    {
+      "path": "audits/phase10b_audit_round1_auditor_b_ops.md",
+      "bytes": 3689,
+      "sha256": "340c3b7276b782773f8f4d0caae4935a69289e321582b794cefb9dd4040fde69"
+    },
+    {
+      "path": "audits/phase10b_audit_round2_final_review.md",
+      "bytes": 2698,
+      "sha256": "65b12b3387848f7d8db09452d3458d66c04bec69ec90e5ec56d27f43874ae5a4"
+    },
+    {
+      "path": "audits/phase9_audit_round1_ops_safety.md",
+      "bytes": 6176,
+      "sha256": "8f91fc346a4682461ddb991c65ba8c6e95b697e292cfdc2d098e5245ea7b6c55"
+    },
+    {
+      "path": "audits/phase9_audit_round1_quant_stats.md",
+      "bytes": 4615,
+      "sha256": "695cb918526b5331b4bb50a79b728286b1517d8d99dfee29717b2570bb8cbba9"
+    },
+    {
+      "path": "audits/phase9_audit_round2_ops_safety.md",
+      "bytes": 3528,
+      "sha256": "e4a8d7ae4d932f14e590bffb65ce28f0c866aa6f5885c55d217009dd4e6ab1c6"
+    },
+    {
+      "path": "audits/phase9_audit_round2_quant_stats.md",
+      "bytes": 3666,
+      "sha256": "5b812e9c79e8a91e9cda220a0505a3b1b7398462ea60d1597148ece251d5fdcd"
+    },
+    {
+      "path": "scripts/build_phase10b_final_deliverables.py",
+      "bytes": 47969,
+      "sha256": "b1056e37dbb67f75c610c726138a976d38e0754dc1224233f80cb490cafa8e82"
+    },
+    {
+      "path": "scripts/run_phase9_ops_paper.py",
+      "bytes": 3956,
+      "sha256": "dc6fe69ad2c296a0fadd122b4b65fd7e1c2bb2380f6527a2c4f5be86c0e91d69"
+    },
+    {
+      "path": "scripts/run_phase9_ops_watchdog.py",
+      "bytes": 4745,
+      "sha256": "bb1b1c1bdb153068bca95a30692ddce7c4737059118671ac7684ebd05648bcd1"
+    },
+    {
+      "path": "src/crypto_assistant_v1/phase10b/__init__.py",
+      "bytes": 254,
+      "sha256": "fda155daeb68b297b073eb73639f64f850c7732ae581755d12ca102050c5a751"
+    },
+    {
+      "path": "src/crypto_assistant_v1/phase10b/baseline_guard.py",
+      "bytes": 10804,
+      "sha256": "63e24eb08fa3d81f8280fe613af4200e7e4bc013548a72b806604981aa78620c"
+    },
+    {
+      "path": "src/crypto_assistant_v1/phase10b/execution_realism.py",
+      "bytes": 47909,
+      "sha256": "c63bd33f07da6122d4b9b7162772bb6177a623fe8e3900ac5a7f51096cd6d1ce"
+    },
+    {
+      "path": "src/crypto_assistant_v1/phase10b/live_ops.py",
+      "bytes": 24716,
+      "sha256": "ad4312a3a3b5da715289844763559aeb793985ebf73e54e4121db5c2092e2f1f"
+    },
+    {
+      "path": "src/crypto_assistant_v1/phase10b/portfolios.py",
+      "bytes": 79244,
+      "sha256": "511aa8811d81db67a0ce9bdb3bcbd5c93369f85bd37f97f9fcaae2d6f8ef9bec"
+    },
+    {
+      "path": "src/crypto_assistant_v1/phase10b/strategy_validation.py",
+      "bytes": 53918,
+      "sha256": "94fc3bd456061bcf3b0f752dfa5008acb9169a50d5bc9561435db52e99bcaa3f"
+    },
+    {
+      "path": "src/crypto_assistant_v1/rwa/__init__.py",
+      "bytes": 102,
+      "sha256": "9254995002cfca820b35ced06144ee40465a41117634fb16143676cfefbf8032"
+    },
+    {
+      "path": "src/crypto_assistant_v1/rwa/cybersecurity.py",
+      "bytes": 45523,
+      "sha256": "deaacd53559c1caacfe565cfff89b0c5f32a61e88ad11dc0a88e7898caf7b960"
+    },
+    {
+      "path": "src/crypto_assistant_v1/rwa/phase10b_research.py",
+      "bytes": 11828,
+      "sha256": "8a5d492bb52a0d74b800330cc1106d7a62844d8ceec94c925857a248abb3ce56"
+    },
+    {
+      "path": "tests/test_phase10b_profitability_validation.py",
+      "bytes": 41109,
+      "sha256": "ad32bf8f31b8b338d1a0696b86e93abb0e49d11438f4eeb0b46ce28259d1183a"
+    },
+    {
+      "path": "tests/test_rwa_isolation.py",
+      "bytes": 5249,
+      "sha256": "554dfd8dded5ae0136ae7771c088c2898c4c39b6acedf305a0a8069a59250e44"
+    }
+  ]
+}

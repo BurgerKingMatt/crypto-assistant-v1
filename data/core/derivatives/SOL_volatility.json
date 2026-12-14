@@ -1,0 +1,19 @@
+{
+  "historical_volatility": {
+    "available": true,
+    "rv_24h_ann": 0.298147,
+    "rv_7d_ann": 0.711126,
+    "rv_30d_ann": 0.896359,
+    "garman_klass_30d_ann": 0.967467
+  },
+  "implied_volatility": {
+    "available": true,
+    "fabricated": false,
+    "contracts_quoted": 134,
+    "median_mark_iv": 0.819743,
+    "atm_median_iv": 0.768084,
+    "call_median_iv": 0.819743,
+    "put_median_iv": 0.819743,
+    "put_call_iv_skew": 0.0
+  }
+}

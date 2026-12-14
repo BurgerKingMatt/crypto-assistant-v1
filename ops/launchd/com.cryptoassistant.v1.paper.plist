@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.cryptoassistant.v1.paper</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto/.venv/bin/python</string>
+        <string>/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto/scripts/run_phase9_ops_paper.py</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>REAL_MONEY</key>
+        <string>NO</string>
+        <key>AUTO_TRADING</key>
+        <string>NO</string>
+        <key>EXECUTION_AUTHORIZED</key>
+        <string>false</string>
+        <key>execution_authorized</key>
+        <string>false</string>
+        <key>PROMOTION</key>
+        <string>false</string>
+        <key>PROFITABILITY_STATUS</key>
+        <string>PROFITABILITY_NOT_PROVEN</string>
+    </dict>
+    <key>StartInterval</key>
+    <integer>900</integer>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>ProcessType</key>
+    <string>Background</string>
+    <key>StandardOutPath</key>
+    <string>/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto/artifacts/phase9/ops/logs/paper.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto/artifacts/phase9/ops/logs/paper.err.log</string>
+</dict>
+</plist>

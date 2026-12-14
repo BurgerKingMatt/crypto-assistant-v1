@@ -1,0 +1,59 @@
+# Core instruments for Phase 1-6 (strictly isolated from Phase 7 RWA instruments)
+primary_exchange: okx
+verification_exchanges:
+  - binance
+  - bybit
+
+core_instruments:
+  BTC:
+    base: BTC
+    quote: USDT
+    okx_spot: BTC-USDT
+    okx_swap: BTC-USDT-SWAP
+    okx_uly: BTC-USDT
+    okx_opt_uly: BTC-USD
+    binance_spot: BTCUSDT
+    binance_perp: BTCUSDT
+    bybit_spot: BTCUSDT
+    bybit_perp: BTCUSDT
+  ETH:
+    base: ETH
+    quote: USDT
+    okx_spot: ETH-USDT
+    okx_swap: ETH-USDT-SWAP
+    okx_uly: ETH-USDT
+    okx_opt_uly: ETH-USD
+    binance_spot: ETHUSDT
+    binance_perp: ETHUSDT
+    bybit_spot: ETHUSDT
+    bybit_perp: ETHUSDT
+  SOL:
+    base: SOL
+    quote: USDT
+    okx_spot: SOL-USDT
+    okx_swap: SOL-USDT-SWAP
+    okx_uly: SOL-USDT
+    okx_opt_uly: SOL-USD
+    binance_spot: SOLUSDT
+    binance_perp: SOLUSDT
+    bybit_spot: SOLUSDT
+    bybit_perp: SOLUSDT
+
+# OKX VIP0 public regular-user baseline fee rates (explicitly documented & auditable)
+# Source: https://www.okx.com/fees (regular user Tier 1 / VIP0)
+fee_schedule:
+  okx_spot_maker: 0.0008     # 0.08%
+  okx_spot_taker: 0.0010     # 0.10%
+  okx_perp_maker: 0.0002     # 0.02%
+  okx_perp_taker: 0.0005     # 0.05%
+  liquidation_fee_rate: 0.0005  # Taker liquidation clearance fee
+
+# Isolated Phase 7 candidate symbols (NEVER mixed into core BTC/ETH/SOL datasets)
+rwa_isolated_module:
+  cybersecurity_equities:
+    - CRWD
+    - PANW
+    - OKTA
+    - NET
+  separate_leveraged_etf:
+    - SOXL

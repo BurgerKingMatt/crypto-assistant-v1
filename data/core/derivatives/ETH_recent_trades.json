@@ -1,0 +1,1809 @@
+{
+  "captured_at_utc": "2026-12-13T04:53:28Z",
+  "spot_count": 500,
+  "swap_count": 500,
+  "spot_trades_sample": [
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116065",
+      "px": "1474.94",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602864",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116064",
+      "px": "1474.96",
+      "sz": "0.12",
+      "side": "sell",
+      "ts": "1797137602864",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116063",
+      "px": "1474.97",
+      "sz": "0.009988",
+      "side": "sell",
+      "ts": "1797137602863",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116062",
+      "px": "1475.18",
+      "sz": "0.539",
+      "side": "buy",
+      "ts": "1797137595500",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116061",
+      "px": "1475.15",
+      "sz": "0.175",
+      "side": "buy",
+      "ts": "1797137595500",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116060",
+      "px": "1475.15",
+      "sz": "0.04237",
+      "side": "buy",
+      "ts": "1797137595500",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116059",
+      "px": "1475.11",
+      "sz": "0.175",
+      "side": "buy",
+      "ts": "1797137595500",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116058",
+      "px": "1475.09",
+      "sz": "1.5",
+      "side": "buy",
+      "ts": "1797137595500",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116057",
+      "px": "1475.09",
+      "sz": "0.175",
+      "side": "buy",
+      "ts": "1797137595500",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116056",
+      "px": "1475.06",
+      "sz": "0.175",
+      "side": "buy",
+      "ts": "1797137595500",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116055",
+      "px": "1475.06",
+      "sz": "0.076",
+      "side": "buy",
+      "ts": "1797137595500",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116054",
+      "px": "1475.06",
+      "sz": "0.37",
+      "side": "buy",
+      "ts": "1797137595500",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116053",
+      "px": "1475.01",
+      "sz": "0.076",
+      "side": "buy",
+      "ts": "1797137595500",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116052",
+      "px": "1475.15",
+      "sz": "0.000685",
+      "side": "buy",
+      "ts": "1797137595461",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116051",
+      "px": "1475.11",
+      "sz": "0.042374",
+      "side": "buy",
+      "ts": "1797137595461",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116050",
+      "px": "1475.03",
+      "sz": "0.0002",
+      "side": "buy",
+      "ts": "1797137595461",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116049",
+      "px": "1474.95",
+      "sz": "0.0002",
+      "side": "buy",
+      "ts": "1797137595461",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116048",
+      "px": "1474.87",
+      "sz": "0.184166",
+      "side": "buy",
+      "ts": "1797137595461",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116047",
+      "px": "1474.81",
+      "sz": "0.042384",
+      "side": "sell",
+      "ts": "1797137595363",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116046",
+      "px": "1474.77",
+      "sz": "0.1",
+      "side": "buy",
+      "ts": "1797137595362",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116045",
+      "px": "1474.76",
+      "sz": "0.009742",
+      "side": "buy",
+      "ts": "1797137595362",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116044",
+      "px": "1474.75",
+      "sz": "0.000087",
+      "side": "buy",
+      "ts": "1797137595362",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116043",
+      "px": "1474.75",
+      "sz": "0.099913",
+      "side": "buy",
+      "ts": "1797137595361",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116042",
+      "px": "1474.71",
+      "sz": "0.000087",
+      "side": "buy",
+      "ts": "1797137595361",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116041",
+      "px": "1474.71",
+      "sz": "0.0423",
+      "side": "buy",
+      "ts": "1797137595361",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116040",
+      "px": "1474.71",
+      "sz": "0.1",
+      "side": "buy",
+      "ts": "1797137595361",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116039",
+      "px": "1474.67",
+      "sz": "0.175",
+      "side": "buy",
+      "ts": "1797137595360",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116038",
+      "px": "1474.66",
+      "sz": "0.175",
+      "side": "buy",
+      "ts": "1797137595360",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116037",
+      "px": "1474.65",
+      "sz": "0.175",
+      "side": "buy",
+      "ts": "1797137595360",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116036",
+      "px": "1474.64",
+      "sz": "0.175",
+      "side": "buy",
+      "ts": "1797137595360",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116035",
+      "px": "1474.64",
+      "sz": "0.1",
+      "side": "buy",
+      "ts": "1797137595360",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116034",
+      "px": "1474.6",
+      "sz": "5.144435",
+      "side": "buy",
+      "ts": "1797137595360",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116033",
+      "px": "1474.6",
+      "sz": "1.183306",
+      "side": "buy",
+      "ts": "1797137595360",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116032",
+      "px": "1474.59",
+      "sz": "0.008849",
+      "side": "buy",
+      "ts": "1797137595360",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116031",
+      "px": "1474.59",
+      "sz": "0.076",
+      "side": "buy",
+      "ts": "1797137595360",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116030",
+      "px": "1474.59",
+      "sz": "0.233546",
+      "side": "buy",
+      "ts": "1797137595360",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116029",
+      "px": "1474.59",
+      "sz": "0.678157",
+      "side": "buy",
+      "ts": "1797137595359",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116028",
+      "px": "1474.59",
+      "sz": "0.593297",
+      "side": "buy",
+      "ts": "1797137595359",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116027",
+      "px": "1474.59",
+      "sz": "0.08486",
+      "side": "buy",
+      "ts": "1797137595359",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116026",
+      "px": "1474.62",
+      "sz": "0.0002",
+      "side": "sell",
+      "ts": "1797137592253",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116025",
+      "px": "1474.73",
+      "sz": "0.000686",
+      "side": "sell",
+      "ts": "1797137592253",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116024",
+      "px": "1474.75",
+      "sz": "0.404992",
+      "side": "sell",
+      "ts": "1797137592253",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116023",
+      "px": "1474.75",
+      "sz": "0.001",
+      "side": "sell",
+      "ts": "1797137592054",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116022",
+      "px": "1474.76",
+      "sz": "4.666607",
+      "side": "buy",
+      "ts": "1797137591526",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116021",
+      "px": "1474.76",
+      "sz": "0.565",
+      "side": "buy",
+      "ts": "1797137591526",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116020",
+      "px": "1474.76",
+      "sz": "0.32",
+      "side": "buy",
+      "ts": "1797137591526",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116019",
+      "px": "1474.76",
+      "sz": "0.878829",
+      "side": "buy",
+      "ts": "1797137591526",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116018",
+      "px": "1474.75",
+      "sz": "0.001",
+      "side": "sell",
+      "ts": "1797137589874",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116017",
+      "px": "1474.76",
+      "sz": "0.010171",
+      "side": "buy",
+      "ts": "1797137589373",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116016",
+      "px": "1474.75",
+      "sz": "0.0627",
+      "side": "sell",
+      "ts": "1797137586891",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116015",
+      "px": "1474.87",
+      "sz": "0.741496",
+      "side": "buy",
+      "ts": "1797137583767",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116014",
+      "px": "1474.87",
+      "sz": "0.175",
+      "side": "buy",
+      "ts": "1797137583767",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116013",
+      "px": "1474.86",
+      "sz": "0.175",
+      "side": "buy",
+      "ts": "1797137583767",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116012",
+      "px": "1474.85",
+      "sz": "0.175",
+      "side": "buy",
+      "ts": "1797137583767",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116011",
+      "px": "1474.76",
+      "sz": "0.226",
+      "side": "buy",
+      "ts": "1797137583767",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116010",
+      "px": "1474.76",
+      "sz": "0.076",
+      "side": "buy",
+      "ts": "1797137583767",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116009",
+      "px": "1475",
+      "sz": "0.017699",
+      "side": "sell",
+      "ts": "1797137580051",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116008",
+      "px": "1475",
+      "sz": "0.677966",
+      "side": "sell",
+      "ts": "1797137580051",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116007",
+      "px": "1475",
+      "sz": "2.908157",
+      "side": "sell",
+      "ts": "1797137580051",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116006",
+      "px": "1475",
+      "sz": "2.22744",
+      "side": "sell",
+      "ts": "1797137580051",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116005",
+      "px": "1475",
+      "sz": "0.026797",
+      "side": "sell",
+      "ts": "1797137580051",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116004",
+      "px": "1475",
+      "sz": "4.689144",
+      "side": "sell",
+      "ts": "1797137580051",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116003",
+      "px": "1475",
+      "sz": "15.310856",
+      "side": "sell",
+      "ts": "1797137580051",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116002",
+      "px": "1475",
+      "sz": "1.309319",
+      "side": "sell",
+      "ts": "1797137580051",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116001",
+      "px": "1475.01",
+      "sz": "0.315315",
+      "side": "buy",
+      "ts": "1797137579638",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906116000",
+      "px": "1475.01",
+      "sz": "0.106033",
+      "side": "buy",
+      "ts": "1797137579638",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115999",
+      "px": "1475",
+      "sz": "0.001",
+      "side": "sell",
+      "ts": "1797137573264",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115998",
+      "px": "1475.32",
+      "sz": "0.000461",
+      "side": "sell",
+      "ts": "1797137568516",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115997",
+      "px": "1475.32",
+      "sz": "0.454",
+      "side": "sell",
+      "ts": "1797137568516",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115996",
+      "px": "1475.32",
+      "sz": "0.013788",
+      "side": "sell",
+      "ts": "1797137564695",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115995",
+      "px": "1475.32",
+      "sz": "0.001325",
+      "side": "sell",
+      "ts": "1797137564574",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115994",
+      "px": "1475.32",
+      "sz": "0.046977",
+      "side": "sell",
+      "ts": "1797137560833",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115993",
+      "px": "1475.28",
+      "sz": "0.000118",
+      "side": "sell",
+      "ts": "1797137554175",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115992",
+      "px": "1475.12",
+      "sz": "0.001",
+      "side": "buy",
+      "ts": "1797137550597",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115991",
+      "px": "1475.3",
+      "sz": "0.013556",
+      "side": "buy",
+      "ts": "1797137547799",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115990",
+      "px": "1475.3",
+      "sz": "0.002711",
+      "side": "buy",
+      "ts": "1797137546998",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115989",
+      "px": "1475.18",
+      "sz": "0.001991",
+      "side": "sell",
+      "ts": "1797137544864",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115988",
+      "px": "1475.33",
+      "sz": "22.008923",
+      "side": "buy",
+      "ts": "1797137542687",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115987",
+      "px": "1475.25",
+      "sz": "0.009028",
+      "side": "buy",
+      "ts": "1797137542687",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115986",
+      "px": "1475.25",
+      "sz": "1.372943",
+      "side": "buy",
+      "ts": "1797137542687",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115985",
+      "px": "1475.25",
+      "sz": "0.027512",
+      "side": "buy",
+      "ts": "1797137542687",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115984",
+      "px": "1475.25",
+      "sz": "0.889",
+      "side": "buy",
+      "ts": "1797137542687",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115983",
+      "px": "1475.25",
+      "sz": "0.076",
+      "side": "buy",
+      "ts": "1797137542687",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115982",
+      "px": "1475.25",
+      "sz": "0.491",
+      "side": "buy",
+      "ts": "1797137542687",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115981",
+      "px": "1475.25",
+      "sz": "0.1244",
+      "side": "buy",
+      "ts": "1797137542687",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115980",
+      "px": "1475.32",
+      "sz": "0.0001",
+      "side": "buy",
+      "ts": "1797137539993",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115979",
+      "px": "1475.31",
+      "sz": "0.026927",
+      "side": "sell",
+      "ts": "1797137539701",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115978",
+      "px": "1475.3",
+      "sz": "0.000685",
+      "side": "sell",
+      "ts": "1797137539262",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115977",
+      "px": "1475.35",
+      "sz": "0.001",
+      "side": "buy",
+      "ts": "1797137533618",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115976",
+      "px": "1475.35",
+      "sz": "0.001",
+      "side": "buy",
+      "ts": "1797137532752",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115975",
+      "px": "1475.67",
+      "sz": "0.124342",
+      "side": "sell",
+      "ts": "1797137528368",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115974",
+      "px": "1475.67",
+      "sz": "0.345117",
+      "side": "sell",
+      "ts": "1797137528368",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115973",
+      "px": "1475.68",
+      "sz": "0.003388",
+      "side": "buy",
+      "ts": "1797137524599",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115972",
+      "px": "1476.14",
+      "sz": "0.000007",
+      "side": "sell",
+      "ts": "1797137516938",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115971",
+      "px": "1476.14",
+      "sz": "0.46914",
+      "side": "sell",
+      "ts": "1797137516339",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115970",
+      "px": "1476.06",
+      "sz": "0.136821",
+      "side": "sell",
+      "ts": "1797137512364",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115969",
+      "px": "1476.07",
+      "sz": "0.108351",
+      "side": "buy",
+      "ts": "1797137511622",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115968",
+      "px": "1476.07",
+      "sz": "0.076",
+      "side": "buy",
+      "ts": "1797137511622",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115967",
+      "px": "1475.92",
+      "sz": "0.025953",
+      "side": "sell",
+      "ts": "1797137510052",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT",
+      "tradeId": "906115966",
+      "px": "1475.98",
+      "sz": "0.0002",
+      "side": "sell",
+      "ts": "1797137510052",
+      "source": "0"
+    }
+  ],
+  "swap_trades_sample": [
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460693",
+      "px": "1473.95",
+      "sz": "3.75",
+      "side": "sell",
+      "ts": "1797137606576",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460692",
+      "px": "1473.95",
+      "sz": "15",
+      "side": "sell",
+      "ts": "1797137606413",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460691",
+      "px": "1473.95",
+      "sz": "1.43",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460690",
+      "px": "1473.95",
+      "sz": "1.41",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460689",
+      "px": "1473.95",
+      "sz": "0.02",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460688",
+      "px": "1473.95",
+      "sz": "0.66",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460687",
+      "px": "1473.95",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460686",
+      "px": "1473.95",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460685",
+      "px": "1473.95",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460684",
+      "px": "1473.96",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460683",
+      "px": "1473.96",
+      "sz": "0.02",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460682",
+      "px": "1473.96",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460681",
+      "px": "1473.97",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460680",
+      "px": "1473.97",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460679",
+      "px": "1473.97",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460678",
+      "px": "1473.98",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460677",
+      "px": "1473.98",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460676",
+      "px": "1473.98",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460675",
+      "px": "1473.99",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460674",
+      "px": "1473.99",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460673",
+      "px": "1473.99",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460672",
+      "px": "1473.99",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460671",
+      "px": "1473.99",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460670",
+      "px": "1474",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460669",
+      "px": "1474.01",
+      "sz": "0.26",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460668",
+      "px": "1474.01",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460667",
+      "px": "1474.01",
+      "sz": "0.21",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460666",
+      "px": "1474.01",
+      "sz": "0.03",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460665",
+      "px": "1474.01",
+      "sz": "0.03",
+      "side": "sell",
+      "ts": "1797137606008",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460664",
+      "px": "1474.02",
+      "sz": "0.14",
+      "side": "buy",
+      "ts": "1797137605608",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460663",
+      "px": "1474.01",
+      "sz": "3.55",
+      "side": "sell",
+      "ts": "1797137605578",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460662",
+      "px": "1474.01",
+      "sz": "0.67",
+      "side": "sell",
+      "ts": "1797137605274",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460661",
+      "px": "1474.01",
+      "sz": "90.56",
+      "side": "sell",
+      "ts": "1797137605057",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460660",
+      "px": "1474.01",
+      "sz": "11.2",
+      "side": "sell",
+      "ts": "1797137605057",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460659",
+      "px": "1474.01",
+      "sz": "3.61",
+      "side": "sell",
+      "ts": "1797137604606",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460658",
+      "px": "1474.02",
+      "sz": "9.24",
+      "side": "buy",
+      "ts": "1797137604402",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460657",
+      "px": "1474.02",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602870",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460656",
+      "px": "1474.02",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602870",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460655",
+      "px": "1474.02",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602870",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460654",
+      "px": "1474.03",
+      "sz": "0.2",
+      "side": "sell",
+      "ts": "1797137602869",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460653",
+      "px": "1474.03",
+      "sz": "0.04",
+      "side": "sell",
+      "ts": "1797137602869",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460652",
+      "px": "1474.03",
+      "sz": "0.21",
+      "side": "sell",
+      "ts": "1797137602869",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460651",
+      "px": "1474.03",
+      "sz": "0.06",
+      "side": "sell",
+      "ts": "1797137602869",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460650",
+      "px": "1474.04",
+      "sz": "0.04",
+      "side": "sell",
+      "ts": "1797137602869",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460649",
+      "px": "1474.04",
+      "sz": "0.2",
+      "side": "sell",
+      "ts": "1797137602869",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460648",
+      "px": "1474.04",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602869",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460647",
+      "px": "1474.05",
+      "sz": "0.04",
+      "side": "sell",
+      "ts": "1797137602869",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460646",
+      "px": "1474.05",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602869",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460645",
+      "px": "1474.06",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602869",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460644",
+      "px": "1474.06",
+      "sz": "0.21",
+      "side": "sell",
+      "ts": "1797137602869",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460643",
+      "px": "1474.06",
+      "sz": "0.04",
+      "side": "sell",
+      "ts": "1797137602869",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460642",
+      "px": "1474.06",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602869",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460641",
+      "px": "1474.07",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602869",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460640",
+      "px": "1474.07",
+      "sz": "0.19",
+      "side": "sell",
+      "ts": "1797137602869",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460639",
+      "px": "1474.07",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602868",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460638",
+      "px": "1474.08",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602868",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460637",
+      "px": "1474.09",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602866",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460636",
+      "px": "1474.09",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602866",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460635",
+      "px": "1474.1",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602866",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460634",
+      "px": "1474.1",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602866",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460633",
+      "px": "1474.1",
+      "sz": "0.2",
+      "side": "sell",
+      "ts": "1797137602866",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460632",
+      "px": "1474.1",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602866",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460631",
+      "px": "1474.1",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602866",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460630",
+      "px": "1474.1",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602866",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460629",
+      "px": "1474.11",
+      "sz": "0.2",
+      "side": "sell",
+      "ts": "1797137602866",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460628",
+      "px": "1474.11",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602866",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460627",
+      "px": "1474.12",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602866",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460626",
+      "px": "1474.13",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602865",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460625",
+      "px": "1474.13",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602865",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460624",
+      "px": "1474.13",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602865",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460623",
+      "px": "1474.14",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602864",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460622",
+      "px": "1474.14",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602864",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460621",
+      "px": "1474.14",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602864",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460620",
+      "px": "1474.17",
+      "sz": "6.78",
+      "side": "sell",
+      "ts": "1797137602864",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460619",
+      "px": "1474.17",
+      "sz": "3.09",
+      "side": "sell",
+      "ts": "1797137602864",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460618",
+      "px": "1474.17",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602863",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460617",
+      "px": "1474.17",
+      "sz": "3.68",
+      "side": "sell",
+      "ts": "1797137602863",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460616",
+      "px": "1474.18",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602863",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460615",
+      "px": "1474.19",
+      "sz": "0.1",
+      "side": "sell",
+      "ts": "1797137602863",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460614",
+      "px": "1474.2",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602863",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460613",
+      "px": "1474.2",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602863",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460612",
+      "px": "1474.2",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602863",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460611",
+      "px": "1474.21",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602863",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460610",
+      "px": "1474.21",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602863",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460609",
+      "px": "1474.21",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602863",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460608",
+      "px": "1474.22",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602863",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460607",
+      "px": "1474.23",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602862",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460606",
+      "px": "1474.23",
+      "sz": "0.06",
+      "side": "sell",
+      "ts": "1797137602862",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460605",
+      "px": "1474.23",
+      "sz": "0.31",
+      "side": "sell",
+      "ts": "1797137602862",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460604",
+      "px": "1474.24",
+      "sz": "0.02",
+      "side": "sell",
+      "ts": "1797137602862",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460603",
+      "px": "1474.24",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602862",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460602",
+      "px": "1474.24",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602862",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460601",
+      "px": "1474.24",
+      "sz": "8.55",
+      "side": "sell",
+      "ts": "1797137602862",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460600",
+      "px": "1474.24",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602862",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460599",
+      "px": "1474.24",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602862",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460598",
+      "px": "1474.24",
+      "sz": "0.03",
+      "side": "sell",
+      "ts": "1797137602862",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460597",
+      "px": "1474.24",
+      "sz": "46.91",
+      "side": "sell",
+      "ts": "1797137602862",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460596",
+      "px": "1474.24",
+      "sz": "58.36",
+      "side": "sell",
+      "ts": "1797137602862",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460595",
+      "px": "1474.24",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602858",
+      "source": "0"
+    },
+    {
+      "instId": "ETH-USDT-SWAP",
+      "tradeId": "4716460594",
+      "px": "1474.24",
+      "sz": "0.01",
+      "side": "sell",
+      "ts": "1797137602858",
+      "source": "0"
+    }
+  ]
+}

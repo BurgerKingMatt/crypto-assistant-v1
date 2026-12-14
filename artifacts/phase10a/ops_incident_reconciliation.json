@@ -1,0 +1,183 @@
+{
+  "section": "PHASE_10A_SECTION_8_OPS_INCIDENT_RECONCILIATION",
+  "audited_at_utc": "2026-12-14T03:05:12Z",
+  "audited_at_beijing": "2026-12-14 11:05:12 CST (UTC+8)",
+  "safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY",
+    "PROJECT_ROOT": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+  },
+  "ops_events_file_found": true,
+  "historical_ops_events_preserved_unmodified": true,
+  "total_events_audited": 93,
+  "counts_by_event_type": {
+    "PAPER_CYCLE_COMPLETED": 74,
+    "DUPLICATE_BAR_PREVENTED": 1,
+    "DAILY_CHINESE_SUMMARY": 6,
+    "DUPLICATE_BAR_RECONCILE_ONLY": 3,
+    "WATCHDOG_DEGRADED_ALERT": 3,
+    "SLEEP_OR_RESTART_GAP_RECOVERY": 1,
+    "EXCHANGE_NETWORK_ERROR": 1,
+    "INTELLIGENCE_REFRESH_COMPLETED": 2,
+    "RWA_SOXL_REFRESH_COMPLETED": 2
+  },
+  "counts_by_classification": {
+    "INTENTIONAL_ACCEPTANCE_TEST": 2,
+    "SYNTHETIC_UNIT_TEST": 3,
+    "NORMAL_IDEMPOTENT_DEDUP": 1,
+    "INITIAL_COLD_START_OR_PRE_DEPLOY": 3,
+    "SYNTHETIC_FAULT_INJECTION_TEST": 2
+  },
+  "genuine_live_exchange_failures_count": 0,
+  "synthetic_fault_injection_and_unit_test_events_count": 5,
+  "classified_non_routine_events": [
+    {
+      "line_no": 2,
+      "timestamp_utc": "2026-12-13T06:37:49Z",
+      "timestamp_beijing": "2026-12-13 14:37:49 CST (UTC+8)",
+      "event_type": "DUPLICATE_BAR_PREVENTED",
+      "classification": "INTENTIONAL_ACCEPTANCE_TEST",
+      "forensic_evidence": "Intentional deployment acceptance duplicate-bar idempotency verification (2026-12-13T06:37:49Z).",
+      "details": {
+        "bar_close_utc": "2026-12-13T06:30:00+00:00"
+      }
+    },
+    {
+      "line_no": 4,
+      "timestamp_utc": "2026-12-13T06:56:01Z",
+      "timestamp_beijing": "2026-12-13 14:56:01 CST (UTC+8)",
+      "event_type": "PAPER_CYCLE_COMPLETED",
+      "classification": "SYNTHETIC_UNIT_TEST",
+      "forensic_evidence": "Mocked unit test event from tests/test_phase9_research_and_ops.py (reconciled_this_cycle=2 on cached offline bar 04:30:00Z).",
+      "details": {
+        "bar_close_utc": "2026-12-13T04:30:00+00:00",
+        "new_predictions": 9,
+        "reconciled_this_cycle": 2,
+        "catchup_after_gap": false
+      }
+    },
+    {
+      "line_no": 5,
+      "timestamp_utc": "2026-12-13T06:56:01Z",
+      "timestamp_beijing": "2026-12-13 14:56:01 CST (UTC+8)",
+      "event_type": "DUPLICATE_BAR_RECONCILE_ONLY",
+      "classification": "SYNTHETIC_UNIT_TEST",
+      "forensic_evidence": "Mocked unit test event from tests/test_phase9_research_and_ops.py (reconciled_this_cycle=2 on cached offline bar 04:30:00Z).",
+      "details": {
+        "bar_close_utc": "2026-12-13T04:30:00+00:00",
+        "reconciled_this_cycle": 2
+      }
+    },
+    {
+      "line_no": 6,
+      "timestamp_utc": "2026-12-13T06:56:01Z",
+      "timestamp_beijing": "2026-12-13 14:56:01 CST (UTC+8)",
+      "event_type": "WATCHDOG_DEGRADED_ALERT",
+      "classification": "SYNTHETIC_UNIT_TEST",
+      "forensic_evidence": "Triggered inside tests/test_phase9_research_and_ops.py::run_watchdog_health_check() in the exact same second as the mocked offline-bar unit test.",
+      "details": {
+        "overall": "DEGRADED_OR_INITIALIZING",
+        "heartbeat_status": "FRESH",
+        "microstructure_stream_status": "STALE",
+        "ledger_integrity": "PASS"
+      }
+    },
+    {
+      "line_no": 8,
+      "timestamp_utc": "2026-12-13T06:57:49Z",
+      "timestamp_beijing": "2026-12-13 14:57:49 CST (UTC+8)",
+      "event_type": "DUPLICATE_BAR_RECONCILE_ONLY",
+      "classification": "NORMAL_IDEMPOTENT_DEDUP",
+      "forensic_evidence": "Idempotent duplicate-bar reconcile-only guard on 2026-12-13T06:45:00+00:00.",
+      "details": {
+        "bar_close_utc": "2026-12-13T06:45:00+00:00",
+        "reconciled_this_cycle": 0
+      }
+    },
+    {
+      "line_no": 11,
+      "timestamp_utc": "2026-12-13T07:29:35Z",
+      "timestamp_beijing": "2026-12-13 15:29:35 CST (UTC+8)",
+      "event_type": "WATCHDOG_DEGRADED_ALERT",
+      "classification": "INITIAL_COLD_START_OR_PRE_DEPLOY",
+      "forensic_evidence": "Pre-deployment / LaunchAgent bootstrap cold-start check at 2026-12-13T07:29:35Z before steady-state launchd schedule stabilized (2026-12-13T07:35:55+00:00): {'overall': 'DEGRADED_OR_INITIALIZING', 'heartbeat_status': 'STALE', 'microstructure_stream_status': 'STALE', 'ledger_integrity': 'PASS'}.",
+      "details": {
+        "overall": "DEGRADED_OR_INITIALIZING",
+        "heartbeat_status": "STALE",
+        "microstructure_stream_status": "STALE",
+        "ledger_integrity": "PASS"
+      }
+    },
+    {
+      "line_no": 12,
+      "timestamp_utc": "2026-12-13T07:35:55Z",
+      "timestamp_beijing": "2026-12-13 15:35:55 CST (UTC+8)",
+      "event_type": "SLEEP_OR_RESTART_GAP_RECOVERY",
+      "classification": "INITIAL_COLD_START_OR_PRE_DEPLOY",
+      "forensic_evidence": "Initial LaunchAgent bootstrap gap (2286.6s since prior Phase 9 manual check 2026-12-13T06:57:49Z) when bootstrapping live LaunchAgents.",
+      "details": {
+        "gap_detected": true,
+        "elapsed_seconds": 2286.6,
+        "threshold_seconds": 1800.0,
+        "previous_heartbeat_utc": "2026-12-13T06:57:49Z",
+        "action_required": "RUN_CATCHUP_RECONCILIATION"
+      }
+    },
+    {
+      "line_no": 13,
+      "timestamp_utc": "2026-12-13T07:35:55Z",
+      "timestamp_beijing": "2026-12-13 15:35:55 CST (UTC+8)",
+      "event_type": "WATCHDOG_DEGRADED_ALERT",
+      "classification": "INITIAL_COLD_START_OR_PRE_DEPLOY",
+      "forensic_evidence": "Pre-deployment / LaunchAgent bootstrap cold-start check at 2026-12-13T07:35:55Z before steady-state launchd schedule stabilized (2026-12-13T07:35:55+00:00): {'overall': 'DEGRADED_OR_INITIALIZING', 'heartbeat_status': 'STALE', 'microstructure_stream_status': 'STALE', 'ledger_integrity': 'PASS'}.",
+      "details": {
+        "overall": "DEGRADED_OR_INITIALIZING",
+        "heartbeat_status": "STALE",
+        "microstructure_stream_status": "STALE",
+        "ledger_integrity": "PASS"
+      }
+    },
+    {
+      "line_no": 16,
+      "timestamp_utc": "2026-12-13T07:39:06Z",
+      "timestamp_beijing": "2026-12-13 15:39:06 CST (UTC+8)",
+      "event_type": "DUPLICATE_BAR_RECONCILE_ONLY",
+      "classification": "INTENTIONAL_ACCEPTANCE_TEST",
+      "forensic_evidence": "Intentional deployment acceptance duplicate-bar idempotency verification (2026-12-13T07:39:06Z).",
+      "details": {
+        "bar_close_utc": "2026-12-13T07:30:00+00:00",
+        "reconciled_this_cycle": 0
+      }
+    },
+    {
+      "line_no": 18,
+      "timestamp_utc": "2026-12-13T08:01:50Z",
+      "timestamp_beijing": "2026-12-13 16:01:50 CST (UTC+8)",
+      "event_type": "EXCHANGE_NETWORK_ERROR",
+      "classification": "SYNTHETIC_FAULT_INJECTION_TEST",
+      "forensic_evidence": "Exact synthetic fault string 'RuntimeError: HTTP 502 Bad Gateway' from tests/test_phase10_deployment_and_cohorts.py::test_network_failure_recovery_resilience, immediately followed within <=5s by offline replay bar_close_utc=2026-12-13T04:30:00+00:00 with new_predictions=0 prior to Round-1 test isolation.",
+      "details": {
+        "error": "RuntimeError: HTTP 502 Bad Gateway"
+      }
+    },
+    {
+      "line_no": 19,
+      "timestamp_utc": "2026-12-13T08:01:50Z",
+      "timestamp_beijing": "2026-12-13 16:01:50 CST (UTC+8)",
+      "event_type": "PAPER_CYCLE_COMPLETED",
+      "classification": "SYNTHETIC_FAULT_INJECTION_TEST",
+      "forensic_evidence": "Offline replay recovery step paired with synthetic unit/fault-injection test (cached offline bar 2026-12-13T04:30:00+00:00).",
+      "details": {
+        "bar_close_utc": "2026-12-13T04:30:00+00:00",
+        "new_predictions": 0,
+        "reconciled_this_cycle": 0,
+        "catchup_after_gap": false
+      }
+    }
+  ]
+}

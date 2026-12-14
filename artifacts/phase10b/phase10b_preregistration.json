@@ -1,0 +1,137 @@
+{
+  "protocol_version": "CRYPTO_ASSISTANT_V1_PHASE10B_CAPITAL_CONSTRAINED_PREREG_V1",
+  "sealed_at_utc": "2026-12-14T03:36:59Z",
+  "sealed_at_beijing": "2026-12-14 11:36:59 CST (UTC+8)",
+  "safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY",
+    "PROJECT_ROOT": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+  },
+  "primary_validation_baseline_leverage": 1.0,
+  "hypothetical_leveraged_research_leverages": [
+    2.0,
+    3.0
+  ],
+  "capital_tiers_usdt": [
+    10000.0,
+    30000.0,
+    100000.0
+  ],
+  "portfolios": [
+    {
+      "portfolio_id": "PORTFOLIO_10K_1X",
+      "initial_capital_usdt": 10000.0,
+      "leverage": 1.0,
+      "role": "PRIMARY_VALIDATION_BASELINE_1X",
+      "max_slots": 3,
+      "slot_margin_cap_fraction": 0.333333,
+      "max_gross_exposure_usdt": 10000.0
+    },
+    {
+      "portfolio_id": "PORTFOLIO_30K_1X",
+      "initial_capital_usdt": 30000.0,
+      "leverage": 1.0,
+      "role": "PRIMARY_VALIDATION_BASELINE_1X",
+      "max_slots": 3,
+      "slot_margin_cap_fraction": 0.333333,
+      "max_gross_exposure_usdt": 30000.0
+    },
+    {
+      "portfolio_id": "PORTFOLIO_100K_1X",
+      "initial_capital_usdt": 100000.0,
+      "leverage": 1.0,
+      "role": "PRIMARY_VALIDATION_BASELINE_1X",
+      "max_slots": 3,
+      "slot_margin_cap_fraction": 0.333333,
+      "max_gross_exposure_usdt": 100000.0
+    },
+    {
+      "portfolio_id": "PORTFOLIO_10K_2X",
+      "initial_capital_usdt": 10000.0,
+      "leverage": 2.0,
+      "role": "PREREGISTERED_HYPOTHETICAL_LEVERAGED_RESEARCH_SCENARIO",
+      "max_slots": 3,
+      "slot_margin_cap_fraction": 0.333333,
+      "max_gross_exposure_usdt": 20000.0
+    },
+    {
+      "portfolio_id": "PORTFOLIO_30K_2X",
+      "initial_capital_usdt": 30000.0,
+      "leverage": 2.0,
+      "role": "PREREGISTERED_HYPOTHETICAL_LEVERAGED_RESEARCH_SCENARIO",
+      "max_slots": 3,
+      "slot_margin_cap_fraction": 0.333333,
+      "max_gross_exposure_usdt": 60000.0
+    },
+    {
+      "portfolio_id": "PORTFOLIO_100K_2X",
+      "initial_capital_usdt": 100000.0,
+      "leverage": 2.0,
+      "role": "PREREGISTERED_HYPOTHETICAL_LEVERAGED_RESEARCH_SCENARIO",
+      "max_slots": 3,
+      "slot_margin_cap_fraction": 0.333333,
+      "max_gross_exposure_usdt": 200000.0
+    },
+    {
+      "portfolio_id": "PORTFOLIO_10K_3X",
+      "initial_capital_usdt": 10000.0,
+      "leverage": 3.0,
+      "role": "PREREGISTERED_HYPOTHETICAL_LEVERAGED_RESEARCH_SCENARIO",
+      "max_slots": 3,
+      "slot_margin_cap_fraction": 0.333333,
+      "max_gross_exposure_usdt": 30000.0
+    },
+    {
+      "portfolio_id": "PORTFOLIO_30K_3X",
+      "initial_capital_usdt": 30000.0,
+      "leverage": 3.0,
+      "role": "PREREGISTERED_HYPOTHETICAL_LEVERAGED_RESEARCH_SCENARIO",
+      "max_slots": 3,
+      "slot_margin_cap_fraction": 0.333333,
+      "max_gross_exposure_usdt": 90000.0
+    },
+    {
+      "portfolio_id": "PORTFOLIO_100K_3X",
+      "initial_capital_usdt": 100000.0,
+      "leverage": 3.0,
+      "role": "PREREGISTERED_HYPOTHETICAL_LEVERAGED_RESEARCH_SCENARIO",
+      "max_slots": 3,
+      "slot_margin_cap_fraction": 0.333333,
+      "max_gross_exposure_usdt": 300000.0
+    }
+  ],
+  "admission_and_anti_leakage_rules": {
+    "same_instrument_overlap_prohibited": true,
+    "capital_over_allocation_prohibited": true,
+    "retrospective_signal_selection_prohibited": true,
+    "future_information_leakage_prohibited": true,
+    "deterministic_tie_breaking": "(frozen_at_utc ASC, strategy_priority ASC, horizon_priority ASC, signal_id ASC)",
+    "min_order_notional_usdt": 100.0,
+    "free_margin_rule": "max(0, cash_equity - locked_margin + min(0, causal_unrealized_pnl))",
+    "slot_margin_rule": "min(initial_capital / 3, max(0, cash_equity) / 3, free_margin)",
+    "execution_latency_seconds": 5.0,
+    "stop_or_liq_exit_stress_mult": 1.5,
+    "intrabar_exit_priority": [
+      "LIQUIDATION",
+      "STOP_LOSS",
+      "TAKE_PROFIT",
+      "HORIZON_EXPIRED"
+    ],
+    "replay_vs_prospective_boundary": "frozen_at_utc < sealed_at_utc => HISTORICAL_REPLAY_OF_PROSPECTIVE_SIGNALS; >= sealed_at_utc => STRICTLY_PROSPECTIVE_LIVE_PAPER"
+  },
+  "governance_rules": {
+    "engineering_pass_is_never_profitability_pass": true,
+    "retrospective_best_config_selection_prohibited": true,
+    "minimum_n_eff_for_provisional_inference": 30,
+    "minimum_n_eff_for_cohort_decision_floor": {
+      "15m_1h_4h": 60,
+      "12h_24h": 45
+    }
+  },
+  "protocol_sha256": "2eac0ba9e07d95e748daa265e703508e89a7cb171b09f41556313e35b3077113"
+}

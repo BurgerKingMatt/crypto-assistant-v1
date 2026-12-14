@@ -1,0 +1,62 @@
+{
+  "section": "PHASE_10_SECTIONS_6_AND_7_GEMINI_AND_TELEGRAM",
+  "verified_at_utc": "2026-12-14T04:08:57Z",
+  "verified_at_beijing": "2026-12-14 12:08:57 CST (UTC+8)",
+  "safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY",
+    "PROJECT_ROOT": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+  },
+  "gemini_runtime": {
+    "gemini_api_key_configured": false,
+    "runtime_status": "FALLBACK_DETERMINISTIC_CREDENTIAL_MISSING",
+    "exact_blocker": "ENV var GEMINI_API_KEY is unset; deterministic fallback retained cleanly without fabricating API calls.",
+    "contract_checks": {
+      "official_generativelanguage_endpoint": true,
+      "uses_x_goog_api_key_header_only": true,
+      "quantitative_inference_kept_100pct_deterministic": true,
+      "anti_hallucination_no_invented_prices": true,
+      "redacts_secrets_on_error": true
+    },
+    "all_contract_checks_pass": true,
+    "intel_review_probe": {
+      "reviewer_engine": "gemini_deterministic_evidence_fallback",
+      "gemini_live_api_used": false,
+      "reason_if_fallback": "GEMINI_API_KEY not configured in environment",
+      "sentiment_label_zh": "中性"
+    },
+    "summary_review_probe": {
+      "reviewed_at_utc": "2026-12-14T04:08:57Z",
+      "reviewer_engine": "gemini_deterministic_summary_fallback",
+      "gemini_live_api_used": false,
+      "quantitative_inference_deterministic": true,
+      "blocker": "ENV var GEMINI_API_KEY is not configured; retained deterministic fallback without inventing API calls.",
+      "review_note_zh": "确定性摘要核对通过：严格标注 PAPER_RESEARCH_ONLY 与 PROFITABILITY_NOT_PROVEN，未包含实盘交易指令。"
+    }
+  },
+  "telegram_notification": {
+    "telegram_bot_token_configured": false,
+    "telegram_chat_id_configured": false,
+    "delivery_mode": "DRY_RUN_PROBE_NO_DISPATCH",
+    "delivered": false,
+    "delivery_error": null,
+    "summary_emitted_this_call": false,
+    "consolidated_single_dispatch_per_run": true,
+    "exact_blocker": "Missing explicitly authorized ENV vars TELEGRAM_BOT_TOKEN and/or TELEGRAM_CHAT_ID; retained DRY_RUN_OUTBOX cleanly.",
+    "actionable_trading_signals_enabled": false,
+    "actionable_kill_switch_active": true,
+    "actionable_alerts_emitted": 0,
+    "signals_rejected_by_gate": 9,
+    "paper_research_summaries_only": true,
+    "sample_phase10_notifications_zh": [
+      "【CRYPTO_ASSISTANT_V1 研究观察 | V1_crypto_v1_SOL_15m_20261213_r2 (15m)】\n标的 (Instrument): SOL/USDT\n观测价格 (Observed price): 57.735 USDT\n市场倾向 (Market bias): 中性观望 (NEUTRAL)\n研究入场区间 (Research entry): 观望（不设研究入场区间）\n失效价格 (Invalidation): 不适用\n目标观察位 (Target): 不适用\n扣费后预期净收益 (Expected net return): -0.12% (-12.2 bps)\n外界市场情报 (External intelligence): 利空\n证据状态 (Evidence status): PROFITABILITY_NOT_PROVEN | PAPER_RESEARCH_ONLY | 可操作交易信号已禁用\n北京时间: 2026-12-14 11:51:16 CST (UTC+8)",
+      "【CRYPTO_ASSISTANT_V1 研究观察 | V1_crypto_v1_SOL_4h_20261213_r2 (4h)】\n标的 (Instrument): SOL/USDT\n观测价格 (Observed price): 57.735 USDT\n市场倾向 (Market bias): 中性观望 (NEUTRAL)\n研究入场区间 (Research entry): 观望（不设研究入场区间）\n失效价格 (Invalidation): 不适用\n目标观察位 (Target): 不适用\n扣费后预期净收益 (Expected net return): -0.09% (-8.7 bps)\n外界市场情报 (External intelligence): 利空\n证据状态 (Evidence status): PROFITABILITY_NOT_PROVEN | PAPER_RESEARCH_ONLY | 可操作交易信号已禁用\n北京时间: 2026-12-14 11:51:17 CST (UTC+8)",
+      "【CRYPTO_ASSISTANT_V1 研究观察 | V1_crypto_v1_SOL_12h_20261213_r2 (12h)】\n标的 (Instrument): SOL/USDT\n观测价格 (Observed price): 57.735 USDT\n市场倾向 (Market bias): 偏空 (SHORT / 仅研究观察)\n研究入场区间 (Research entry): 57.677 - 57.793 USDT\n失效价格 (Invalidation): 58.901 USDT\n目标观察位 (Target): 55.986 USDT\n扣费后预期净收益 (Expected net return): +0.29% (+28.6 bps)\n外界市场情报 (External intelligence): 利空\n证据状态 (Evidence status): PROFITABILITY_NOT_PROVEN | PAPER_RESEARCH_ONLY | 可操作交易信号已禁用\n北京时间: 2026-12-14 11:51:19 CST (UTC+8)"
+    ]
+  }
+}

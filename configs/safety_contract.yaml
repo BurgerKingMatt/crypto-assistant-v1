@@ -1,0 +1,30 @@
+# MANDATORY SAFETY CONTRACT — IMMUTABLE FOR CRYPTO_ASSISTANT_V1
+# Any deviation causes immediate startup failure via safety.assert_safety_contract().
+
+REAL_MONEY: "NO"
+AUTO_TRADING: "NO"
+EXECUTION_AUTHORIZED: false
+execution_authorized: false
+PROMOTION: false
+PROFITABILITY_STATUS: "PROFITABILITY_NOT_PROVEN"
+
+forbidden_actions:
+  - place_real_order
+  - request_exchange_trading_permissions
+  - sign_private_exchange_request
+  - mutate_unrelated_projects
+  - retroactively_modify_paper_ledger
+  - bypass_failed_tests_or_audits
+  - fabricate_liquidation_heatmap_or_historical_orderbook
+
+allowed_modes:
+  - PAPER_RESEARCH_ONLY
+
+isolated_workspace_root: "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+isolated_from_projects:
+  - A-share Original
+  - A-share V1
+  - A-share V2
+  - C7
+  - Football
+  - Basketball

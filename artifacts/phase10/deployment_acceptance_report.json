@@ -1,0 +1,175 @@
+{
+  "section": "PHASE_10_SECTION_2_DEPLOYMENT_ACCEPTANCE",
+  "generated_at_utc": "2026-12-13T08:33:32Z",
+  "generated_at_beijing": "2026-12-13 16:33:32 CST (UTC+8)",
+  "safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY",
+    "PROJECT_ROOT": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+  },
+  "observed_runtime_minutes": 58.6,
+  "baseline_verification": {
+    "manifest_verified": "294/294 (Phase 9 sealed baseline verified pre-deploy)",
+    "baseline_pytest_passed": 50,
+    "frozen_models_count": 9,
+    "v1_core_files_count": 93,
+    "v1_core_ohlcv_preserved": true,
+    "v1_ledger_pre_deploy_predictions": 36,
+    "v1_ledger_pre_deploy_outcomes": 9
+  },
+  "current_pytest_passed": 60,
+  "current_pytest_failed": 0,
+  "launchd_services": {
+    "com.cryptoassistant.v1.marketdata": {
+      "loaded_state": "ACTIVE (running)",
+      "last_exit_code": "0",
+      "observed_pid_or_runs": "pid=72096 (runs=10)",
+      "stdout_bytes": 8086,
+      "stderr_bytes": 0,
+      "schedule_and_role": "每 300s：50 档 L2、v4 挂单墙生命周期、CVD/OI/资金费率/强平与 36 路 OHLCV"
+    },
+    "com.cryptoassistant.v1.paper": {
+      "loaded_state": "ACTIVE (not running)",
+      "last_exit_code": "0",
+      "observed_pid_or_runs": "runs=5",
+      "stdout_bytes": 27767,
+      "stderr_bytes": 0,
+      "schedule_and_role": "每 900s：幂等 V1 纸面推理 + Phase 10 A–H 前瞻队列评估与自动对账"
+    },
+    "com.cryptoassistant.v1.dailysummary": {
+      "loaded_state": "ACTIVE (not running)",
+      "last_exit_code": "0",
+      "observed_pid_or_runs": "runs=2",
+      "stdout_bytes": 12196,
+      "stderr_bytes": 0,
+      "schedule_and_role": "每日 08:05 CST：单次合并中文纸面研究摘要（硬熔断禁用可操作交易信号）"
+    },
+    "com.cryptoassistant.v1.watchdog": {
+      "loaded_state": "ACTIVE (not running)",
+      "last_exit_code": "0",
+      "observed_pid_or_runs": "runs=6",
+      "stdout_bytes": 18417,
+      "stderr_bytes": 0,
+      "schedule_and_role": "每 600s：双账本全校验完整性、双新鲜度心跳与存储/日志归档维护"
+    }
+  },
+  "launchagents_isolation_audit": {
+    "status": "PASS",
+    "pre_deploy_non_crypto_count": 84,
+    "non_crypto_unchanged_count": 84,
+    "non_crypto_modified": [],
+    "non_crypto_deleted": [],
+    "newly_added_plists": [
+      "com.cryptoassistant.v1.dailysummary.plist",
+      "com.cryptoassistant.v1.marketdata.plist",
+      "com.cryptoassistant.v1.paper.plist",
+      "com.cryptoassistant.v1.watchdog.plist"
+    ],
+    "only_dedicated_crypto_added": true
+  },
+  "live_watchdog": {
+    "checked_at_utc": "2026-12-13T08:33:16Z",
+    "checked_at_beijing": "2026-12-13 16:33:16 CST (UTC+8)",
+    "safety_contract": {
+      "REAL_MONEY": "NO",
+      "AUTO_TRADING": "NO",
+      "EXECUTION_AUTHORIZED": false,
+      "execution_authorized": false,
+      "PROMOTION": false,
+      "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+      "OPERATION_MODE": "PAPER_RESEARCH_ONLY",
+      "PROJECT_ROOT": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+    },
+    "heartbeat_status": "FRESH",
+    "heartbeat_age_seconds": 491.0,
+    "heartbeat_error": null,
+    "microstructure_stream_status": "FRESH",
+    "microstructure_stream_age_seconds": 7.0,
+    "microstructure_stream_error": null,
+    "ledger_integrity": {
+      "status": "PASS",
+      "predictions_count": 72,
+      "outcomes_count": 21,
+      "chain_head_predictions": "93b3c5e4fe178a51f0836d10ccc89dc95506c02b77b4a5a093555195efe41cd5",
+      "chain_head_outcomes": "8ef2dfdebf5b9a248350b1f1ad5ef2017f94efc8fb2309452d72d8fe9762ab35",
+      "errors": []
+    },
+    "prospective_ledger_counts": {
+      "total_predictions": 72,
+      "reconciled_outcomes": 21,
+      "pending_predictions": 51,
+      "actionable_predictions": 10,
+      "reconciled_actionable": 0
+    },
+    "microstructure_stream_counts": {
+      "orderbook_snapshots": 198,
+      "liquidity_wall_events": 815,
+      "liquidation_records": 429
+    },
+    "launchd_plists_present": [
+      "com.cryptoassistant.v1.dailysummary.plist",
+      "com.cryptoassistant.v1.marketdata.plist",
+      "com.cryptoassistant.v1.paper.plist",
+      "com.cryptoassistant.v1.watchdog.plist"
+    ],
+    "credential_blockers": {
+      "GEMINI_API_KEY": "NOT_CONFIGURED (deterministic fallback active)",
+      "TELEGRAM_BOT_TOKEN": "NOT_CONFIGURED (DRY_RUN_OUTBOX active)",
+      "TELEGRAM_CHAT_ID": "NOT_CONFIGURED (DRY_RUN_OUTBOX active)"
+    },
+    "overall_ops_health": "HEALTHY_PAPER_ONLY"
+  },
+  "live_db_counts": {
+    "orderbook_snapshots": 198,
+    "liquidity_wall_events": 815,
+    "liquidity_deterioration_snapshots": 180,
+    "liquidation_records": 429,
+    "taker_flow_and_cvd": 4536,
+    "open_interest_snapshots": 624,
+    "funding_and_basis_snapshots": 27,
+    "ohlcv_live": 2156
+  },
+  "live_ledger_after_deploy": {
+    "v1_integrity": "PASS",
+    "v1_total_predictions": 72,
+    "v1_reconciled_outcomes": 21,
+    "v1_pending": 51,
+    "cohort_integrity": "PASS",
+    "cohort_integrity_detail": {
+      "status": "PASS",
+      "errors": [],
+      "counts": {
+        "cohort_forecasts": 576,
+        "cohort_simulated_trades": 36,
+        "cohort_outcomes": 79
+      },
+      "immutability_triggers_verified": 6
+    },
+    "cohort_forecasts": 576,
+    "cohort_trades": 36,
+    "cohort_outcomes": 79
+  },
+  "recovery_and_resilience_tests": {
+    "duplicate_prevention": {
+      "status": "PASS",
+      "evidence": "实机 launchctl kickstart 同 15m K 线二次触发 `com.cryptoassistant.v1.paper` 返回 `OK_DUPLICATE_PREVENTED_RECONCILE_ONLY` 且 0 重复冻结；叠加 `cohorts.lock` + 按标的水位 + SQLite 唯一索引回归测试通过"
+    },
+    "network_failure_recovery": {
+      "status": "PASS",
+      "evidence": "`test_network_failure_recovery_resilience`（临时隔离目录）验证 OKX HTTP 502 返回结构化 `ERROR_EXCHANGE_NETWORK` 且恢复后即返回 `OK_*`"
+    },
+    "sleep_recovery": {
+      "status": "PASS",
+      "evidence": "`detect_sleep_or_restart_gap` 检出过期心跳并记录 `SLEEP_OR_RESTART_GAP_RECOVERY`；V1 `paper/runner.py` 与 Phase 10 `prospective_cohorts.py` 均具备 OKX 历史 1m K 线定点回补（覆盖 >60m/跨夜休眠）"
+    },
+    "restart_recovery": {
+      "status": "PASS",
+      "evidence": "对 `com.cryptoassistant.v1.watchdog` 执行真实 `launchctl bootout + bootstrap` 重启后即时拉起新 PID 并以退出码 0 完成双账本全校验+双新鲜度巡检"
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0.0",
+  "project": "CRYPTO_ASSISTANT_V1",
+  "generated_at_utc": "2026-12-13T06:05:00Z",
+  "generated_at_beijing": "2026-12-13 14:05:00 CST (UTC+8)",
+  "mandatory_safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY"
+  },
+  "primary_research_hypothesis": {
+    "hypothesis": "Sustainable average daily net profit of 200 USDT under explicit capital, exposure, drawdown, and realistic transaction-cost assumptions",
+    "verdict": "PROFITABILITY_NOT_PROVEN",
+    "target_200_usdt_daily_achievable_with_current_models": false,
+    "any_strategy_passed_combined_wf_and_untouched_oos_gate": false,
+    "best_observed_wf_dev_candidate": "24h|perp_1x",
+    "best_observed_wf_dev_sharpe": -0.911,
+    "untouched_25pct_holdout_24h_perp_1x_sharpe": -4.117,
+    "untouched_25pct_holdout_24h_perp_1x_roi_pct": -32.05,
+    "high_leverage_stress_20x_liquidations": 5,
+    "high_leverage_stress_20x_max_drawdown_pct": 97.38,
+    "implied_minimum_capital_current_models_usdt": null,
+    "theoretical_reference_capital_if_future_verified_edge_usdt": "250000-600000 USDT assuming future independently proven 12%-30% net annual return under <=20% max drawdown (NOT currently achieved)"
+  },
+  "phase_verdicts": {
+    "phase_0_project_isolation": {
+      "status": "COMPLETED_AND_VERIFIED",
+      "isolated_workspace": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto",
+      "sibling_projects_touched": false
+    },
+    "phase_1_market_data_infrastructure": {
+      "status": "COMPLETED_AND_VERIFIED",
+      "ohlcv_pass": "36/36",
+      "orderbooks_pass": "6/6",
+      "cross_exchange_verifiers": ["binance", "bybit"],
+      "live_price_diff_bps_range": [0.0, 4.5],
+      "funding_365d_coverage_pct": 100.0,
+      "options_iv_available": ["BTC", "ETH", "SOL"],
+      "fabricated_heatmap_or_historical_orderbook": false
+    },
+    "phase_2_external_market_intelligence": {
+      "status": "COMPLETED_WITH_UNCONFIGURED_LIVE_GEMINI_API_KEY",
+      "requests_succeeded": "32/32",
+      "fred_series_loaded": 11,
+      "yahoo_cross_asset_and_etf_series_loaded": 13,
+      "deduped_timestamped_events": 162,
+      "gemini_review_mode": "gemini_deterministic_evidence_fallback",
+      "gemini_live_api_key_configured": false,
+      "current_intel_sentiment_zh": "利空"
+    },
+    "phase_3_quantitative_modelling": {
+      "status": "COMPLETED_AND_VERIFIED",
+      "model_families_implemented": 8,
+      "horizons_evaluated": ["15m", "1h", "4h", "8h", "12h", "24h"],
+      "saved_model_artifacts": 9,
+      "all_platt_slopes_non_negative": true,
+      "max_oos_barrier_touch_ece": 0.0593,
+      "causal_leakage_audit": "PASS_ZERO_LEAKS"
+    },
+    "phase_4_backtesting_and_profitability": {
+      "status": "COMPLETED_AND_VERIFIED_STRATEGIES_REJECTED_OOS",
+      "wf_dev_vs_untouched_holdout_overlap": false,
+      "strategies_passed_oos_gate": 0,
+      "strategies_rejected_oos": 30,
+      "high_leverage_authorized": false
+    },
+    "phase_5_live_paper_research": {
+      "status": "COMPLETED_OPERATIONAL_INSUFFICIENT_SAMPLE_FOR_PROFITABILITY",
+      "cycles_completed": 2,
+      "total_frozen_predictions": 18,
+      "reconciled_matured_15m_outcomes": 3,
+      "reconciled_cross_exchange_diff_bps_range": [0.0, 1.1435],
+      "ledger_integrity": "PASS",
+      "separate_from_backtests": true,
+      "prospective_evidence_sufficient_to_prove_profitability": false
+    },
+    "phase_6_telegram_notifications": {
+      "status": "COMPLETED_DRY_RUN_OUTBOX_NO_TELEGRAM_CREDENTIALS",
+      "telegram_credentials_configured": false,
+      "delivery_mode": "DRY_RUN_OUTBOX",
+      "signals_evaluated": 9,
+      "actionable_alerts_emitted": 0,
+      "signals_rejected_by_gate": 9
+    },
+    "phase_7_cybersecurity_rwa_and_soxl": {
+      "status": "COMPLETED_AND_VERIFIED_STRICTLY_ISOLATED",
+      "mixed_with_core_btc_eth_sol": false,
+      "okx_live_instruments_verified": {
+        "CRWD": true,
+        "PANW": true,
+        "OKTA": true,
+        "NET": true,
+        "SOXL": true
+      },
+      "soxl_isolated_separately_from_cybersecurity": true,
+      "dst_aware_basis_recomputation_audit": "PASS_100PCT_MATCH"
+    },
+    "phase_8_independent_audit": {
+      "status": "CLOSED_SUPPORTS_CLOSURE",
+      "auditor_model_family": "Gemini (Fresh-Context Independent Read-Only Subagents)",
+      "rounds_completed": 2,
+      "round_1_auditors": ["f40c2f52-fe00-4b02-8805-148aafed7ccc", "c6adf59d-d245-4b39-8362-036f2b3b5bf1"],
+      "round_2_auditors": ["c6a529db-e163-4ed7-8f7a-a2d262db8834", "895fd0f5-b570-4cf3-9c97-5d26d7083e93"],
+      "round_1_blocking_found": 4,
+      "round_1_blocking_closed_verified": 4,
+      "round_2_blocking_open": 0,
+      "post_round_2_pre_daemon_polish_applied": true,
+      "pytest_suite": "32/32 PASSED",
+      "dimensions": {
+        "1_data_provenance": {"round_1": "PASS_WITH_FINDINGS", "round_2": "PASS_WITH_FINDINGS", "blocking_open": 0},
+        "2_timestamp_integrity": {"round_1": "FAIL_BLOCKING", "round_2": "PASS_WITH_FINDINGS", "blocking_open": 0},
+        "3_lookahead_leakage": {"round_1": "FAIL_BLOCKING", "round_2": "PASS", "blocking_open": 0},
+        "4_probability_calibration": {"round_1": "PASS_WITH_FINDINGS", "round_2": "PASS_WITH_FINDINGS", "blocking_open": 0},
+        "5_transaction_cost_realism": {"round_1": "PASS_WITH_FINDINGS", "round_2": "PASS_WITH_FINDINGS", "blocking_open": 0},
+        "6_liquidation_calculations": {"round_1": "FAIL_BLOCKING", "round_2": "PASS", "blocking_open": 0},
+        "7_backtest_reproducibility": {"round_1": "PASS_WITH_FINDINGS", "round_2": "PASS_WITH_FINDINGS", "blocking_open": 0},
+        "8_prospective_ledger_integrity": {"round_1": "FAIL_BLOCKING", "round_2": "PASS_WITH_FINDINGS_POLISHED", "blocking_open": 0},
+        "9_notification_correctness": {"round_1": "PASS_WITH_FINDINGS", "round_2": "PASS", "blocking_open": 0},
+        "10_cross_project_isolation": {"round_1": "PASS", "round_2": "PASS", "blocking_open": 0},
+        "11_security_and_secret_handling": {"round_1": "PASS_WITH_FINDINGS", "round_2": "PASS", "blocking_open": 0},
+        "12_profitability_and_rwa_claims": {"round_1": "FAIL_BLOCKING", "round_2": "PASS", "blocking_open": 0}
+      }
+    }
+  },
+  "blocked_unconfigured_or_unproven_items": [
+    "Profitability of 200 USDT/day is NOT proven (all tested strategies REJECTED_OOS after realistic costs).",
+    "Live Telegram API delivery requires user-supplied TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in .env (currently verified in DRY_RUN_OUTBOX mode).",
+    "Live Phase 2 Gemini REST API calls require user-supplied GEMINI_API_KEY in .env (currently verified via deterministic fallback; x-goog-api-key header ready).",
+    "Prospective paper ledger has 18 frozen predictions and 3 reconciled 15m NO_ACTION outcomes; months of live prospective operation are required before any future profitability evaluation.",
+    "OKX public API historical retention caps OI/perp-taker at ~60 days and spot-taker at ~30 days (honestly left NaN prior to availability without fabrication)."
+  ],
+  "deliverables": {
+    "final_report_zh": "CRYPTO_ASSISTANT_V1_FINAL_REPORT_ZH.md",
+    "profitability_report_zh": "CRYPTO_ASSISTANT_V1_PROFITABILITY_REPORT_ZH.md",
+    "verdicts_json": "CRYPTO_ASSISTANT_V1_VERDICTS.json",
+    "evidence_manifest": "manifests/evidence_manifest.json",
+    "audit_reports": [
+      "audits/audit_round1_auditor_a.md",
+      "audits/audit_round1_auditor_b.md",
+      "audits/audit_round2_auditor_a2.md",
+      "audits/audit_round2_auditor_b2.md"
+    ]
+  }
+}

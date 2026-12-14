@@ -1,0 +1,2758 @@
+{
+  "section": "PHASE_9_SECTIONS_3_AND_4_CHALLENGER_RESEARCH",
+  "generated_at_utc": "2026-12-13T06:57:25Z",
+  "generated_at_beijing": "2026-12-13 14:57:25 CST (UTC+8)",
+  "safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY",
+    "PROJECT_ROOT": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+  },
+  "preregistration_sha256": "5c5f7440e6d35df4c0c5e5019bc6a1974cdc9d0cde2fa5f3186d7dadcb6c236a",
+  "preregistered_at_utc": "2026-12-13T06:23:03Z",
+  "epistemic_classification": {
+    "dev_window": "2025-12-13..2026-12-13 (DEVELOPMENT_DATA_ONLY — includes demoted Phase 4 holdout)",
+    "unseen_oot_window": "2025-06-13..2025-12-12 (UNSEEN_PRE_PERIOD_OOT_2025H2 — one-shot backward OOT test, NOT prospective proof)"
+  },
+  "multiple_testing_family_summary": {
+    "dev_tested_challengers": 11,
+    "oot_tested_challengers": 6,
+    "blocked_historical_challengers": 3,
+    "whites_reality_check_dev_full6": {
+      "p_value_wrc": 0.807096,
+      "observed_best_strategy": "CHAL_I_BREAKOUT_RETEST",
+      "observed_best_mean_daily_return": 0.00017405,
+      "n_strategies_jointly_tested": 6,
+      "aligned_days": 366,
+      "bootstrap_iterations": 2000,
+      "block_days": 5
+    },
+    "whites_reality_check_oot_full6": {
+      "p_value_wrc": 1.0,
+      "observed_best_strategy": "CHAL_L_WEEKEND_LIQ_VOL_REGIME",
+      "observed_best_mean_daily_return": -0.00017694,
+      "n_strategies_jointly_tested": 6,
+      "aligned_days": 183,
+      "bootstrap_iterations": 2000,
+      "block_days": 5
+    },
+    "challengers_passing_all_historical_gates": 0,
+    "overall_profitability_verdict": "PROFITABILITY_NOT_PROVEN"
+  },
+  "baselines": {
+    "dev_365d": {
+      "BL1_BUY_AND_HOLD_EW": {
+        "code": "BL1_BUY_AND_HOLD_EW",
+        "name": "Equal-Weight Spot Buy & Hold (BTC/ETH/SOL)",
+        "trade_count": 3,
+        "net_profit_usdt": -26054.95,
+        "roi_pct": -52.11,
+        "sharpe_ratio": -1.0587,
+        "max_drawdown_pct": 61.11,
+        "profit_factor": null,
+        "avg_daily_profit_usdt": -71.19
+      },
+      "BL2_CASH_NO_ACTION": {
+        "code": "BL2_CASH_NO_ACTION",
+        "name": "Cash / NO_ACTION",
+        "trade_count": 0,
+        "net_profit_usdt": 0.0,
+        "roi_pct": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 0.0,
+        "profit_factor": 0.0,
+        "avg_daily_profit_usdt": 0.0
+      },
+      "BL3_SIMPLE_MOMENTUM": {
+        "code": "BL3_SIMPLE_MOMENTUM",
+        "trade_count": 488,
+        "covered_days": 366,
+        "gross_pnl_usdt": 5492.31,
+        "closed_trades_net_pnl_usdt": -5066.85,
+        "total_costs_usdt": 10559.08,
+        "net_profit_usdt": -5066.85,
+        "roi_pct": -10.134,
+        "sharpe_ratio": -0.516,
+        "sortino_ratio": -0.934,
+        "profit_factor": 0.915,
+        "max_drawdown_pct": 22.09,
+        "win_rate": 0.3914,
+        "avg_daily_profit_usdt": -13.84,
+        "bootstrap_ci_95_daily_usdt": [
+          -56.38,
+          33.47
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-12-13",
+            "end_utc": "2026-03-13",
+            "days": 91,
+            "return_pct": -2.197,
+            "sharpe": -0.303
+          },
+          {
+            "fold": 2,
+            "start_utc": "2026-03-16",
+            "end_utc": "2026-06-12",
+            "days": 89,
+            "return_pct": -3.314,
+            "sharpe": -0.661
+          },
+          {
+            "fold": 3,
+            "start_utc": "2026-06-15",
+            "end_utc": "2026-09-11",
+            "days": 89,
+            "return_pct": -6.213,
+            "sharpe": -2.04
+          },
+          {
+            "fold": 4,
+            "start_utc": "2026-09-14",
+            "end_utc": "2026-12-13",
+            "days": 91,
+            "return_pct": 1.715,
+            "sharpe": 0.476
+          }
+        ],
+        "positive_folds_ratio": 0.25
+      },
+      "BL4_SIMPLE_MEAN_REVERSION": {
+        "code": "BL4_SIMPLE_MEAN_REVERSION",
+        "trade_count": 521,
+        "covered_days": 366,
+        "gross_pnl_usdt": -2136.58,
+        "closed_trades_net_pnl_usdt": -13046.27,
+        "total_costs_usdt": 10909.7,
+        "net_profit_usdt": -13046.27,
+        "roi_pct": -26.093,
+        "sharpe_ratio": -1.931,
+        "sortino_ratio": -2.292,
+        "profit_factor": 0.771,
+        "max_drawdown_pct": 30.455,
+        "win_rate": 0.4299,
+        "avg_daily_profit_usdt": -35.65,
+        "bootstrap_ci_95_daily_usdt": [
+          -67.93,
+          -4.01
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-12-13",
+            "end_utc": "2026-03-13",
+            "days": 91,
+            "return_pct": -1.844,
+            "sharpe": -0.361
+          },
+          {
+            "fold": 2,
+            "start_utc": "2026-03-16",
+            "end_utc": "2026-06-12",
+            "days": 89,
+            "return_pct": -9.476,
+            "sharpe": -2.684
+          },
+          {
+            "fold": 3,
+            "start_utc": "2026-06-15",
+            "end_utc": "2026-09-11",
+            "days": 89,
+            "return_pct": -9.204,
+            "sharpe": -3.017
+          },
+          {
+            "fold": 4,
+            "start_utc": "2026-09-14",
+            "end_utc": "2026-12-13",
+            "days": 91,
+            "return_pct": -8.666,
+            "sharpe": -2.202
+          }
+        ],
+        "positive_folds_ratio": 0.0
+      },
+      "BL5_MARKET_IMPLIED_NAIVE_DRIFT": {
+        "code": "BL5_MARKET_IMPLIED_NAIVE_DRIFT",
+        "trade_count": 441,
+        "covered_days": 366,
+        "gross_pnl_usdt": 13659.92,
+        "closed_trades_net_pnl_usdt": 3251.82,
+        "total_costs_usdt": 10420.77,
+        "net_profit_usdt": 3312.62,
+        "roi_pct": 6.625,
+        "sharpe_ratio": 0.487,
+        "sortino_ratio": 0.797,
+        "profit_factor": 1.052,
+        "max_drawdown_pct": 13.47,
+        "win_rate": 0.4467,
+        "avg_daily_profit_usdt": 9.05,
+        "bootstrap_ci_95_daily_usdt": [
+          -35.13,
+          52.96
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-12-13",
+            "end_utc": "2026-03-13",
+            "days": 91,
+            "return_pct": 8.031,
+            "sharpe": 1.919
+          },
+          {
+            "fold": 2,
+            "start_utc": "2026-03-16",
+            "end_utc": "2026-06-12",
+            "days": 89,
+            "return_pct": -4.794,
+            "sharpe": -1.318
+          },
+          {
+            "fold": 3,
+            "start_utc": "2026-06-15",
+            "end_utc": "2026-09-11",
+            "days": 89,
+            "return_pct": -3.249,
+            "sharpe": -0.848
+          },
+          {
+            "fold": 4,
+            "start_utc": "2026-09-14",
+            "end_utc": "2026-12-13",
+            "days": 91,
+            "return_pct": 5.533,
+            "sharpe": 1.382
+          }
+        ],
+        "positive_folds_ratio": 0.5
+      }
+    },
+    "unseen_oot_2025h2": {
+      "BL1_BUY_AND_HOLD_EW": {
+        "code": "BL1_BUY_AND_HOLD_EW",
+        "name": "Equal-Weight Spot Buy & Hold (BTC/ETH/SOL)",
+        "trade_count": 3,
+        "net_profit_usdt": -1951.05,
+        "roi_pct": -3.9,
+        "sharpe_ratio": 0.1642,
+        "max_drawdown_pct": 42.34,
+        "profit_factor": null,
+        "avg_daily_profit_usdt": -10.66
+      },
+      "BL2_CASH_NO_ACTION": {
+        "code": "BL2_CASH_NO_ACTION",
+        "name": "Cash / NO_ACTION",
+        "trade_count": 0,
+        "net_profit_usdt": 0.0,
+        "roi_pct": 0.0,
+        "sharpe_ratio": 0.0,
+        "max_drawdown_pct": 0.0,
+        "profit_factor": 0.0,
+        "avg_daily_profit_usdt": 0.0
+      },
+      "BL3_SIMPLE_MOMENTUM": {
+        "code": "BL3_SIMPLE_MOMENTUM",
+        "trade_count": 257,
+        "covered_days": 183,
+        "gross_pnl_usdt": 1292.86,
+        "closed_trades_net_pnl_usdt": -4809.81,
+        "total_costs_usdt": 6102.67,
+        "net_profit_usdt": -4809.81,
+        "roi_pct": -9.62,
+        "sharpe_ratio": -1.106,
+        "sortino_ratio": -1.658,
+        "profit_factor": 0.874,
+        "max_drawdown_pct": 16.395,
+        "win_rate": 0.4047,
+        "avg_daily_profit_usdt": -26.28,
+        "bootstrap_ci_95_daily_usdt": [
+          -89.71,
+          41.14
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-06-13",
+            "end_utc": "2025-07-27",
+            "days": 45,
+            "return_pct": -0.203,
+            "sharpe": -0.048
+          },
+          {
+            "fold": 2,
+            "start_utc": "2025-07-30",
+            "end_utc": "2025-09-10",
+            "days": 43,
+            "return_pct": 3.858,
+            "sharpe": 1.76
+          },
+          {
+            "fold": 3,
+            "start_utc": "2025-09-13",
+            "end_utc": "2025-10-25",
+            "days": 43,
+            "return_pct": -2.764,
+            "sharpe": -1.133
+          },
+          {
+            "fold": 4,
+            "start_utc": "2025-10-28",
+            "end_utc": "2025-12-12",
+            "days": 46,
+            "return_pct": -12.058,
+            "sharpe": -7.319
+          }
+        ],
+        "positive_folds_ratio": 0.25
+      },
+      "BL4_SIMPLE_MEAN_REVERSION": {
+        "code": "BL4_SIMPLE_MEAN_REVERSION",
+        "trade_count": 250,
+        "covered_days": 183,
+        "gross_pnl_usdt": -11372.62,
+        "closed_trades_net_pnl_usdt": -16248.67,
+        "total_costs_usdt": 4876.05,
+        "net_profit_usdt": -16248.67,
+        "roi_pct": -32.497,
+        "sharpe_ratio": -4.885,
+        "sortino_ratio": -5.287,
+        "profit_factor": 0.474,
+        "max_drawdown_pct": 32.937,
+        "win_rate": 0.348,
+        "avg_daily_profit_usdt": -88.79,
+        "bootstrap_ci_95_daily_usdt": [
+          -130.36,
+          -47.19
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-06-13",
+            "end_utc": "2025-07-27",
+            "days": 45,
+            "return_pct": -6.351,
+            "sharpe": -4.089
+          },
+          {
+            "fold": 2,
+            "start_utc": "2025-07-30",
+            "end_utc": "2025-09-10",
+            "days": 43,
+            "return_pct": -11.951,
+            "sharpe": -7.493
+          },
+          {
+            "fold": 3,
+            "start_utc": "2025-09-13",
+            "end_utc": "2025-10-25",
+            "days": 43,
+            "return_pct": -8.541,
+            "sharpe": -6.064
+          },
+          {
+            "fold": 4,
+            "start_utc": "2025-10-28",
+            "end_utc": "2025-12-12",
+            "days": 46,
+            "return_pct": -9.013,
+            "sharpe": -3.278
+          }
+        ],
+        "positive_folds_ratio": 0.0
+      },
+      "BL5_MARKET_IMPLIED_NAIVE_DRIFT": {
+        "code": "BL5_MARKET_IMPLIED_NAIVE_DRIFT",
+        "trade_count": 255,
+        "covered_days": 183,
+        "gross_pnl_usdt": 6563.96,
+        "closed_trades_net_pnl_usdt": 713.83,
+        "total_costs_usdt": 5850.11,
+        "net_profit_usdt": 713.84,
+        "roi_pct": 1.428,
+        "sharpe_ratio": 0.246,
+        "sortino_ratio": 0.369,
+        "profit_factor": 1.019,
+        "max_drawdown_pct": 9.073,
+        "win_rate": 0.4667,
+        "avg_daily_profit_usdt": 3.9,
+        "bootstrap_ci_95_daily_usdt": [
+          -57.28,
+          62.7
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-06-13",
+            "end_utc": "2025-07-27",
+            "days": 45,
+            "return_pct": -1.745,
+            "sharpe": -1.104
+          },
+          {
+            "fold": 2,
+            "start_utc": "2025-07-30",
+            "end_utc": "2025-09-10",
+            "days": 43,
+            "return_pct": -2.218,
+            "sharpe": -0.947
+          },
+          {
+            "fold": 3,
+            "start_utc": "2025-09-13",
+            "end_utc": "2025-10-25",
+            "days": 43,
+            "return_pct": 2.368,
+            "sharpe": 1.149
+          },
+          {
+            "fold": 4,
+            "start_utc": "2025-10-28",
+            "end_utc": "2025-12-12",
+            "days": 46,
+            "return_pct": 1.778,
+            "sharpe": 0.733
+          }
+        ],
+        "positive_folds_ratio": 0.5
+      }
+    }
+  },
+  "challengers": {
+    "CHAL_A_SHORT_SQUEEZE_CONT": {
+      "id": "A",
+      "code": "CHAL_A_SHORT_SQUEEZE_CONT",
+      "name": "Short Squeeze Detection and Continuation",
+      "name_zh": "空头挤压识别与延续",
+      "historical_status": "TESTABLE_LIMITED_HISTORY_DEV_ONLY",
+      "historical_backtest_attempted": true,
+      "data_coverage_note": "Actual OKX 1h OI + perp taker volume spans 60d (2026-10-14..2026-12-13) only; unseen 2025H2 lacks historical OKX OI/taker feeds -> BLOCKED_ON_OOT_2025H2, enrolled for prospective stream.",
+      "frozen_params": {
+        "funding_z_max": -0.75,
+        "ret_4h_min_atr": 0.65,
+        "taker_buy_ratio_min": 0.54,
+        "oi_change_4h_max": -0.004,
+        "horizon_bars": 8,
+        "sl_atr_mult": 1.5,
+        "tp_atr_mult": 2.5
+      },
+      "dev_evaluation": {
+        "code": "CHAL_A_SHORT_SQUEEZE_CONT",
+        "trade_count": 15,
+        "covered_days": 61,
+        "gross_pnl_usdt": 1025.09,
+        "closed_trades_net_pnl_usdt": 614.65,
+        "total_costs_usdt": 410.46,
+        "net_profit_usdt": 614.65,
+        "roi_pct": 1.229,
+        "sharpe_ratio": 1.446,
+        "sortino_ratio": 2.221,
+        "profit_factor": 1.469,
+        "max_drawdown_pct": 1.29,
+        "win_rate": 0.6,
+        "avg_daily_profit_usdt": 10.08,
+        "bootstrap_ci_95_daily_usdt": [
+          -18.05,
+          40.05
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2026-10-14",
+            "end_utc": "2026-10-28",
+            "days": 15,
+            "return_pct": -0.109,
+            "sharpe": -1.174
+          },
+          {
+            "fold": 2,
+            "start_utc": "2026-10-31",
+            "end_utc": "2026-11-12",
+            "days": 13,
+            "return_pct": 0.029,
+            "sharpe": 0.75
+          },
+          {
+            "fold": 3,
+            "start_utc": "2026-11-15",
+            "end_utc": "2026-11-27",
+            "days": 13,
+            "return_pct": 0.753,
+            "sharpe": 2.604
+          },
+          {
+            "fold": 4,
+            "start_utc": "2026-11-30",
+            "end_utc": "2026-12-13",
+            "days": 14,
+            "return_pct": 0.555,
+            "sharpe": 7.496
+          }
+        ],
+        "positive_folds_ratio": 0.75,
+        "bootstrap_p_value_raw": 0.241379,
+        "bonferroni_p": 1.0,
+        "bh_fdr_q": 1.0,
+        "deflated_sharpe_ratio": 0.148907,
+        "dsr_variance_method": "limited_window_theoretical_1_over_T_minus_1"
+      },
+      "unseen_oot_2025h2_evaluation": null,
+      "cost_sensitivity_dev": {
+        "0.5x_friction": {
+          "net_profit_usdt": 809.11,
+          "sharpe_ratio": 1.861,
+          "profit_factor": 1.651,
+          "trade_count": 15
+        },
+        "1.0x_base_taker": {
+          "net_profit_usdt": 614.65,
+          "sharpe_ratio": 1.446,
+          "profit_factor": 1.469,
+          "trade_count": 15
+        },
+        "1.5x_friction": {
+          "net_profit_usdt": 420.95,
+          "sharpe_ratio": 1.014,
+          "profit_factor": 1.303,
+          "trade_count": 15
+        },
+        "2.0x_friction": {
+          "net_profit_usdt": 228.01,
+          "sharpe_ratio": 0.568,
+          "profit_factor": 1.154,
+          "trade_count": 15
+        },
+        "maker_2bps_half_spread": {
+          "net_profit_usdt": 809.31,
+          "sharpe_ratio": 1.846,
+          "profit_factor": 1.644,
+          "trade_count": 15
+        }
+      },
+      "parameter_stability_dev": {
+        "neighbors_tested": 4,
+        "positive_net_neighbors": 2,
+        "positive_neighbor_ratio": 0.5,
+        "median_neighbor_sharpe": 0.067,
+        "runs": [
+          {
+            "override": {
+              "funding_z_max": -0.55,
+              "ret_4h_min_atr": 0.5,
+              "taker_buy_ratio_min": 0.52
+            },
+            "trade_count": 30,
+            "net_profit_usdt": 243.44,
+            "sharpe_ratio": 0.425,
+            "max_drawdown_pct": 3.148
+          },
+          {
+            "override": {
+              "funding_z_max": -1.0,
+              "ret_4h_min_atr": 0.8,
+              "taker_buy_ratio_min": 0.56
+            },
+            "trade_count": 4,
+            "net_profit_usdt": 434.39,
+            "sharpe_ratio": 1.695,
+            "max_drawdown_pct": 0.52
+          },
+          {
+            "override": {
+              "horizon_bars": 4
+            },
+            "trade_count": 15,
+            "net_profit_usdt": -142.14,
+            "sharpe_ratio": -0.291,
+            "max_drawdown_pct": 1.675
+          },
+          {
+            "override": {
+              "horizon_bars": 12
+            },
+            "trade_count": 15,
+            "net_profit_usdt": -541.38,
+            "sharpe_ratio": -1.173,
+            "max_drawdown_pct": 1.355
+          }
+        ]
+      },
+      "verdict": "REJECTED_PROFITABILITY_NOT_PROVEN",
+      "gate_failure_reasons": [
+        "dev_bh_fdr_fail (q=1.0)",
+        "dev_dsr_below_0_95 (0.148907)",
+        "param_stability_below_70pct (0.5)",
+        "limited_history_dev_only_no_unseen_oot_2025h2"
+      ]
+    },
+    "CHAL_B_SHORT_SQUEEZE_EXHAUST": {
+      "id": "B",
+      "code": "CHAL_B_SHORT_SQUEEZE_EXHAUST",
+      "name": "Short Squeeze Exhaustion and Reversal",
+      "name_zh": "空头挤压衰竭与反转",
+      "historical_status": "TESTABLE_LIMITED_HISTORY_DEV_ONLY",
+      "historical_backtest_attempted": true,
+      "data_coverage_note": "Actual OKX 1h OI + perp taker spans 60d (2026-10-14..2026-12-13) only; BLOCKED_ON_OOT_2025H2.",
+      "frozen_params": {
+        "ret_12h_min_atr": 2.2,
+        "oi_change_12h_max": -0.015,
+        "taker_buy_ratio_max": 0.48,
+        "upper_wick_ratio_min": 0.3,
+        "horizon_bars": 12,
+        "sl_atr_mult": 1.5,
+        "tp_atr_mult": 2.2
+      },
+      "dev_evaluation": {
+        "code": "CHAL_B_SHORT_SQUEEZE_EXHAUST",
+        "trade_count": 0,
+        "covered_days": 61,
+        "gross_pnl_usdt": 0.0,
+        "closed_trades_net_pnl_usdt": 0.0,
+        "total_costs_usdt": 0.0,
+        "net_profit_usdt": 0.0,
+        "roi_pct": 0.0,
+        "sharpe_ratio": 0.0,
+        "sortino_ratio": 0.0,
+        "profit_factor": 0.0,
+        "max_drawdown_pct": 0.0,
+        "win_rate": 0.0,
+        "avg_daily_profit_usdt": 0.0,
+        "bootstrap_ci_95_daily_usdt": [
+          0.0,
+          0.0
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2026-10-14",
+            "end_utc": "2026-10-28",
+            "days": 15,
+            "return_pct": 0.0,
+            "sharpe": 0.0
+          },
+          {
+            "fold": 2,
+            "start_utc": "2026-10-31",
+            "end_utc": "2026-11-12",
+            "days": 13,
+            "return_pct": 0.0,
+            "sharpe": 0.0
+          },
+          {
+            "fold": 3,
+            "start_utc": "2026-11-15",
+            "end_utc": "2026-11-27",
+            "days": 13,
+            "return_pct": 0.0,
+            "sharpe": 0.0
+          },
+          {
+            "fold": 4,
+            "start_utc": "2026-11-30",
+            "end_utc": "2026-12-13",
+            "days": 14,
+            "return_pct": 0.0,
+            "sharpe": 0.0
+          }
+        ],
+        "positive_folds_ratio": 0.0,
+        "bootstrap_p_value_raw": 1.0,
+        "bonferroni_p": 1.0,
+        "bh_fdr_q": 1.0,
+        "deflated_sharpe_ratio": 0.0,
+        "dsr_variance_method": "limited_window_theoretical_1_over_T_minus_1"
+      },
+      "unseen_oot_2025h2_evaluation": null,
+      "cost_sensitivity_dev": {
+        "0.5x_friction": {
+          "net_profit_usdt": 0.0,
+          "sharpe_ratio": 0.0,
+          "profit_factor": 0.0,
+          "trade_count": 0
+        },
+        "1.0x_base_taker": {
+          "net_profit_usdt": 0.0,
+          "sharpe_ratio": 0.0,
+          "profit_factor": 0.0,
+          "trade_count": 0
+        },
+        "1.5x_friction": {
+          "net_profit_usdt": 0.0,
+          "sharpe_ratio": 0.0,
+          "profit_factor": 0.0,
+          "trade_count": 0
+        },
+        "2.0x_friction": {
+          "net_profit_usdt": 0.0,
+          "sharpe_ratio": 0.0,
+          "profit_factor": 0.0,
+          "trade_count": 0
+        },
+        "maker_2bps_half_spread": {
+          "net_profit_usdt": 0.0,
+          "sharpe_ratio": 0.0,
+          "profit_factor": 0.0,
+          "trade_count": 0
+        }
+      },
+      "parameter_stability_dev": {
+        "neighbors_tested": 4,
+        "positive_net_neighbors": 0,
+        "positive_neighbor_ratio": 0.0,
+        "median_neighbor_sharpe": 0.0,
+        "runs": [
+          {
+            "override": {
+              "ret_12h_min_atr": 1.8,
+              "oi_change_12h_max": -0.01
+            },
+            "trade_count": 0,
+            "net_profit_usdt": 0.0,
+            "sharpe_ratio": 0.0,
+            "max_drawdown_pct": 0.0
+          },
+          {
+            "override": {
+              "ret_12h_min_atr": 2.6,
+              "oi_change_12h_max": -0.02
+            },
+            "trade_count": 0,
+            "net_profit_usdt": 0.0,
+            "sharpe_ratio": 0.0,
+            "max_drawdown_pct": 0.0
+          },
+          {
+            "override": {
+              "horizon_bars": 8
+            },
+            "trade_count": 0,
+            "net_profit_usdt": 0.0,
+            "sharpe_ratio": 0.0,
+            "max_drawdown_pct": 0.0
+          },
+          {
+            "override": {
+              "horizon_bars": 16
+            },
+            "trade_count": 0,
+            "net_profit_usdt": 0.0,
+            "sharpe_ratio": 0.0,
+            "max_drawdown_pct": 0.0
+          }
+        ]
+      },
+      "verdict": "REJECTED_PROFITABILITY_NOT_PROVEN",
+      "gate_failure_reasons": [
+        "dev_net_pnl_non_positive (0.0)",
+        "dev_1_5x_cost_non_positive (0.0)",
+        "dev_sharpe_below_1_0 (0.0)",
+        "dev_pf_below_1_20 (0.0)",
+        "dev_bh_fdr_fail (q=1.0)",
+        "dev_dsr_below_0_95 (0.0)",
+        "param_stability_below_70pct (0.0)",
+        "limited_history_dev_only_no_unseen_oot_2025h2"
+      ]
+    },
+    "CHAL_C_LONG_LIQ_CASCADE_EXHAUST": {
+      "id": "C",
+      "code": "CHAL_C_LONG_LIQ_CASCADE_EXHAUST",
+      "name": "Long Liquidation Cascade Exhaustion",
+      "name_zh": "多头强平瀑布衰竭反转",
+      "historical_status": "BLOCKED_HISTORICAL_REQUIRES_PROSPECTIVE_COLLECTION",
+      "historical_backtest_attempted": false,
+      "data_coverage_note": "OKX public liquidation-orders API returns only recent windows (BTC 4.8h, ETH 12.0h, SOL 23.0h). Historical liquidation history cannot be backfilled without fabrication -> STRICTLY BLOCKED historically; prospective SQLite collector implemented.",
+      "dev_evaluation": null,
+      "unseen_oot_2025h2_evaluation": null,
+      "cost_sensitivity": null,
+      "parameter_stability": null,
+      "verdict": "BLOCKED_HISTORICAL_PROSPECTIVE_COLLECTION_ACTIVE"
+    },
+    "CHAL_D_SPOT_PERP_CVD_DIV": {
+      "id": "D",
+      "code": "CHAL_D_SPOT_PERP_CVD_DIV",
+      "name": "Spot/Perpetual CVD Divergence",
+      "name_zh": "现货/永续累积成交量差(CVD)背离",
+      "historical_status": "TESTABLE_LIMITED_HISTORY_DEV_ONLY",
+      "historical_backtest_attempted": true,
+      "data_coverage_note": "Actual OKX spot_taker_1h spans only 30d (2026-11-13..2026-12-13); BLOCKED_ON_OOT_2025H2 due to unavailable historical OKX spot taker feed.",
+      "frozen_params": {
+        "cvd_window_bars": 12,
+        "div_z_threshold": 1.25,
+        "horizon_bars": 12,
+        "sl_atr_mult": 1.5,
+        "tp_atr_mult": 2.2
+      },
+      "dev_evaluation": {
+        "code": "CHAL_D_SPOT_PERP_CVD_DIV",
+        "trade_count": 87,
+        "covered_days": 31,
+        "gross_pnl_usdt": 1124.72,
+        "closed_trades_net_pnl_usdt": -854.68,
+        "total_costs_usdt": 1979.39,
+        "net_profit_usdt": -854.68,
+        "roi_pct": -1.709,
+        "sharpe_ratio": -1.071,
+        "sortino_ratio": -1.493,
+        "profit_factor": 0.937,
+        "max_drawdown_pct": 3.821,
+        "win_rate": 0.4368,
+        "avg_daily_profit_usdt": -27.57,
+        "bootstrap_ci_95_daily_usdt": [
+          -160.04,
+          118.96
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2026-11-13",
+            "end_utc": "2026-11-19",
+            "days": 7,
+            "return_pct": 0.816,
+            "sharpe": 2.475
+          },
+          {
+            "fold": 2,
+            "start_utc": "2026-11-22",
+            "end_utc": "2026-11-26",
+            "days": 5,
+            "return_pct": -1.682,
+            "sharpe": -6.919
+          },
+          {
+            "fold": 3,
+            "start_utc": "2026-11-29",
+            "end_utc": "2026-12-03",
+            "days": 5,
+            "return_pct": -0.4,
+            "sharpe": -2.62
+          },
+          {
+            "fold": 4,
+            "start_utc": "2026-12-06",
+            "end_utc": "2026-12-13",
+            "days": 8,
+            "return_pct": -2.993,
+            "sharpe": -8.609
+          }
+        ],
+        "positive_folds_ratio": 0.25,
+        "bootstrap_p_value_raw": 0.631184,
+        "bonferroni_p": 1.0,
+        "bh_fdr_q": 1.0,
+        "deflated_sharpe_ratio": 0.027597,
+        "dsr_variance_method": "limited_window_theoretical_1_over_T_minus_1"
+      },
+      "unseen_oot_2025h2_evaluation": null,
+      "cost_sensitivity_dev": {
+        "0.5x_friction": {
+          "net_profit_usdt": 34.88,
+          "sharpe_ratio": 0.132,
+          "profit_factor": 1.003,
+          "trade_count": 87
+        },
+        "1.0x_base_taker": {
+          "net_profit_usdt": -854.68,
+          "sharpe_ratio": -1.071,
+          "profit_factor": 0.937,
+          "trade_count": 87
+        },
+        "1.5x_friction": {
+          "net_profit_usdt": -1729.57,
+          "sharpe_ratio": -2.273,
+          "profit_factor": 0.875,
+          "trade_count": 87
+        },
+        "2.0x_friction": {
+          "net_profit_usdt": -2603.09,
+          "sharpe_ratio": -3.493,
+          "profit_factor": 0.817,
+          "trade_count": 87
+        },
+        "maker_2bps_half_spread": {
+          "net_profit_usdt": -26.97,
+          "sharpe_ratio": 0.049,
+          "profit_factor": 0.998,
+          "trade_count": 87
+        }
+      },
+      "parameter_stability_dev": {
+        "neighbors_tested": 4,
+        "positive_net_neighbors": 1,
+        "positive_neighbor_ratio": 0.25,
+        "median_neighbor_sharpe": -0.272,
+        "runs": [
+          {
+            "override": {
+              "cvd_window_bars": 8,
+              "div_z_threshold": 1.0
+            },
+            "trade_count": 120,
+            "net_profit_usdt": 2376.7,
+            "sharpe_ratio": 1.974,
+            "max_drawdown_pct": 5.027
+          },
+          {
+            "override": {
+              "cvd_window_bars": 16,
+              "div_z_threshold": 1.5
+            },
+            "trade_count": 79,
+            "net_profit_usdt": -565.09,
+            "sharpe_ratio": -0.33,
+            "max_drawdown_pct": 5.738
+          },
+          {
+            "override": {
+              "horizon_bars": 8
+            },
+            "trade_count": 116,
+            "net_profit_usdt": -3186.14,
+            "sharpe_ratio": -3.599,
+            "max_drawdown_pct": 6.372
+          },
+          {
+            "override": {
+              "horizon_bars": 24
+            },
+            "trade_count": 56,
+            "net_profit_usdt": -304.54,
+            "sharpe_ratio": -0.214,
+            "max_drawdown_pct": 6.428
+          }
+        ]
+      },
+      "verdict": "REJECTED_PROFITABILITY_NOT_PROVEN",
+      "gate_failure_reasons": [
+        "dev_net_pnl_non_positive (-854.68)",
+        "dev_1_5x_cost_non_positive (-1729.57)",
+        "dev_sharpe_below_1_0 (-1.071)",
+        "dev_pf_below_1_20 (0.937)",
+        "dev_bh_fdr_fail (q=1.0)",
+        "dev_dsr_below_0_95 (0.027597)",
+        "param_stability_below_70pct (0.25)",
+        "limited_history_dev_only_no_unseen_oot_2025h2"
+      ]
+    },
+    "CHAL_E_PRICE_OI_DIVERGENCE": {
+      "id": "E",
+      "code": "CHAL_E_PRICE_OI_DIVERGENCE",
+      "name": "Price and Open Interest Divergence",
+      "name_zh": "价格与持仓量(OI)背离",
+      "historical_status": "TESTABLE_LIMITED_HISTORY_DEV_ONLY",
+      "historical_backtest_attempted": true,
+      "data_coverage_note": "Actual OKX confirmed oi_1h spans 60d (2026-10-14..2026-12-13); BLOCKED_ON_OOT_2025H2.",
+      "frozen_params": {
+        "ret_window_bars": 24,
+        "ret_atr_min": 1.2,
+        "oi_expand_min": 0.015,
+        "oi_shrink_max": -0.015,
+        "horizon_bars": 12,
+        "sl_atr_mult": 1.5,
+        "tp_atr_mult": 2.5
+      },
+      "dev_evaluation": {
+        "code": "CHAL_E_PRICE_OI_DIVERGENCE",
+        "trade_count": 42,
+        "covered_days": 61,
+        "gross_pnl_usdt": -2340.63,
+        "closed_trades_net_pnl_usdt": -3370.08,
+        "total_costs_usdt": 1029.43,
+        "net_profit_usdt": -3370.08,
+        "roi_pct": -6.74,
+        "sharpe_ratio": -4.519,
+        "sortino_ratio": -4.924,
+        "profit_factor": 0.436,
+        "max_drawdown_pct": 6.831,
+        "win_rate": 0.2857,
+        "avg_daily_profit_usdt": -55.25,
+        "bootstrap_ci_95_daily_usdt": [
+          -122.43,
+          9.43
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2026-10-14",
+            "end_utc": "2026-10-28",
+            "days": 15,
+            "return_pct": -0.133,
+            "sharpe": -0.744
+          },
+          {
+            "fold": 2,
+            "start_utc": "2026-10-31",
+            "end_utc": "2026-11-12",
+            "days": 13,
+            "return_pct": -2.348,
+            "sharpe": -7.744
+          },
+          {
+            "fold": 3,
+            "start_utc": "2026-11-15",
+            "end_utc": "2026-11-27",
+            "days": 13,
+            "return_pct": -0.752,
+            "sharpe": -2.045
+          },
+          {
+            "fold": 4,
+            "start_utc": "2026-11-30",
+            "end_utc": "2026-12-13",
+            "days": 14,
+            "return_pct": -4.868,
+            "sharpe": -11.28
+          }
+        ],
+        "positive_folds_ratio": 0.0,
+        "bootstrap_p_value_raw": 0.963018,
+        "bonferroni_p": 1.0,
+        "bh_fdr_q": 1.0,
+        "deflated_sharpe_ratio": 4e-05,
+        "dsr_variance_method": "limited_window_theoretical_1_over_T_minus_1"
+      },
+      "unseen_oot_2025h2_evaluation": null,
+      "cost_sensitivity_dev": {
+        "0.5x_friction": {
+          "net_profit_usdt": -2929.69,
+          "sharpe_ratio": -4.017,
+          "profit_factor": 0.484,
+          "trade_count": 42
+        },
+        "1.0x_base_taker": {
+          "net_profit_usdt": -3370.08,
+          "sharpe_ratio": -4.519,
+          "profit_factor": 0.436,
+          "trade_count": 42
+        },
+        "1.5x_friction": {
+          "net_profit_usdt": -4123.28,
+          "sharpe_ratio": -5.435,
+          "profit_factor": 0.35,
+          "trade_count": 42
+        },
+        "2.0x_friction": {
+          "net_profit_usdt": -4655.67,
+          "sharpe_ratio": -5.934,
+          "profit_factor": 0.311,
+          "trade_count": 42
+        },
+        "maker_2bps_half_spread": {
+          "net_profit_usdt": -2961.7,
+          "sharpe_ratio": -4.031,
+          "profit_factor": 0.483,
+          "trade_count": 42
+        }
+      },
+      "parameter_stability_dev": {
+        "neighbors_tested": 4,
+        "positive_net_neighbors": 1,
+        "positive_neighbor_ratio": 0.25,
+        "median_neighbor_sharpe": -2.4525,
+        "runs": [
+          {
+            "override": {
+              "ret_atr_min": 0.9,
+              "oi_expand_min": 0.01,
+              "oi_shrink_max": -0.01
+            },
+            "trade_count": 95,
+            "net_profit_usdt": 1353.25,
+            "sharpe_ratio": 1.067,
+            "max_drawdown_pct": 8.819
+          },
+          {
+            "override": {
+              "ret_atr_min": 1.5,
+              "oi_expand_min": 0.022,
+              "oi_shrink_max": -0.022
+            },
+            "trade_count": 14,
+            "net_profit_usdt": -675.67,
+            "sharpe_ratio": -2.058,
+            "max_drawdown_pct": 1.948
+          },
+          {
+            "override": {
+              "horizon_bars": 8
+            },
+            "trade_count": 49,
+            "net_profit_usdt": -2996.97,
+            "sharpe_ratio": -4.036,
+            "max_drawdown_pct": 7.608
+          },
+          {
+            "override": {
+              "horizon_bars": 24
+            },
+            "trade_count": 37,
+            "net_profit_usdt": -1958.0,
+            "sharpe_ratio": -2.847,
+            "max_drawdown_pct": 4.672
+          }
+        ]
+      },
+      "verdict": "REJECTED_PROFITABILITY_NOT_PROVEN",
+      "gate_failure_reasons": [
+        "dev_net_pnl_non_positive (-3370.08)",
+        "dev_1_5x_cost_non_positive (-4123.28)",
+        "dev_sharpe_below_1_0 (-4.519)",
+        "dev_pf_below_1_20 (0.436)",
+        "dev_bh_fdr_fail (q=1.0)",
+        "dev_dsr_below_0_95 (4e-05)",
+        "param_stability_below_70pct (0.25)",
+        "limited_history_dev_only_no_unseen_oot_2025h2"
+      ]
+    },
+    "CHAL_F_FUNDING_BASIS_DISLOC": {
+      "id": "F",
+      "code": "CHAL_F_FUNDING_BASIS_DISLOC",
+      "name": "Funding and Basis Dislocation",
+      "name_zh": "资金费率与基差错位",
+      "historical_status": "TESTABLE_FULL_DEV_AND_UNSEEN_OOT",
+      "historical_backtest_attempted": true,
+      "data_coverage_note": "Full 365d Dev (OKX swap/spot + combined 8h funding) AND genuinely unseen 183d OOT 2025H2 (OKX swap/spot + official Binance public 8h funding).",
+      "frozen_params": {
+        "z_window_bars": 168,
+        "funding_z_thresh": 1.75,
+        "basis_z_thresh": 1.25,
+        "horizon_bars": 24,
+        "sl_atr_mult": 2.0,
+        "tp_atr_mult": 3.0
+      },
+      "dev_evaluation": {
+        "code": "CHAL_F_FUNDING_BASIS_DISLOC",
+        "trade_count": 145,
+        "covered_days": 366,
+        "gross_pnl_usdt": -4323.89,
+        "closed_trades_net_pnl_usdt": -7281.47,
+        "total_costs_usdt": 2957.64,
+        "net_profit_usdt": -7281.47,
+        "roi_pct": -14.563,
+        "sharpe_ratio": -1.556,
+        "sortino_ratio": -2.104,
+        "profit_factor": 0.663,
+        "max_drawdown_pct": 16.995,
+        "win_rate": 0.3931,
+        "avg_daily_profit_usdt": -19.89,
+        "bootstrap_ci_95_daily_usdt": [
+          -42.96,
+          3.16
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-12-13",
+            "end_utc": "2026-03-13",
+            "days": 91,
+            "return_pct": -5.709,
+            "sharpe": -2.121
+          },
+          {
+            "fold": 2,
+            "start_utc": "2026-03-16",
+            "end_utc": "2026-06-12",
+            "days": 89,
+            "return_pct": -2.914,
+            "sharpe": -1.072
+          },
+          {
+            "fold": 3,
+            "start_utc": "2026-06-15",
+            "end_utc": "2026-09-11",
+            "days": 89,
+            "return_pct": -6.735,
+            "sharpe": -3.839
+          },
+          {
+            "fold": 4,
+            "start_utc": "2026-09-14",
+            "end_utc": "2026-12-13",
+            "days": 91,
+            "return_pct": 0.613,
+            "sharpe": 0.294
+          }
+        ],
+        "positive_folds_ratio": 0.25,
+        "bootstrap_p_value_raw": 0.951524,
+        "bonferroni_p": 1.0,
+        "bh_fdr_q": 1.0,
+        "deflated_sharpe_ratio": 0.00164,
+        "dsr_variance_method": "homogeneous_full6_366d_empirical_var"
+      },
+      "unseen_oot_2025h2_evaluation": {
+        "code": "CHAL_F_FUNDING_BASIS_DISLOC",
+        "trade_count": 77,
+        "covered_days": 183,
+        "gross_pnl_usdt": -4180.45,
+        "closed_trades_net_pnl_usdt": -5844.98,
+        "total_costs_usdt": 1664.56,
+        "net_profit_usdt": -5844.98,
+        "roi_pct": -11.69,
+        "sharpe_ratio": -2.474,
+        "sortino_ratio": -3.4,
+        "profit_factor": 0.602,
+        "max_drawdown_pct": 11.69,
+        "win_rate": 0.3117,
+        "avg_daily_profit_usdt": -31.94,
+        "bootstrap_ci_95_daily_usdt": [
+          -69.23,
+          3.31
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-06-13",
+            "end_utc": "2025-07-27",
+            "days": 45,
+            "return_pct": -1.266,
+            "sharpe": -1.448
+          },
+          {
+            "fold": 2,
+            "start_utc": "2025-07-30",
+            "end_utc": "2025-09-10",
+            "days": 43,
+            "return_pct": -2.269,
+            "sharpe": -1.507
+          },
+          {
+            "fold": 3,
+            "start_utc": "2025-09-13",
+            "end_utc": "2025-10-25",
+            "days": 43,
+            "return_pct": -0.818,
+            "sharpe": -0.731
+          },
+          {
+            "fold": 4,
+            "start_utc": "2025-10-28",
+            "end_utc": "2025-12-12",
+            "days": 46,
+            "return_pct": -8.244,
+            "sharpe": -6.472
+          }
+        ],
+        "positive_folds_ratio": 0.0,
+        "bootstrap_p_value_raw": 0.958521,
+        "net_profit_at_1_5x_cost_usdt": -6528.42,
+        "bonferroni_p": 1.0,
+        "bh_fdr_q": 0.95902,
+        "deflated_sharpe_ratio": 0.014314
+      },
+      "cost_sensitivity_dev": {
+        "0.5x_friction": {
+          "net_profit_usdt": -5963.79,
+          "sharpe_ratio": -1.25,
+          "profit_factor": 0.717,
+          "trade_count": 145
+        },
+        "1.0x_base_taker": {
+          "net_profit_usdt": -7281.47,
+          "sharpe_ratio": -1.556,
+          "profit_factor": 0.663,
+          "trade_count": 145
+        },
+        "1.5x_friction": {
+          "net_profit_usdt": -8660.75,
+          "sharpe_ratio": -1.88,
+          "profit_factor": 0.61,
+          "trade_count": 145
+        },
+        "2.0x_friction": {
+          "net_profit_usdt": -10323.86,
+          "sharpe_ratio": -2.279,
+          "profit_factor": 0.548,
+          "trade_count": 145
+        },
+        "maker_2bps_half_spread": {
+          "net_profit_usdt": -6055.78,
+          "sharpe_ratio": -1.265,
+          "profit_factor": 0.714,
+          "trade_count": 145
+        }
+      },
+      "parameter_stability_dev": {
+        "neighbors_tested": 5,
+        "positive_net_neighbors": 1,
+        "positive_neighbor_ratio": 0.2,
+        "median_neighbor_sharpe": -1.12,
+        "runs": [
+          {
+            "override": {
+              "funding_z_thresh": 1.4,
+              "basis_z_thresh": 1.0
+            },
+            "trade_count": 297,
+            "net_profit_usdt": 578.78,
+            "sharpe_ratio": 0.151,
+            "max_drawdown_pct": 13.368
+          },
+          {
+            "override": {
+              "funding_z_thresh": 2.1,
+              "basis_z_thresh": 1.5
+            },
+            "trade_count": 62,
+            "net_profit_usdt": -6875.09,
+            "sharpe_ratio": -2.151,
+            "max_drawdown_pct": 15.614
+          },
+          {
+            "override": {
+              "z_window_bars": 120
+            },
+            "trade_count": 166,
+            "net_profit_usdt": -4149.44,
+            "sharpe_ratio": -0.799,
+            "max_drawdown_pct": 13.427
+          },
+          {
+            "override": {
+              "horizon_bars": 12
+            },
+            "trade_count": 166,
+            "net_profit_usdt": -5164.79,
+            "sharpe_ratio": -1.12,
+            "max_drawdown_pct": 15.227
+          },
+          {
+            "override": {
+              "horizon_bars": 48
+            },
+            "trade_count": 125,
+            "net_profit_usdt": -6020.15,
+            "sharpe_ratio": -1.217,
+            "max_drawdown_pct": 16.728
+          }
+        ]
+      },
+      "verdict": "REJECTED_PROFITABILITY_NOT_PROVEN",
+      "gate_failure_reasons": [
+        "dev_net_pnl_non_positive (-7281.47)",
+        "dev_1_5x_cost_non_positive (-8660.75)",
+        "dev_sharpe_below_1_0 (-1.556)",
+        "dev_pf_below_1_20 (0.663)",
+        "dev_mdd_above_15pct (16.995%)",
+        "dev_bh_fdr_fail (q=1.0)",
+        "dev_dsr_below_0_95 (0.00164)",
+        "dev_whites_reality_check_fail (p=0.807096)",
+        "param_stability_below_70pct (0.2)",
+        "oot_net_pnl_non_positive (-5844.98)",
+        "oot_1_5x_cost_non_positive (-6528.42)",
+        "oot_sharpe_below_1_0 (-2.474)",
+        "oot_pf_below_1_20 (0.602)",
+        "oot_bh_fdr_fail (q=0.95902)",
+        "oot_dsr_below_0_95 (0.014314)",
+        "oot_whites_reality_check_fail (p=1.0)"
+      ]
+    },
+    "CHAL_G_OB_IMBALANCE_PERSIST": {
+      "id": "G",
+      "code": "CHAL_G_OB_IMBALANCE_PERSIST",
+      "name": "Order Book Imbalance Persistence",
+      "name_zh": "盘口深度失衡持续性",
+      "historical_status": "BLOCKED_HISTORICAL_REQUIRES_PROSPECTIVE_COLLECTION",
+      "historical_backtest_attempted": false,
+      "data_coverage_note": "Historical L2 order book snapshots cannot be retrieved from OKX public REST API. Zero fabrication policy -> STRICTLY BLOCKED historically; prospective L2 collector implemented.",
+      "dev_evaluation": null,
+      "unseen_oot_2025h2_evaluation": null,
+      "cost_sensitivity": null,
+      "parameter_stability": null,
+      "verdict": "BLOCKED_HISTORICAL_PROSPECTIVE_COLLECTION_ACTIVE"
+    },
+    "CHAL_H_LIQ_WALL_ABSORB_CANCEL": {
+      "id": "H",
+      "code": "CHAL_H_LIQ_WALL_ABSORB_CANCEL",
+      "name": "Liquidity Wall Absorption and Cancellation",
+      "name_zh": "流动性挂单墙吸收与撤单检测",
+      "historical_status": "BLOCKED_HISTORICAL_REQUIRES_PROSPECTIVE_COLLECTION",
+      "historical_backtest_attempted": false,
+      "data_coverage_note": "Requires sequential high-frequency L2 book snapshots paired with executed trade volume to distinguish genuine wall absorption from spoofing/cancellation. Unavailable historically -> STRICTLY BLOCKED historically; prospective detector implemented.",
+      "dev_evaluation": null,
+      "unseen_oot_2025h2_evaluation": null,
+      "cost_sensitivity": null,
+      "parameter_stability": null,
+      "verdict": "BLOCKED_HISTORICAL_PROSPECTIVE_COLLECTION_ACTIVE"
+    },
+    "CHAL_I_BREAKOUT_RETEST": {
+      "id": "I",
+      "code": "CHAL_I_BREAKOUT_RETEST",
+      "name": "Breakout and Confirmed Retest",
+      "name_zh": "突破与回踩确认",
+      "historical_status": "TESTABLE_FULL_DEV_AND_UNSEEN_OOT",
+      "historical_backtest_attempted": true,
+      "data_coverage_note": "Full 365d Dev + genuinely unseen 183d OOT 2025H2 on OKX 1h swap OHLCV.",
+      "frozen_params": {
+        "donchian_window": 48,
+        "retest_lookback_bars": 6,
+        "retest_tolerance_atr": 0.35,
+        "vol_confirm_mult": 1.1,
+        "horizon_bars": 24,
+        "sl_atr_mult": 1.5,
+        "tp_atr_mult": 3.0
+      },
+      "dev_evaluation": {
+        "code": "CHAL_I_BREAKOUT_RETEST",
+        "trade_count": 365,
+        "covered_days": 366,
+        "gross_pnl_usdt": 11214.55,
+        "closed_trades_net_pnl_usdt": 2718.19,
+        "total_costs_usdt": 8496.31,
+        "net_profit_usdt": 2718.19,
+        "roi_pct": 5.436,
+        "sharpe_ratio": 0.431,
+        "sortino_ratio": 0.755,
+        "profit_factor": 1.057,
+        "max_drawdown_pct": 9.137,
+        "win_rate": 0.4027,
+        "avg_daily_profit_usdt": 7.43,
+        "bootstrap_ci_95_daily_usdt": [
+          -31.68,
+          50.15
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-12-13",
+            "end_utc": "2026-03-13",
+            "days": 91,
+            "return_pct": 1.107,
+            "sharpe": 0.334
+          },
+          {
+            "fold": 2,
+            "start_utc": "2026-03-16",
+            "end_utc": "2026-06-12",
+            "days": 89,
+            "return_pct": 0.562,
+            "sharpe": 0.235
+          },
+          {
+            "fold": 3,
+            "start_utc": "2026-06-15",
+            "end_utc": "2026-09-11",
+            "days": 89,
+            "return_pct": -0.092,
+            "sharpe": 0.028
+          },
+          {
+            "fold": 4,
+            "start_utc": "2026-09-14",
+            "end_utc": "2026-12-13",
+            "days": 91,
+            "return_pct": 3.578,
+            "sharpe": 1.008
+          }
+        ],
+        "positive_folds_ratio": 0.75,
+        "bootstrap_p_value_raw": 0.338331,
+        "bonferroni_p": 1.0,
+        "bh_fdr_q": 1.0,
+        "deflated_sharpe_ratio": 0.143357,
+        "dsr_variance_method": "homogeneous_full6_366d_empirical_var"
+      },
+      "unseen_oot_2025h2_evaluation": {
+        "code": "CHAL_I_BREAKOUT_RETEST",
+        "trade_count": 214,
+        "covered_days": 183,
+        "gross_pnl_usdt": 2525.9,
+        "closed_trades_net_pnl_usdt": -2556.37,
+        "total_costs_usdt": 5082.28,
+        "net_profit_usdt": -2556.37,
+        "roi_pct": -5.113,
+        "sharpe_ratio": -0.584,
+        "sortino_ratio": -0.891,
+        "profit_factor": 0.922,
+        "max_drawdown_pct": 11.224,
+        "win_rate": 0.3738,
+        "avg_daily_profit_usdt": -13.97,
+        "bootstrap_ci_95_daily_usdt": [
+          -67.4,
+          35.61
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-06-13",
+            "end_utc": "2025-07-27",
+            "days": 45,
+            "return_pct": -1.893,
+            "sharpe": -1.145
+          },
+          {
+            "fold": 2,
+            "start_utc": "2025-07-30",
+            "end_utc": "2025-09-10",
+            "days": 43,
+            "return_pct": -1.544,
+            "sharpe": -0.792
+          },
+          {
+            "fold": 3,
+            "start_utc": "2025-09-13",
+            "end_utc": "2025-10-25",
+            "days": 43,
+            "return_pct": 2.117,
+            "sharpe": 1.035
+          },
+          {
+            "fold": 4,
+            "start_utc": "2025-10-28",
+            "end_utc": "2025-12-12",
+            "days": 46,
+            "return_pct": -6.5,
+            "sharpe": -3.322
+          }
+        ],
+        "positive_folds_ratio": 0.25,
+        "bootstrap_p_value_raw": 0.677161,
+        "net_profit_at_1_5x_cost_usdt": -4582.44,
+        "bonferroni_p": 1.0,
+        "bh_fdr_q": 0.95902,
+        "deflated_sharpe_ratio": 0.150313
+      },
+      "cost_sensitivity_dev": {
+        "0.5x_friction": {
+          "net_profit_usdt": 6728.36,
+          "sharpe_ratio": 0.926,
+          "profit_factor": 1.142,
+          "trade_count": 365
+        },
+        "1.0x_base_taker": {
+          "net_profit_usdt": 2718.19,
+          "sharpe_ratio": 0.431,
+          "profit_factor": 1.057,
+          "trade_count": 365
+        },
+        "1.5x_friction": {
+          "net_profit_usdt": -1681.84,
+          "sharpe_ratio": -0.163,
+          "profit_factor": 0.965,
+          "trade_count": 365
+        },
+        "2.0x_friction": {
+          "net_profit_usdt": -5231.78,
+          "sharpe_ratio": -0.687,
+          "profit_factor": 0.893,
+          "trade_count": 365
+        },
+        "maker_2bps_half_spread": {
+          "net_profit_usdt": 6326.09,
+          "sharpe_ratio": 0.874,
+          "profit_factor": 1.132,
+          "trade_count": 365
+        }
+      },
+      "parameter_stability_dev": {
+        "neighbors_tested": 5,
+        "positive_net_neighbors": 5,
+        "positive_neighbor_ratio": 1.0,
+        "median_neighbor_sharpe": 0.29,
+        "runs": [
+          {
+            "override": {
+              "donchian_window": 36,
+              "retest_tolerance_atr": 0.25
+            },
+            "trade_count": 428,
+            "net_profit_usdt": 6203.81,
+            "sharpe_ratio": 0.831,
+            "max_drawdown_pct": 9.049
+          },
+          {
+            "override": {
+              "donchian_window": 72,
+              "retest_tolerance_atr": 0.45
+            },
+            "trade_count": 292,
+            "net_profit_usdt": 1164.95,
+            "sharpe_ratio": 0.238,
+            "max_drawdown_pct": 15.543
+          },
+          {
+            "override": {
+              "vol_confirm_mult": 0.9
+            },
+            "trade_count": 366,
+            "net_profit_usdt": 2482.81,
+            "sharpe_ratio": 0.391,
+            "max_drawdown_pct": 9.881
+          },
+          {
+            "override": {
+              "horizon_bars": 12
+            },
+            "trade_count": 434,
+            "net_profit_usdt": 204.42,
+            "sharpe_ratio": 0.103,
+            "max_drawdown_pct": 10.592
+          },
+          {
+            "override": {
+              "horizon_bars": 48
+            },
+            "trade_count": 279,
+            "net_profit_usdt": 1497.53,
+            "sharpe_ratio": 0.29,
+            "max_drawdown_pct": 13.692
+          }
+        ]
+      },
+      "verdict": "REJECTED_PROFITABILITY_NOT_PROVEN",
+      "gate_failure_reasons": [
+        "dev_1_5x_cost_non_positive (-1681.84)",
+        "dev_sharpe_below_1_0 (0.431)",
+        "dev_pf_below_1_20 (1.057)",
+        "dev_bh_fdr_fail (q=1.0)",
+        "dev_dsr_below_0_95 (0.143357)",
+        "dev_whites_reality_check_fail (p=0.807096)",
+        "oot_net_pnl_non_positive (-2556.37)",
+        "oot_1_5x_cost_non_positive (-4582.44)",
+        "oot_sharpe_below_1_0 (-0.584)",
+        "oot_pf_below_1_20 (0.922)",
+        "oot_bh_fdr_fail (q=0.95902)",
+        "oot_dsr_below_0_95 (0.150313)",
+        "oot_whites_reality_check_fail (p=1.0)"
+      ]
+    },
+    "CHAL_J_FAILED_BREAKOUT_REJECT": {
+      "id": "J",
+      "code": "CHAL_J_FAILED_BREAKOUT_REJECT",
+      "name": "Failed Breakout and Resistance Rejection",
+      "name_zh": "假突破与阻力位拒绝",
+      "historical_status": "TESTABLE_FULL_DEV_AND_UNSEEN_OOT",
+      "historical_backtest_attempted": true,
+      "data_coverage_note": "Full 365d Dev + genuinely unseen 183d OOT 2025H2 on OKX 1h swap OHLCV.",
+      "frozen_params": {
+        "range_window": 48,
+        "min_wick_fraction": 0.35,
+        "min_sweep_atr": 0.15,
+        "horizon_bars": 12,
+        "sl_atr_mult": 1.25,
+        "tp_atr_mult": 2.25
+      },
+      "dev_evaluation": {
+        "code": "CHAL_J_FAILED_BREAKOUT_REJECT",
+        "trade_count": 570,
+        "covered_days": 366,
+        "gross_pnl_usdt": -4727.56,
+        "closed_trades_net_pnl_usdt": -15412.33,
+        "total_costs_usdt": 10684.82,
+        "net_profit_usdt": -15412.33,
+        "roi_pct": -30.825,
+        "sharpe_ratio": -2.769,
+        "sortino_ratio": -3.383,
+        "profit_factor": 0.72,
+        "max_drawdown_pct": 32.802,
+        "win_rate": 0.386,
+        "avg_daily_profit_usdt": -42.11,
+        "bootstrap_ci_95_daily_usdt": [
+          -69.1,
+          -14.05
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-12-13",
+            "end_utc": "2026-03-13",
+            "days": 91,
+            "return_pct": -4.387,
+            "sharpe": -1.141
+          },
+          {
+            "fold": 2,
+            "start_utc": "2026-03-16",
+            "end_utc": "2026-06-12",
+            "days": 89,
+            "return_pct": -15.047,
+            "sharpe": -5.295
+          },
+          {
+            "fold": 3,
+            "start_utc": "2026-06-15",
+            "end_utc": "2026-09-11",
+            "days": 89,
+            "return_pct": -7.56,
+            "sharpe": -3.146
+          },
+          {
+            "fold": 4,
+            "start_utc": "2026-09-14",
+            "end_utc": "2026-12-13",
+            "days": 91,
+            "return_pct": -8.294,
+            "sharpe": -2.346
+          }
+        ],
+        "positive_folds_ratio": 0.0,
+        "bootstrap_p_value_raw": 0.997001,
+        "bonferroni_p": 1.0,
+        "bh_fdr_q": 1.0,
+        "deflated_sharpe_ratio": 6e-06,
+        "dsr_variance_method": "homogeneous_full6_366d_empirical_var"
+      },
+      "unseen_oot_2025h2_evaluation": {
+        "code": "CHAL_J_FAILED_BREAKOUT_REJECT",
+        "trade_count": 304,
+        "covered_days": 183,
+        "gross_pnl_usdt": 879.74,
+        "closed_trades_net_pnl_usdt": -5529.33,
+        "total_costs_usdt": 6420.3,
+        "net_profit_usdt": -5471.02,
+        "roi_pct": -10.942,
+        "sharpe_ratio": -1.465,
+        "sortino_ratio": -2.028,
+        "profit_factor": 0.839,
+        "max_drawdown_pct": 14.319,
+        "win_rate": 0.4079,
+        "avg_daily_profit_usdt": -29.9,
+        "bootstrap_ci_95_daily_usdt": [
+          -71.11,
+          14.05
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-06-13",
+            "end_utc": "2025-07-27",
+            "days": 45,
+            "return_pct": -4.05,
+            "sharpe": -3.024
+          },
+          {
+            "fold": 2,
+            "start_utc": "2025-07-30",
+            "end_utc": "2025-09-10",
+            "days": 43,
+            "return_pct": -2.292,
+            "sharpe": -1.086
+          },
+          {
+            "fold": 3,
+            "start_utc": "2025-09-13",
+            "end_utc": "2025-10-25",
+            "days": 43,
+            "return_pct": -1.344,
+            "sharpe": -0.654
+          },
+          {
+            "fold": 4,
+            "start_utc": "2025-10-28",
+            "end_utc": "2025-12-12",
+            "days": 46,
+            "return_pct": -2.094,
+            "sharpe": -0.917
+          }
+        ],
+        "positive_folds_ratio": 0.0,
+        "bootstrap_p_value_raw": 0.895052,
+        "net_profit_at_1_5x_cost_usdt": -8171.26,
+        "bonferroni_p": 1.0,
+        "bh_fdr_q": 0.95902,
+        "deflated_sharpe_ratio": 0.049673
+      },
+      "cost_sensitivity_dev": {
+        "0.5x_friction": {
+          "net_profit_usdt": -11065.36,
+          "sharpe_ratio": -1.879,
+          "profit_factor": 0.799,
+          "trade_count": 570
+        },
+        "1.0x_base_taker": {
+          "net_profit_usdt": -15412.33,
+          "sharpe_ratio": -2.769,
+          "profit_factor": 0.72,
+          "trade_count": 570
+        },
+        "1.5x_friction": {
+          "net_profit_usdt": -20012.11,
+          "sharpe_ratio": -3.816,
+          "profit_factor": 0.632,
+          "trade_count": 570
+        },
+        "2.0x_friction": {
+          "net_profit_usdt": -23898.63,
+          "sharpe_ratio": -4.85,
+          "profit_factor": 0.561,
+          "trade_count": 570
+        },
+        "maker_2bps_half_spread": {
+          "net_profit_usdt": -11508.21,
+          "sharpe_ratio": -1.948,
+          "profit_factor": 0.793,
+          "trade_count": 570
+        }
+      },
+      "parameter_stability_dev": {
+        "neighbors_tested": 5,
+        "positive_net_neighbors": 0,
+        "positive_neighbor_ratio": 0.0,
+        "median_neighbor_sharpe": -2.693,
+        "runs": [
+          {
+            "override": {
+              "range_window": 36,
+              "min_wick_fraction": 0.28
+            },
+            "trade_count": 713,
+            "net_profit_usdt": -23130.04,
+            "sharpe_ratio": -4.338,
+            "max_drawdown_pct": 47.506
+          },
+          {
+            "override": {
+              "range_window": 72,
+              "min_wick_fraction": 0.42
+            },
+            "trade_count": 400,
+            "net_profit_usdt": -8850.93,
+            "sharpe_ratio": -1.629,
+            "max_drawdown_pct": 24.684
+          },
+          {
+            "override": {
+              "min_sweep_atr": 0.08
+            },
+            "trade_count": 604,
+            "net_profit_usdt": -16728.28,
+            "sharpe_ratio": -2.873,
+            "max_drawdown_pct": 35.402
+          },
+          {
+            "override": {
+              "horizon_bars": 8
+            },
+            "trade_count": 637,
+            "net_profit_usdt": -13027.09,
+            "sharpe_ratio": -2.105,
+            "max_drawdown_pct": 30.545
+          },
+          {
+            "override": {
+              "horizon_bars": 24
+            },
+            "trade_count": 457,
+            "net_profit_usdt": -14769.53,
+            "sharpe_ratio": -2.693,
+            "max_drawdown_pct": 32.633
+          }
+        ]
+      },
+      "verdict": "REJECTED_PROFITABILITY_NOT_PROVEN",
+      "gate_failure_reasons": [
+        "dev_net_pnl_non_positive (-15412.33)",
+        "dev_1_5x_cost_non_positive (-20012.11)",
+        "dev_sharpe_below_1_0 (-2.769)",
+        "dev_pf_below_1_20 (0.72)",
+        "dev_mdd_above_15pct (32.802%)",
+        "dev_bh_fdr_fail (q=1.0)",
+        "dev_dsr_below_0_95 (6e-06)",
+        "dev_whites_reality_check_fail (p=0.807096)",
+        "param_stability_below_70pct (0.0)",
+        "oot_net_pnl_non_positive (-5471.02)",
+        "oot_1_5x_cost_non_positive (-8171.26)",
+        "oot_sharpe_below_1_0 (-1.465)",
+        "oot_pf_below_1_20 (0.839)",
+        "oot_bh_fdr_fail (q=0.95902)",
+        "oot_dsr_below_0_95 (0.049673)",
+        "oot_whites_reality_check_fail (p=1.0)"
+      ]
+    },
+    "CHAL_K_VWAP_MEAN_REVERSION": {
+      "id": "K",
+      "code": "CHAL_K_VWAP_MEAN_REVERSION",
+      "name": "Rolling VWAP Mean Reversion (Range-Conditioned)",
+      "name_zh": "滚动VWAP均值回归（震荡状态过滤）",
+      "historical_status": "TESTABLE_FULL_DEV_AND_UNSEEN_OOT",
+      "historical_backtest_attempted": true,
+      "data_coverage_note": "Full 365d Dev + genuinely unseen 183d OOT 2025H2 on OKX 1h swap OHLCV.",
+      "frozen_params": {
+        "vwap_window": 48,
+        "z_entry": 2.0,
+        "max_trend_strength": 1.2,
+        "horizon_bars": 12,
+        "sl_atr_mult": 1.5,
+        "tp_atr_mult": 2.0
+      },
+      "dev_evaluation": {
+        "code": "CHAL_K_VWAP_MEAN_REVERSION",
+        "trade_count": 172,
+        "covered_days": 366,
+        "gross_pnl_usdt": -3452.0,
+        "closed_trades_net_pnl_usdt": -6927.69,
+        "total_costs_usdt": 3475.7,
+        "net_profit_usdt": -6927.69,
+        "roi_pct": -13.855,
+        "sharpe_ratio": -2.528,
+        "sortino_ratio": -3.086,
+        "profit_factor": 0.591,
+        "max_drawdown_pct": 17.142,
+        "win_rate": 0.3953,
+        "avg_daily_profit_usdt": -18.93,
+        "bootstrap_ci_95_daily_usdt": [
+          -33.54,
+          -4.71
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-12-13",
+            "end_utc": "2026-03-13",
+            "days": 91,
+            "return_pct": 0.133,
+            "sharpe": 0.11
+          },
+          {
+            "fold": 2,
+            "start_utc": "2026-03-16",
+            "end_utc": "2026-06-12",
+            "days": 89,
+            "return_pct": -9.287,
+            "sharpe": -5.9
+          },
+          {
+            "fold": 3,
+            "start_utc": "2026-06-15",
+            "end_utc": "2026-09-11",
+            "days": 89,
+            "return_pct": -3.27,
+            "sharpe": -3.136
+          },
+          {
+            "fold": 4,
+            "start_utc": "2026-09-14",
+            "end_utc": "2026-12-13",
+            "days": 91,
+            "return_pct": -1.956,
+            "sharpe": -1.7
+          }
+        ],
+        "positive_folds_ratio": 0.25,
+        "bootstrap_p_value_raw": 0.997001,
+        "bonferroni_p": 1.0,
+        "bh_fdr_q": 1.0,
+        "deflated_sharpe_ratio": 2.5e-05,
+        "dsr_variance_method": "homogeneous_full6_366d_empirical_var"
+      },
+      "unseen_oot_2025h2_evaluation": {
+        "code": "CHAL_K_VWAP_MEAN_REVERSION",
+        "trade_count": 72,
+        "covered_days": 183,
+        "gross_pnl_usdt": -457.98,
+        "closed_trades_net_pnl_usdt": -1996.7,
+        "total_costs_usdt": 1538.72,
+        "net_profit_usdt": -1996.7,
+        "roi_pct": -3.993,
+        "sharpe_ratio": -1.514,
+        "sortino_ratio": -1.858,
+        "profit_factor": 0.724,
+        "max_drawdown_pct": 5.686,
+        "win_rate": 0.4583,
+        "avg_daily_profit_usdt": -10.91,
+        "bootstrap_ci_95_daily_usdt": [
+          -30.93,
+          9.77
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-06-13",
+            "end_utc": "2025-07-27",
+            "days": 45,
+            "return_pct": 1.794,
+            "sharpe": 3.032
+          },
+          {
+            "fold": 2,
+            "start_utc": "2025-07-30",
+            "end_utc": "2025-09-10",
+            "days": 43,
+            "return_pct": -2.306,
+            "sharpe": -4.066
+          },
+          {
+            "fold": 3,
+            "start_utc": "2025-09-13",
+            "end_utc": "2025-10-25",
+            "days": 43,
+            "return_pct": 0.771,
+            "sharpe": 1.261
+          },
+          {
+            "fold": 4,
+            "start_utc": "2025-10-28",
+            "end_utc": "2025-12-12",
+            "days": 46,
+            "return_pct": -2.514,
+            "sharpe": -3.413
+          }
+        ],
+        "positive_folds_ratio": 0.5,
+        "bootstrap_p_value_raw": 0.850575,
+        "net_profit_at_1_5x_cost_usdt": -2697.03,
+        "bonferroni_p": 1.0,
+        "bh_fdr_q": 0.95902,
+        "deflated_sharpe_ratio": 0.03859
+      },
+      "cost_sensitivity_dev": {
+        "0.5x_friction": {
+          "net_profit_usdt": -5318.55,
+          "sharpe_ratio": -1.923,
+          "profit_factor": 0.671,
+          "trade_count": 172
+        },
+        "1.0x_base_taker": {
+          "net_profit_usdt": -6927.69,
+          "sharpe_ratio": -2.528,
+          "profit_factor": 0.591,
+          "trade_count": 172
+        },
+        "1.5x_friction": {
+          "net_profit_usdt": -8832.52,
+          "sharpe_ratio": -3.11,
+          "profit_factor": 0.501,
+          "trade_count": 172
+        },
+        "2.0x_friction": {
+          "net_profit_usdt": -10251.59,
+          "sharpe_ratio": -3.615,
+          "profit_factor": 0.443,
+          "trade_count": 172
+        },
+        "maker_2bps_half_spread": {
+          "net_profit_usdt": -5415.99,
+          "sharpe_ratio": -1.939,
+          "profit_factor": 0.668,
+          "trade_count": 172
+        }
+      },
+      "parameter_stability_dev": {
+        "neighbors_tested": 5,
+        "positive_net_neighbors": 0,
+        "positive_neighbor_ratio": 0.0,
+        "median_neighbor_sharpe": -2.538,
+        "runs": [
+          {
+            "override": {
+              "vwap_window": 36,
+              "z_entry": 1.7
+            },
+            "trade_count": 325,
+            "net_profit_usdt": -13034.56,
+            "sharpe_ratio": -3.307,
+            "max_drawdown_pct": 29.317
+          },
+          {
+            "override": {
+              "vwap_window": 72,
+              "z_entry": 2.3
+            },
+            "trade_count": 78,
+            "net_profit_usdt": -1949.61,
+            "sharpe_ratio": -1.0,
+            "max_drawdown_pct": 6.816
+          },
+          {
+            "override": {
+              "max_trend_strength": 0.9
+            },
+            "trade_count": 147,
+            "net_profit_usdt": -6263.27,
+            "sharpe_ratio": -2.585,
+            "max_drawdown_pct": 15.37
+          },
+          {
+            "override": {
+              "horizon_bars": 8
+            },
+            "trade_count": 195,
+            "net_profit_usdt": -6564.63,
+            "sharpe_ratio": -2.357,
+            "max_drawdown_pct": 16.615
+          },
+          {
+            "override": {
+              "horizon_bars": 24
+            },
+            "trade_count": 156,
+            "net_profit_usdt": -7755.91,
+            "sharpe_ratio": -2.538,
+            "max_drawdown_pct": 20.561
+          }
+        ]
+      },
+      "verdict": "REJECTED_PROFITABILITY_NOT_PROVEN",
+      "gate_failure_reasons": [
+        "dev_net_pnl_non_positive (-6927.69)",
+        "dev_1_5x_cost_non_positive (-8832.52)",
+        "dev_sharpe_below_1_0 (-2.528)",
+        "dev_pf_below_1_20 (0.591)",
+        "dev_mdd_above_15pct (17.142%)",
+        "dev_bh_fdr_fail (q=1.0)",
+        "dev_dsr_below_0_95 (2.5e-05)",
+        "dev_whites_reality_check_fail (p=0.807096)",
+        "param_stability_below_70pct (0.0)",
+        "oot_net_pnl_non_positive (-1996.7)",
+        "oot_1_5x_cost_non_positive (-2697.03)",
+        "oot_sharpe_below_1_0 (-1.514)",
+        "oot_pf_below_1_20 (0.724)",
+        "oot_bh_fdr_fail (q=0.95902)",
+        "oot_dsr_below_0_95 (0.03859)",
+        "oot_whites_reality_check_fail (p=1.0)"
+      ]
+    },
+    "CHAL_L_WEEKEND_LIQ_VOL_REGIME": {
+      "id": "L",
+      "code": "CHAL_L_WEEKEND_LIQ_VOL_REGIME",
+      "name": "Weekend Liquidity and Volatility Regime Strategy",
+      "name_zh": "周末低流动性与波动率状态策略",
+      "historical_status": "TESTABLE_FULL_DEV_AND_UNSEEN_OOT",
+      "historical_backtest_attempted": true,
+      "data_coverage_note": "Full 365d Dev + genuinely unseen 183d OOT 2025H2 on OKX 1h swap OHLCV.",
+      "frozen_params": {
+        "weekend_z_entry": 1.75,
+        "vol_ratio_max": 0.95,
+        "horizon_bars": 12,
+        "sl_atr_mult": 1.5,
+        "tp_atr_mult": 2.0
+      },
+      "dev_evaluation": {
+        "code": "CHAL_L_WEEKEND_LIQ_VOL_REGIME",
+        "trade_count": 53,
+        "covered_days": 366,
+        "gross_pnl_usdt": -3130.16,
+        "closed_trades_net_pnl_usdt": -4373.02,
+        "total_costs_usdt": 1242.87,
+        "net_profit_usdt": -4373.02,
+        "roi_pct": -8.746,
+        "sharpe_ratio": -1.638,
+        "sortino_ratio": -1.762,
+        "profit_factor": 0.441,
+        "max_drawdown_pct": 9.807,
+        "win_rate": 0.3962,
+        "avg_daily_profit_usdt": -11.95,
+        "bootstrap_ci_95_daily_usdt": [
+          -25.84,
+          -0.83
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-12-13",
+            "end_utc": "2026-03-13",
+            "days": 91,
+            "return_pct": -2.23,
+            "sharpe": -1.675
+          },
+          {
+            "fold": 2,
+            "start_utc": "2026-03-16",
+            "end_utc": "2026-06-12",
+            "days": 89,
+            "return_pct": -1.045,
+            "sharpe": -1.329
+          },
+          {
+            "fold": 3,
+            "start_utc": "2026-06-15",
+            "end_utc": "2026-09-11",
+            "days": 89,
+            "return_pct": -0.503,
+            "sharpe": -2.802
+          },
+          {
+            "fold": 4,
+            "start_utc": "2026-09-14",
+            "end_utc": "2026-12-13",
+            "days": 91,
+            "return_pct": -5.661,
+            "sharpe": -2.583
+          }
+        ],
+        "positive_folds_ratio": 0.0,
+        "bootstrap_p_value_raw": 0.948026,
+        "bonferroni_p": 1.0,
+        "bh_fdr_q": 1.0,
+        "deflated_sharpe_ratio": 7e-06,
+        "dsr_variance_method": "homogeneous_full6_366d_empirical_var"
+      },
+      "unseen_oot_2025h2_evaluation": {
+        "code": "CHAL_L_WEEKEND_LIQ_VOL_REGIME",
+        "trade_count": 23,
+        "covered_days": 183,
+        "gross_pnl_usdt": -1071.49,
+        "closed_trades_net_pnl_usdt": -1607.54,
+        "total_costs_usdt": 536.05,
+        "net_profit_usdt": -1607.54,
+        "roi_pct": -3.215,
+        "sharpe_ratio": -1.881,
+        "sortino_ratio": -2.128,
+        "profit_factor": 0.481,
+        "max_drawdown_pct": 3.215,
+        "win_rate": 0.3913,
+        "avg_daily_profit_usdt": -8.78,
+        "bootstrap_ci_95_daily_usdt": [
+          -22.98,
+          3.69
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-06-13",
+            "end_utc": "2025-07-27",
+            "days": 45,
+            "return_pct": -1.143,
+            "sharpe": -2.795
+          },
+          {
+            "fold": 2,
+            "start_utc": "2025-07-30",
+            "end_utc": "2025-09-10",
+            "days": 43,
+            "return_pct": -0.145,
+            "sharpe": -0.347
+          },
+          {
+            "fold": 3,
+            "start_utc": "2025-09-13",
+            "end_utc": "2025-10-25",
+            "days": 43,
+            "return_pct": -1.469,
+            "sharpe": -2.563
+          },
+          {
+            "fold": 4,
+            "start_utc": "2025-10-28",
+            "end_utc": "2025-12-12",
+            "days": 46,
+            "return_pct": -0.491,
+            "sharpe": -1.969
+          }
+        ],
+        "positive_folds_ratio": 0.0,
+        "bootstrap_p_value_raw": 0.882059,
+        "net_profit_at_1_5x_cost_usdt": -1849.87,
+        "bonferroni_p": 1.0,
+        "bh_fdr_q": 0.95902,
+        "deflated_sharpe_ratio": 0.010825
+      },
+      "cost_sensitivity_dev": {
+        "0.5x_friction": {
+          "net_profit_usdt": -3836.64,
+          "sharpe_ratio": -1.449,
+          "profit_factor": 0.491,
+          "trade_count": 53
+        },
+        "1.0x_base_taker": {
+          "net_profit_usdt": -4373.02,
+          "sharpe_ratio": -1.638,
+          "profit_factor": 0.441,
+          "trade_count": 53
+        },
+        "1.5x_friction": {
+          "net_profit_usdt": -5247.55,
+          "sharpe_ratio": -1.947,
+          "profit_factor": 0.351,
+          "trade_count": 53
+        },
+        "2.0x_friction": {
+          "net_profit_usdt": -5771.85,
+          "sharpe_ratio": -2.113,
+          "profit_factor": 0.314,
+          "trade_count": 53
+        },
+        "maker_2bps_half_spread": {
+          "net_profit_usdt": -3842.55,
+          "sharpe_ratio": -1.446,
+          "profit_factor": 0.492,
+          "trade_count": 53
+        }
+      },
+      "parameter_stability_dev": {
+        "neighbors_tested": 4,
+        "positive_net_neighbors": 0,
+        "positive_neighbor_ratio": 0.0,
+        "median_neighbor_sharpe": -1.3825,
+        "runs": [
+          {
+            "override": {
+              "weekend_z_entry": 1.4,
+              "vol_ratio_max": 1.1
+            },
+            "trade_count": 96,
+            "net_profit_usdt": -5078.07,
+            "sharpe_ratio": -1.318,
+            "max_drawdown_pct": 12.692
+          },
+          {
+            "override": {
+              "weekend_z_entry": 2.1,
+              "vol_ratio_max": 0.8
+            },
+            "trade_count": 29,
+            "net_profit_usdt": -2110.37,
+            "sharpe_ratio": -0.875,
+            "max_drawdown_pct": 5.867
+          },
+          {
+            "override": {
+              "horizon_bars": 8
+            },
+            "trade_count": 60,
+            "net_profit_usdt": -2961.29,
+            "sharpe_ratio": -1.447,
+            "max_drawdown_pct": 7.882
+          },
+          {
+            "override": {
+              "horizon_bars": 18
+            },
+            "trade_count": 52,
+            "net_profit_usdt": -5421.16,
+            "sharpe_ratio": -2.161,
+            "max_drawdown_pct": 11.52
+          }
+        ]
+      },
+      "verdict": "REJECTED_PROFITABILITY_NOT_PROVEN",
+      "gate_failure_reasons": [
+        "dev_net_pnl_non_positive (-4373.02)",
+        "dev_1_5x_cost_non_positive (-5247.55)",
+        "dev_sharpe_below_1_0 (-1.638)",
+        "dev_pf_below_1_20 (0.441)",
+        "dev_bh_fdr_fail (q=1.0)",
+        "dev_dsr_below_0_95 (7e-06)",
+        "dev_whites_reality_check_fail (p=0.807096)",
+        "param_stability_below_70pct (0.0)",
+        "oot_net_pnl_non_positive (-1607.54)",
+        "oot_1_5x_cost_non_positive (-1849.87)",
+        "oot_sharpe_below_1_0 (-1.881)",
+        "oot_pf_below_1_20 (0.481)",
+        "oot_bh_fdr_fail (q=0.95902)",
+        "oot_dsr_below_0_95 (0.010825)",
+        "oot_whites_reality_check_fail (p=1.0)"
+      ]
+    },
+    "CHAL_M_MACRO_EVENT_REACTION": {
+      "id": "M",
+      "code": "CHAL_M_MACRO_EVENT_REACTION",
+      "name": "Timestamped Macroeconomic Event Reactions",
+      "name_zh": "精确时间戳宏观事件反应策略",
+      "historical_status": "TESTABLE_LIMITED_HISTORY_DEV_ONLY",
+      "historical_backtest_attempted": true,
+      "data_coverage_note": "Tested strictly on 26 official Federal Reserve RSS press releases (2026-07-09..2026-12-11) with verified UTC publication timestamps. Historical minute-level CPI/NFP release calendars are NOT present in FRED CSVs -> NOT fabricated; prospective macro calendar collector required.",
+      "frozen_params": {
+        "post_event_bar_delay": 1,
+        "impulse_atr_min": 0.75,
+        "mode": "continuation",
+        "horizon_bars": 8,
+        "sl_atr_mult": 1.5,
+        "tp_atr_mult": 2.5
+      },
+      "dev_evaluation": {
+        "code": "CHAL_M_MACRO_EVENT_REACTION",
+        "trade_count": 18,
+        "covered_days": 158,
+        "gross_pnl_usdt": 2953.6,
+        "closed_trades_net_pnl_usdt": 2447.02,
+        "total_costs_usdt": 506.54,
+        "net_profit_usdt": 2447.02,
+        "roi_pct": 4.894,
+        "sharpe_ratio": 1.549,
+        "sortino_ratio": 3.677,
+        "profit_factor": 2.48,
+        "max_drawdown_pct": 1.599,
+        "win_rate": 0.6111,
+        "avg_daily_profit_usdt": 15.49,
+        "bootstrap_ci_95_daily_usdt": [
+          -9.75,
+          45.47
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2026-07-09",
+            "end_utc": "2026-08-16",
+            "days": 39,
+            "return_pct": 0.0,
+            "sharpe": 0.0
+          },
+          {
+            "fold": 2,
+            "start_utc": "2026-08-19",
+            "end_utc": "2026-09-24",
+            "days": 37,
+            "return_pct": 0.0,
+            "sharpe": 0.0
+          },
+          {
+            "fold": 3,
+            "start_utc": "2026-09-27",
+            "end_utc": "2026-11-02",
+            "days": 37,
+            "return_pct": -1.599,
+            "sharpe": -3.141
+          },
+          {
+            "fold": 4,
+            "start_utc": "2026-11-05",
+            "end_utc": "2026-12-13",
+            "days": 39,
+            "return_pct": 6.599,
+            "sharpe": 4.448
+          }
+        ],
+        "positive_folds_ratio": 0.25,
+        "bootstrap_p_value_raw": 0.138431,
+        "bonferroni_p": 1.0,
+        "bh_fdr_q": 1.0,
+        "deflated_sharpe_ratio": 0.231667,
+        "dsr_variance_method": "limited_window_theoretical_1_over_T_minus_1"
+      },
+      "unseen_oot_2025h2_evaluation": null,
+      "cost_sensitivity_dev": {
+        "0.5x_friction": {
+          "net_profit_usdt": 2677.37,
+          "sharpe_ratio": 1.671,
+          "profit_factor": 2.707,
+          "trade_count": 18
+        },
+        "1.0x_base_taker": {
+          "net_profit_usdt": 2447.02,
+          "sharpe_ratio": 1.549,
+          "profit_factor": 2.48,
+          "trade_count": 18
+        },
+        "1.5x_friction": {
+          "net_profit_usdt": 2217.53,
+          "sharpe_ratio": 1.422,
+          "profit_factor": 2.276,
+          "trade_count": 18
+        },
+        "2.0x_friction": {
+          "net_profit_usdt": 1988.88,
+          "sharpe_ratio": 1.292,
+          "profit_factor": 2.091,
+          "trade_count": 18
+        },
+        "maker_2bps_half_spread": {
+          "net_profit_usdt": 2686.6,
+          "sharpe_ratio": 1.672,
+          "profit_factor": 2.704,
+          "trade_count": 18
+        }
+      },
+      "parameter_stability_dev": {
+        "neighbors_tested": 5,
+        "positive_net_neighbors": 4,
+        "positive_neighbor_ratio": 0.8,
+        "median_neighbor_sharpe": 1.459,
+        "runs": [
+          {
+            "override": {
+              "impulse_atr_min": 0.5,
+              "mode": "continuation"
+            },
+            "trade_count": 30,
+            "net_profit_usdt": 2991.57,
+            "sharpe_ratio": 1.459,
+            "max_drawdown_pct": 2.774
+          },
+          {
+            "override": {
+              "impulse_atr_min": 1.0,
+              "mode": "continuation"
+            },
+            "trade_count": 10,
+            "net_profit_usdt": 2092.09,
+            "sharpe_ratio": 1.608,
+            "max_drawdown_pct": 1.599
+          },
+          {
+            "override": {
+              "impulse_atr_min": 0.75,
+              "mode": "fade"
+            },
+            "trade_count": 18,
+            "net_profit_usdt": -3798.8,
+            "sharpe_ratio": -3.214,
+            "max_drawdown_pct": 7.598
+          },
+          {
+            "override": {
+              "horizon_bars": 4
+            },
+            "trade_count": 19,
+            "net_profit_usdt": 854.4,
+            "sharpe_ratio": 0.652,
+            "max_drawdown_pct": 1.599
+          },
+          {
+            "override": {
+              "horizon_bars": 12
+            },
+            "trade_count": 18,
+            "net_profit_usdt": 3812.65,
+            "sharpe_ratio": 2.092,
+            "max_drawdown_pct": 1.599
+          }
+        ]
+      },
+      "verdict": "REJECTED_PROFITABILITY_NOT_PROVEN",
+      "gate_failure_reasons": [
+        "dev_bh_fdr_fail (q=1.0)",
+        "dev_dsr_below_0_95 (0.231667)",
+        "limited_history_dev_only_no_unseen_oot_2025h2"
+      ]
+    },
+    "CHAL_N_MTF_REGIME_ENSEMBLE": {
+      "id": "N",
+      "code": "CHAL_N_MTF_REGIME_ENSEMBLE",
+      "name": "Multi-Timeframe Regime-Conditioned Ensemble",
+      "name_zh": "多周期状态条件化集成策略",
+      "historical_status": "TESTABLE_FULL_DEV_AND_UNSEEN_OOT",
+      "historical_backtest_attempted": true,
+      "data_coverage_note": "Full 365d Dev + genuinely unseen 183d OOT 2025H2 (1h bars aggregated causally into 4h & 1d regime indicators + funding/basis).",
+      "frozen_params": {
+        "stress_vol_pct_cap": 0.8,
+        "min_consensus_score": 1.5,
+        "cooldown_bars": 12,
+        "horizon_bars": 24,
+        "sl_atr_mult": 1.75,
+        "tp_atr_mult": 3.0
+      },
+      "dev_evaluation": {
+        "code": "CHAL_N_MTF_REGIME_ENSEMBLE",
+        "trade_count": 392,
+        "covered_days": 366,
+        "gross_pnl_usdt": -4222.42,
+        "closed_trades_net_pnl_usdt": -11175.38,
+        "total_costs_usdt": 6961.07,
+        "net_profit_usdt": -11149.7,
+        "roi_pct": -22.299,
+        "sharpe_ratio": -1.989,
+        "sortino_ratio": -2.571,
+        "profit_factor": 0.746,
+        "max_drawdown_pct": 28.532,
+        "win_rate": 0.3776,
+        "avg_daily_profit_usdt": -30.46,
+        "bootstrap_ci_95_daily_usdt": [
+          -62.15,
+          -1.07
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-12-13",
+            "end_utc": "2026-03-13",
+            "days": 91,
+            "return_pct": -15.478,
+            "sharpe": -4.773
+          },
+          {
+            "fold": 2,
+            "start_utc": "2026-03-16",
+            "end_utc": "2026-06-12",
+            "days": 89,
+            "return_pct": -5.82,
+            "sharpe": -1.828
+          },
+          {
+            "fold": 3,
+            "start_utc": "2026-06-15",
+            "end_utc": "2026-09-11",
+            "days": 89,
+            "return_pct": -9.426,
+            "sharpe": -4.404
+          },
+          {
+            "fold": 4,
+            "start_utc": "2026-09-14",
+            "end_utc": "2026-12-13",
+            "days": 91,
+            "return_pct": 7.536,
+            "sharpe": 2.41
+          }
+        ],
+        "positive_folds_ratio": 0.25,
+        "bootstrap_p_value_raw": 0.95902,
+        "bonferroni_p": 1.0,
+        "bh_fdr_q": 1.0,
+        "deflated_sharpe_ratio": 0.000242,
+        "dsr_variance_method": "homogeneous_full6_366d_empirical_var"
+      },
+      "unseen_oot_2025h2_evaluation": {
+        "code": "CHAL_N_MTF_REGIME_ENSEMBLE",
+        "trade_count": 191,
+        "covered_days": 183,
+        "gross_pnl_usdt": -3342.25,
+        "closed_trades_net_pnl_usdt": -7452.46,
+        "total_costs_usdt": 4110.23,
+        "net_profit_usdt": -7452.46,
+        "roi_pct": -14.905,
+        "sharpe_ratio": -2.348,
+        "sortino_ratio": -3.105,
+        "profit_factor": 0.728,
+        "max_drawdown_pct": 16.042,
+        "win_rate": 0.3822,
+        "avg_daily_profit_usdt": -40.72,
+        "bootstrap_ci_95_daily_usdt": [
+          -86.87,
+          7.29
+        ],
+        "purged_chronological_folds": [
+          {
+            "fold": 1,
+            "start_utc": "2025-06-13",
+            "end_utc": "2025-07-27",
+            "days": 45,
+            "return_pct": -0.909,
+            "sharpe": -0.587
+          },
+          {
+            "fold": 2,
+            "start_utc": "2025-07-30",
+            "end_utc": "2025-09-10",
+            "days": 43,
+            "return_pct": -2.956,
+            "sharpe": -1.442
+          },
+          {
+            "fold": 3,
+            "start_utc": "2025-09-13",
+            "end_utc": "2025-10-25",
+            "days": 43,
+            "return_pct": -2.565,
+            "sharpe": -1.67
+          },
+          {
+            "fold": 4,
+            "start_utc": "2025-10-28",
+            "end_utc": "2025-12-12",
+            "days": 46,
+            "return_pct": -10.042,
+            "sharpe": -7.199
+          }
+        ],
+        "positive_folds_ratio": 0.0,
+        "bootstrap_p_value_raw": 0.95902,
+        "net_profit_at_1_5x_cost_usdt": -9130.48,
+        "bonferroni_p": 1.0,
+        "bh_fdr_q": 0.95902,
+        "deflated_sharpe_ratio": 0.012782
+      },
+      "cost_sensitivity_dev": {
+        "0.5x_friction": {
+          "net_profit_usdt": -7599.8,
+          "sharpe_ratio": -1.291,
+          "profit_factor": 0.825,
+          "trade_count": 392
+        },
+        "1.0x_base_taker": {
+          "net_profit_usdt": -11149.7,
+          "sharpe_ratio": -1.989,
+          "profit_factor": 0.746,
+          "trade_count": 392
+        },
+        "1.5x_friction": {
+          "net_profit_usdt": -14780.99,
+          "sharpe_ratio": -2.761,
+          "profit_factor": 0.668,
+          "trade_count": 393
+        },
+        "2.0x_friction": {
+          "net_profit_usdt": -17857.2,
+          "sharpe_ratio": -3.466,
+          "profit_factor": 0.603,
+          "trade_count": 393
+        },
+        "maker_2bps_half_spread": {
+          "net_profit_usdt": -7951.87,
+          "sharpe_ratio": -1.348,
+          "profit_factor": 0.818,
+          "trade_count": 392
+        }
+      },
+      "parameter_stability_dev": {
+        "neighbors_tested": 5,
+        "positive_net_neighbors": 0,
+        "positive_neighbor_ratio": 0.0,
+        "median_neighbor_sharpe": -2.163,
+        "runs": [
+          {
+            "override": {
+              "stress_vol_pct_cap": 0.7,
+              "min_consensus_score": 1.2
+            },
+            "trade_count": 338,
+            "net_profit_usdt": -11430.11,
+            "sharpe_ratio": -2.296,
+            "max_drawdown_pct": 26.079
+          },
+          {
+            "override": {
+              "stress_vol_pct_cap": 0.85,
+              "min_consensus_score": 1.8
+            },
+            "trade_count": 15,
+            "net_profit_usdt": -1150.35,
+            "sharpe_ratio": -0.918,
+            "max_drawdown_pct": 3.662
+          },
+          {
+            "override": {
+              "cooldown_bars": 6
+            },
+            "trade_count": 416,
+            "net_profit_usdt": -12481.41,
+            "sharpe_ratio": -2.163,
+            "max_drawdown_pct": 30.593
+          },
+          {
+            "override": {
+              "cooldown_bars": 24
+            },
+            "trade_count": 343,
+            "net_profit_usdt": -12090.26,
+            "sharpe_ratio": -2.306,
+            "max_drawdown_pct": 27.558
+          },
+          {
+            "override": {
+              "horizon_bars": 48
+            },
+            "trade_count": 380,
+            "net_profit_usdt": -11474.49,
+            "sharpe_ratio": -1.898,
+            "max_drawdown_pct": 27.298
+          }
+        ]
+      },
+      "verdict": "REJECTED_PROFITABILITY_NOT_PROVEN",
+      "gate_failure_reasons": [
+        "dev_net_pnl_non_positive (-11149.7)",
+        "dev_1_5x_cost_non_positive (-14780.99)",
+        "dev_sharpe_below_1_0 (-1.989)",
+        "dev_pf_below_1_20 (0.746)",
+        "dev_mdd_above_15pct (28.532%)",
+        "dev_bh_fdr_fail (q=1.0)",
+        "dev_dsr_below_0_95 (0.000242)",
+        "dev_whites_reality_check_fail (p=0.807096)",
+        "param_stability_below_70pct (0.0)",
+        "oot_net_pnl_non_positive (-7452.46)",
+        "oot_1_5x_cost_non_positive (-9130.48)",
+        "oot_sharpe_below_1_0 (-2.348)",
+        "oot_pf_below_1_20 (0.728)",
+        "oot_mdd_above_15pct (16.042%)",
+        "oot_bh_fdr_fail (q=0.95902)",
+        "oot_dsr_below_0_95 (0.012782)",
+        "oot_whites_reality_check_fail (p=1.0)"
+      ]
+    }
+  }
+}

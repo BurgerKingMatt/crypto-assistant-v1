@@ -1,0 +1,25 @@
+{
+  "service": "CRYPTO_ASSISTANT_V1_PAPER_OPS",
+  "safety_contract": {
+    "REAL_MONEY": "NO",
+    "AUTO_TRADING": "NO",
+    "EXECUTION_AUTHORIZED": false,
+    "execution_authorized": false,
+    "PROMOTION": false,
+    "PROFITABILITY_STATUS": "PROFITABILITY_NOT_PROVEN",
+    "OPERATION_MODE": "PAPER_RESEARCH_ONLY",
+    "PROJECT_ROOT": "/Users/mattli/Library/Mobile Documents/com~apple~CloudDocs/Assistant-Projects/Crypto"
+  },
+  "last_ok_utc": "2026-12-14T04:46:39Z",
+  "last_ok_beijing": "2026-12-14 12:46:39 CST (UTC+8)",
+  "last_bar_close_utc": "2026-12-14T04:45:00+00:00",
+  "duplicate_bar_skipped": false,
+  "gap_recovery": {
+    "gap_detected": false,
+    "elapsed_seconds": 1041.7,
+    "threshold_seconds": 1800.0,
+    "previous_heartbeat_utc": "2026-12-14T04:27:50Z",
+    "action_required": "NORMAL_SCHEDULE"
+  },
+  "preflight_ok": true
+}

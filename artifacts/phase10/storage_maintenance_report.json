@@ -1,0 +1,33 @@
+{
+  "section": "PHASE_10_STORAGE_MAINTENANCE",
+  "executed_at_utc": "2026-12-14T04:46:22Z",
+  "executed_at_beijing": "2026-12-14 12:46:22 CST (UTC+8)",
+  "retention_policy": {
+    "raw_l2_json_retention_days": 14,
+    "compression_format": "gzip (.jsonl.gz)",
+    "scalar_metrics_retention": "PERMANENT_APPEND_ONLY",
+    "max_db_size_budget_mb": 512.0,
+    "max_out_log_size_mb": 10.0,
+    "page_reuse_note": "Freed JSON pages are reclaimed via PRAGMA incremental_vacuum / SQLite internal page reuse."
+  },
+  "archived_raw_rows": 0,
+  "archive_file": null,
+  "rotated_log_files": [],
+  "db_size_before_bytes": 11554816,
+  "db_size_after_bytes": 11554816,
+  "db_size_mb": 11.02,
+  "wal_checkpoint_result": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "sqlite_integrity_check": "ok",
+  "disk_monitor": {
+    "workspace_free_gb": 152.83,
+    "workspace_used_pct": 66.81
+  },
+  "warnings": [],
+  "status": "PASS"
+}
