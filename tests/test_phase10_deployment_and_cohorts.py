@@ -605,10 +605,11 @@ def test_telegram_kill_switch_single_summary_gemini_error_and_proxy_guard() -> N
         assert rep_err["gemini_runtime"]["runtime_status"] == "FALLBACK_DETERMINISTIC_API_ERROR"
         assert "503" in str(rep_err["gemini_runtime"]["exact_blocker"])
 
-        # 5. Telegram live API failure MUST surface TELEGRAM_LIVE_API_DELIVERY_FAILED!
+        # 5. Legacy Telegram live API failure branch MUST surface TELEGRAM_LIVE_API_DELIVERY_FAILED when explicitly enabled!
+        cfg_iso_tg = cfg_iso.model_copy(update={"notifications": {**cfg_iso.notifications, "telegram_enabled": True}})
         with patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "12345:fake_tok", "TELEGRAM_CHAT_ID": "99999"}, clear=False):
             with patch("httpx.Client.post", side_effect=RuntimeError("HTTP 401 Unauthorized")):
-                rep_tg_err = run_phase10_gemini_and_telegram_check(cfg_iso, force_dry_run=False, emit_summary=True)
+                rep_tg_err = run_phase10_gemini_and_telegram_check(cfg_iso_tg, force_dry_run=False, emit_summary=True)
         assert rep_tg_err["telegram_notification"]["delivery_mode"] == "TELEGRAM_LIVE_API_DELIVERY_FAILED"
         assert rep_tg_err["telegram_notification"]["delivered"] is False
 

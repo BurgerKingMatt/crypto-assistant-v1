@@ -35,15 +35,15 @@ def test_rwa_module_strictly_isolated_from_core_models() -> None:
             for pat in forbidden_cs_patterns:
                 assert not re.search(pat, txt), f"Core module {py_file} matches forbidden RWA ticker {pat}"
 
-    # Also enforce strict RWA/SOXL isolation across quantitative modules in phase9, phase10, phase10a, phase10b
-    # (allowlisting ONLY the 3 read-only operational telemetry/reconciliation files; ZERO allowlist for phase10b!).
+    # Also enforce strict RWA/SOXL isolation across quantitative modules in phase9, phase10, phase10a, phase10b, phase11, phase12
+    # (allowlisting ONLY the 3 read-only operational telemetry/reconciliation files; ZERO allowlist for phase10b/phase11/phase12!).
     ops_telemetry_allowlist = {"ops_service.py", "dynamic_reporting.py", "ops_reconciliation.py"}
-    for pkg in ("phase9", "phase10", "phase10a", "phase10b"):
+    for pkg in ("phase9", "phase10", "phase10a", "phase10b", "phase11", "phase12"):
         folder = PROJECT_ROOT / "src" / "crypto_assistant_v1" / pkg
         if not folder.is_dir():
             continue
         for py_file in folder.rglob("*.py"):
-            if pkg != "phase10b" and py_file.name in ops_telemetry_allowlist:
+            if pkg not in ("phase10b", "phase11", "phase12") and py_file.name in ops_telemetry_allowlist:
                 continue
             txt = py_file.read_text(encoding="utf-8")
             for pat in forbidden_ci_patterns:

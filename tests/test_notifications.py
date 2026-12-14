@@ -78,7 +78,7 @@ def test_dry_run_outbox_and_daily_summary(monkeypatch) -> None:
     monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
     out_dir = PROJECT_ROOT / "artifacts" / "_pytest_tmp_notif"
     try:
-        notifier = TelegramNotifier(out_dir)
+        notifier = TelegramNotifier(out_dir, telegram_enabled=True)
         assert notifier.dry_run is True
         summary = format_daily_summary_zh(
             {"total_frozen_predictions": 3, "actionable_predictions": 0, "no_action_predictions": 3, "reconciled_total": 0, "pending_maturity": 3, "prospective_cumulative_pnl_per_10k_usdt": 0.0},

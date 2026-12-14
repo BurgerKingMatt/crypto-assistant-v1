@@ -7,7 +7,9 @@ import sys
 
 from crypto_assistant_v1.config import load_config
 from crypto_assistant_v1.phase10.microstructure_extended import collect_phase10_full_microstructure_cycle
-from crypto_assistant_v1.safety import assert_safety_contract
+from crypto_assistant_v1.phase13a.live_marketdata import collect_phase13a_market_data
+from crypto_assistant_v1.phase13bc.live_14perp_marketdata import collect_phase13bc_14perp_market_data
+from crypto_assistant_v1.safety import assert_safety_contract, redact_secrets
 
 
 def main() -> None:
@@ -22,6 +24,24 @@ def main() -> None:
         interval_seconds=4.0,
         collect_ohlcv_all_tfs=True,
     )
+    # Isolated Phase 13A 7-asset spot 1D + live spot tickers + official OKX 8h settled funding history
+    # (exception-isolated so it NEVER disrupts core microstructure collection!)
+    try:
+        res["phase13a_basket_and_funding"] = collect_phase13a_market_data(cfg)
+    except Exception as exc:
+        res["phase13a_basket_and_funding"] = {
+            "status": "ERROR",
+            "error": redact_secrets(f"{type(exc).__name__}: {exc}"),
+        }
+    # Isolated Phase 13BC 14-coin OKX perpetual 1D OHLCV + live perp tickers + settled funding
+    # (completes live coverage for AVAX, LINK, LTC, DOT, ATOM, NEAR, UNI + 7 majors!)
+    try:
+        res["phase13bc_14perp_marketdata"] = collect_phase13bc_14perp_market_data(cfg)
+    except Exception as exc:
+        res["phase13bc_14perp_marketdata"] = {
+            "status": "ERROR",
+            "error": redact_secrets(f"{type(exc).__name__}: {exc}"),
+        }
     print(json.dumps(res, indent=2, ensure_ascii=False))
     if res.get("status") == "ERROR_NETWORK_FAILED":
         sys.exit(1)

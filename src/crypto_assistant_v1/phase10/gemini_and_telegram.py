@@ -126,10 +126,14 @@ def run_phase10_gemini_and_telegram_check(
     }
 
     # 2. Section 7: Telegram Notification Verification (SINGLE consolidated paper summary; actionable signals DISABLED!)
+    # Phase 11: Telegram delivery is disabled when cfg.notifications["telegram_enabled"] is False!
+    tg_enabled = bool(cfg.notifications.get("telegram_enabled", False)) and (
+        os.environ.get("CRYPTO_TELEGRAM_DISABLED", "").strip().lower() not in ("1", "true", "yes")
+    )
     has_tg_token = bool(os.environ.get("TELEGRAM_BOT_TOKEN", "").strip())
     has_tg_chat = bool(os.environ.get("TELEGRAM_CHAT_ID", "").strip())
-    tg_authorized = has_tg_token and has_tg_chat
-    effective_dry_run = bool(force_dry_run) or (not tg_authorized)
+    tg_authorized = tg_enabled and has_tg_token and has_tg_chat
+    effective_dry_run = (not tg_enabled) or bool(force_dry_run) or (not tg_authorized)
 
     # Run Phase 6 gatekeeper audit ONLY (emit_daily_summary=False avoids duplicate dispatch; allow_actionable_alerts=False hard kill-switch!)
     p6_res = run_phase6_notifications(
@@ -204,7 +208,7 @@ def run_phase10_gemini_and_telegram_check(
         + (previews_zh[0] if previews_zh else "当前无新增研究观察记录")
     )
     if emit_summary:
-        notifier = TelegramNotifier(notif_dir, dry_run=effective_dry_run)
+        notifier = TelegramNotifier(notif_dir, dry_run=effective_dry_run, telegram_enabled=tg_enabled)
         p10_dispatch = notifier.send_text(p10_summary_msg, kind="phase10_paper_research_summary")
         tg_mode = str(p10_dispatch["delivery_mode"])
         tg_delivered = bool(p10_dispatch.get("delivered", False))
@@ -212,7 +216,7 @@ def run_phase10_gemini_and_telegram_check(
         if tg_mode == "TELEGRAM_LIVE_API" and not tg_delivered:
             tg_mode = "TELEGRAM_LIVE_API_DELIVERY_FAILED"
     else:
-        tg_mode = "DRY_RUN_PROBE_NO_DISPATCH" if effective_dry_run else "PROBE_NO_DISPATCH"
+        tg_mode = "TELEGRAM_DISABLED" if (not tg_enabled) else ("DRY_RUN_PROBE_NO_DISPATCH" if effective_dry_run else "PROBE_NO_DISPATCH")
         tg_delivered = False
         tg_error = None
 
@@ -245,12 +249,16 @@ def run_phase10_gemini_and_telegram_check(
             "summary_emitted_this_call": bool(emit_summary),
             "consolidated_single_dispatch_per_run": True,
             "exact_blocker": (
-                None
-                if (tg_authorized and not tg_error)
+                "Telegram delivery disabled by configuration (migrated to ServerChan WeChat)."
+                if not tg_enabled
                 else (
-                    f"Live Telegram API error: {tg_error}"
-                    if tg_authorized and tg_error
-                    else "Missing explicitly authorized ENV vars TELEGRAM_BOT_TOKEN and/or TELEGRAM_CHAT_ID; retained DRY_RUN_OUTBOX cleanly."
+                    None
+                    if (tg_authorized and not tg_error)
+                    else (
+                        f"Live Telegram API error: {tg_error}"
+                        if tg_authorized and tg_error
+                        else "Missing explicitly authorized ENV vars TELEGRAM_BOT_TOKEN and/or TELEGRAM_CHAT_ID; retained DRY_RUN_OUTBOX cleanly."
+                    )
                 )
             ),
             "actionable_trading_signals_enabled": False,

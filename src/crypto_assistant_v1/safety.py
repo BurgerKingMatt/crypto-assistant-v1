@@ -47,6 +47,7 @@ FORBIDDEN_ENDPOINT_PATTERNS: tuple[str, ...] = (
 ALLOWED_EXCHANGE_PUBLIC_PREFIXES: dict[str, tuple[str, ...]] = {
     "www.okx.com": ("/api/v5/public/", "/api/v5/market/", "/api/v5/rubik/"),
     "api.binance.com": ("/api/v3/time", "/api/v3/ticker/", "/api/v3/klines", "/api/v3/depth"),
+    "data.binance.vision": ("/data/",),
     "data-api.binance.vision": ("/api/v3/time", "/api/v3/ticker/", "/api/v3/klines", "/api/v3/depth"),
     "fapi.binance.com": (
         "/fapi/v1/time",
@@ -189,14 +190,14 @@ def assert_safety_contract(config_path: Path | None = None) -> dict[str, Any]:
 
 
 _SECRET_RE = re.compile(
-    r"(bot[0-9]{6,}:[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{20,}|sk-[A-Za-z0-9]{16,}|Bearer\s+[A-Za-z0-9._\-]{12,}|(?<=[?&]key=)[^&\s]+)"
+    r"(bot[0-9]{6,}:[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{20,}|sk-[A-Za-z0-9]{16,}|SCT[A-Za-z0-9_-]{10,}|(?i:sctp)[0-9]+t[A-Za-z0-9_-]{10,}|(?<=ftqq\.com/)[^/\s.\"'?]+(?=\.send)|(?<=ft07\.com/send/)[^/\s.\"'?]+(?=\.send)|Bearer\s+[A-Za-z0-9._\-]{12,}|(?<=[?&]key=)[^&\s]+)"
 )
 
 
 def redact_secrets(text: str) -> str:
-    """Scrub Telegram tokens, Gemini API keys, Bearer headers, and query keys from logs/reports."""
+    """Scrub Telegram tokens, Gemini API keys, ServerChan SendKeys, Bearer headers, and query keys from logs/reports."""
     redacted = _SECRET_RE.sub("[REDACTED_SECRET]", text)
-    for env_key in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "GEMINI_API_KEY"):
+    for env_key in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "GEMINI_API_KEY", "SERVERCHAN_SENDKEY"):
         val = os.environ.get(env_key, "")
         if val and len(val) >= 4:
             redacted = redacted.replace(val, f"[REDACTED_{env_key}]")

@@ -41,7 +41,7 @@ MANDATORY_SAFETY_ENV: dict[str, str] = {
 }
 
 FORBIDDEN_SECRET_ENV_PATTERN = re.compile(
-    r"(API_KEY|TOKEN|SECRET|PASSWORD|PASSWD|PRIVATE_KEY|CHAT_ID|AUTH_TOKEN|AUTHORIZATION|OAUTH|COOKIE|CREDENTIAL)",
+    r"(API_KEY|TOKEN|SECRET|PASSWORD|PASSWD|PRIVATE_KEY|CHAT_ID|AUTH_TOKEN|AUTHORIZATION|OAUTH|COOKIE|CREDENTIAL|SENDKEY|SERVERCHAN)",
     re.IGNORECASE,
 )
 
@@ -132,6 +132,9 @@ def reconcile_launchagents_and_credentials(
     has_gemini = bool(os.environ.get("GEMINI_API_KEY", "").strip())
     has_tg_token = bool(os.environ.get("TELEGRAM_BOT_TOKEN", "").strip())
     has_tg_chat = bool(os.environ.get("TELEGRAM_CHAT_ID", "").strip())
+    tg_cfg_enabled = bool(cfg.notifications.get("telegram_enabled", False)) and (
+        os.environ.get("CRYPTO_TELEGRAM_DISABLED", "").strip().lower() not in ("1", "true", "yes")
+    )
 
     credentials_audit = {
         "secrets_exposed_or_logged": False,
@@ -140,7 +143,12 @@ def reconcile_launchagents_and_credentials(
         "gemini_mode": "AUTHORIZED_LIVE_API_READY" if has_gemini else "DETERMINISTIC_FALLBACK_PRESERVED",
         "TELEGRAM_BOT_TOKEN_configured": has_tg_token,
         "TELEGRAM_CHAT_ID_configured": has_tg_chat,
-        "telegram_mode": "AUTHORIZED_LIVE_API_READY" if (has_tg_token and has_tg_chat) else "DRY_RUN_OUTBOX_PRESERVED",
+        "telegram_enabled_in_config": tg_cfg_enabled,
+        "telegram_mode": (
+            "TELEGRAM_DISABLED"
+            if not tg_cfg_enabled
+            else ("AUTHORIZED_LIVE_API_READY" if (has_tg_token and has_tg_chat) else "DRY_RUN_OUTBOX_PRESERVED")
+        ),
     }
 
     # 2. Reconcile templates vs installed LaunchAgents strictly for com.cryptoassistant.v1.*

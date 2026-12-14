@@ -18,31 +18,45 @@ from crypto_assistant_v1.safety import assert_safety_contract, assert_workspace_
 
 
 class TelegramNotifier:
-    """Sends Chinese research notifications via Telegram Bot API or writes dry-run outbox safely."""
+    """Sends Chinese research notifications via Telegram Bot API or writes dry-run outbox safely.
 
-    def __init__(self, outbox_dir: Path, dry_run: bool = False) -> None:
+    In Phase 11+, Telegram delivery is disabled in favor of ServerChan WeChat whenever
+    `telegram_enabled=False` or `CRYPTO_TELEGRAM_DISABLED=true`.
+    """
+
+    def __init__(self, outbox_dir: Path, dry_run: bool = False, telegram_enabled: bool = False) -> None:
         assert_safety_contract()
         self.outbox_dir = assert_workspace_path(outbox_dir)
         self.outbox_dir.mkdir(parents=True, exist_ok=True)
         self.outbox_path = self.outbox_dir / "outbox.jsonl"
+        env_disabled = os.environ.get("CRYPTO_TELEGRAM_DISABLED", "").strip().lower() in ("1", "true", "yes")
+        self.telegram_enabled = bool(telegram_enabled) and (not env_disabled)
         self.token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
         self.chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
         self.credentials_configured = bool(self.token and self.chat_id)
         self.explicit_dry_run = bool(dry_run)
-        self.dry_run = self.explicit_dry_run or (not self.credentials_configured)
+        self.dry_run = (not self.telegram_enabled) or self.explicit_dry_run or (not self.credentials_configured)
 
     def send_text(self, text: str, kind: str = "signal", metadata: dict[str, Any] | None = None) -> dict[str, Any]:
         ts_utc = utc_now_iso()
+        if not self.telegram_enabled:
+            mode = "TELEGRAM_DISABLED"
+        elif self.dry_run:
+            mode = "DRY_RUN_OUTBOX"
+        else:
+            mode = "TELEGRAM_LIVE_API"
         record: dict[str, Any] = {
             "sent_at_utc": ts_utc,
             "kind": kind,
-            "delivery_mode": "DRY_RUN_OUTBOX" if self.dry_run else "TELEGRAM_LIVE_API",
+            "delivery_mode": mode,
             "delivered": False,
             "message_text": text,
             "metadata": metadata or {},
         }
 
-        if self.dry_run:
+        if not self.telegram_enabled:
+            record["note"] = "Telegram delivery disabled (migrated to ServerChan WeChat notifications); zero HTTP request sent"
+        elif self.dry_run:
             record["note"] = (
                 "Explicit dry_run=True; persisted safely to dry-run outbox"
                 if self.explicit_dry_run and self.credentials_configured
@@ -127,7 +141,8 @@ def run_phase6_notifications(
             latest_preds = [json.loads(r["payload_json"]) for r in live_all[-9:]]
 
     ncfg = cfg.notifications
-    notifier = TelegramNotifier(notif_dir, dry_run=dry_run)
+    tg_enabled = bool(ncfg.get("telegram_enabled", False))
+    notifier = TelegramNotifier(notif_dir, dry_run=dry_run, telegram_enabled=tg_enabled)
 
     gated_decisions: list[dict[str, Any]] = []
     sent_alerts: list[dict[str, Any]] = []
@@ -182,7 +197,11 @@ def run_phase6_notifications(
         "phase": "PHASE_6_TELEGRAM_NOTIFICATIONS",
         "generated_at_utc": utc_now_iso(),
         "telegram_credentials_configured": notifier.credentials_configured,
-        "delivery_mode": "DRY_RUN_OUTBOX" if notifier.dry_run else "TELEGRAM_LIVE_API",
+        "delivery_mode": (
+            "TELEGRAM_DISABLED"
+            if not notifier.telegram_enabled
+            else ("DRY_RUN_OUTBOX" if notifier.dry_run else "TELEGRAM_LIVE_API")
+        ),
         "actionable_kill_switch_active": actionable_kill_switch_active,
         "ledger_integrity_status": integrity["status"],
         "per_horizon_oos_gates": per_horizon_gates,
