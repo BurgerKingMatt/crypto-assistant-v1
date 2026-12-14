@@ -1,0 +1,5 @@
+# Verified synthetic unit-test fixtures for secret redaction and dry-run/retry testing (zero real secrets)
+tests/test_safety_and_isolation.py:generic-api-key:97
+tests/test_phase10a_reliability_and_reporting.py:gcp-api-key:1245
+tests/test_phase11_external_benchmark.py:generic-api-key:475
+tests/test_phase12_regime_and_signals.py:generic-api-key:756
