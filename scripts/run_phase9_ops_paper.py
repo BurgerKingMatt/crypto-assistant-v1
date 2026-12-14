@@ -247,6 +247,20 @@ def main() -> None:
         except Exception as exc:
             wx_event_receipts.append({"status": "ERROR", "error": redact_secrets(f"{type(exc).__name__}: {exc}")})
 
+    # Independent try/except for Phase 13D multi-window prospective performance monitor refresh
+    p13d_monitor_summary = None
+    try:
+        from crypto_assistant_v1.phase13d.prospective_monitor import build_prospective_performance_monitor
+
+        mon_doc = build_prospective_performance_monitor(cfg, write_root_deliverables=False)
+        p13d_monitor_summary = {
+            "status": "OK",
+            "generated_at_utc": mon_doc.get("generated_at_utc"),
+            "strategies_tracked_count": mon_doc.get("strategies_tracked_count"),
+        }
+    except Exception as exc:
+        p13d_monitor_summary = {"status": "ERROR", "error": redact_secrets(f"{type(exc).__name__}: {exc}")}
+
     print(
         json.dumps(
             {
@@ -260,6 +274,7 @@ def main() -> None:
                 "phase13b_all_regime_challengers_live": p13b_summary,
                 "phase13bc_7sleeve_14perp_portfolios_live": p13bc_7s_summary,
                 "phase12_regime_and_unified_signals": p12_summary,
+                "phase13d_prospective_monitor": p13d_monitor_summary,
                 "wechat_event_notifications": wx_event_receipts,
             },
             indent=2,

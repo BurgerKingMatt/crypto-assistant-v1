@@ -279,14 +279,28 @@ class ProspectiveCohortLedger:
 
     def _connect(self) -> sqlite3.Connection:
         if self.read_only:
-            try:
-                conn = sqlite3.connect(f"file:{self.db_path}?mode=ro", uri=True, timeout=30.0)
-                conn.execute("PRAGMA query_only = ON")
-                return conn
-            except Exception:
-                conn = sqlite3.connect(self.db_path, timeout=30.0)
-                conn.execute("PRAGMA query_only = ON")
-                return conn
+            last_exc: Exception | None = None
+            for stage in ("uri_ro", "plain_query_only", "uri_immutable"):
+                conn: sqlite3.Connection | None = None
+                try:
+                    if stage == "uri_ro":
+                        conn = sqlite3.connect(f"file:{self.db_path}?mode=ro", uri=True, timeout=30.0)
+                    elif stage == "plain_query_only":
+                        conn = sqlite3.connect(str(self.db_path), timeout=30.0)
+                    else:
+                        conn = sqlite3.connect(f"file:{self.db_path}?mode=ro&immutable=1", uri=True, timeout=30.0)
+                    conn.execute("PRAGMA busy_timeout = 30000")
+                    conn.execute("PRAGMA query_only = ON")
+                    conn.execute("SELECT 1 FROM sqlite_master LIMIT 1").fetchone()
+                    return conn
+                except Exception as exc:
+                    last_exc = exc
+                    if conn is not None:
+                        try:
+                            conn.close()
+                        except Exception:
+                            pass
+            raise last_exc if last_exc is not None else sqlite3.OperationalError(f"Unable to open {self.db_path}")
         conn = sqlite3.connect(self.db_path, timeout=30.0)
         conn.execute("PRAGMA busy_timeout=30000")
         return conn

@@ -21,15 +21,18 @@ Implements:
 
 from __future__ import annotations
 
+from contextlib import closing, contextmanager
+import fcntl
 import hashlib
 import json
 import os
 import sqlite3
 import tempfile
+import threading
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 import numpy as np
 import pandas as pd
@@ -40,7 +43,6 @@ from crypto_assistant_v1.backtest.margin import (
     lookup_position_tier,
 )
 from crypto_assistant_v1.config import AppConfig, format_beijing, format_utc, load_config, to_utc, utc_now, utc_now_iso
-from crypto_assistant_v1.phase9.ops_service import exclusive_ops_lock
 from crypto_assistant_v1.phase10b.execution_realism import (
     EXECUTION_LATENCY_SECONDS,
     STOP_OR_LIQ_EXIT_STRESS_MULT,
@@ -1170,6 +1172,20 @@ REQUIRED_P10B_TRIGGERS: tuple[str, ...] = (
 )
 
 
+_P10B_THREAD_LOCKS_GUARD = threading.Lock()
+_P10B_THREAD_LOCKS: dict[str, threading.RLock] = {}
+
+
+def _get_p10b_thread_lock(lock_path: Path) -> threading.RLock:
+    key = str(lock_path.resolve())
+    with _P10B_THREAD_LOCKS_GUARD:
+        lk = _P10B_THREAD_LOCKS.get(key)
+        if lk is None:
+            lk = threading.RLock()
+            _P10B_THREAD_LOCKS[key] = lk
+        return lk
+
+
 class Phase10BPortfolioLedger:
     """Append-only, trigger-protected, SHA-256 hash-chained SQLite + fsynced JSONL ledger for Phase 10B portfolios."""
 
@@ -1185,19 +1201,76 @@ class Phase10BPortfolioLedger:
         if not self.read_only:
             self._init_db()
 
+    @contextmanager
+    def _ledger_lock(self, *, exclusive: bool) -> Iterator[bool]:
+        """Blocking cross-process (fcntl.flock) + intra-process (RLock) concurrency guard.
+        - Writers (`exclusive=True`): blocking LOCK_EX (never crashes with LOCK_NB when a reader holds LOCK_SH!).
+        - Verifiers (`exclusive=False`): strictly read-only `"rb"` blocking LOCK_SH when lockfile exists.
+        """
+        if exclusive and self.read_only:
+            raise RuntimeError("Cannot acquire exclusive write lock on Phase10BPortfolioLedger opened with read_only=True")
+        tlock = _get_p10b_thread_lock(self.write_lock_path)
+        if exclusive:
+            with tlock:
+                self.ledger_dir.mkdir(parents=True, exist_ok=True)
+                with self.write_lock_path.open("a+b") as fh:
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+                    try:
+                        yield True
+                    finally:
+                        fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+            return
+
+        with tlock:
+            if self.write_lock_path.is_file():
+                try:
+                    with self.write_lock_path.open("rb") as fh:
+                        fcntl.flock(fh.fileno(), fcntl.LOCK_SH)
+                        try:
+                            yield True
+                        finally:
+                            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+                    return
+                except OSError:
+                    pass
+            elif not self.read_only:
+                self.ledger_dir.mkdir(parents=True, exist_ok=True)
+                with self.write_lock_path.open("a+b") as fh:
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_SH)
+                    try:
+                        yield True
+                    finally:
+                        fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+                return
+            yield False
+
     def _connect(self, force_read_only: bool = False) -> sqlite3.Connection:
         ro = self.read_only or force_read_only
         if ro:
-            try:
-                conn = sqlite3.connect(f"file:{self.db_path}?mode=ro", uri=True, timeout=30.0)
-                conn.row_factory = sqlite3.Row
-                conn.execute("PRAGMA query_only = ON;")
-                return conn
-            except Exception:
-                conn = sqlite3.connect(str(self.db_path), timeout=30.0)
-                conn.row_factory = sqlite3.Row
-                conn.execute("PRAGMA query_only = ON;")
-                return conn
+            # 3-stage WAL-safe probed read-only open so cleanly-checkpointed WAL DBs without -shm NEVER crash!
+            last_exc: Exception | None = None
+            for stage in ("uri_ro", "plain_query_only", "uri_immutable"):
+                conn: sqlite3.Connection | None = None
+                try:
+                    if stage == "uri_ro":
+                        conn = sqlite3.connect(f"file:{self.db_path}?mode=ro", uri=True, timeout=30.0)
+                    elif stage == "plain_query_only":
+                        conn = sqlite3.connect(str(self.db_path), timeout=30.0)
+                    else:
+                        conn = sqlite3.connect(f"file:{self.db_path}?mode=ro&immutable=1", uri=True, timeout=30.0)
+                    conn.row_factory = sqlite3.Row
+                    conn.execute("PRAGMA busy_timeout = 30000;")
+                    conn.execute("PRAGMA query_only = ON;")
+                    conn.execute("SELECT 1 FROM sqlite_master LIMIT 1;").fetchone()
+                    return conn
+                except Exception as exc:
+                    last_exc = exc
+                    if conn is not None:
+                        try:
+                            conn.close()
+                        except Exception:
+                            pass
+            raise last_exc if last_exc is not None else sqlite3.OperationalError(f"Unable to open {self.db_path}")
         conn = sqlite3.connect(str(self.db_path), timeout=30.0, isolation_level=None)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA journal_mode = WAL;")
@@ -1206,8 +1279,9 @@ class Phase10BPortfolioLedger:
         return conn
 
     def _init_db(self) -> None:
-        with self._connect() as conn:
-            conn.executescript(
+        with self._ledger_lock(exclusive=True):
+            with closing(self._connect()) as conn:
+                conn.executescript(
                 """
                 CREATE TABLE IF NOT EXISTS portfolio_admissions (
                     seq INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1319,7 +1393,7 @@ class Phase10BPortfolioLedger:
         if not self.db_path.is_file():
             return {}
         out: dict[str, dict[str, Any]] = {}
-        with self._connect(force_read_only=True) as conn:
+        with closing(self._connect(force_read_only=True)) as conn:
             rows = conn.execute(
                 """
                 SELECT signal_id, payload_json
@@ -1338,9 +1412,7 @@ class Phase10BPortfolioLedger:
         if self.read_only:
             raise RuntimeError("Cannot write to Phase10BPortfolioLedger opened with read_only=True")
         key = str(record["admission_key"])
-        with exclusive_ops_lock(self.write_lock_path) as acquired:
-            if not acquired:
-                raise RuntimeError("Could not acquire Phase10B ledger write lock")
+        with self._ledger_lock(exclusive=True):
             conn = self._connect()
             try:
                 self._heal_jsonl_if_prefix(conn)
@@ -1398,9 +1470,7 @@ class Phase10BPortfolioLedger:
         if self.read_only:
             raise RuntimeError("Cannot write to Phase10BPortfolioLedger opened with read_only=True")
         key = str(record["settlement_key"])
-        with exclusive_ops_lock(self.write_lock_path) as acquired:
-            if not acquired:
-                raise RuntimeError("Could not acquire Phase10B ledger write lock")
+        with self._ledger_lock(exclusive=True):
             conn = self._connect()
             try:
                 self._heal_jsonl_if_prefix(conn)
@@ -1469,9 +1539,7 @@ class Phase10BPortfolioLedger:
         if self.read_only:
             raise RuntimeError("Cannot write to Phase10BPortfolioLedger opened with read_only=True")
         snap_id = str(record["snapshot_id"])
-        with exclusive_ops_lock(self.write_lock_path) as acquired:
-            if not acquired:
-                raise RuntimeError("Could not acquire Phase10B ledger write lock")
+        with self._ledger_lock(exclusive=True):
             conn = self._connect()
             try:
                 self._heal_jsonl_if_prefix(conn)
@@ -1529,101 +1597,112 @@ class Phase10BPortfolioLedger:
 
         sql_mirror: dict[tuple[str, str], tuple[str, dict[str, Any]]] = {}
         admitted_triples: set[tuple[str, str, str]] = set()
+        col_checks: dict[str, tuple[str, ...]] = {
+            "portfolio_admissions": (
+                "admission_key",
+                "recorded_at_utc",
+                "portfolio_id",
+                "strategy_id",
+                "signal_id",
+                "symbol",
+                "horizon",
+                "side",
+                "frozen_at_utc",
+                "execution_mode_tag",
+                "decision",
+            ),
+            "portfolio_settlements": (
+                "settlement_key",
+                "recorded_at_utc",
+                "portfolio_id",
+                "strategy_id",
+                "signal_id",
+                "symbol",
+                "exit_reason",
+                "actual_exit_utc",
+            ),
+            "portfolio_cycle_snapshots": (
+                "snapshot_id",
+                "recorded_at_utc",
+                "protocol_sha256",
+                "newly_recorded_admissions",
+                "newly_recorded_settlements",
+            ),
+        }
+        real_col_checks: dict[str, tuple[str, ...]] = {
+            "portfolio_admissions": ("filled_notional_usdt", "locked_margin_usdt", "entry_fill_price"),
+            "portfolio_settlements": ("gross_ref_pnl_usdt", "total_friction_usdt", "funding_pnl_usdt", "net_pnl_usdt"),
+            "portfolio_cycle_snapshots": (),
+        }
 
-        with self._connect(force_read_only=True) as conn:
-            # 1. Verify all 6 immutability triggers exist in sqlite_master
-            trgs = {
-                str(r["name"])
-                for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'trigger'").fetchall()
-            }
-            for req_trg in REQUIRED_P10B_TRIGGERS:
-                if req_trg not in trgs:
-                    errors.append(f"missing_immutability_trigger:{req_trg}")
+        # Capture atomic SQLite + raw JSONL snapshot under blocking read-only LOCK_SH, then release immediately!
+        raw_table_rows: dict[str, list[dict[str, Any]]] = {}
+        with self._ledger_lock(exclusive=False):
+            with closing(self._connect(force_read_only=True)) as conn:
+                trgs = {
+                    str(r["name"])
+                    for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'trigger'").fetchall()
+                }
+                for tbl in col_checks:
+                    raw_table_rows[tbl] = [dict(r) for r in conn.execute(f"SELECT * FROM {tbl} ORDER BY seq ASC").fetchall()]
+            jsonl_exists = self.jsonl_path.is_file()
+            raw_jsonl_lines = (
+                [ln for ln in self.jsonl_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+                if jsonl_exists
+                else []
+            )
 
-            # 2. Verify SHA-256 chains + typed-column-to-payload_json parity across all 3 tables
-            col_checks: dict[str, tuple[str, ...]] = {
-                "portfolio_admissions": (
-                    "admission_key",
-                    "recorded_at_utc",
-                    "portfolio_id",
-                    "strategy_id",
-                    "signal_id",
-                    "symbol",
-                    "horizon",
-                    "side",
-                    "frozen_at_utc",
-                    "execution_mode_tag",
-                    "decision",
-                ),
-                "portfolio_settlements": (
-                    "settlement_key",
-                    "recorded_at_utc",
-                    "portfolio_id",
-                    "strategy_id",
-                    "signal_id",
-                    "symbol",
-                    "exit_reason",
-                    "actual_exit_utc",
-                ),
-                "portfolio_cycle_snapshots": (
-                    "snapshot_id",
-                    "recorded_at_utc",
-                    "protocol_sha256",
-                    "newly_recorded_admissions",
-                    "newly_recorded_settlements",
-                ),
-            }
-            real_col_checks: dict[str, tuple[str, ...]] = {
-                "portfolio_admissions": ("filled_notional_usdt", "locked_margin_usdt", "entry_fill_price"),
-                "portfolio_settlements": ("gross_ref_pnl_usdt", "total_friction_usdt", "funding_pnl_usdt", "net_pnl_usdt"),
-                "portfolio_cycle_snapshots": (),
-            }
-            for tbl, cols in col_checks.items():
-                rows = conn.execute(f"SELECT * FROM {tbl} ORDER BY seq ASC").fetchall()
-                counts[tbl] = len(rows)
-                expected_prev = "GENESIS_PHASE10B"
-                for r in rows:
-                    if str(r["prev_hash"]) != expected_prev:
-                        errors.append(f"{tbl}:seq={r['seq']}:prev_hash_mismatch")
-                    payload = json.loads(str(r["payload_json"]))
-                    recomputed = _canonical_hash(payload, expected_prev)
-                    if recomputed != str(r["record_hash"]):
-                        errors.append(f"{tbl}:seq={r['seq']}:record_hash_mismatch")
-                    for c in cols:
-                        if str(r[c]) != str(payload.get(c)):
-                            errors.append(f"{tbl}:seq={r['seq']}:column_payload_mismatch:{c}")
-                    if tbl == "portfolio_admissions":
-                        if (r["rejection_code"] is None) != (payload.get("rejection_code") is None) or (
-                            r["rejection_code"] is not None and str(r["rejection_code"]) != str(payload.get("rejection_code"))
-                        ):
-                            errors.append(f"{tbl}:seq={r['seq']}:column_payload_mismatch:rejection_code")
-                    for rc in real_col_checks[tbl]:
-                        sql_v = r[rc]
-                        pl_v = payload.get(rc)
-                        if (sql_v is None) != (pl_v is None):
-                            errors.append(f"{tbl}:seq={r['seq']}:real_column_null_mismatch:{rc}")
-                        elif sql_v is not None and abs(float(sql_v) - float(pl_v)) > 1e-6:
-                            errors.append(f"{tbl}:seq={r['seq']}:real_column_payload_mismatch:{rc}")
-                    if tbl == "portfolio_admissions" and str(r["decision"]).startswith("ADMITTED"):
-                        admitted_triples.add((str(r["portfolio_id"]), str(r["strategy_id"]), str(r["signal_id"])))
-                    if tbl == "portfolio_settlements":
-                        triple = (str(r["portfolio_id"]), str(r["strategy_id"]), str(r["signal_id"]))
-                        if triple not in admitted_triples:
-                            errors.append(f"{tbl}:seq={r['seq']}:orphan_settlement_without_admitted_row")
-                    sql_mirror[(tbl, str(r["record_hash"]))] = (str(r["prev_hash"]), payload)
-                    expected_prev = str(r["record_hash"])
+        # 1. Verify all 6 immutability triggers exist in sqlite_master
+        for req_trg in REQUIRED_P10B_TRIGGERS:
+            if req_trg not in trgs:
+                errors.append(f"missing_immutability_trigger:{req_trg}")
+
+        # 2. Verify SHA-256 chains + typed-column-to-payload_json parity across all 3 tables
+        for tbl, cols in col_checks.items():
+            rows = raw_table_rows[tbl]
+            counts[tbl] = len(rows)
+            expected_prev = "GENESIS_PHASE10B"
+            for r in rows:
+                if str(r["prev_hash"]) != expected_prev:
+                    errors.append(f"{tbl}:seq={r['seq']}:prev_hash_mismatch")
+                payload = json.loads(str(r["payload_json"]))
+                recomputed = _canonical_hash(payload, expected_prev)
+                if recomputed != str(r["record_hash"]):
+                    errors.append(f"{tbl}:seq={r['seq']}:record_hash_mismatch")
+                for c in cols:
+                    if str(r[c]) != str(payload.get(c)):
+                        errors.append(f"{tbl}:seq={r['seq']}:column_payload_mismatch:{c}")
+                if tbl == "portfolio_admissions":
+                    if (r["rejection_code"] is None) != (payload.get("rejection_code") is None) or (
+                        r["rejection_code"] is not None and str(r["rejection_code"]) != str(payload.get("rejection_code"))
+                    ):
+                        errors.append(f"{tbl}:seq={r['seq']}:column_payload_mismatch:rejection_code")
+                for rc in real_col_checks[tbl]:
+                    sql_v = r[rc]
+                    pl_v = payload.get(rc)
+                    if (sql_v is None) != (pl_v is None):
+                        errors.append(f"{tbl}:seq={r['seq']}:real_column_null_mismatch:{rc}")
+                    elif sql_v is not None and abs(float(sql_v) - float(pl_v)) > 1e-6:
+                        errors.append(f"{tbl}:seq={r['seq']}:real_column_payload_mismatch:{rc}")
+                if tbl == "portfolio_admissions" and str(r["decision"]).startswith("ADMITTED"):
+                    admitted_triples.add((str(r["portfolio_id"]), str(r["strategy_id"]), str(r["signal_id"])))
+                if tbl == "portfolio_settlements":
+                    triple = (str(r["portfolio_id"]), str(r["strategy_id"]), str(r["signal_id"]))
+                    if triple not in admitted_triples:
+                        errors.append(f"{tbl}:seq={r['seq']}:orphan_settlement_without_admitted_row")
+                sql_mirror[(tbl, str(r["record_hash"]))] = (str(r["prev_hash"]), payload)
+                expected_prev = str(r["record_hash"])
 
         # 3. Verify portfolio_events.jsonl existence, JSON validity, exact row count, and line-by-line parity
         total_sql_rows = sum(counts.values())
         if total_sql_rows > 0:
-            if not self.jsonl_path.is_file():
+            if not jsonl_exists:
                 errors.append("missing_portfolio_events_jsonl")
             else:
-                raw_lines = [ln for ln in self.jsonl_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
-                if len(raw_lines) != total_sql_rows:
-                    errors.append(f"jsonl_row_count_mismatch:jsonl={len(raw_lines)}_vs_sql={total_sql_rows}")
+                if len(raw_jsonl_lines) != total_sql_rows:
+                    errors.append(f"jsonl_row_count_mismatch:jsonl={len(raw_jsonl_lines)}_vs_sql={total_sql_rows}")
                 seen_jsonl: set[tuple[str, str]] = set()
-                for idx, ln in enumerate(raw_lines, start=1):
+                for idx, ln in enumerate(raw_jsonl_lines, start=1):
                     try:
                         obj = json.loads(ln)
                     except Exception:

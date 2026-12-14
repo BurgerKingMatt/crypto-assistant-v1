@@ -712,6 +712,7 @@ def run_phase13bc_7sleeve_live_cycle(
                         sc = tx - fc
                         port_ret = float(np.dot(cw, rv))
                         eq_next = max(0.0, eq_now * (1.0 + port_ret) - tx)
+                        day_net_pnl = round(eq_next - eq_now, 4)
 
                         state["equity_usdt"] = round(eq_next, 4)
                         state["peak_equity_usdt"] = round(max(float(state["peak_equity_usdt"]), eq_next), 4)
@@ -727,6 +728,31 @@ def run_phase13bc_7sleeve_live_cycle(
                         state["settled_daily_cycles"] = int(state["settled_daily_cycles"]) + 1
                         state["active_weights"] = {k: round(float(v), 6) for k, v in zip(SEVEN_SLEEVE_IDS, cw)}
                         state["pending_next_day_weights"] = next_w_map
+
+                        # Emit explicit per-day settlement event so multi-window monitors compute exact rolling WR/PF/costs/PnL!
+                        pending_events.append(
+                            {
+                                "event_id": f"{sid}:SETTLE:{bc_iso}",
+                                "strategy_id": sid,
+                                "event_type": "DAILY_SETTLEMENT",
+                                "bar_close_utc": bc_iso,
+                                "payload": {
+                                    "market_regime": reg_lbl,
+                                    "active_weights": state["active_weights"],
+                                    "gross_weight_x": round(float(np.sum(np.abs(cw))), 4),
+                                    "effective_turnover": round(eff_turn, 4),
+                                    "daily_return_pct": round(port_ret * 100.0, 4),
+                                    "net_pnl_usdt": day_net_pnl,
+                                    "fee_usdt": round(fc, 4),
+                                    "slippage_usdt": round(sc, 4),
+                                    "total_friction_usdt": round(tx, 4),
+                                    "funding_pnl_usdt": 0.0,  # Already embedded in net sleeve daily returns
+                                    "pre_equity_usdt": round(eq_now, 4),
+                                    "post_equity_usdt": round(eq_next, 4),
+                                },
+                                "emit_alert": False,
+                            }
+                        )
 
                         changed = eff_turn > 0.05
                         if changed:
@@ -745,6 +771,7 @@ def run_phase13bc_7sleeve_live_cycle(
                                         "effective_turnover": round(eff_turn, 4),
                                         "tx_cost_usdt": round(tx, 4),
                                         "daily_return_pct": round(port_ret * 100.0, 4),
+                                        "net_pnl_usdt": day_net_pnl,
                                         "post_equity_usdt": eq_next,
                                     },
                                     "emit_alert": False,  # Routine rebalance -> MEDIUM digest (no noisy spam!)
@@ -801,6 +828,9 @@ def run_phase13bc_7sleeve_live_cycle(
                 "mtm_equity_usdt": round(float(state["mtm_equity_usdt"]), 4),
                 "mtm_roi_pct": round((float(state["total_mtm_pnl_usdt"]) / float(spec["isolated_capital_usdt"])) * 100.0, 2),
                 "max_drawdown_pct": round(float(state["max_drawdown_pct"]), 2),
+                "cumulative_fees_usdt": round(float(state.get("cumulative_rebal_fees_usdt", 0.0)), 4),
+                "cumulative_slippage_usdt": round(float(state.get("cumulative_rebal_slippage_usdt", 0.0)), 4),
+                "cumulative_funding_pnl_usdt": 0.0,
                 "open_positions": active_sleeves_cnt,
                 "settled_trades": int(state.get("settled_daily_cycles", 0)),
                 "rebalance_count": int(state.get("rebalance_count", 0)),

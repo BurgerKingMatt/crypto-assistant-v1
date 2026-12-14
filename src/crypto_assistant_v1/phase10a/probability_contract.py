@@ -77,10 +77,12 @@ def build_probability_contract(
 class HistoricalCorrectionAnnotationLedger:
     """Append-only SHA-256 hash-chained annotation overlay for legacy V1 predictions (zero historical mutation)."""
 
-    def __init__(self, base_dir: Path) -> None:
+    def __init__(self, base_dir: Path, *, read_only: bool = False) -> None:
         assert_safety_contract()
         self.base_dir = assert_workspace_path(base_dir)
-        self.base_dir.mkdir(parents=True, exist_ok=True)
+        self.read_only = bool(read_only)
+        if not self.read_only:
+            self.base_dir.mkdir(parents=True, exist_ok=True)
         self.annotations_jsonl = self.base_dir / "historical_correction_annotations.jsonl"
 
     def load_all_entries(self) -> list[dict[str, Any]]:
@@ -239,9 +241,35 @@ class HistoricalCorrectionAnnotationLedger:
         target_hash_map: dict[str, str] = {}
 
         if paper_db_path is not None and paper_db_path.is_file():
-            with sqlite3.connect(f"file:{paper_db_path}?mode=ro", uri=True, timeout=30.0) as conn:
-                for pid, rh in conn.execute("SELECT prediction_id, record_hash FROM predictions").fetchall():
+            conn_p: sqlite3.Connection | None = None
+            last_exc: Exception | None = None
+            for stage in ("uri_ro", "plain_query_only", "uri_immutable"):
+                try:
+                    if stage == "uri_ro":
+                        conn_p = sqlite3.connect(f"file:{paper_db_path}?mode=ro", uri=True, timeout=30.0)
+                    elif stage == "plain_query_only":
+                        conn_p = sqlite3.connect(str(paper_db_path), timeout=30.0)
+                    else:
+                        conn_p = sqlite3.connect(f"file:{paper_db_path}?mode=ro&immutable=1", uri=True, timeout=30.0)
+                    conn_p.execute("PRAGMA busy_timeout = 30000;")
+                    conn_p.execute("PRAGMA query_only = ON;")
+                    conn_p.execute("SELECT 1 FROM sqlite_master LIMIT 1;").fetchone()
+                    break
+                except Exception as exc:
+                    last_exc = exc
+                    if conn_p is not None:
+                        try:
+                            conn_p.close()
+                        except Exception:
+                            pass
+                        conn_p = None
+            if conn_p is None:
+                raise last_exc if last_exc is not None else sqlite3.OperationalError(f"Unable to open {paper_db_path}")
+            try:
+                for pid, rh in conn_p.execute("SELECT prediction_id, record_hash FROM predictions").fetchall():
                     target_hash_map[str(pid)] = str(rh)
+            finally:
+                conn_p.close()
 
         for idx, entry in enumerate(entries, start=1):
             if set(entry.keys()) != {"prev_hash", "record_hash", "payload"}:

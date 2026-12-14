@@ -37,6 +37,7 @@ from crypto_assistant_v1.notifications.bilingual_ux import (
     render_bilingual_settlement_notification,
     render_bilingual_signal_notification,
     render_bilingual_system_alert,
+    render_bilingual_system_recovery,
     translate_strategy_name,
 )
 from crypto_assistant_v1.phase13bc.recommendation_lifecycle import (
@@ -70,6 +71,7 @@ IMMEDIATE_SIGNAL_EVENT_TYPES: tuple[str, ...] = (
 CATEGORY_PRIORITY: dict[str, str] = {
     "critical_ops_failure": "CRITICAL",
     "critical_system_failure": "CRITICAL",
+    "system_recovery": "CRITICAL",
     "critical_market_risk": "CRITICAL",
     "position_reversal": "IMMEDIATE",
     "stop_loss": "IMMEDIATE",
@@ -725,6 +727,7 @@ def format_wechat_profitability_report_zh(
     prospective_phase13bc_7sleeve: list[dict[str, Any]] | None = None,
     wechat_rec_summary: dict[str, Any] | None = None,
     digest_items: list[dict[str, Any]] | None = None,
+    system_health: dict[str, Any] | None = None,
 ) -> tuple[str, str]:
     """Delegate scheduled profitability report to shared bilingual mobile-friendly renderer."""
     _ = quota_status  # Retained in signature & logged in internal audit metadata
@@ -759,6 +762,7 @@ def format_wechat_profitability_report_zh(
         digest_items=digest_items,
         historical_ranking=historical_ranking,
         live_regime_and_signals=live_regime_and_signals,
+        system_health=system_health,
         report_slot_label=report_slot_label,
         now_utc=now_utc,
     )
@@ -801,6 +805,16 @@ def format_wechat_event_alert_zh(
             summary_zh=str(details.get("summary_zh") or headline),
             summary_en=str(details.get("summary_en") or "System health or pipeline issue detected"),
             affected_areas_bilingual=area_list,
+            now_utc=now_utc,
+        )
+    if kind == "system_recovery":
+        areas = details.get("resolved_areas_bilingual")
+        area_list = [str(x) for x in areas] if isinstance(areas, list) else []
+        return render_bilingual_system_recovery(
+            summary_zh=str(details.get("summary_zh") or headline),
+            summary_en=str(details.get("summary_en") or "System health confirmed recovered"),
+            resolved_areas_bilingual=area_list,
+            incident_started_at_utc=details.get("incident_started_at_utc"),
             now_utc=now_utc,
         )
 
@@ -1060,6 +1074,28 @@ def dispatch_scheduled_wechat_profitability_summary(
         except Exception:
             live_reg_sig = None
 
+    sys_health: dict[str, Any] | None = None
+    try:
+        from crypto_assistant_v1.phase13b.annual_reselection import verify_all_ten_ledgers_readonly
+        from crypto_assistant_v1.phase13d.parameter_freeze import verify_prospective_parameter_freeze
+
+        all_10_ok, lmap = verify_all_ten_ledgers_readonly(cfg)
+        frz_v = verify_prospective_parameter_freeze(cfg)
+        p14_cov = "UNKNOWN/14"
+        if p13bc_7s_p.is_file():
+            d7_meta = json.loads(p13bc_7s_p.read_text(encoding="utf-8")).get("marketdata_14perp_parity") or {}
+            if d7_meta.get("covered_count") is not None:
+                p14_cov = f"{d7_meta.get('covered_count')}/{d7_meta.get('total_instruments', 14)}"
+        sys_health = {
+            "all_healthy": bool(all_10_ok and frz_v.get("status") in ("PASS", "NOT_INITIALIZED")),
+            "ledgers_passed": sum(1 for v in lmap.values() if v == "PASS"),
+            "ledgers_total": len(lmap),
+            "parameter_freeze_status": str(frz_v.get("status", "UNKNOWN")),
+            "perp_14_coverage": p14_cov,
+        }
+    except Exception:
+        sys_health = None
+
     title, body = format_wechat_profitability_report_zh(
         historical_ranking=historical_ranking,
         prospective_existing=prospective_existing,
@@ -1069,6 +1105,7 @@ def dispatch_scheduled_wechat_profitability_summary(
         prospective_phase13bc_7sleeve=prospective_phase13bc_7s,
         wechat_rec_summary=wechat_rec_summary,
         digest_items=digest_items,
+        system_health=sys_health,
         quota_status=quota_before,
         report_slot_label=slot_label,
         now_utc=dt_utc,
@@ -1201,8 +1238,10 @@ def dispatch_phase12a_immediate_signal_alerts(
             handled_rec_keys.add((inst_t, act_t))
             sig_t.setdefault("channel", "PRIMARY_UNIFIED_RECOMMENDATION")
             sig_t.setdefault("notification_severity", "HIGH")
+            # Pass open_positions=[] for brand-new Primary Unified OPEN_LONG/OPEN_SHORT so independent
+            # Phase 10B baseline positions NEVER mislabel a new primary recommendation as Existing Position!
             ttl_o, body_o = format_wechat_phase12_research_signal_zh(
-                [sig_t], open_positions=open_positions, observed_at_utc=obs_ts, now_utc=dt_utc
+                [sig_t], open_positions=[], observed_at_utc=obs_ts, now_utc=dt_utc
             )
             rec_o = wx.send_markdown(
                 ttl_o,
@@ -1246,12 +1285,49 @@ def dispatch_phase12a_immediate_signal_alerts(
                     pass
             receipts.append(rec_o)
 
+        elif t_type in ("REDUCED", "INVALIDATED") and rid and act_t in ("REDUCE_LONG", "REDUCE_SHORT", "INVALIDATED"):
+            handled_rec_keys.add((inst_t, act_t))
+            sig_t.setdefault("channel", "PRIMARY_UNIFIED_RECOMMENDATION")
+            sig_t.setdefault("notification_severity", "HIGH")
+            ttl_ri, body_ri = format_wechat_phase12_research_signal_zh(
+                [sig_t], open_positions=[], observed_at_utc=obs_ts, now_utc=dt_utc
+            )
+            cat_ri = "position_reduction" if act_t in ("REDUCE_LONG", "REDUCE_SHORT") else "signal_invalidated"
+            rec_ri = wx.send_markdown(
+                ttl_ri,
+                body_ri,
+                category=cat_ri,
+                dedup_key=f"p13d_rec_{t_type.lower()}:{rid}:{act_t}:{str(obs_ts)}",
+                metadata={
+                    "event_type": act_t,
+                    "channel": "PRIMARY_UNIFIED_RECOMMENDATION",
+                    "severity": "HIGH",
+                    "recommendation_id": rid,
+                    "instrument": inst_t,
+                    "strategy_id": tr.get("owner_strategy_id") or sig_t.get("strategy_id"),
+                },
+                now_utc=dt_utc,
+            )
+            if rec_ri.get("delivered") and not dry_run:
+                try:
+                    WeChatRecommendationProspectiveLedger(cfg.artifacts_dir / "phase13bc", read_only=False).link_wechat_receipt(
+                        recommendation_id=rid,
+                        receipt_id=rec_ri.get("receipt_id"),
+                        pushid=rec_ri.get("pushid"),
+                        published_at_utc=str(rec_ri.get("sent_at_utc") or dt_utc.strftime("%Y-%m-%dT%H:%M:%SZ")),
+                        delivery_mode=str(rec_ri.get("delivery_mode") or "SERVERCHAN_LIVE_API"),
+                    )
+                except Exception:
+                    pass
+            receipts.append(rec_ri)
+
     reversals: list[dict[str, Any]] = []
     regular_signals: list[dict[str, Any]] = []
     immediate_actions = {
         "LONG", "SHORT", "CLOSE",
-        "OPEN_LONG", "OPEN_SHORT", "CLOSE_LONG", "CLOSE_SHORT",
-        "TAKE_PROFIT", "STOP_LOSS", "EXPIRED",
+        "OPEN_LONG", "OPEN_SHORT", "REDUCE_LONG", "REDUCE_SHORT",
+        "CLOSE_LONG", "CLOSE_SHORT",
+        "TAKE_PROFIT", "STOP_LOSS", "EXPIRED", "INVALIDATED",
     }
     for ev in p12_cycle_res.get("newly_appended_signals") or []:
         if not ev.get("action_changed"):
@@ -1539,7 +1615,8 @@ def dispatch_latest_valid_unified_signal_to_wechat(
         if str(s.get("action", "")).upper() in (
             "LONG", "SHORT", "CLOSE",
             "OPEN_LONG", "OPEN_SHORT", "HOLD_LONG", "HOLD_SHORT",
-            "CLOSE_LONG", "CLOSE_SHORT", "TAKE_PROFIT", "STOP_LOSS", "EXPIRED",
+            "REDUCE_LONG", "REDUCE_SHORT",
+            "CLOSE_LONG", "CLOSE_SHORT", "TAKE_PROFIT", "STOP_LOSS", "EXPIRED", "INVALIDATED",
         )
     ]
     if not actionable:

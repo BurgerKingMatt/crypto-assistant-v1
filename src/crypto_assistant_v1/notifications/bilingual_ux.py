@@ -40,6 +40,8 @@ ACTION_TITLES: dict[str, str] = {
     "SYSTEM_ALERT": "🚨 系统故障 | SYSTEM ALERT",
 }
 
+SYSTEM_RECOVERY_TITLE = "✅ 系统恢复 | SYSTEM RECOVERY"
+
 ACTION_INLINE: dict[str, str] = {
     "LONG": "🟢 做多 / LONG",
     "SHORT": "🔴 做空 / SHORT",
@@ -52,11 +54,14 @@ LIFECYCLE_ACTION_TITLES: dict[str, str] = {
     "OPEN_SHORT": "🔴 开空信号 | OPEN SHORT",
     "HOLD_LONG": "🔵 持多跟踪 | HOLD LONG",
     "HOLD_SHORT": "🟣 持空跟踪 | HOLD SHORT",
+    "REDUCE_LONG": "📉 减多风控 | REDUCE LONG",
+    "REDUCE_SHORT": "📉 减空风控 | REDUCE SHORT",
     "CLOSE_LONG": "🟡 平多信号 | CLOSE LONG",
     "CLOSE_SHORT": "🟠 平空信号 | CLOSE SHORT",
     "TAKE_PROFIT": "🎯 止盈触发 | TAKE PROFIT",
     "STOP_LOSS": "🛑 止损触发 | STOP LOSS",
     "EXPIRED": "⏱️ 到期平仓 | EXPIRED",
+    "INVALIDATED": "🚫 信号失效 | INVALIDATED",
     "NO_ACTION": "⚪ 暂时观望 | NO ACTION",
 }
 
@@ -65,11 +70,14 @@ LIFECYCLE_ACTION_INLINE: dict[str, str] = {
     "OPEN_SHORT": "🔴 开空 / OPEN SHORT",
     "HOLD_LONG": "🔵 持多跟踪 / HOLD LONG",
     "HOLD_SHORT": "🟣 持空跟踪 / HOLD SHORT",
+    "REDUCE_LONG": "📉 减多 / REDUCE LONG",
+    "REDUCE_SHORT": "📉 减空 / REDUCE SHORT",
     "CLOSE_LONG": "🟡 平多 / CLOSE LONG",
     "CLOSE_SHORT": "🟠 平空 / CLOSE SHORT",
     "TAKE_PROFIT": "🎯 止盈平仓 / TAKE PROFIT",
     "STOP_LOSS": "🛑 止损平仓 / STOP LOSS",
     "EXPIRED": "⏱️ 到期平仓 / EXPIRED",
+    "INVALIDATED": "🚫 已失效 / INVALIDATED",
     "NO_ACTION": "⚪ 暂时观望 / NO ACTION",
 }
 
@@ -431,8 +439,14 @@ def determine_signal_status(
     if sig.get("custom_status_code") and sig.get("custom_status_text"):
         return str(sig["custom_status_code"]), str(sig["custom_status_text"])
 
-    # Check explicit lifecycle closure actions BEFORE expiration-timestamp check so genuine EXPIRED / STOP_LOSS /
-    # TAKE_PROFIT / CLOSE_LONG / CLOSE_SHORT closure alerts are NEVER mislabeled as "stale expired entry signal"!
+    # Check explicit lifecycle actions BEFORE expiration-timestamp check so genuine EXPIRED / STOP_LOSS /
+    # TAKE_PROFIT / CLOSE_LONG / CLOSE_SHORT / REDUCE_* / INVALIDATED transitions are NEVER mislabeled!
+    if act in ("REDUCE_LONG", "REDUCE_SHORT"):
+        side_zh = "多头" if act == "REDUCE_LONG" else "空头"
+        side_en = "Long" if act == "REDUCE_LONG" else "Short"
+        return "POSITION_REDUCED", f"📉 既有{side_zh}按风控减仓（剩余仓位保留原止损止盈） / Partial {side_en} Risk Reduction"
+    if act == "INVALIDATED":
+        return "INVALIDATED", "🚫 信号已明确失效，取消跟踪 / Recommendation Explicitly Invalidated"
     if act in ("CLOSE", "CLOSE_LONG", "CLOSE_SHORT", "TAKE_PROFIT", "STOP_LOSS", "EXPIRED"):
         rsn_key = str(sig.get("conflict_reason") or (sig.get("evidence_and_validation_status") or {}).get("reason") or "")
         side_desc = "多头" if act == "CLOSE_LONG" else ("空头" if act == "CLOSE_SHORT" else "模拟持仓")
@@ -471,6 +485,16 @@ def determine_signal_status(
         rsn_key = str(sig.get("conflict_reason") or (sig.get("evidence_and_validation_status") or {}).get("reason") or "")
         extra = CLOSE_REASON_LABELS.get(rsn_key, "暂无明确优势信号，保持观望 / No clear edge — staying flat")
         return "NO_ACTION", f"⚪ 暂时观望（{extra}）"
+
+    # Explicit Primary Unified OPEN_LONG/OPEN_SHORT has already passed the Single-Owner Incumbent Lock;
+    # NEVER allow unrelated standalone Phase 10B baseline `open_positions` to mislabel it as Existing Position!
+    is_primary_new_open = act in ("OPEN_LONG", "OPEN_SHORT") and (
+        str(sig.get("channel") or "").upper() == "PRIMARY_UNIFIED_RECOMMENDATION" or bool(sig.get("recommendation_id"))
+    )
+    if is_primary_new_open:
+        if ev_type == "POSITION_REVERSAL":
+            return "POSITION_REVERSAL", "🔄 方向反转新信号 / Position Reversal Signal"
+        return "NEW_ENTRY", "🆕 新开仓研究信号 / New Entry Signal"
 
     # Check if an existing open paper position already exists on the same instrument & same side!
     inst = str(sig.get("instrument", ""))
@@ -558,14 +582,20 @@ def render_bilingual_signal_notification(
         )
         title = f"{prefix} · {syms}"[:96]
     else:
-        lead_order = ("OPEN_LONG", "OPEN_SHORT", "LONG", "SHORT", "STOP_LOSS", "TAKE_PROFIT", "CLOSE_LONG", "CLOSE_SHORT", "EXPIRED", "CLOSE", "HOLD_LONG", "HOLD_SHORT", "NO_ACTION")
+        lead_order = (
+            "OPEN_LONG", "OPEN_SHORT", "LONG", "SHORT",
+            "STOP_LOSS", "TAKE_PROFIT", "REDUCE_LONG", "REDUCE_SHORT",
+            "CLOSE_LONG", "CLOSE_SHORT", "EXPIRED", "INVALIDATED", "CLOSE",
+            "HOLD_LONG", "HOLD_SHORT", "NO_ACTION",
+        )
         lead_act = next((a for a in lead_order if a in unique_actions), actions[0])
         prefix = _title_for(lead_act)
         parts = []
         a_short_map = {
             "OPEN_LONG": "开多", "OPEN_SHORT": "开空", "HOLD_LONG": "持多", "HOLD_SHORT": "持空",
+            "REDUCE_LONG": "减多", "REDUCE_SHORT": "减空",
             "CLOSE_LONG": "平多", "CLOSE_SHORT": "平空", "STOP_LOSS": "止损", "TAKE_PROFIT": "止盈",
-            "EXPIRED": "到期", "LONG": "多", "SHORT": "空", "CLOSE": "平仓", "NO_ACTION": "观望",
+            "EXPIRED": "到期", "INVALIDATED": "失效", "LONG": "多", "SHORT": "空", "CLOSE": "平仓", "NO_ACTION": "观望",
         }
         for s, st in zip(signals[:4], statuses[:4]):
             sym = format_instrument_title(s.get("instrument", ""))
@@ -808,6 +838,34 @@ def render_bilingual_system_alert(
     return title, body
 
 
+def render_bilingual_system_recovery(
+    *,
+    summary_zh: str,
+    summary_en: str,
+    resolved_areas_bilingual: list[str],
+    incident_started_at_utc: datetime | str | None = None,
+    now_utc: datetime | None = None,
+) -> tuple[str, str]:
+    """Render concise bilingual ✅ 系统恢复 | SYSTEM RECOVERY notification."""
+    dt_utc = now_utc or datetime.now(timezone.utc)
+    if dt_utc.tzinfo is None:
+        dt_utc = dt_utc.replace(tzinfo=timezone.utc)
+    title = f"{SYSTEM_RECOVERY_TITLE} · {summary_zh}"[:96]
+    lines = [
+        f"- **恢复摘要 / Recovery Summary**：{summary_zh} / {summary_en}",
+        f"- **恢复时间 / Recovered At**：{format_cst_time(dt_utc, include_year=True)}",
+    ]
+    if incident_started_at_utc:
+        lines.append(f"- **原告警时间 / Incident Started**：{format_cst_time(incident_started_at_utc, include_year=True)}")
+    if resolved_areas_bilingual:
+        lines.append("- **已恢复项 / Resolved Checks**：")
+        for item in resolved_areas_bilingual[:6]:
+            lines.append(f"  - {item}")
+    lines.append("- **当前状态 / Status**：全部 10 套不可变账本与实时服务已连续确认恢复正常 / All 10 immutable ledgers & live services confirmed healthy.")
+    body = "\n".join(lines) + f"\n\n---\n{BILINGUAL_DISCLAIMER}"
+    return title, body
+
+
 def render_bilingual_profitability_report(
     *,
     prospective_strategies: list[dict[str, Any]],
@@ -818,6 +876,7 @@ def render_bilingual_profitability_report(
     digest_items: list[dict[str, Any]] | None = None,
     historical_ranking: list[dict[str, Any]] | None = None,
     live_regime_and_signals: dict[str, Any] | None = None,
+    system_health: dict[str, Any] | None = None,
     report_slot_label: str | None = None,
     now_utc: datetime | None = None,
 ) -> tuple[str, str]:
@@ -905,6 +964,21 @@ def render_bilingual_profitability_report(
         return card
 
     sec_num = 1
+    if live_regime_and_signals:
+        reg_lbl = translate_regime(live_regime_and_signals.get("primary_regime"))
+        lines.append(f"### {sec_num}. 当前市场状态与在途主推荐 / Market Regime & Active Primary Recommendations")
+        lines.append(f"- **市场环境 / Market Regime**：{reg_lbl}")
+        for s in (live_regime_and_signals.get("signals") or []):
+            inst = str(s.get("instrument", ""))
+            act = str(s.get("action", "NO_ACTION")).upper()
+            obs = format_price(s.get("observed_price"), inst)
+            act_disp = LIFECYCLE_ACTION_INLINE.get(act, ACTION_INLINE.get(act, ACTION_INLINE["NO_ACTION"]))
+            rec_tag = f" · `{s['recommendation_id']}`" if s.get("recommendation_id") else ""
+            lines.append(f"- `{inst}`：{act_disp} · 现价 / Price {obs}{rec_tag}")
+        lines.append("")
+        lines.append("---")
+        sec_num += 1
+
     if isinstance(wechat_rec_summary, dict) and wechat_rec_summary.get("available"):
         wr_real = float(wechat_rec_summary.get("realized_net_pnl_usdt", 0.0) or 0.0)
         wr_unr = float(wechat_rec_summary.get("unrealized_mtm_pnl_usdt", 0.0) or 0.0)
@@ -927,6 +1001,33 @@ def render_bilingual_profitability_report(
                 "---",
             ]
         )
+        sec_num += 1
+
+    # Concise Independent Strategy Performance Ranking (isolated $10k/1x accounts — never summed)
+    rank_pool = [
+        *isolated_active,
+        *(phase13b_strategies or []),
+        *(phase13a_strategies or []),
+        *(phase13bc_7sleeve_strategies or []),
+    ]
+    if rank_pool:
+        ranked = sorted(
+            rank_pool,
+            key=lambda r: (
+                -float(r.get("total_mtm_pnl_usdt", float(r.get("realized_net_pnl_usdt", 0.0) or 0.0) + float(r.get("unrealized_net_pnl_usdt", 0.0) or 0.0)) or 0.0),
+                -int(r.get("settled_trades", 0) or 0),
+                str(r.get("strategy_id", "")),
+            ),
+        )
+        lines.append(f"### {sec_num}. 独立策略模拟表现排行（各自独立 $10,000 / 1x） / Independent Strategy Ranking")
+        for r_idx, rr in enumerate(ranked[:8], 1):
+            nm = translate_strategy_name(str(rr.get("strategy_id", "")))
+            tot_p = float(rr.get("total_mtm_pnl_usdt", float(rr.get("realized_net_pnl_usdt", 0.0) or 0.0) + float(rr.get("unrealized_net_pnl_usdt", 0.0) or 0.0)) or 0.0)
+            st_n = int(rr.get("settled_trades", 0) or 0)
+            op_n = int(rr.get("open_positions", 0) or 0)
+            lines.append(f"- #{r_idx} {nm}：**{format_pnl_usdt(tot_p)}**（已结算 {st_n} / 在途 {op_n}）")
+        lines.append("")
+        lines.append("---")
         sec_num += 1
 
     lines.append(f"### {sec_num}. 既有基准模拟盘 / Baseline Paper Strategies")
@@ -974,21 +1075,6 @@ def render_bilingual_profitability_report(
             sid = str(row.get("strategy_id", ""))
             lines.extend(_render_strategy_card(row, overlap_note=OVERLAPPING_AGGREGATE_STRATEGIES.get(sid)))
 
-    if live_regime_and_signals:
-        sec_num += 1
-        reg_lbl = translate_regime(live_regime_and_signals.get("primary_regime"))
-        lines.append("---")
-        lines.append(f"### {sec_num}. 当前市场与统一主推荐 / Current Market & Primary Recommendations")
-        lines.append(f"- **市场环境 / Market Regime**：{reg_lbl}")
-        for s in (live_regime_and_signals.get("signals") or []):
-            inst = str(s.get("instrument", ""))
-            act = str(s.get("action", "NO_ACTION")).upper()
-            obs = format_price(s.get("observed_price"), inst)
-            act_disp = LIFECYCLE_ACTION_INLINE.get(act, ACTION_INLINE.get(act, ACTION_INLINE["NO_ACTION"]))
-            rec_tag = f" · `{s['recommendation_id']}`" if s.get("recommendation_id") else ""
-            lines.append(f"- `{inst}`：{act_disp} · 现价 / Price {obs}{rec_tag}")
-        lines.append("")
-
     if digest_items:
         sec_num += 1
         lines.append("---")
@@ -1012,6 +1098,20 @@ def render_bilingual_profitability_report(
                 mdd_h = float(r.get("max_drawdown_pct", r.get("full_max_drawdown_pct", 0.0)))
                 lines.append(f"- {nm}：{format_pnl_usdt(pnl_h)}（回撤 / DD {format_pct(mdd_h, signed=False)}）")
             lines.append("")
+
+    if system_health:
+        sec_num += 1
+        l_ok = system_health.get("ledgers_passed", 0)
+        l_tot = system_health.get("ledgers_total", 10)
+        frz = system_health.get("parameter_freeze_status", "UNKNOWN")
+        p14 = system_health.get("perp_14_coverage", "UNKNOWN")
+        h_lbl = "✅ 正常 / Healthy" if system_health.get("all_healthy") else "⚠️ 需关注 / Attention"
+        lines.append("---")
+        lines.append(f"### {sec_num}. 系统健康状态 / System Health")
+        lines.append(f"- **综合状态 / Overall**：{h_lbl}")
+        lines.append(f"- **不可变账本校验 / Ledgers**：{l_ok}/{l_tot} PASS")
+        lines.append(f"- **参数与选择策略冻结守卫 / Freeze Guard**：{frz} · 14币永续覆盖 / 14-Perp: {p14}")
+        lines.append("")
 
     lines.append("---")
     lines.append(BILINGUAL_DISCLAIMER)

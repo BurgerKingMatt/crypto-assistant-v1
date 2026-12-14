@@ -25,8 +25,8 @@ from crypto_assistant_v1.config import AppConfig, format_beijing, load_config, u
 from crypto_assistant_v1.safety import PROJECT_ROOT, assert_safety_contract, assert_workspace_path
 
 
-def verify_all_eight_ledgers_readonly(cfg: AppConfig | None = None) -> tuple[bool, dict[str, Any]]:
-    """Strictly read-only integrity check across ALL 8 immutable Crypto Assistant ledgers (zero DB writes)."""
+def verify_all_ten_ledgers_readonly(cfg: AppConfig | None = None) -> tuple[bool, dict[str, Any]]:
+    """Strictly read-only integrity check across ALL 10 immutable Crypto Assistant ledgers (zero DB writes)."""
     cfg = cfg or load_config()
     from crypto_assistant_v1.paper.ledger import ProspectivePaperLedger
     from crypto_assistant_v1.phase10.prospective_cohorts import ProspectiveCohortLedger
@@ -48,7 +48,7 @@ def verify_all_eight_ledgers_readonly(cfg: AppConfig | None = None) -> tuple[boo
         checks["phase10_cohorts"] = f"ERROR:{type(exc).__name__}"
     try:
         checks["phase10a_annotations"] = str(
-            HistoricalCorrectionAnnotationLedger(cfg.artifacts_dir / "phase10a")
+            HistoricalCorrectionAnnotationLedger(cfg.artifacts_dir / "phase10a", read_only=True)
             .verify_integrity(paper_db_path=cfg.artifacts_dir / "paper" / "paper_ledger.db")
             .get("status", "FAIL")
         )
@@ -87,6 +87,11 @@ def verify_all_eight_ledgers_readonly(cfg: AppConfig | None = None) -> tuple[boo
 
     all_pass = all(v == "PASS" for v in checks.values())
     return all_pass, checks
+
+
+def verify_all_eight_ledgers_readonly(cfg: AppConfig | None = None) -> tuple[bool, dict[str, Any]]:
+    """Backward-compatible alias delegating to `verify_all_ten_ledgers_readonly` (checks all 10 ledgers)."""
+    return verify_all_ten_ledgers_readonly(cfg)
 
 
 def check_annual_reselection_readiness(
@@ -303,7 +308,7 @@ def write_annual_reselection_runbook(
         "   - 系统时钟 `as_of_utc >= 2027-01-01T00:00:00Z`；",
         "   - 本地已校验交易所日线闭盘数据覆盖至 `2026-12-31T00:00:00Z`（确认闭盘，零未闭合 K 线）；",
         "   - 2026 年度有效日线样本 `>= 360` 天（全币种现货、永续及 8h 资金费率完整无缺口）；",
-        "   - 全部 8 套不可变账本（V1、Phase 10/10A/10B/11/12/13A/13B）完整性校验均为 `PASS`。",
+        "   - 全部 10 套不可变账本（V1、Phase 10/10A/10B/11/12/13A/13B/13BC 微信主推荐/13BC 7-Sleeve）完整性校验均为 `PASS`。",
         "3. **净化与隔离期（Purging & Embargo）**：2027 年度重选仅可使用 `< 2026-12-25T00:00:00Z` 历史数据（强制 7 天 Embargo），避免跨年边界信息泄漏，绝不覆写 2026 冻结预注册文件。",
         "",
         "---",

@@ -763,8 +763,11 @@ def _load_post_freeze_ohlcv_bars(
     *,
     _cache: dict[tuple[str, str], pd.DataFrame] | None = None,
 ) -> pd.DataFrame:
-    """Return strictly causal confirmed OKX swap 15m (fallback 1h) bars between `frozen_at_utc` and `now_dt`
-    for path-dependent stop-loss / take-profit invalidation checking."""
+    """Return strictly causal confirmed OKX swap bars between `frozen_at_utc` and `now_dt`
+    for path-dependent stop-loss / take-profit checking.
+    Prefers live 1m OKX swap bars from `microstructure_stream.db` (eliminating the 15m post-publication
+    blind spot), seamlessly falling back to / prepending confirmed 15m (then 1h) bars if 1m coverage
+    does not span the full window."""
     if not frozen_at_utc:
         return pd.DataFrame()
     try:
@@ -779,6 +782,60 @@ def _load_post_freeze_ohlcv_bars(
     if now_ts <= frozen_ts:
         return pd.DataFrame()
 
+    # 1. Fast, bounded 1m query directly against live `microstructure_stream.db` (zero large parquet overhead!)
+    #    Cache stores `(queried_min_ms, queried_max_ms, df_1m)` so narrower later-window queries are NEVER
+    #    reused for earlier `start_1m` incumbents (preventing silent post-publication 1m bar truncation!).
+    sub_1m = pd.DataFrame()
+    start_1m = frozen_ts.ceil("min")
+    if (start_1m + pd.Timedelta(minutes=1)) <= now_ts:
+        min_ms = int((start_1m - pd.Timedelta(minutes=1)).timestamp() * 1000)
+        max_ms = int(now_ts.timestamp() * 1000)
+        key_1m = (symbol, "1m_live_sql")
+        cached_1m = _cache.get(key_1m) if _cache is not None else None
+        if (
+            isinstance(cached_1m, tuple)
+            and len(cached_1m) == 3
+            and int(cached_1m[0]) <= min_ms
+            and int(cached_1m[1]) >= max_ms
+        ):
+            df_1m = cached_1m[2]
+        else:
+            df_1m = pd.DataFrame()
+            ms_db_cand = cfg.data_dir / "phase9" / "microstructure_stream.db"
+            ms_db = ms_db_cand if ms_db_cand.is_file() else (PROJECT_ROOT / "data" / "phase9" / "microstructure_stream.db")
+            con_1m = _open_sqlite_readonly_wal_safe(ms_db)
+            if con_1m is not None:
+                try:
+                    rows_1m = con_1m.execute(
+                        """
+                        SELECT timestamp_utc, open, high, low, close, volume
+                        FROM ohlcv_live
+                        WHERE symbol = ? AND market_type = 'swap' AND timeframe = '1m'
+                          AND ts_ms >= ? AND ts_ms <= ?
+                        ORDER BY ts_ms ASC
+                        """,
+                        (symbol, min_ms, max_ms),
+                    ).fetchall()
+                    if rows_1m:
+                        df_1m = pd.DataFrame(rows_1m, columns=["timestamp", "open", "high", "low", "close", "volume"])
+                        df_1m["timestamp"] = pd.to_datetime(df_1m["timestamp"], utc=True)
+                except Exception:
+                    df_1m = pd.DataFrame()
+                finally:
+                    con_1m.close()
+            if _cache is not None:
+                _cache[key_1m] = (min_ms, max_ms, df_1m)
+        if not df_1m.empty:
+            ts_1m = pd.to_datetime(df_1m["timestamp"], utc=True)
+            mask_1m = (ts_1m >= start_1m) & ((ts_1m + pd.Timedelta(minutes=1)) <= now_ts)
+            sub_1m = df_1m.loc[mask_1m]
+            if not sub_1m.empty:
+                earliest_1m = pd.to_datetime(sub_1m["timestamp"], utc=True).min()
+                if earliest_1m <= (start_1m + pd.Timedelta(minutes=15)):
+                    return sub_1m
+
+    # 2. Fallback / earlier-window coverage via 15m (then 1h) merged OHLCV
+    sub_coarse = pd.DataFrame()
     for tf, freq_str, step in (("15m", "15min", pd.Timedelta(minutes=15)), ("1h", "1h", pd.Timedelta(hours=1))):
         key = (symbol, tf)
         if _cache is not None and key in _cache:
@@ -796,8 +853,14 @@ def _load_post_freeze_ohlcv_bars(
         mask = (ts >= frozen_ts.ceil(freq_str)) & ((ts + step) <= now_ts)
         sub = df.loc[mask]
         if not sub.empty:
-            return sub
-    return pd.DataFrame()
+            sub_coarse = sub
+            break
+
+    if not sub_coarse.empty and not sub_1m.empty:
+        return pd.concat([sub_coarse, sub_1m], ignore_index=True).sort_values("timestamp").reset_index(drop=True)
+    if not sub_1m.empty:
+        return sub_1m
+    return sub_coarse
 
 
 def _read_phase13a_unified_candidates(
@@ -1124,7 +1187,8 @@ def build_unified_signals(
             inc_tp = incumbent.get("take_profit")
             inc_exp_dt = to_utc(str(incumbent["expiration_utc"]))
 
-            pf_bars = _load_post_freeze_ohlcv_bars(cfg, sym, incumbent.get("opened_at_utc"), now_dt, _cache=ohlcv_path_cache)
+            tracking_start_utc = incumbent.get("wechat_published_at_utc") or incumbent.get("opened_at_utc")
+            pf_bars = _load_post_freeze_ohlcv_bars(cfg, sym, tracking_start_utc, now_dt, _cache=ohlcv_path_cache)
             path_high = float(pf_bars["high"].astype(float).max()) if not pf_bars.empty else obs_price
             path_low = float(pf_bars["low"].astype(float).min()) if not pf_bars.empty else obs_price
             hi_chk = max(float(obs_price), float(path_high)) if (obs_price is not None and path_high is not None) else (obs_price or path_high)
@@ -1185,6 +1249,8 @@ def build_unified_signals(
                 "owner_strategy_id": inc_owner,
                 "signal_origin": incumbent.get("signal_origin") or _infer_signal_origin("", inc_owner),
                 "opened_at_utc": incumbent["opened_at_utc"],
+                "wechat_published_at_utc": incumbent.get("wechat_published_at_utc"),
+                "tracking_anchor_utc": tracking_start_utc,
                 "expiration_utc": incumbent["expiration_utc"],
                 "entry_reference": incumbent["entry_reference"],
                 "paper_fill_price": incumbent["paper_fill_price"],
@@ -1197,6 +1263,8 @@ def build_unified_signals(
                 "owner_explicit_exit": owner_exit,
                 "critical_override": ("critical_high_volatility_override_active_long" if conflict_reason == "critical_high_volatility_override_active_long" else None),
                 "unrealized_mtm_pnl_usdt": incumbent.get("unrealized_mtm_pnl_usdt"),
+                "accrued_funding_usdt": float(incumbent.get("accrued_funding_usdt") or 0.0),
+                "last_funding_checkpoint_utc": incumbent.get("last_funding_checkpoint_utc"),
                 "wechat_receipt_id": incumbent.get("wechat_receipt_id"),
                 "wechat_pushid": incumbent.get("wechat_pushid"),
             }
@@ -1673,24 +1741,37 @@ def run_phase12_live_signal_and_reporting_cycle(
             inc_meta = sig.get("incumbent_lifecycle_meta")
 
             if inc_meta is not None and rec_id and obs_px is not None:
-                # Reconcile real settled OKX 8h funding since opened_at_utc
-                fund_u = 0.0
+                # Reconcile real settled OKX 8h funding STRICTLY PIECEWISE from `last_funding_checkpoint_utc`
+                # (fallback publication time -> opened_at_utc) so partial REDUCE notional changes NEVER retroactively
+                # rescale prior settled 8h funding! Preserve prior funding on data fetch failure (`None`).
+                fund_u: float | None = None
                 try:
                     fdf = load_phase13a_settled_funding_8h(cfg, sym, include_binance_history=False)
                     if fdf is not None and not fdf.empty:
                         fmap = _funding_lookup(fdf)
-                        t_open = pd.Timestamp(inc_meta["opened_at_utc"])
+                        ar_match = next((a for a in active_recs_before if a.get("recommendation_id") == rec_id), None)
+                        ckpt_utc = inc_meta.get("last_funding_checkpoint_utc") or (
+                            ar_match.get("last_funding_checkpoint_utc") if ar_match else None
+                        )
+                        if ckpt_utc:
+                            t_start = pd.Timestamp(ckpt_utc)
+                            base_fund = float(
+                                (ar_match.get("accrued_funding_usdt") if ar_match else None)
+                                if (ar_match and ar_match.get("accrued_funding_usdt") is not None)
+                                else (inc_meta.get("accrued_funding_usdt") or 0.0)
+                            )
+                        else:
+                            t_start = pd.Timestamp(inc_meta.get("wechat_published_at_utc") or inc_meta["opened_at_utc"])
+                            base_fund = 0.0
                         t_now = pd.Timestamp(now_dt)
-                        if t_open.tzinfo is None:
-                            t_open = t_open.tz_localize("UTC")
+                        if t_start.tzinfo is None:
+                            t_start = t_start.tz_localize("UTC")
                         side_s = 1 if str(inc_meta["original_side"]).upper() == "LONG" else -1
-                        not_u = 3333.33
-                        for ar in active_recs_before:
-                            if ar.get("recommendation_id") == rec_id:
-                                not_u = float(ar.get("notional_usdt") or 3333.33)
-                        fund_u = round(-side_s * not_u * _funding_sum_interval(fmap, t_open, t_now), 4)
+                        not_u = float((ar_match.get("notional_usdt") if ar_match else None) or 3333.33)
+                        delta_f = -side_s * not_u * _funding_sum_interval(fmap, t_start, t_now)
+                        fund_u = round(base_fund + delta_f, 4)
                 except Exception:
-                    fund_u = 0.0
+                    fund_u = None
 
                 upd = rec_ledger.update_or_close_active_recommendation(
                     recommendation_id=str(rec_id),
