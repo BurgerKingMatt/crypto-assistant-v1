@@ -26,6 +26,8 @@ from crypto_assistant_v1.phase12.signal_engine import run_phase12_live_signal_an
 from crypto_assistant_v1.phase13a.live_paper_engine import run_phase13a_live_paper_cycle
 from crypto_assistant_v1.phase13b.live_paper_engine import run_phase13b_live_paper_cycle
 from crypto_assistant_v1.phase13bc.live_7sleeve_portfolios import run_phase13bc_7sleeve_live_cycle
+from crypto_assistant_v1.phase14.live_10x_paper_engine import run_phase14_10x_live_paper_cycle
+from crypto_assistant_v1.phase14b.live_phase14b_paper_engine import run_phase14b_live_paper_cycle
 from crypto_assistant_v1.safety import assert_safety_contract, redact_secrets
 
 
@@ -204,6 +206,36 @@ def main() -> None:
     except Exception as exc:
         p12_summary = {"status": "ERROR", "error": redact_secrets(f"{type(exc).__name__}: {exc}")}
 
+    # Independent try/except for Phase 14 isolated 10x leveraged paper portfolios (ZERO shared state/capital with Phase 13D!)
+    # Runs BEFORE critical failure aggregation so any Phase 14 error/fail-closed/ledger failure alerts immediately!
+    p14_10x_summary = None
+    try:
+        p14 = run_phase14_10x_live_paper_cycle(cfg)
+        p14_10x_summary = {
+            "status": p14.get("status"),
+            "updated_at_utc": p14.get("updated_at_utc"),
+            "portfolios_count": p14.get("portfolios_count"),
+            "newly_emitted_events": p14.get("newly_emitted_events_count"),
+            "ledger_integrity": (p14.get("ledger_integrity") or {}).get("status"),
+        }
+    except Exception as exc:
+        p14_10x_summary = {"status": "ERROR", "error": redact_secrets(f"{type(exc).__name__}: {exc}")}
+
+    # Independent try/except for Phase 14B qualified OI+Funding Close-Confirmed 10x isolated paper portfolios
+    # (ZERO shared state/capital with Phase 13D or Phase 14!)
+    p14b_summary = None
+    try:
+        p14b = run_phase14b_live_paper_cycle(cfg)
+        p14b_summary = {
+            "status": p14b.get("status"),
+            "updated_at_utc": p14b.get("updated_at_utc"),
+            "portfolios_count": p14b.get("portfolios_count"),
+            "newly_emitted_events": p14b.get("newly_emitted_events_count"),
+            "ledger_integrity": (p14b.get("ledger_integrity") or {}).get("status"),
+        }
+    except Exception as exc:
+        p14b_summary = {"status": "ERROR", "error": redact_secrets(f"{type(exc).__name__}: {exc}")}
+
     # Immediate CRITICAL_SYSTEM_FAILURE push if any core pipeline step errored or ledger integrity failed
     sys_failures: list[str] = []
     sys_areas_bilingual: list[str] = []
@@ -226,6 +258,12 @@ def main() -> None:
     ):
         sys_failures.append(f"phase12:{p12_summary.get('status')}/{p12_summary.get('ledger_integrity')}/{p12_summary.get('wechat_rec_ledger_integrity')}")
         sys_areas_bilingual.append("实时市场状态与统一推荐账本刷新异常 / Live regime and unified recommendation ledger error")
+    if p14_10x_summary and (p14_10x_summary.get("status") in ("ERROR", "DEGRADED_FAIL_CLOSED") or (p14_10x_summary.get("ledger_integrity") not in (None, "PASS"))):
+        sys_failures.append(f"phase14_10x:{p14_10x_summary.get('status')}/{p14_10x_summary.get('ledger_integrity')}")
+        sys_areas_bilingual.append("10倍逐仓隔离模拟盘异常或保护暂停 / Phase 14 10x isolated paper portfolio error or fail-closed")
+    if p14b_summary and (p14b_summary.get("status") in ("ERROR", "DEGRADED_FAIL_CLOSED") or (p14b_summary.get("ledger_integrity") not in (None, "PASS"))):
+        sys_failures.append(f"phase14b:{p14b_summary.get('status')}/{p14b_summary.get('ledger_integrity')}")
+        sys_areas_bilingual.append("Phase 14B 10倍逐仓隔离模拟盘异常或保护暂停 / Phase 14B 10x isolated paper portfolio error or fail-closed")
     if sys_failures:
         try:
             wx_notifier = ServerChanWeChatNotifier.from_config(cfg, dry_run=False)
@@ -275,6 +313,8 @@ def main() -> None:
                 "phase13bc_7sleeve_14perp_portfolios_live": p13bc_7s_summary,
                 "phase12_regime_and_unified_signals": p12_summary,
                 "phase13d_prospective_monitor": p13d_monitor_summary,
+                "phase14_10x_leveraged_paper_live": p14_10x_summary,
+                "phase14b_oi_funding_closeconf_live": p14b_summary,
                 "wechat_event_notifications": wx_event_receipts,
             },
             indent=2,

@@ -10,9 +10,12 @@ from __future__ import annotations
 import json
 
 from crypto_assistant_v1.config import load_config
-from crypto_assistant_v1.notifications.wechat_serverchan import dispatch_scheduled_wechat_profitability_summary
+from crypto_assistant_v1.notifications.wechat_serverchan import (
+    dispatch_phase14_leveraged_daily_summary,
+    dispatch_scheduled_wechat_profitability_summary,
+)
 from crypto_assistant_v1.phase9.ops_service import _append_ops_event
-from crypto_assistant_v1.safety import assert_safety_contract, assert_workspace_path
+from crypto_assistant_v1.safety import assert_safety_contract, assert_workspace_path, redact_secrets
 
 
 def main() -> None:
@@ -35,7 +38,44 @@ def main() -> None:
             "consolidated_single_dispatch": True,
         },
     )
-    print(json.dumps({"wechat_serverchan_daily_summary": wx}, indent=2, ensure_ascii=False))
+
+    # Phase 14 Addendum Req #14: Separate bilingual leveraged perpetual research daily WeChat summary
+    p14_wx = None
+    try:
+        p14_wx = dispatch_phase14_leveraged_daily_summary(
+            cfg,
+            category="phase14_leveraged_daily_report",
+            dry_run=False,
+        )
+        p14_rec = p14_wx["receipt"]
+        _append_ops_event(
+            ops_dir,
+            "PHASE14_LEVERAGED_DAILY_SUMMARY",
+            {
+                "channel": "WECHAT_SERVERCHAN",
+                "separate_leveraged_summary": True,
+                "delivery_mode": p14_rec["delivery_mode"],
+                "delivered": p14_rec["delivered"],
+                "pushid": p14_rec.get("pushid"),
+                "quota_used_today": p14_wx["quota_after"]["used_today"],
+                "quota_limit": p14_wx["quota_after"]["daily_quota_limit"],
+            },
+        )
+    except Exception as exc:
+        p14_wx = {"status": "ERROR", "error": redact_secrets(f"{type(exc).__name__}: {exc}")}
+
+    print(
+        json.dumps(
+            {
+                "wechat_serverchan_daily_summary": wx,
+                "phase14_separate_leveraged_daily_summary": {
+                    k: v for k, v in p14_wx.items() if k != "body_rendered"
+                } if isinstance(p14_wx, dict) else p14_wx,
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
 
 
 if __name__ == "__main__":

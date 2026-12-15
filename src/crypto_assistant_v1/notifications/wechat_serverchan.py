@@ -33,6 +33,7 @@ from crypto_assistant_v1.notifications.bilingual_ux import (
     LIFECYCLE_ACTION_TITLES,
     format_cst_time,
     render_bilingual_market_risk_alert,
+    render_bilingual_phase14_leveraged_daily_summary,
     render_bilingual_profitability_report,
     render_bilingual_settlement_notification,
     render_bilingual_signal_notification,
@@ -80,6 +81,7 @@ CATEGORY_PRIORITY: dict[str, str] = {
     "research_signal": "IMMEDIATE",
     "phase11_initial_report": "SCHEDULED",
     "scheduled_daily_report": "SCHEDULED",
+    "phase14_leveraged_daily_report": "SCHEDULED",
 }
 
 
@@ -1975,3 +1977,123 @@ def dispatch_phase13b_immediate_alerts(
             )
 
     return receipts
+
+
+def dispatch_phase14_leveraged_daily_summary(
+    cfg: AppConfig | None = None,
+    *,
+    category: str = "phase14_leveraged_daily_report",
+    slot_label: str | None = None,
+    dedup_key: str | None = None,
+    dry_run: bool = False,
+    now_utc: datetime | None = None,
+    transport: httpx.BaseTransport | None = None,
+) -> dict[str, Any]:
+    """Dispatch the SEPARATE Phase 14 10x leveraged perpetual research daily WeChat summary.
+
+    Strictly separate from the standard 1x daily profitability summary (`scheduled_daily_report`).
+    Reads live status from `artifacts/phase14/phase14_10x_live_status.json` and historical benchmark
+    metadata from `CRYPTO_PHASE14_CAPITAL_200DAY_FEASIBILITY.json` / `CRYPTO_PHASE14_LEVERAGE_MARGIN_MATRIX.csv`.
+    """
+    assert_safety_contract()
+    cfg = cfg or load_config()
+    dt_utc = now_utc or datetime.now(timezone.utc)
+    if dt_utc.tzinfo is None:
+        dt_utc = dt_utc.replace(tzinfo=timezone.utc)
+    cst = _cst_now(dt_utc)
+
+    p14_status: dict[str, Any] | None = None
+    p14_path = cfg.artifacts_dir / "phase14" / "phase14_10x_live_status.json"
+    if p14_path.is_file():
+        try:
+            p14_status = json.loads(p14_path.read_text(encoding="utf-8"))
+        except Exception:
+            p14_status = None
+
+    hist_summary: dict[str, Any] = {}
+    feas_path = cfg.artifacts_dir.parent / "CRYPTO_PHASE14_CAPITAL_200DAY_FEASIBILITY.json"
+    if feas_path.is_file():
+        try:
+            fdoc = json.loads(feas_path.read_text(encoding="utf-8"))
+            for row in fdoc.get("capital_tier_results") or []:
+                if (
+                    str(row.get("profile_id")) == "10X_10PCT_ISOLATED_EFF1.0X"
+                    and abs(float(row.get("initial_equity_usdt", 0.0)) - 10_000.0) < 1.0
+                ):
+                    hist_summary["implied_capital_for_200day_usdt"] = (
+                        row.get("implied_capital_for_200_day_cagr_y1_usdt")
+                        or row.get("implied_capital_for_200_day_5y_avg_usdt")
+                        or 736_630.0
+                    )
+                    break
+            for crow in fdoc.get("cost_stress_tests") or []:
+                if str(crow.get("profile")) == "10X_10PCT_ISOLATED_EFF1X" and abs(float(crow.get("cost_multiplier", 0.0)) - 1.0) < 1e-6:
+                    hist_summary["primary_10x_10pct_cagr_pct"] = crow.get("cagr_pct", 9.91)
+                    hist_summary["primary_10x_10pct_max_dd_pct"] = crow.get("max_dd_pct", 16.49)
+                    break
+        except Exception:
+            pass
+    mat_csv = cfg.artifacts_dir.parent / "CRYPTO_PHASE14_LEVERAGE_MARGIN_MATRIX.csv"
+    if mat_csv.is_file():
+        try:
+            import pandas as pd
+
+            mdf = pd.read_csv(mat_csv)
+            sub = mdf[
+                (mdf["strategy_id"] == "P14_KELTNER_VOLTARGET_4H")
+                & (mdf["margin_mode"] == "ISOLATED")
+                & (mdf["exchange_leverage_x"] == 10.0)
+                & (mdf["margin_allocation_pct"] == 10.0)
+            ]
+            if not sub.empty:
+                r0 = sub.iloc[0]
+                hist_summary["primary_10x_10pct_cagr_pct"] = float(r0["full_cagr_pct"])
+                hist_summary["primary_10x_10pct_max_dd_pct"] = float(r0["full_max_dd_pct"])
+                hist_summary["primary_10x_10pct_oos_pnl_usdt"] = float(r0["oos_net_pnl_usdt"])
+        except Exception:
+            pass
+
+    notifier = ServerChanWeChatNotifier.from_config(cfg, dry_run=dry_run, transport=transport)
+    quota_before = notifier.get_quota_status(dt_utc)
+
+    slots_cfg = sorted(notifier.scheduled_slots_cst) if notifier.scheduled_slots_cst else list(SCHEDULED_SLOTS_CST)
+    now_mins_cst = cst.hour * 60 + cst.minute
+    best_slot = min(
+        slots_cfg,
+        key=lambda sl: abs(now_mins_cst - (int(sl.split(":")[0]) * 60 + int(sl.split(":")[1]))),
+    )
+    if slot_label is None:
+        slot_label = "08:00 早报 / Morning" if best_slot == "08:00" else ("20:00 晚报 / Evening" if best_slot == "20:00" else f"{best_slot} CST")
+    if dedup_key is None:
+        dedup_key = f"phase14_lev_daily:{cst.strftime('%Y-%m-%d')}:{best_slot}"
+
+    title, body = render_bilingual_phase14_leveraged_daily_summary(
+        phase14_live_status=p14_status,
+        historical_summary=hist_summary or None,
+        report_slot_label=slot_label,
+        now_utc=dt_utc,
+    )
+    receipt = notifier.send_markdown(
+        title,
+        body,
+        category=category,
+        dedup_key=dedup_key,
+        metadata={
+            "report_type": "PHASE14_SEPARATE_LEVERAGED_RESEARCH_DAILY_SUMMARY",
+            "portfolios_count": len((p14_status or {}).get("portfolios") or []),
+            "ledger_integrity": ((p14_status or {}).get("ledger_integrity") or {}).get("status"),
+            "telegram_delivery_disabled": True,
+        },
+        now_utc=dt_utc,
+    )
+    quota_after = notifier.get_quota_status(dt_utc)
+    return {
+        "channel": "WECHAT_SERVERCHAN",
+        "separate_leveraged_summary": True,
+        "telegram_delivery_disabled": True,
+        "title_rendered": title,
+        "body_rendered": body,
+        "receipt": receipt,
+        "quota_before": quota_before,
+        "quota_after": quota_after,
+    }

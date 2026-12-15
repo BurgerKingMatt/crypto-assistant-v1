@@ -41,6 +41,7 @@ ACTION_TITLES: dict[str, str] = {
 }
 
 SYSTEM_RECOVERY_TITLE = "✅ 系统恢复 | SYSTEM RECOVERY"
+LEVERAGED_REPORT_TITLE = "⚡ 杠杆研究日报 | LEVERAGED RESEARCH REPORT"
 
 ACTION_INLINE: dict[str, str] = {
     "LONG": "🟢 做多 / LONG",
@@ -861,7 +862,7 @@ def render_bilingual_system_recovery(
         lines.append("- **已恢复项 / Resolved Checks**：")
         for item in resolved_areas_bilingual[:6]:
             lines.append(f"  - {item}")
-    lines.append("- **当前状态 / Status**：全部 10 套不可变账本与实时服务已连续确认恢复正常 / All 10 immutable ledgers & live services confirmed healthy.")
+    lines.append("- **当前状态 / Status**：全部不可变账本与实时服务已连续确认恢复正常 / All immutable ledgers & live services confirmed healthy.")
     body = "\n".join(lines) + f"\n\n---\n{BILINGUAL_DISCLAIMER}"
     return title, body
 
@@ -1113,6 +1114,148 @@ def render_bilingual_profitability_report(
         lines.append(f"- **参数与选择策略冻结守卫 / Freeze Guard**：{frz} · 14币永续覆盖 / 14-Perp: {p14}")
         lines.append("")
 
+    lines.append("---")
+    lines.append(BILINGUAL_DISCLAIMER)
+    return title, "\n".join(lines)
+
+
+def render_bilingual_phase14_leveraged_daily_summary(
+    *,
+    phase14_live_status: dict[str, Any] | None,
+    historical_summary: dict[str, Any] | None = None,
+    report_slot_label: str | None = None,
+    now_utc: datetime | None = None,
+) -> tuple[str, str]:
+    """Render separate bilingual ⚡ 杠杆研究日报 | LEVERAGED RESEARCH REPORT (Phase 14 Addendum Req #14).
+
+    Strictly separate from the 1x profitability daily report. Clearly displays:
+    - Exchange leverage (e.g. 10x Isolated vs 1x Control)
+    - Allocated margin (USDT & % of equity, plus target cap)
+    - Effective portfolio exposure (gross notional / equity)
+    - Estimated OKX mark-price liquidation price & distance % for every open position (or explicit flat note)
+    - Net performance (realized, unrealized, total MTM P&L, ROI %, max drawdown, liquidation count)
+    - Concise backtest benchmark & $200/day feasibility reality check (clearly separated from live paper)
+    Zero raw internal IDs, JSON dumps, or secrets.
+    """
+    dt_utc = now_utc or datetime.now(timezone.utc)
+    if dt_utc.tzinfo is None:
+        dt_utc = dt_utc.replace(tzinfo=timezone.utc)
+    cst = dt_utc.astimezone(CST_TZ)
+    slot_txt = f" · {report_slot_label}" if report_slot_label else f" · {cst.strftime('%m-%d %H:%M')}"
+    title = f"{LEVERAGED_REPORT_TITLE}{slot_txt}"[:96]
+
+    lines: list[str] = [
+        f"**更新时间 / Updated**：{format_cst_time(dt_utc, include_year=True)}",
+        "**隔离声明 / Isolation**：独立永续杠杆模拟研究账户（每个组合独立 **$10,000 USDT**），与现有 1x 模拟盘完全隔离 / Isolated perpetual leveraged research accounts ($10,000 USDT each), strictly separated from 1x live paper portfolios.",
+        "",
+    ]
+
+    portfolios = list((phase14_live_status or {}).get("portfolios") or [])
+    if not portfolios:
+        lines.append("### 1. 实时 10x 逐仓模拟账户 / Live 10x Isolated Paper Accounts")
+        lines.append("- 当前暂无已激活的 10x 杠杆模拟账户状态 / No active 10x leveraged paper portfolio status available yet.")
+        lines.append("")
+    else:
+        lines.append("### 1. 实时 10x 逐仓模拟账户（前瞻追踪中） / Live 10x Isolated Paper Accounts")
+        lines.append("")
+        marks = (phase14_live_status or {}).get("live_mark_prices") or {}
+        if marks:
+            mark_parts = [f"{k} {format_price(v, f'{k}-USDT')}" for k, v in sorted(marks.items())]
+            lines.append(f"- **OKX 实时标记价格 / Live OKX Mark Prices**：{' · '.join(mark_parts)}")
+            lines.append("")
+
+        for p in portfolios:
+            name_zh = str(p.get("display_name_zh") or "永续杠杆模拟组合")
+            name_en = str(p.get("display_name_en") or "Leveraged Paper Portfolio")
+            lev = float(p.get("exchange_leverage_x", 1.0) or 1.0)
+            mode_raw = str(p.get("margin_mode", "ISOLATED")).upper()
+            mode_txt = "逐仓 / Isolated" if mode_raw == "ISOLATED" else "全仓 / Cross"
+            tgt_m_pct = float(p.get("target_margin_allocation_pct", 0.0) or 0.0)
+            alloc_m_usd = float(p.get("allocated_margin_usdt", 0.0) or 0.0)
+            alloc_m_pct = float(p.get("allocated_margin_pct", 0.0) or 0.0)
+            eff_exp = float(p.get("effective_exposure_x", 0.0) or 0.0)
+            max_eff = float(p.get("max_effective_exposure_x", 1.0) or 1.0)
+            real_p = float(p.get("realized_net_pnl_usdt", 0.0) or 0.0)
+            unr_p = float(p.get("unrealized_net_pnl_usdt", 0.0) or 0.0)
+            tot_p = float(p.get("total_mtm_pnl_usdt", 0.0) or 0.0)
+            roi_p = float(p.get("total_net_return_pct", 0.0) or 0.0)
+            mdd_p = float(p.get("max_drawdown_pct", 0.0) or 0.0)
+            liqs = int(p.get("liquidation_count", 0) or 0)
+            open_cnt = int(p.get("open_positions_count", 0) or 0)
+            set_cnt = int(p.get("settled_trades", 0) or 0)
+            open_details = list(p.get("open_positions_detail") or [])
+
+            lines.append(f"**{name_zh} / {name_en}**")
+            lines.append(f"- **交易所杠杆 / Exchange Leverage**：{lev:.0f}x（{mode_txt}）")
+            lines.append(
+                f"- **分配保证金 / Allocated Margin**：${alloc_m_usd:,.2f} USDT（占比 {alloc_m_pct:.1f}%，上限 {tgt_m_pct:.0f}%）"
+            )
+            lines.append(
+                f"- **有效组合敞口 / Effective Exposure**：{eff_exp:.2f}x（目标上限 {max_eff:.1f}x）"
+            )
+            if open_details:
+                for pos in open_details:
+                    sym = str(pos.get("symbol", "BTC"))
+                    inst = str(pos.get("instrument") or f"{sym}-USDT-SWAP")
+                    side_u = str(pos.get("side", "LONG")).upper()
+                    side_bi = "多 / LONG" if side_u == "LONG" else "空 / SHORT"
+                    mpx_txt = format_price(pos.get("mark_price"), inst)
+                    liq_txt = format_price(pos.get("estimated_liquidation_price"), inst)
+                    liq_dist = float(pos.get("distance_to_liquidation_pct", 0.0) or 0.0)
+                    sl_txt = format_price(pos.get("stop_loss"), inst)
+                    pos_unr = format_pnl_usdt(pos.get("unrealized_net_pnl_usdt"))
+                    lines.append(
+                        f"- **持仓强平监控 / Position & Est. Liq**：`{sym}` {side_bi} · 标记价 {mpx_txt} · 止损 {sl_txt} · **预估强平价 {liq_txt}**（距强平 {liq_dist:.2f}%）· 浮盈 {pos_unr}"
+                    )
+            else:
+                if lev >= 9.5:
+                    liq_flat_zh = f"当前空仓无强平风险（开仓后按OKX标记价与档位实时计算，{lev:.0f}x逐仓理论缓冲约 9.56%）"
+                    liq_flat_en = f"Flat — no active liq price ({lev:.0f}x isolated ~9.56% theoretical buffer)"
+                else:
+                    liq_flat_zh = "当前空仓无强平风险（1x逐仓多头无强平风险，空头理论缓冲约 99.1%）"
+                    liq_flat_en = "Flat — no active liq price (1x isolated: no long liq / ~99.1% short buffer)"
+                lines.append(f"- **预估强平价 / Est. Liquidation Price**：{liq_flat_zh} / {liq_flat_en}")
+            lines.append(
+                f"- **净盈亏表现 / Net Performance**：已实现 {format_pnl_usdt(real_p)} · 未实现 {format_pnl_usdt(unr_p)} · **总盯市 {format_pnl_usdt(tot_p)}**（{format_pct(roi_p)}）"
+            )
+            lines.append(
+                f"- **风险与成交 / Risk & Trades**：最大回撤 {format_pct(mdd_p, signed=False)} · 强平 {liqs} 次 / Liqs {liqs} · 在途 {open_cnt} / 已结算 {set_cnt}"
+            )
+            lines.append("")
+
+    # Concise Historical Benchmark & $200/day Honesty Summary (strictly backtest-only!)
+    lines.append("---")
+    lines.append("### 2. 历史研究基线与日均 $200 现实评估（回测参考，非实时证明） / Historical Benchmark & $200/Day Reality Check")
+    if isinstance(historical_summary, dict) and historical_summary:
+        q_cagr = historical_summary.get("primary_10x_10pct_cagr_pct", 9.91)
+        q_mdd = historical_summary.get("primary_10x_10pct_max_dd_pct", 16.49)
+        q_oos = historical_summary.get("primary_10x_10pct_oos_pnl_usdt", 597.73)
+        req_cap = historical_summary.get("implied_capital_for_200day_usdt", 736_630.0)
+        lines.append(
+            f"- **10x逐仓·10%保证金（1.0x有效敞口）**：5年回测年化 {format_pct(float(q_cagr))} · 回撤 {float(q_mdd):.2f}% · 强平 0 次 · 样本外 {format_pnl_usdt(float(q_oos))} / $10k"
+        )
+        lines.append(
+            "- **高危配置已否决 / Rejected High-Risk Setups**：10x/20%–100%保证金（高回撤超标）、全部 20x 杠杆（强平频发/爆仓）及全仓跨币种模式均已拒绝"
+        )
+        lines.append(
+            f"- **日均 $200 USDT 可行性 / $200/Day Feasibility**：安全 10x/10% 口径按首年年化反推需约 **${float(req_cap):,.0f} USDT** 本金；$1k–$10k 账户无法在不承受极高爆仓概率下稳定达成 / Requires ~${float(req_cap):,.0f} USDT (Year-1 CAGR basis) at safe exposure; infeasible on $1k–$10k without extreme ruin risk."
+        )
+    else:
+        lines.append(
+            "- **10x逐仓·10%保证金（1.0x有效敞口）**：5年回测年化 +9.91% · 最大回撤 16.49% · 强平 0 次（20x与高保证金高危方案已全部否决）"
+        )
+        lines.append(
+            "- **日均 $200 USDT 可行性 / $200/Day Feasibility**：安全风险口径按首年年化反推需约 $736,000 USDT 本金，$10k 以下小资金不可强行加杠杆追求该目标"
+        )
+
+    integ = (phase14_live_status or {}).get("ledger_integrity") or {}
+    if integ:
+        lines.append("")
+        lines.append(
+            f"- **独立账本状态 / Phase 14 Ledger**：{integ.get('status', 'UNKNOWN')}（事件 {integ.get('events_checked', 0)} 条，与既有 10 套账本严格隔离）"
+        )
+
+    lines.append("")
     lines.append("---")
     lines.append(BILINGUAL_DISCLAIMER)
     return title, "\n".join(lines)

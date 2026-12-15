@@ -36,6 +36,9 @@ from crypto_assistant_v1.phase13bc.live_7sleeve_portfolios import Phase13BCSeven
 from crypto_assistant_v1.phase13bc.recommendation_lifecycle import WeChatRecommendationProspectiveLedger
 from crypto_assistant_v1.phase13d.parameter_freeze import verify_prospective_parameter_freeze
 from crypto_assistant_v1.phase13d.prospective_monitor import build_prospective_performance_monitor
+from crypto_assistant_v1.phase14.live_10x_paper_engine import Phase14LeveragedPaperLedger
+from crypto_assistant_v1.phase14b.live_phase14b_paper_engine import Phase14BLivePaperLedger
+from crypto_assistant_v1.phase14b.wechat_fill_audit import Phase14BWeChatFillAuditLedger
 from crypto_assistant_v1.safety import assert_safety_contract, assert_workspace_path, redact_secrets
 
 FAIL_LABEL_MAP: dict[str, str] = {
@@ -49,6 +52,12 @@ FAIL_LABEL_MAP: dict[str, str] = {
     "phase13b_prospective_ledger_integrity_fail": "全状态多空挑战策略账本校验失败 / All-regime challenger paper ledger check failed",
     "phase13bc_wechat_rec_ledger_integrity_fail": "微信统一推荐专属账本校验失败 / Unified WeChat recommendation ledger check failed",
     "phase13bc_7sleeve_ledger_integrity_fail": "7子策略14币永续组合账本校验失败 / 7-sleeve 14-perp portfolio ledger check failed",
+    "phase14_10x_paper_ledger_integrity_fail": "10倍逐仓模拟组合账本校验失败 / Phase 14 10x leveraged paper ledger check failed",
+    "phase14b_paper_ledger_integrity_fail": "Phase 14B 10倍逐仓账本校验失败 / Phase 14B 10x paper ledger check failed",
+    "phase14b_wechat_audit_ledger_integrity_fail": "Phase 14B 微信成交审计账本校验失败 / Phase 14B WeChat fill audit ledger check failed",
+    "phase14b_live_status_stale": "Phase 14B 10倍逐仓模拟盘状态更新超时 / Phase 14B live paper status stale",
+    "phase14b_live_status_degraded_fail_closed": "Phase 14B 10倍逐仓模拟盘触发保护暂停 / Phase 14B live paper fail-closed",
+    "phase14b_live_status_error": "Phase 14B 10倍逐仓模拟盘状态读取异常 / Phase 14B live paper status error",
     "parameter_freeze_drift_detected": "策略参数或选择契约冻结漂移 / Frozen parameter or policy drift detected",
     "phase13a_live_status_stale": "历史盈利候选实时模拟盘更新超时 / Phase 13A live paper status stale",
     "phase13a_live_status_degraded_fail_closed": "历史盈利候选实时模拟盘触发保护暂停 / Phase 13A live strategy fail-closed",
@@ -59,6 +68,9 @@ FAIL_LABEL_MAP: dict[str, str] = {
     "phase13bc_7sleeve_live_status_stale": "7子策略14币永续组合实时状态更新超时 / Phase 13BC 7-sleeve live status stale",
     "phase13bc_7sleeve_live_status_degraded_fail_closed": "7子策略14币永续组合触发保护暂停 / Phase 13BC 7-sleeve fail-closed",
     "phase13bc_7sleeve_live_status_error": "7子策略14币永续组合状态读取异常 / Phase 13BC 7-sleeve status error",
+    "phase14_10x_live_status_stale": "10倍逐仓模拟盘状态更新超时 / Phase 14 10x live paper status stale",
+    "phase14_10x_live_status_degraded_fail_closed": "10倍逐仓模拟盘触发保护暂停 / Phase 14 10x live paper fail-closed",
+    "phase14_10x_live_status_error": "10倍逐仓模拟盘状态读取异常 / Phase 14 10x live status error",
     "watchdog_overall_status_critical": "运维监控状态严重异常 / System health monitor critical",
 }
 
@@ -176,8 +188,19 @@ def _check_live_status_freshness(status_path: object) -> dict[str, object]:
             doc = json.loads(sp.read_text(encoding="utf-8"))
             upd_u = doc.get("updated_at_utc")
             age_s = (utc_now() - to_utc(str(upd_u))).total_seconds() if upd_u else None
-            fc_list = [str(s.get("strategy_id")) for s in (doc.get("strategies") or []) if s.get("fail_closed_reason")]
-            st_lbl = "STALE" if (age_s is None or age_s > 2400.0) else ("DEGRADED_FAIL_CLOSED" if fc_list else "FRESH")
+            fc_list = [
+                str(s.get("strategy_id") or s.get("portfolio_id"))
+                for s in (doc.get("strategies") or doc.get("portfolios") or [])
+                if s.get("fail_closed_reason")
+            ]
+            top_status = str(doc.get("status") or "").upper()
+            if top_status == "DEGRADED_FAIL_CLOSED" and not fc_list:
+                fc_list = [str(doc.get("reason") or "DEGRADED_FAIL_CLOSED")]
+            st_lbl = (
+                "STALE"
+                if (age_s is None or age_s > 2400.0)
+                else ("DEGRADED_FAIL_CLOSED" if (fc_list or top_status == "DEGRADED_FAIL_CLOSED") else ("ERROR" if top_status == "ERROR" else "FRESH"))
+            )
             res = {
                 "status": st_lbl,
                 "age_seconds": round(age_s, 1) if age_s is not None else None,
@@ -226,6 +249,12 @@ def _reconfirm_failures_once(cfg: AppConfig, initial_failures: list[str], delay_
                 still_bad = WeChatRecommendationProspectiveLedger(cfg.artifacts_dir / "phase13bc", read_only=True).verify_integrity().get("status") != "PASS"
             elif fail_code == "phase13bc_7sleeve_ledger_integrity_fail":
                 still_bad = Phase13BCSevenSleeveLedger(cfg.artifacts_dir / "phase13bc", read_only=True).verify_integrity().get("status") != "PASS"
+            elif fail_code == "phase14_10x_paper_ledger_integrity_fail":
+                still_bad = Phase14LeveragedPaperLedger(cfg.artifacts_dir / "phase14", read_only=True).verify_integrity().get("status") != "PASS"
+            elif fail_code == "phase14b_paper_ledger_integrity_fail":
+                still_bad = Phase14BLivePaperLedger(cfg.artifacts_dir / "phase14b", read_only=True).verify_integrity().get("status") != "PASS"
+            elif fail_code == "phase14b_wechat_audit_ledger_integrity_fail":
+                still_bad = Phase14BWeChatFillAuditLedger(cfg.artifacts_dir / "phase14b", read_only=True).verify_integrity().get("status") != "PASS"
             elif fail_code == "parameter_freeze_drift_detected":
                 still_bad = verify_prospective_parameter_freeze(cfg, require_initialized=True).get("status") != "PASS"
             elif fail_code.startswith("phase13a_live_status_"):
@@ -236,6 +265,12 @@ def _reconfirm_failures_once(cfg: AppConfig, initial_failures: list[str], delay_
                 still_bad = st_cur in ("STALE", "DEGRADED_FAIL_CLOSED", "ERROR")
             elif fail_code.startswith("phase13bc_7sleeve_live_status_"):
                 st_cur = str(_check_live_status_freshness(cfg.artifacts_dir / "phase13bc" / "phase13bc_7sleeve_live_status.json").get("status", ""))
+                still_bad = st_cur in ("STALE", "DEGRADED_FAIL_CLOSED", "ERROR")
+            elif fail_code.startswith("phase14_10x_live_status_"):
+                st_cur = str(_check_live_status_freshness(cfg.artifacts_dir / "phase14" / "phase14_10x_live_status.json").get("status", ""))
+                still_bad = st_cur in ("STALE", "DEGRADED_FAIL_CLOSED", "ERROR")
+            elif fail_code.startswith("phase14b_live_status_"):
+                st_cur = str(_check_live_status_freshness(cfg.artifacts_dir / "phase14b" / "phase14b_live_status.json").get("status", ""))
                 still_bad = st_cur in ("STALE", "DEGRADED_FAIL_CLOSED", "ERROR")
             elif fail_code == "watchdog_overall_status_critical":
                 still_bad = str(run_watchdog_health_check(cfg).get("overall_status", "")).upper() == "CRITICAL"
@@ -352,11 +387,16 @@ def main() -> None:
     p13b_integ = Phase13BProspectiveLedger(cfg.artifacts_dir / "phase13b", read_only=True).verify_integrity()
     p13bc_wx_rec_integ = WeChatRecommendationProspectiveLedger(cfg.artifacts_dir / "phase13bc", read_only=True).verify_integrity()
     p13bc_7s_integ = Phase13BCSevenSleeveLedger(cfg.artifacts_dir / "phase13bc", read_only=True).verify_integrity()
+    p14_10x_integ = Phase14LeveragedPaperLedger(cfg.artifacts_dir / "phase14", read_only=True).verify_integrity()
+    p14b_paper_integ = Phase14BLivePaperLedger(cfg.artifacts_dir / "phase14b", read_only=True).verify_integrity()
+    p14b_wx_audit_integ = Phase14BWeChatFillAuditLedger(cfg.artifacts_dir / "phase14b", read_only=True).verify_integrity()
     param_freeze_check = verify_prospective_parameter_freeze(cfg, require_initialized=True)
 
     p13a_freshness = _check_live_status_freshness(cfg.artifacts_dir / "phase13a" / "phase13a_live_status.json")
     p13b_freshness = _check_live_status_freshness(cfg.artifacts_dir / "phase13b" / "phase13b_live_status.json")
     p13bc_7s_freshness = _check_live_status_freshness(cfg.artifacts_dir / "phase13bc" / "phase13bc_7sleeve_live_status.json")
+    p14_10x_freshness = _check_live_status_freshness(cfg.artifacts_dir / "phase14" / "phase14_10x_live_status.json")
+    p14b_freshness = _check_live_status_freshness(cfg.artifacts_dir / "phase14b" / "phase14b_live_status.json")
 
     initial_failures: list[str] = []
     if wd.get("ledger_integrity", {}).get("status") != "PASS":
@@ -379,6 +419,12 @@ def main() -> None:
         initial_failures.append("phase13bc_wechat_rec_ledger_integrity_fail")
     if p13bc_7s_integ.get("status") != "PASS":
         initial_failures.append("phase13bc_7sleeve_ledger_integrity_fail")
+    if p14_10x_integ.get("status") != "PASS":
+        initial_failures.append("phase14_10x_paper_ledger_integrity_fail")
+    if p14b_paper_integ.get("status") != "PASS":
+        initial_failures.append("phase14b_paper_ledger_integrity_fail")
+    if p14b_wx_audit_integ.get("status") != "PASS":
+        initial_failures.append("phase14b_wechat_audit_ledger_integrity_fail")
     if param_freeze_check.get("status") != "PASS":
         initial_failures.append("parameter_freeze_drift_detected")
     if p13a_freshness.get("status") in ("STALE", "DEGRADED_FAIL_CLOSED", "ERROR"):
@@ -387,6 +433,10 @@ def main() -> None:
         initial_failures.append(f"phase13b_live_status_{str(p13b_freshness.get('status')).lower()}")
     if p13bc_7s_freshness.get("status") in ("STALE", "DEGRADED_FAIL_CLOSED", "ERROR"):
         initial_failures.append(f"phase13bc_7sleeve_live_status_{str(p13bc_7s_freshness.get('status')).lower()}")
+    if p14_10x_freshness.get("status") in ("STALE", "DEGRADED_FAIL_CLOSED", "ERROR"):
+        initial_failures.append(f"phase14_10x_live_status_{str(p14_10x_freshness.get('status')).lower()}")
+    if p14b_freshness.get("status") in ("STALE", "DEGRADED_FAIL_CLOSED", "ERROR"):
+        initial_failures.append(f"phase14b_live_status_{str(p14b_freshness.get('status')).lower()}")
     if str(wd.get("overall_status", "")).upper() == "CRITICAL":
         initial_failures.append("watchdog_overall_status_critical")
 
@@ -471,6 +521,11 @@ def main() -> None:
         "phase13bc_wechat_rec_ledger_integrity": p13bc_wx_rec_integ,
         "phase13bc_7sleeve_ledger_integrity": p13bc_7s_integ,
         "phase13bc_7sleeve_live_status_freshness": p13bc_7s_freshness,
+        "phase14_10x_paper_ledger_integrity": p14_10x_integ,
+        "phase14_10x_live_status_freshness": p14_10x_freshness,
+        "phase14b_paper_ledger_integrity": p14b_paper_integ,
+        "phase14b_wechat_audit_ledger_integrity": p14b_wx_audit_integ,
+        "phase14b_live_status_freshness": p14b_freshness,
         "prospective_parameter_freeze_check": param_freeze_check,
         "dynamic_performance_refresh": dyn_refresh_status,
         "phase10b_dashboard_refresh": p10b_refresh_status,
