@@ -432,8 +432,24 @@ def test_phase14b_live_e2e_parity_inception_hard_stop_funding_and_deleted_db(
     def _mock_live_feeds(_cfg):
         if state_box["stale"]:
             return ({"BTC": {"stale": True}, "ETH": {"stale": True}, "SOL": {"stale": True}}, {}, {})
+        last_close = ts[state_box["end_idx"] - 1] + pd.Timedelta(hours=4)
+        obs_iso = (last_close + pd.Timedelta(minutes=9)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        px = float(state_box["mark_px"])
         marks = {
-            s: {"snapshot_ts_utc": "2026-12-15T00:00:00Z", "mark_price": state_box["mark_px"], "swap_mid": state_box["mark_px"], "funding_rate_current": 0.0001, "age_seconds": 30.0, "stale": False}
+            s: {
+                "snapshot_ts_utc": obs_iso,
+                "mark_price": px,
+                "swap_mid": px,
+                "funding_rate_current": 0.0001,
+                "age_seconds": 30.0,
+                "stale": False,
+                "orderbook_ts_utc": obs_iso,
+                "orderbook_age_seconds": 30.0,
+                "orderbook_stale": False,
+                "best_bid": px * 0.9999,
+                "best_ask": px * 1.0001,
+                "spread_bps": 2.0,
+            }
             for s in ("BTC", "ETH", "SOL")
         }
         return marks, {s: okx_oi_df for s in ("BTC", "ETH", "SOL")}, {}

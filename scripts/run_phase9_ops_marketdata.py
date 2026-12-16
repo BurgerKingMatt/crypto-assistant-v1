@@ -9,6 +9,7 @@ from crypto_assistant_v1.config import load_config
 from crypto_assistant_v1.phase10.microstructure_extended import collect_phase10_full_microstructure_cycle
 from crypto_assistant_v1.phase13a.live_marketdata import collect_phase13a_market_data
 from crypto_assistant_v1.phase13bc.live_14perp_marketdata import collect_phase13bc_14perp_market_data
+from crypto_assistant_v1.phase14c.okx_point_in_time_collector import collect_okx_point_in_time_evidence
 from crypto_assistant_v1.safety import assert_safety_contract, redact_secrets
 
 
@@ -39,6 +40,14 @@ def main() -> None:
         res["phase13bc_14perp_marketdata"] = collect_phase13bc_14perp_market_data(cfg)
     except Exception as exc:
         res["phase13bc_14perp_marketdata"] = {
+            "status": "ERROR",
+            "error": redact_secrets(f"{type(exc).__name__}: {exc}"),
+        }
+    # Isolated Phase 14C native OKX point-in-time OI, funding, mark price, L2 book & public tick trades
+    try:
+        res["phase14c_okx_pit_evidence"] = collect_okx_point_in_time_evidence(cfg)
+    except Exception as exc:
+        res["phase14c_okx_pit_evidence"] = {
             "status": "ERROR",
             "error": redact_secrets(f"{type(exc).__name__}: {exc}"),
         }

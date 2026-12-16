@@ -1259,3 +1259,157 @@ def render_bilingual_phase14_leveraged_daily_summary(
     lines.append("---")
     lines.append(BILINGUAL_DISCLAIMER)
     return title, "\n".join(lines)
+
+
+def render_bilingual_phase14b_research_signal(
+    *,
+    portfolio_label_zh: str,
+    portfolio_label_en: str,
+    instrument: str,
+    action: str,
+    observed_price: float | None,
+    entry_range: list[float] | None,
+    stop_loss_text_zh: str,
+    stop_loss_text_en: str,
+    exit_rule_zh: str,
+    exit_rule_en: str,
+    signal_expiration_utc: datetime | str | None,
+    exchange_leverage_x: float,
+    allocated_margin_usdt: float | None,
+    allocated_margin_pct: float,
+    portfolio_margin_cap_pct: float | None = None,
+    effective_exposure_x: float,
+    estimated_liq_price: float | None,
+    liq_note_zh: str | None = None,
+    liq_note_en: str | None = None,
+    observed_at_utc: datetime | str | None = None,
+    now_utc: datetime | None = None,
+) -> tuple[str, str]:
+    """Phase 14C Requirement #9 — Separate bilingual Phase 14B research signal channel renderer.
+
+    Strictly separate from the primary unified recommendation channel; explicitly displays all 10 required fields:
+    Instrument, LONG/SHORT/NO_ACTION, Entry range, Stop loss, Take profit / exit rule, Signal expiration,
+    Exchange leverage, Allocated margin, Effective exposure, and Estimated liquidation price.
+    """
+    dt_utc = now_utc or datetime.now(timezone.utc)
+    if dt_utc.tzinfo is None:
+        dt_utc = dt_utc.replace(tzinfo=timezone.utc)
+    act_u = str(action or "NO_ACTION").upper()
+    if act_u in ("OPEN_LONG", "LONG"):
+        act_hdr = "🟢 做多研究信号 | LONG"
+        act_disp = "LONG（做多 / 10x 逐仓研究）"
+    elif act_u in ("OPEN_SHORT", "SHORT"):
+        act_hdr = "🔴 做空研究信号 | SHORT"
+        act_disp = "SHORT（做空 / 10x 逐仓研究）"
+    elif "STOP" in act_u or "LIQ" in act_u:
+        act_hdr = "🛑 止损/强平事件 | STOP / RISK EXIT"
+        act_disp = f"{act_u}（平仓退出 / Risk Exit）"
+    elif "CLOSE" in act_u or "EXIT" in act_u or "MAX_HOLD" in act_u:
+        act_hdr = "🟡 平仓研究信号 | CLOSE"
+        act_disp = f"{act_u}（退出平仓 / Exit）"
+    else:
+        act_hdr = "⚪ 暂时观望 | NO_ACTION"
+        act_disp = "NO_ACTION（当前空仓观望 / No Active Entry）"
+
+    title = f"🧪 独立研究频道 · {act_hdr} · {instrument}"[:96]
+    obs_px_txt = format_price(observed_price, instrument) if observed_price is not None else "待确认 / N/A"
+    obs_time_txt = format_cst_time(observed_at_utc, fallback_utc=dt_utc, include_year=True)
+    exp_txt = format_cst_time(signal_expiration_utc, fallback_utc=dt_utc, include_year=True)
+
+    if isinstance(entry_range, (list, tuple)) and len(entry_range) == 2:
+        er_txt = f"{format_price(entry_range[0], instrument)} – {format_price(entry_range[1], instrument)}（顺价更优可成交，逆向追价上限 25 bps / favorable fills allowed, max 25 bps adverse chase）"
+    else:
+        er_txt = "无入场（当前观望）/ N/A (NO_ACTION — no entry order)"
+
+    if allocated_margin_usdt is not None and allocated_margin_usdt > 0:
+        cap_s = f"；组合上限 {portfolio_margin_cap_pct:.1f}%" if portfolio_margin_cap_pct is not None else ""
+        cap_en = f", {portfolio_margin_cap_pct:.1f}% portfolio cap" if portfolio_margin_cap_pct is not None else ""
+        marg_txt = f"${allocated_margin_usdt:,.2f} USDT（单仓占权益 {allocated_margin_pct:.1f}%{cap_s} / {allocated_margin_pct:.1f}% of equity{cap_en}）"
+    else:
+        cap_val = portfolio_margin_cap_pct if portfolio_margin_cap_pct is not None else allocated_margin_pct
+        marg_txt = f"$0.00 USDT（当前空仓；组合开仓上限 {cap_val:.1f}% 权益 / Flat; max {cap_val:.1f}% equity cap）"
+
+    if estimated_liq_price is not None and estimated_liq_price > 0:
+        liq_txt = f"**{format_price(estimated_liq_price, instrument)}**（按 OKX 逐仓维持保证金档位实时测算）"
+    else:
+        liq_txt = f"{liq_note_zh or '当前空仓无强平价（10x 逐仓开仓后理论强平距约 9.1%，盘中 4.5% 硬止损前置保护）'} / {liq_note_en or 'Flat — no active liq price (~9.1% 10x isolated distance; 4.5% hard stop active)'}"
+
+    lines = [
+        "**频道隔离提示 / Channel Isolation**：🧪 独立 10x 模拟研究频道（与主统一推荐频道严格物理隔离，不混算收益） / Separate 10x Paper Research Channel (strictly isolated from Primary Recommendation Channel).",
+        f"**模拟组合 / Portfolio**：{portfolio_label_zh} / {portfolio_label_en}",
+        "",
+        f"- **标的 / Instrument**：{format_instrument_body(instrument, 'OKX')} 永续 / Perpetual",
+        f"- **研究方向 / Action**：**{act_disp}**",
+        f"- **当前参考价 / Observed Price**：{obs_px_txt}（{obs_time_txt}）",
+        f"- **参考入场区间 / Entry Range**：{er_txt}",
+        f"- **止损规则 / Stop Loss**：{stop_loss_text_zh} / {stop_loss_text_en}",
+        f"- **止盈与退出规则 / Take Profit or Exit Rule**：{exit_rule_zh} / {exit_rule_en}",
+        f"- **信号有效期 / Signal Expiration**：{exp_txt}",
+        f"- **交易所杠杆 / Exchange Leverage**：{exchange_leverage_x:.0f}x 逐仓 / {exchange_leverage_x:.0f}x Isolated",
+        f"- **保证金分配 / Allocated Margin**：{marg_txt}",
+        f"- **有效敞口 / Effective Exposure**：{effective_exposure_x:.2f}x",
+        f"- **预估强平价 / Est. Liquidation Price**：{liq_txt}",
+        "",
+        "---",
+        BILINGUAL_DISCLAIMER,
+    ]
+    return title, "\n".join(lines)
+
+
+def render_bilingual_phase14c_prospective_daily_report(
+    *,
+    phase14c_live_status: dict[str, Any] | None,
+    report_slot_label: str | None = None,
+    now_utc: datetime | None = None,
+) -> tuple[str, str]:
+    """Phase 14C Requirement #10 — Separate bilingual daily prospective profitability & execution validation report."""
+    dt_utc = now_utc or datetime.now(timezone.utc)
+    if dt_utc.tzinfo is None:
+        dt_utc = dt_utc.replace(tzinfo=timezone.utc)
+    cst = dt_utc.astimezone(CST_TZ)
+    slot_txt = f" · {report_slot_label}" if report_slot_label else f" · {cst.strftime('%m-%d %H:%M')}"
+    title = f"🔬 前瞻验证日报 | PROSPECTIVE VALIDATION REPORT{slot_txt}"[:96]
+
+    st = phase14c_live_status or {}
+    ports = st.get("portfolios_benchmark_attribution") or []
+    cps = {c.get("portfolio_id"): c for c in (st.get("checkpoints_evaluation") or [])}
+    pit = st.get("okx_pit_evidence_store") or {}
+    integ = st.get("ledger_integrity") or {}
+
+    lines = [
+        f"**更新时间 / Updated**：{format_cst_time(dt_utc, include_year=True)}",
+        "**独立频道说明 / Separate Channel**：Phase 14B/14C 严格前瞻执行与基准归因日报（仅统计真实前瞻成交，绝不计入停机回溯重建） / Strictly prospective forward fills only — zero downtime reconstructions.",
+        f"**系统与数据健康 / System & Native OKX PIT**：预注册时间戳 `{st.get('preregistration_timestamp_audit_status', 'UNKNOWN')}` · 验证账本 `{integ.get('status', 'UNKNOWN')}` · 原生OKX实盘取证 `{pit.get('status', 'UNKNOWN')}`",
+        "",
+    ]
+
+    if not ports:
+        lines.append("- 暂无已激活的前瞻验证组合数据 / No active prospective validation portfolios found.")
+    else:
+        for p in ports:
+            pid = str(p.get("portfolio_id", ""))
+            pf = p.get("performance") or {}
+            bm = p.get("isolated_matched_benchmarks") or {}
+            at = p.get("attribution") or {}
+            cp_info = cps.get(pid) or {}
+            lbl = "10x逐仓·20%保证金 OI+费率突破v2" if "20PCT" in pid else "10x逐仓·10%保证金 OI+费率突破v2"
+            wr = pf.get("win_rate_pct")
+            wr_txt = f"{float(wr):.1f}%" if wr is not None else "样本不足 (0笔) / N/A (0 settled)"
+            elapsed_d = float(cp_info.get("elapsed_days_wallclock") or 0.0)
+            cp_tags = " · ".join(
+                f"{c['target_days']}d:{'待满窗' if 'INSUFFICIENT' in str(c['status']) else c['status']}"
+                for c in (cp_info.get("checkpoints") or [])
+            )
+            lines.extend([
+                f"### {lbl}（{float(p.get('exchange_leverage_x', 10.0)):.0f}x 逐仓 / {float(p.get('margin_allocation_pct', 0.0)):.0f}% 保证金）",
+                f"- **已实现 / 未实现 / 总盯市净利**：{format_pnl_usdt(pf.get('realized_net_pnl_usdt'))} / {format_pnl_usdt(pf.get('unrealized_mtm_pnl_usdt'))} / **{format_pnl_usdt(pf.get('total_mtm_pnl_usdt'))}**（{format_pct(float(pf.get('total_mtm_roi_pct') or 0.0))}）",
+                f"- **胜率与回撤 / Win Rate & Drawdown**：胜率 {wr_txt} · 最大回撤 {float(pf.get('max_drawdown_pct') or 0.0):.2f}%",
+                f"- **成本与强平 / Fees, Slippage, Funding & Liqs**：手续费 ${float(pf.get('fees_usdt') or 0.0):.2f} · 滑点 ${float(pf.get('slippage_usdt') or 0.0):.2f} · 资金费率 {format_pnl_usdt(pf.get('funding_pnl_usdt'))} · 强平 **{int(pf.get('liquidation_count') or 0)} 次**",
+                f"- **基准对比与归因 / Benchmarks & Alpha**：匹配Beta {format_pnl_usdt(at.get('matched_market_beta_usdt'))} · 净择时Alpha {format_pnl_usdt(at.get('net_timing_alpha_usdt'))} · 同窗EW3(1x) {format_pnl_usdt(bm.get('ew3_1x_passive_long_pnl_usdt'))} · BTC(1x) {format_pnl_usdt(bm.get('btc_1x_passive_long_pnl_usdt'))}",
+                f"- **累计前瞻样本 / Forward Sample**：已运行 {elapsed_d:.2f} 天 · 已评 {int(p.get('eligible_4h_bars_evaluated') or 0)} 根4H柱 · 已结算 {int(pf.get('settled_trades') or 0)} 笔 · 在途 {int(pf.get('open_positions_count') or 0)} 笔 · 漏单 {int(p.get('missed_signals_count') or 0)} 笔",
+                f"- **检查点进度 / Checkpoints (7/30/60/90d)**：{cp_tags or '均待满窗 / INSUFFICIENT_OBSERVATION_WINDOW'}",
+                "",
+            ])
+
+    lines.extend(["---", BILINGUAL_DISCLAIMER])
+    return title, "\n".join(lines)

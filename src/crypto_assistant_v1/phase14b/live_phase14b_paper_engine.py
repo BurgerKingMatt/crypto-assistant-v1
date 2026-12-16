@@ -50,6 +50,16 @@ from crypto_assistant_v1.phase14.leveraged_margin_engine import (
 )
 from crypto_assistant_v1.safety import PROJECT_ROOT, assert_safety_contract, assert_workspace_path
 
+# Phase 14B-R BLOCKING-01 & BLOCKING-02 Strict Execution Realism Constants:
+# - Historical catchup bars NEVER open prospective paper fills (emit MISSED_SIGNAL + read-only HISTORICAL_RECONSTRUCTION).
+# - Live entries require post-bar-close arrival within MAX_SIGNAL_ENTRY_DELAY_SECONDS, fresh executable OKX L2 bid/ask
+#   strictly observed >= bar_close_utc, and executable price within MAX_ENTRY_RANGE_DEVIATION_BPS of bar close.
+# - Confirmed-bar OHLC checks NEVER assume stop executes before liquidation if conservative intrabar bounds cross liq_px.
+MAX_SIGNAL_ENTRY_DELAY_SECONDS: float = 1800.0  # 30-minute signal validity window after 4H bar close
+MAX_EXECUTABLE_QUOTE_AGE_SECONDS: float = 300.0  # L2 bid/ask must be <= 5 minutes old
+MAX_ENTRY_RANGE_DEVIATION_BPS: float = 25.0  # Reject entries whose executable bid/ask chased > 25 bps beyond bar close
+LIVE_MARK_TRADE_DIVERGENCE_BUFFER_PCT: float = 0.0075  # 0.75% conservative mark-vs-trade divergence bound on OHLC bars
+
 PHASE14B_PREREGISTERED_PORTFOLIOS: tuple[dict[str, Any], ...] = (
     {
         "portfolio_id": "P14B_LIVE_OI_FUND_CLOSECONF_10X_20PCT",
@@ -440,9 +450,12 @@ class Phase14BLivePaperLedger:
 
 def _load_live_mark_oi_and_1m_extremes(
     cfg: AppConfig,
+    *,
+    now_dt_override: datetime | None = None,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, pd.DataFrame], dict[str, pd.DataFrame]]:
     """Read-only loader from `microstructure_stream.db`:
-    1. Live OKX mark prices (`<= 1800s` freshness threshold matching Phase 14!).
+    1. Live OKX mark prices (`<= 1800s` freshness threshold) AND executable OKX L2 orderbook `best_bid`/`best_ask`
+       (`<= 300s` freshness threshold for BLOCKING-01/02 live entry & exit realism).
     2. Pure OKX `timeframe='5m'` OI resampled strictly via `resample('4h', origin='epoch', label='right', closed='left').last()`
        matching historical Bybit `timestamp=T` bar-open alignment (NO mixed `1h`/`5m`, NO cross-venue raw-level stitch!).
     3. Recent 1m OKX swap OHLCV bars for intrabar 4.5% hard catastrophe stop & liquidation checks on forming bars.
@@ -456,7 +469,9 @@ def _load_live_mark_oi_and_1m_extremes(
     con = _open_sqlite_readonly_wal_safe(ms_db)
     if con is None:
         return marks, okx_oi_4h, live_1m
-    now_dt = datetime.now(timezone.utc)
+    now_dt = now_dt_override or datetime.now(timezone.utc)
+    if now_dt.tzinfo is None:
+        now_dt = now_dt.replace(tzinfo=timezone.utc)
     try:
         for sym in CORE_PERP_SYMBOLS:
             row = con.execute(
@@ -464,8 +479,20 @@ def _load_live_mark_oi_and_1m_extremes(
                 "FROM funding_and_basis_snapshots WHERE symbol = ? ORDER BY id DESC LIMIT 1",
                 (sym,),
             ).fetchone()
+            ob_row = con.execute(
+                "SELECT snapshot_ts_utc, best_bid, best_ask, spread_bps "
+                "FROM orderbook_snapshots WHERE symbol = ? ORDER BY id DESC LIMIT 1",
+                (sym,),
+            ).fetchone()
             if row:
                 age_s = (now_dt - to_utc(str(row[0]))).total_seconds()
+                ob_ts_u = str(ob_row[0]) if ob_row else None
+                ob_age_s = (now_dt - to_utc(ob_ts_u)).total_seconds() if ob_ts_u else None
+                bb = float(ob_row[1]) if (ob_row and ob_row[1] is not None) else None
+                ba = float(ob_row[2]) if (ob_row and ob_row[2] is not None) else None
+                sp_bps = float(ob_row[3]) if (ob_row and ob_row[3] is not None) else (
+                    ((ba - bb) / max(0.5 * (ba + bb), 1e-12)) * 10_000.0 if (bb and ba and ba >= bb) else None
+                )
                 marks[sym] = {
                     "snapshot_ts_utc": str(row[0]),
                     "mark_price": float(row[1]),
@@ -473,6 +500,14 @@ def _load_live_mark_oi_and_1m_extremes(
                     "funding_rate_current": float(row[3] or 0.0),
                     "age_seconds": round(age_s, 1),
                     "stale": bool(age_s > 1800.0),  # 1800s parity with Phase 14!
+                    "orderbook_ts_utc": ob_ts_u,
+                    "orderbook_age_seconds": round(ob_age_s, 1) if ob_age_s is not None else None,
+                    "orderbook_stale": bool(
+                        ob_age_s is None or ob_age_s < -5.0 or ob_age_s > MAX_EXECUTABLE_QUOTE_AGE_SECONDS
+                    ),
+                    "best_bid": bb,
+                    "best_ask": ba,
+                    "spread_bps": round(sp_bps, 4) if sp_bps is not None else None,
                 }
 
             # BLOCKING-2 FIX: Filter strictly `AND timeframe = '5m'` (non-overlapping `1h` strictly prior only!)
@@ -613,8 +648,23 @@ def run_phase14b_live_paper_cycle(
     cfg: AppConfig | None = None,
     *,
     write_root_deliverable: bool = False,
+    now_utc_override: datetime | None = None,
+    max_signal_entry_delay_seconds: float = MAX_SIGNAL_ENTRY_DELAY_SECONDS,
+    max_entry_range_deviation_bps: float = MAX_ENTRY_RANGE_DEVIATION_BPS,
 ) -> dict[str, Any]:
-    """Execute one idempotent, fail-closed, flock-protected Phase 14B live paper research cycle."""
+    """Execute one idempotent, fail-closed, flock-protected Phase 14B live paper research cycle.
+
+    Phase 14B-R BLOCKING-01 & BLOCKING-02 Execution Realism Guarantees:
+    - Historical catchup bars NEVER open prospective paper positions (emit `MISSED_SIGNAL` and keep any
+      shadow reconstruction strictly in `offline_downtime_shadow_reconstructions` excluded from prospective PnL).
+    - Live entries ONLY execute as `ACTUAL_FORWARD_PAPER_FILL` when `bar_close_utc` is the latest common bar,
+      `(now - bar_close_utc) <= max_signal_entry_delay_seconds` (not expired), a fresh post-bar-close OKX L2
+      bid/ask quote (`quote_ts >= bar_close_utc`, `age <= 300s`) exists, and executable `best_ask` (LONG) /
+      `best_bid` (SHORT) lies within `max_entry_range_deviation_bps` of bar close.
+    - Existing open positions exposed during downtime or live bars apply funding-adjusted maintenance margin
+      FIRST and enforce conservative stop-vs-liquidation bounds (NEVER assuming stop fills ahead of liquidation
+      when intrabar/mark-divergence bounds cross `liq_price_est`, and removing artificial 2.5% stop-slip caps).
+    """
     safety = assert_safety_contract()
     cfg = cfg or load_config()
     p14b_dir = assert_workspace_path(cfg.artifacts_dir / "phase14b")
@@ -630,8 +680,14 @@ def run_phase14b_live_paper_cycle(
             ledger = Phase14BLivePaperLedger(p14b_dir, read_only=False)
             cp = LeveragedCostProfile()
             tiers = load_okx_tiers_by_mode(margin_mode="ISOLATED")
-            live_marks, okx_oi_4h, live_1m = _load_live_mark_oi_and_1m_extremes(cfg)
-            now_dt = datetime.now(timezone.utc)
+            live_marks, okx_oi_4h, live_1m = (
+                _load_live_mark_oi_and_1m_extremes(cfg)
+                if now_utc_override is None
+                else _load_live_mark_oi_and_1m_extremes(cfg, now_dt_override=now_utc_override)
+            )
+            now_dt = now_utc_override or datetime.now(timezone.utc)
+            if now_dt.tzinfo is None:
+                now_dt = now_dt.replace(tzinfo=timezone.utc)
 
             # 1. Validate freshness across ALL 3 symbols (mark price, pure OKX 5m OI, settled 8h funding, closed 4h bars)
             raw_4h: dict[str, pd.DataFrame] = {}
@@ -694,8 +750,43 @@ def run_phase14b_live_paper_cycle(
             latest_common_bar_close_iso = latest_common_bar_close_ts.strftime("%Y-%m-%dT%H:%M:%SZ") if latest_common_bar_close_ts is not None else None
 
             port_summaries: list[dict[str, Any]] = []
+            offline_shadow_reconstructions: list[dict[str, Any]] = []
             tot_emitted = 0
             overall_status = "DEGRADED_FAIL_CLOSED" if (stale_reasons or latest_common_bar_close_ts is None) else "OK"
+
+            def _read_portfolio_audit_meta(pid_m: str) -> dict[str, Any]:
+                con_m = _open_sqlite_readonly_wal_safe(ledger.db_path)
+                if con_m is None:
+                    return {}
+                try:
+                    act_r = con_m.execute(
+                        "SELECT bar_close_utc, recorded_at_utc FROM p14b_paper_events "
+                        "WHERE portfolio_id = ? AND event_type = 'PORTFOLIO_ACTIVATED' ORDER BY seq_id ASC LIMIT 1",
+                        (pid_m,),
+                    ).fetchone()
+                    missed_n = int(con_m.execute(
+                        "SELECT COUNT(*) FROM p14b_paper_events WHERE portfolio_id = ? AND event_type = 'MISSED_SIGNAL'",
+                        (pid_m,),
+                    ).fetchone()[0])
+                    fwd_n = int(con_m.execute(
+                        "SELECT COUNT(*) FROM p14b_paper_events WHERE portfolio_id = ? AND event_type IN ('OPEN_LONG', 'OPEN_SHORT')",
+                        (pid_m,),
+                    ).fetchone()[0])
+                    act_wm = str(act_r[0]) if act_r else None
+                    first_elig = (
+                        (pd.Timestamp(to_utc(act_wm)) + pd.Timedelta(hours=4)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                        if act_wm
+                        else None
+                    )
+                    return {
+                        "activation_bar_close_watermark_utc": act_wm,
+                        "activation_recorded_at_utc": str(act_r[1]) if act_r else None,
+                        "first_eligible_signal_bar_close_utc": first_elig,
+                        "missed_signals_count": missed_n,
+                        "actual_forward_fills_count": fwd_n,
+                    }
+                finally:
+                    con_m.close()
 
             for spec in verified_portfolios:
                 ledger.ensure_portfolio_initialized(spec)
@@ -704,6 +795,7 @@ def run_phase14b_live_paper_cycle(
 
                 # MAJOR-2 FIX: When degraded/fail-closed, DO NOT overwrite MTM/PeakDD/DB state! Preserve last valid ledger state!
                 if overall_status == "DEGRADED_FAIL_CLOSED":
+                    am = _read_portfolio_audit_meta(st["portfolio_id"])
                     port_summaries.append({
                         "portfolio_id": st["portfolio_id"],
                         "strategy_id": st["strategy_id"],
@@ -722,6 +814,7 @@ def run_phase14b_live_paper_cycle(
                         "liquidation_count": st["liquidation_count"],
                         "last_bar_close_utc": st.get("last_bar_close_utc"),
                         "fail_closed_reason": ";".join(stale_reasons) if stale_reasons else "NO_COMMON_BAR",
+                        **am,
                     })
                     continue
 
@@ -744,11 +837,54 @@ def run_phase14b_live_paper_cycle(
 
                 evs: list[dict[str, Any]] = []
 
-                def _close_live_pos(sym_c: str, pos_c: dict[str, Any], exit_px_c: float, reason_c: str, bar_iso_c: str, slip_usdt_c: float, is_liq_c: bool) -> None:
+                def _apply_funding_up_to(sym_f: str, pos_f: dict[str, Any], up_to_ts: pd.Timestamp, ref_px_f: float) -> bool:
+                    """Apply settled 8h funding strictly in `(last_funding_settled_utc, up_to_ts]` to isolated collateral
+                    and recompute OKX maintenance-margin liquidation price. Returns True if funding depleted collateral."""
+                    f_from = pd.Timestamp(to_utc(str(pos_f.get("last_funding_settled_utc") or pos_f["bar_close_utc"])))
+                    if up_to_ts <= f_from:
+                        return False
+                    f_sum = _funding_sum_interval(sym_fmaps[sym_f], f_from, up_to_ts)
+                    settled_in = [t for t in sym_fmaps[sym_f].keys() if f_from < t <= up_to_ts]
+                    if settled_in:
+                        pos_f["last_funding_settled_utc"] = max(settled_in).strftime("%Y-%m-%dT%H:%M:%SZ")
+                    if f_sum == 0.0:
+                        return False
+                    side_sf = 1 if pos_f["side"] == "LONG" else -1
+                    fc = -side_sf * abs(float(pos_f["qty_base"]) * ref_px_f) * f_sum
+                    pos_f["accrued_funding_usdt"] = round(float(pos_f.get("accrued_funding_usdt", 0.0)) + fc, 4)
+                    pos_f["isolated_collateral_usdt"] = round(max(0.0, float(pos_f["isolated_collateral_usdt"]) + fc), 4)
+                    st["total_funding_pnl_usdt"] = round(float(st["total_funding_pnl_usdt"]) + fc, 4)
+                    if float(pos_f["isolated_collateral_usdt"]) <= 0.0:
+                        return True
+                    new_liq, _, _ = compute_exact_isolated_liq_price(
+                        symbol=sym_f, side=pos_f["side"], entry_fill_price=float(pos_f["entry_fill_price"]),
+                        qty_base=float(pos_f["qty_base"]), isolated_collateral_usdt=float(pos_f["isolated_collateral_usdt"]),
+                        liq_fee_rate=cp.liq_fee_rate, tier_schedules=tiers,
+                    )
+                    pos_f["liq_price_est"] = round(new_liq, 4)
+                    return False
+
+                def _close_live_pos(
+                    sym_c: str,
+                    pos_c: dict[str, Any],
+                    exit_px_c: float,
+                    reason_c: str,
+                    bar_iso_c: str,
+                    slip_usdt_c: float,
+                    is_liq_c: bool,
+                    fill_cls_c: str = "ACTUAL_FORWARD_PAPER_EXIT",
+                    exit_observed_utc_c: str | None = None,
+                ) -> None:
                     side_sc = 1 if pos_c["side"] == "LONG" else -1
                     iso_c = float(pos_c["isolated_collateral_usdt"])
-                    if is_liq_c:
+                    liq_c = float(pos_c["liq_price_est"])
+                    # BLOCKING-02 FIX: If executable exit price itself breaches or equals liquidation price,
+                    # escalate conservatively to isolated liquidation (never pretend stop filled past liquidation!)
+                    crossed_liq = (side_sc == 1 and exit_px_c <= liq_c) or (side_sc == -1 and exit_px_c >= liq_c)
+                    if is_liq_c or crossed_liq:
                         st["liquidation_count"] += 1
+                        if not is_liq_c:
+                            reason_c = "LIQUIDATION_ISOLATED_STOP_SLIP_BREACH"
                         ret_cash = 0.0
                         ex_fee = abs(float(pos_c["qty_base"]) * exit_px_c) * cp.liq_fee_rate
                     else:
@@ -769,17 +905,25 @@ def run_phase14b_live_paper_cycle(
                     if net_trade > 0.0:
                         st["winning_trades"] += 1
                     del st["positions"][sym_c]
+                    obs_ex_iso = exit_observed_utc_c or bar_iso_c
                     evs.append({
-                        "event_id": f"{spec['portfolio_id']}:EXIT:{sym_c}:{bar_iso_c}:{reason_c}",
+                        "event_id": f"{spec['portfolio_id']}:EXIT:{sym_c}:{obs_ex_iso}:{reason_c}",
                         "portfolio_id": spec["portfolio_id"],
                         "strategy_id": spec["strategy_id"],
                         "event_type": reason_c,
                         "bar_close_utc": bar_iso_c,
-                        "payload": {"symbol": sym_c, "side": pos_c["side"], "exit_price": round(exit_px_c, 4), "net_pnl_usdt": round(net_trade, 4)},
+                        "payload": {
+                            "symbol": sym_c,
+                            "side": pos_c["side"],
+                            "exit_price": round(exit_px_c, 4),
+                            "net_pnl_usdt": round(net_trade, 4),
+                            "fill_classification": fill_cls_c,
+                            "exit_observed_utc": obs_ex_iso,
+                        },
                     })
 
                 # BLOCKING-4 FIX: Forward-only inception! First run activates portfolio at `latest_common_bar_close_iso`
-                # and NEVER trades pre-inception historical bars!
+                # (historical closed-bar watermark) and NEVER trades pre-inception historical bars!
                 if st.get("last_bar_close_utc") is None:
                     st["last_bar_close_utc"] = latest_common_bar_close_iso
                     evs.append({
@@ -788,10 +932,17 @@ def run_phase14b_live_paper_cycle(
                         "strategy_id": spec["strategy_id"],
                         "event_type": "PORTFOLIO_ACTIVATED",
                         "bar_close_utc": latest_common_bar_close_iso,
-                        "payload": {"initial_capital_usdt": st["initial_capital_usdt"], "frozen_strategy_params": fparams},
+                        "payload": {
+                            "initial_capital_usdt": st["initial_capital_usdt"],
+                            "frozen_strategy_params": fparams,
+                            "activation_bar_close_watermark_utc": latest_common_bar_close_iso,
+                            "first_eligible_signal_bar_close_utc": (latest_common_bar_close_ts + pd.Timedelta(hours=4)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                        },
                     })
                 else:
-                    # Sequential multi-bar catchup across ALL newly confirmed common 4h bars!
+                    # Sequential multi-bar catchup across ALL newly confirmed common 4h bars:
+                    # - Open positions WERE exposed during downtime -> evaluate conservative risk/funding bounds across every bar.
+                    # - NEW entries are STRICTLY FORBIDDEN on historical catchup bars (`not is_latest`) -> emit `MISSED_SIGNAL`!
                     last_proc_ts = pd.Timestamp(to_utc(str(st["last_bar_close_utc"])))
                     common_opens = sorted(set.intersection(*(set(sym_frames[s]["timestamp"]) for s in CORE_PERP_SYMBOLS)))
                     new_opens = [
@@ -802,11 +953,14 @@ def run_phase14b_live_paper_cycle(
                     for bar_op in new_opens:
                         bar_cl = bar_op + pd.Timedelta(hours=4)
                         bar_cl_iso = bar_cl.strftime("%Y-%m-%dT%H:%M:%SZ")
+                        is_latest = (bar_cl_iso == latest_common_bar_close_iso)
+                        exit_cls = "ACTUAL_FORWARD_PAPER_EXIT" if is_latest else "DOWNTIME_CONSERVATIVE_EXIT_BOUND"
 
-                        # 2A. Check confirmed bar OHLC for existing open positions:
-                        #     (1) Open-gap liq -> (2) Intrabar 4.5% hard stop -> (3) Intrabar liq ->
-                        #     (4) Settled 8h funding to isolated_collateral + liq recompute ->
-                        #     (5) Close-confirmed soft trailing stop / max hold!
+                        # 2A. Check confirmed bar OHLC for existing open positions with BLOCKING-02 conservative realism:
+                        #     (1) Pre-bar/open 8h funding adjustment -> (2) Open-gap liq ->
+                        #     (3) Conservative intrabar liq-before-stop bound (incl. mark/trade divergence) ->
+                        #     (4) Uncapped gap/flash-crash hard stop -> (5) Bar-close 8h funding ->
+                        #     (6) Close-confirmed soft trailing stop / max hold!
                         for sym in list(st["positions"].keys()):
                             pos = st["positions"][sym]
                             df_s = sym_frames[sym]
@@ -815,56 +969,58 @@ def run_phase14b_live_paper_cycle(
                             side_s = 1 if pos["side"] == "LONG" else -1
                             pos["bars_held"] = int(pos.get("bars_held", 0)) + 1
 
-                            if float(pos["isolated_collateral_usdt"]) <= 0.0 or (side_s == 1 and o_px <= float(pos["liq_price_est"])) or (side_s == -1 and o_px >= float(pos["liq_price_est"])):
-                                _close_live_pos(sym, pos, o_px, "LIQUIDATION_ISOLATED_OPEN_GAP", bar_cl_iso, 0.0, True)
+                            # Step 1: Apply any settled 8h funding up to bar_op BEFORE intrabar stop/liq checks!
+                            if _apply_funding_up_to(sym, pos, bar_op, o_px):
+                                _close_live_pos(sym, pos, o_px, "LIQUIDATION_ISOLATED_FUNDING_PRE_BAR", bar_cl_iso, 0.0, True, exit_cls)
                                 continue
 
-                            # Intrabar 4.5% hard catastrophe stop check on confirmed bar low/high (BLOCKING-3 FIX!)
+                            # Step 2: Open-gap liquidation (incl. conservative mark-divergence bound)
+                            liq_s = float(pos["liq_price_est"])
+                            o_worst = o_px * (1.0 - LIVE_MARK_TRADE_DIVERGENCE_BUFFER_PCT) if side_s == 1 else o_px * (1.0 + LIVE_MARK_TRADE_DIVERGENCE_BUFFER_PCT)
+                            if float(pos["isolated_collateral_usdt"]) <= 0.0 or (side_s == 1 and o_worst <= liq_s) or (side_s == -1 and o_worst >= liq_s):
+                                _close_live_pos(sym, pos, o_px, "LIQUIDATION_ISOLATED_OPEN_GAP", bar_cl_iso, 0.0, True, exit_cls)
+                                continue
+
+                            # Step 3: Conservative intrabar ordering — if OHLC extreme + mark-divergence bound crosses
+                            # `liq_price_est`, we CANNOT prove stop executed ahead of liquidation -> liquidate conservatively!
+                            worst_mark_bound = l_px * (1.0 - LIVE_MARK_TRADE_DIVERGENCE_BUFFER_PCT) if side_s == 1 else h_px * (1.0 + LIVE_MARK_TRADE_DIVERGENCE_BUFFER_PCT)
+                            if (side_s == 1 and worst_mark_bound <= liq_s) or (side_s == -1 and worst_mark_bound >= liq_s):
+                                _close_live_pos(sym, pos, liq_s, "LIQUIDATION_ISOLATED_CONSERVATIVE_INTRABAR", bar_cl_iso, 0.0, True, exit_cls)
+                                continue
+
+                            # Step 4: Intrabar 4.5% hard catastrophe stop with UNCAPPED gap/flash-crash slippage!
                             hard_s = float(pos["hard_stop"])
                             if (side_s == 1 and l_px <= hard_s) or (side_s == -1 and h_px >= hard_s):
                                 is_gap = (side_s == 1 and o_px <= hard_s) or (side_s == -1 and o_px >= hard_s)
                                 base_px = o_px if is_gap else hard_s
                                 br = max(0.0, (h_px - l_px) / max(c_px, 1e-9))
-                                slip_r = min(0.025, cp.stop_slip_rate + 0.08 * br * cp.cost_mult)
+                                slip_r = cp.stop_slip_rate + 0.15 * br * cp.cost_mult  # UNCAPPED!
                                 ex_px = base_px * (1.0 - side_s * slip_r)
                                 slip_u = abs(float(pos["qty_base"]) * base_px) * slip_r
-                                _close_live_pos(sym, pos, ex_px, "HARD_STOP_GAP_4P5" if is_gap else "HARD_CATASTROPHE_STOP_4P5", bar_cl_iso, slip_u, False)
+                                _close_live_pos(sym, pos, ex_px, "HARD_STOP_GAP_4P5" if is_gap else "HARD_CATASTROPHE_STOP_4P5", bar_cl_iso, slip_u, False, exit_cls)
                                 continue
 
-                            if (side_s == 1 and l_px <= float(pos["liq_price_est"])) or (side_s == -1 and h_px >= float(pos["liq_price_est"])):
-                                _close_live_pos(sym, pos, float(pos["liq_price_est"]), "LIQUIDATION_ISOLATED_INTRABAR", bar_cl_iso, 0.0, True)
+                            # Step 5: Bar-close 8h funding adjustment + liq recomputation
+                            if _apply_funding_up_to(sym, pos, bar_cl, c_px):
+                                _close_live_pos(sym, pos, c_px, "LIQUIDATION_ISOLATED_FUNDING", bar_cl_iso, 0.0, True, exit_cls)
                                 continue
 
-                            # Settled 8h funding tracked per-position `last_funding_settled_utc` (MINOR-5 & MAJOR-3 FIX!)
-                            f_from = pd.Timestamp(to_utc(str(pos.get("last_funding_settled_utc") or pos["bar_close_utc"])))
-                            f_sum = _funding_sum_interval(sym_fmaps[sym], f_from, bar_cl)
-                            if f_sum != 0.0:
-                                fc = -side_s * abs(float(pos["qty_base"]) * c_px) * f_sum
-                                pos["accrued_funding_usdt"] = round(float(pos.get("accrued_funding_usdt", 0.0)) + fc, 4)
-                                pos["isolated_collateral_usdt"] = round(max(0.0, float(pos["isolated_collateral_usdt"]) + fc), 4)
-                                st["total_funding_pnl_usdt"] = round(float(st["total_funding_pnl_usdt"]) + fc, 4)
-                                # Advance watermark strictly to latest settled funding timestamp <= bar_cl
-                                settled_in = [t for t in sym_fmaps[sym].keys() if f_from < t <= bar_cl]
-                                if settled_in:
-                                    pos["last_funding_settled_utc"] = max(settled_in).strftime("%Y-%m-%dT%H:%M:%SZ")
-                                if float(pos["isolated_collateral_usdt"]) <= 0.0:
-                                    _close_live_pos(sym, pos, c_px, "LIQUIDATION_ISOLATED_FUNDING", bar_cl_iso, 0.0, True)
-                                    continue
-                                new_liq, _, _ = compute_exact_isolated_liq_price(
-                                    symbol=sym, side=pos["side"], entry_fill_price=float(pos["entry_fill_price"]),
-                                    qty_base=float(pos["qty_base"]), isolated_collateral_usdt=float(pos["isolated_collateral_usdt"]),
-                                    liq_fee_rate=cp.liq_fee_rate, tier_schedules=tiers,
-                                )
-                                pos["liq_price_est"] = round(new_liq, 4)
-
-                            # Close-confirmed soft trailing stop OR max hold
+                            # Step 6: Close-confirmed soft trailing stop OR max hold (use live bid/ask on latest bar if available!)
                             soft_hit = (side_s == 1 and c_px <= float(pos["trail_stop"])) or (side_s == -1 and c_px >= float(pos["trail_stop"]))
                             time_hit = int(pos["bars_held"]) >= max_hold_bars
                             if soft_hit or time_hit:
                                 reason = "CLOSE_CONFIRMED_SOFT_STOP" if soft_hit else f"MAX_HOLD_{max_hold_bars}_BARS"
-                                ex_px = c_px * (1.0 - side_s * cp.exit_slip_rate)
-                                slip_u = abs(float(pos["qty_base"]) * c_px) * cp.exit_slip_rate
-                                _close_live_pos(sym, pos, ex_px, reason, bar_cl_iso, slip_u, False)
+                                base_ex = c_px
+                                if is_latest:
+                                    m_inf = live_marks.get(sym) or {}
+                                    if not m_inf.get("orderbook_stale"):
+                                        if side_s == 1 and m_inf.get("best_bid"):
+                                            base_ex = float(m_inf["best_bid"])
+                                        elif side_s == -1 and m_inf.get("best_ask"):
+                                            base_ex = float(m_inf["best_ask"])
+                                ex_px = base_ex * (1.0 - side_s * cp.exit_slip_rate)
+                                slip_u = abs(float(pos["qty_base"]) * base_ex) * cp.exit_slip_rate
+                                _close_live_pos(sym, pos, ex_px, reason, bar_cl_iso, slip_u, False, exit_cls)
                             else:
                                 d_atr = float(pos["atr_dist"])
                                 if side_s == 1:
@@ -872,10 +1028,12 @@ def run_phase14b_live_paper_cycle(
                                 else:
                                     pos["trail_stop"] = round(min(float(pos["trail_stop"]), c_px + d_atr), 4)
 
-                        # 2B. Evaluate new causal entries from bar `bar_op` close!
+                        # 2B. Evaluate new causal entries from bar `bar_op` close (BLOCKING-01 STRICT ANTI-RETROSPECTIVE RULE!)
                         bar_marks = {s: {"mark_price": float(sym_frames[s][sym_frames[s]["timestamp"] == bar_op]["close"].iloc[0])} for s in CORE_PERP_SYMBOLS}
                         _recompute_p14b_mtm(st, bar_marks)
                         eq_now = float(st["initial_capital_usdt"]) + float(st["total_mtm_pnl_usdt"])
+                        sig_exp_ts = bar_cl + pd.Timedelta(seconds=max_signal_entry_delay_seconds)
+                        sig_exp_iso = sig_exp_ts.strftime("%Y-%m-%dT%H:%M:%SZ")
 
                         for sym in CORE_PERP_SYMBOLS:
                             if sym in st["positions"]:
@@ -885,12 +1043,127 @@ def run_phase14b_live_paper_cycle(
                             sg = int(row_b["signal"])
                             if sg == 0:
                                 continue
-                            # For current latest bar, enter at live OKX mark; for catchup bar, enter at bar close proxy
-                            is_latest = (bar_cl_iso == latest_common_bar_close_iso)
-                            ref_px = float(live_marks[sym]["mark_price"]) if is_latest else float(row_b["close"])
+                            side_str = "LONG" if sg == 1 else "SHORT"
+                            sig_ref_close = float(row_b["close"])
+
+                            # BLOCKING-01 RULE 1: Historical catchup bar (`not is_latest`) MUST NEVER generate a live paper fill!
+                            if not is_latest:
+                                evs.append({
+                                    "event_id": f"{spec['portfolio_id']}:MISSED_SIGNAL:{sym}:{bar_cl_iso}:{side_str}",
+                                    "portfolio_id": spec["portfolio_id"],
+                                    "strategy_id": spec["strategy_id"],
+                                    "event_type": "MISSED_SIGNAL",
+                                    "bar_close_utc": bar_cl_iso,
+                                    "payload": {
+                                        "symbol": sym,
+                                        "side": side_str,
+                                        "fill_classification": "MISSED_SIGNAL",
+                                        "missed_reason": "HISTORICAL_CATCHUP_BAR_DOWNTIME",
+                                        "signal_bar_close_utc": bar_cl_iso,
+                                        "signal_expiration_utc": sig_exp_iso,
+                                        "observed_recovery_utc": now_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                        "bar_close_reference_price": round(sig_ref_close, 4),
+                                        "included_in_prospective_pnl": False,
+                                    },
+                                })
+                                offline_shadow_reconstructions.append({
+                                    "fill_classification": "HISTORICAL_RECONSTRUCTION",
+                                    "excluded_from_prospective_pnl": True,
+                                    "portfolio_id": spec["portfolio_id"],
+                                    "symbol": sym,
+                                    "side": side_str,
+                                    "signal_bar_close_utc": bar_cl_iso,
+                                    "historical_close_price": round(sig_ref_close, 4),
+                                    "reason": "DOWNTIME_MISSED_SIGNAL_SHADOW_ONLY",
+                                })
+                                continue
+
+                            # BLOCKING-01 RULE 2: Latest bar MUST be within signal validity/expiration window!
+                            entry_delay_s = (now_dt - bar_cl.to_pydatetime()).total_seconds()
+                            if entry_delay_s < 0.0 or entry_delay_s > max_signal_entry_delay_seconds:
+                                evs.append({
+                                    "event_id": f"{spec['portfolio_id']}:MISSED_SIGNAL:{sym}:{bar_cl_iso}:{side_str}",
+                                    "portfolio_id": spec["portfolio_id"],
+                                    "strategy_id": spec["strategy_id"],
+                                    "event_type": "MISSED_SIGNAL",
+                                    "bar_close_utc": bar_cl_iso,
+                                    "payload": {
+                                        "symbol": sym,
+                                        "side": side_str,
+                                        "fill_classification": "MISSED_SIGNAL",
+                                        "missed_reason": "SIGNAL_EXPIRED_POST_RECOVERY",
+                                        "signal_bar_close_utc": bar_cl_iso,
+                                        "signal_expiration_utc": sig_exp_iso,
+                                        "observed_recovery_utc": now_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                        "entry_delay_seconds": round(entry_delay_s, 2),
+                                        "max_allowed_delay_seconds": max_signal_entry_delay_seconds,
+                                        "included_in_prospective_pnl": False,
+                                    },
+                                })
+                                continue
+
+                            # BLOCKING-01 RULE 3: Require fresh executable post-bar-close OKX L2 bid/ask quote!
+                            m_inf = live_marks.get(sym) or {}
+                            bb = m_inf.get("best_bid")
+                            ba = m_inf.get("best_ask")
+                            ob_ts_u = m_inf.get("orderbook_ts_utc")
+                            ob_stale = bool(m_inf.get("orderbook_stale", True))
+                            quote_after_bar = False
+                            if ob_ts_u:
+                                try:
+                                    quote_after_bar = to_utc(str(ob_ts_u)) >= bar_cl.to_pydatetime()
+                                except Exception:
+                                    quote_after_bar = False
+                            if ob_stale or bb is None or ba is None or float(bb) <= 0.0 or float(ba) < float(bb) or not quote_after_bar:
+                                evs.append({
+                                    "event_id": f"{spec['portfolio_id']}:MISSED_SIGNAL:{sym}:{bar_cl_iso}:{side_str}",
+                                    "portfolio_id": spec["portfolio_id"],
+                                    "strategy_id": spec["strategy_id"],
+                                    "event_type": "MISSED_SIGNAL",
+                                    "bar_close_utc": bar_cl_iso,
+                                    "payload": {
+                                        "symbol": sym,
+                                        "side": side_str,
+                                        "fill_classification": "MISSED_SIGNAL",
+                                        "missed_reason": "EXECUTABLE_BID_ASK_UNAVAILABLE_OR_STALE",
+                                        "signal_bar_close_utc": bar_cl_iso,
+                                        "orderbook_ts_utc": ob_ts_u,
+                                        "orderbook_stale": ob_stale,
+                                        "quote_observed_after_bar_close": quote_after_bar,
+                                        "included_in_prospective_pnl": False,
+                                    },
+                                })
+                                continue
+
+                            # BLOCKING-01 RULE 4: Executable bid/ask MUST lie within valid entry range (no stale chase)!
+                            exec_quote = float(ba) if sg == 1 else float(bb)
+                            adv_dev_bps = sg * ((exec_quote - sig_ref_close) / max(sig_ref_close, 1e-12)) * 10_000.0
+                            if adv_dev_bps > max_entry_range_deviation_bps:
+                                evs.append({
+                                    "event_id": f"{spec['portfolio_id']}:MISSED_SIGNAL:{sym}:{bar_cl_iso}:{side_str}",
+                                    "portfolio_id": spec["portfolio_id"],
+                                    "strategy_id": spec["strategy_id"],
+                                    "event_type": "MISSED_SIGNAL",
+                                    "bar_close_utc": bar_cl_iso,
+                                    "payload": {
+                                        "symbol": sym,
+                                        "side": side_str,
+                                        "fill_classification": "MISSED_SIGNAL",
+                                        "missed_reason": "PRICE_OUTSIDE_VALID_ENTRY_RANGE",
+                                        "signal_bar_close_utc": bar_cl_iso,
+                                        "bar_close_reference_price": round(sig_ref_close, 4),
+                                        "executable_quote": round(exec_quote, 4),
+                                        "adverse_dev_bps": round(adv_dev_bps, 2),
+                                        "max_allowed_dev_bps": max_entry_range_deviation_bps,
+                                        "included_in_prospective_pnl": False,
+                                    },
+                                })
+                                continue
+
+                            # ONLY NOW: Execute genuine `ACTUAL_FORWARD_PAPER_FILL` at executable post-bar-close bid/ask!
                             v_sc = float(row_b["vol_scale"]) if vol_target else 1.0
                             atr_v = float(row_b["atr_14"])
-                            eff_entry = ref_px * (1.0 + sg * cp.entry_slip_rate)
+                            eff_entry = exec_quote * (1.0 + sg * cp.entry_slip_rate)
                             target_m = (eq_now * marg_f / n_slots) * v_sc
                             max_aff = float(st["wallet_balance_usdt"]) / (1.0 + lev * cp.fee_rate)
                             slot_m = min(target_m, max_aff)
@@ -901,7 +1174,7 @@ def run_phase14b_live_paper_cycle(
                             ent_fee = notional * cp.fee_rate
                             ent_slip = notional * cp.entry_slip_rate
                             liq_px, _, _ = compute_exact_isolated_liq_price(
-                                symbol=sym, side="LONG" if sg == 1 else "SHORT",
+                                symbol=sym, side=side_str,
                                 entry_fill_price=eff_entry, qty_base=qty,
                                 isolated_collateral_usdt=slot_m, liq_fee_rate=cp.liq_fee_rate, tier_schedules=tiers,
                             )
@@ -910,10 +1183,15 @@ def run_phase14b_live_paper_cycle(
                             st["wallet_balance_usdt"] = round(float(st["wallet_balance_usdt"]) - slot_m - ent_fee, 4)
                             st["total_fees_usdt"] = round(float(st["total_fees_usdt"]) + ent_fee, 4)
                             st["total_slippage_usdt"] = round(float(st["total_slippage_usdt"]) + ent_slip, 4)
+                            exec_obs_iso = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
                             st["positions"][sym] = {
-                                "symbol": sym, "side": "LONG" if sg == 1 else "SHORT",
-                                "opened_at_utc": utc_now_iso(), "bar_close_utc": bar_cl_iso,
+                                "symbol": sym, "side": side_str,
+                                "fill_classification": "ACTUAL_FORWARD_PAPER_FILL",
+                                "opened_at_utc": exec_obs_iso, "bar_close_utc": bar_cl_iso,
+                                "signal_expiration_utc": sig_exp_iso,
                                 "last_funding_settled_utc": bar_cl_iso,
+                                "executable_quote_ts_utc": str(ob_ts_u),
+                                "executable_bid": round(float(bb), 4), "executable_ask": round(float(ba), 4),
                                 "entry_fill_price": round(eff_entry, 4), "qty_base": qty,
                                 "notional_usdt": round(notional, 4), "allocated_margin_usdt": round(slot_m, 4),
                                 "isolated_collateral_usdt": round(slot_m, 4), "entry_fee_usdt": round(ent_fee, 4),
@@ -923,13 +1201,23 @@ def run_phase14b_live_paper_cycle(
                                 "bars_held": 0, "accrued_funding_usdt": 0.0,
                             }
                             evs.append({
-                                "event_id": f"{spec['portfolio_id']}:OPEN:{sym}:{bar_cl_iso}:{'LONG' if sg==1 else 'SHORT'}",
+                                "event_id": f"{spec['portfolio_id']}:OPEN:{sym}:{bar_cl_iso}:{side_str}",
                                 "portfolio_id": spec["portfolio_id"],
                                 "strategy_id": spec["strategy_id"],
                                 "event_type": "OPEN_LONG" if sg == 1 else "OPEN_SHORT",
                                 "bar_close_utc": bar_cl_iso,
                                 "payload": {
-                                    "symbol": sym, "side": "LONG" if sg == 1 else "SHORT",
+                                    "symbol": sym, "side": side_str,
+                                    "fill_classification": "ACTUAL_FORWARD_PAPER_FILL",
+                                    "signal_bar_close_utc": bar_cl_iso,
+                                    "signal_expiration_utc": sig_exp_iso,
+                                    "execution_observed_utc": exec_obs_iso,
+                                    "entry_latency_seconds": round(entry_delay_s, 2),
+                                    "executable_quote_ts_utc": str(ob_ts_u),
+                                    "executable_bid": round(float(bb), 4),
+                                    "executable_ask": round(float(ba), 4),
+                                    "bar_close_reference_price": round(sig_ref_close, 4),
+                                    "adverse_dev_vs_close_bps": round(adv_dev_bps, 2),
                                     "entry_fill_price": round(eff_entry, 4), "notional_usdt": round(notional, 2),
                                     "allocated_margin_usdt": round(slot_m, 2), "liq_price_est": round(liq_px, 4),
                                     "trail_stop": round(eff_entry - sg * atr_d, 4), "hard_stop": round(eff_entry - sg * hard_d, 4),
@@ -938,12 +1226,27 @@ def run_phase14b_live_paper_cycle(
 
                         st["last_bar_close_utc"] = bar_cl_iso
 
-                    # 2C. Continuous intrabar monitoring on currently forming bar using live 1m extremes + live mark!
+                    # 2C. Continuous intrabar monitoring on currently forming bar using live mark, executable bid/ask & 1m extremes!
+                    #     MAJOR-B2 / BLOCKING-02 FIX: Apply `LIVE_MARK_TRADE_DIVERGENCE_BUFFER_PCT` to 1m swap trade OHLC extremes,
+                    #     check conservative liquidation FIRST, add uncapped 0.15 * range_1m stop slippage, and record exact `exit_observed_utc`!
+                    now_obs_iso = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
                     for sym in list(st["positions"].keys()):
                         pos = st["positions"][sym]
                         side_s = 1 if pos["side"] == "LONG" else -1
-                        m_px = float(live_marks[sym]["mark_price"])
-                        worst_px = m_px
+                        m_inf = live_marks[sym]
+                        m_px = float(m_inf["mark_price"])
+                        exec_close_px = (
+                            float(m_inf["best_bid"])
+                            if (side_s == 1 and m_inf.get("best_bid") and not m_inf.get("orderbook_stale"))
+                            else (
+                                float(m_inf["best_ask"])
+                                if (side_s == -1 and m_inf.get("best_ask") and not m_inf.get("orderbook_stale"))
+                                else m_px
+                            )
+                        )
+                        worst_px = min(m_px, exec_close_px) if side_s == 1 else max(m_px, exec_close_px)
+                        worst_mark_est = worst_px
+                        range_1m_pct = 0.0
                         m1_df = live_1m.get(sym)
                         if m1_df is not None and not m1_df.empty:
                             opened_ts = pd.Timestamp(to_utc(str(pos["opened_at_utc"])))
@@ -951,19 +1254,37 @@ def run_phase14b_live_paper_cycle(
                             since_ts = max(opened_ts, last_bar_ts)
                             sub_m1 = m1_df[m1_df["timestamp"] >= since_ts]
                             if not sub_m1.empty:
-                                worst_px = min(m_px, float(sub_m1["low"].min())) if side_s == 1 else max(m_px, float(sub_m1["high"].max()))
+                                m1_lo = float(sub_m1["low"].min())
+                                m1_hi = float(sub_m1["high"].max())
+                                range_1m_pct = max(0.0, (m1_hi - m1_lo) / max(m_px, 1e-9))
+                                if side_s == 1:
+                                    worst_px = min(worst_px, m1_lo)
+                                    worst_mark_est = min(worst_mark_est, m1_lo * (1.0 - LIVE_MARK_TRADE_DIVERGENCE_BUFFER_PCT))
+                                else:
+                                    worst_px = max(worst_px, m1_hi)
+                                    worst_mark_est = max(worst_mark_est, m1_hi * (1.0 + LIVE_MARK_TRADE_DIVERGENCE_BUFFER_PCT))
                         hard_s = float(pos["hard_stop"])
                         liq_s = float(pos["liq_price_est"])
-                        if (side_s == 1 and worst_px <= hard_s) or (side_s == -1 and worst_px >= hard_s):
-                            ex_px = hard_s * (1.0 - side_s * cp.stop_slip_rate)
-                            slip_u = abs(float(pos["qty_base"]) * hard_s) * cp.stop_slip_rate
-                            _close_live_pos(sym, pos, ex_px, "HARD_CATASTROPHE_STOP_4P5_LIVE", latest_common_bar_close_iso, slip_u, False)
-                        elif (side_s == 1 and worst_px <= liq_s) or (side_s == -1 and worst_px >= liq_s):
-                            _close_live_pos(sym, pos, liq_s, "LIQUIDATION_ISOLATED_LIVE", latest_common_bar_close_iso, 0.0, True)
+                        # Conservative liquidation priority if mark OR mark/trade-divergence-adjusted 1m extreme breached liq_s!
+                        if (side_s == 1 and (m_px <= liq_s or worst_mark_est <= liq_s)) or (side_s == -1 and (m_px >= liq_s or worst_mark_est >= liq_s)):
+                            _close_live_pos(
+                                sym, pos, liq_s, "LIQUIDATION_ISOLATED_LIVE", latest_common_bar_close_iso, 0.0, True,
+                                exit_observed_utc_c=now_obs_iso,
+                            )
+                        elif (side_s == 1 and worst_px <= hard_s) or (side_s == -1 and worst_px >= hard_s):
+                            base_ex = min(hard_s, exec_close_px) if side_s == 1 else max(hard_s, exec_close_px)
+                            stop_slip = cp.stop_slip_rate + 0.15 * range_1m_pct
+                            ex_px = base_ex * (1.0 - side_s * stop_slip)
+                            slip_u = abs(float(pos["qty_base"]) * base_ex) * stop_slip
+                            _close_live_pos(
+                                sym, pos, ex_px, "HARD_CATASTROPHE_STOP_4P5_LIVE", latest_common_bar_close_iso, slip_u, False,
+                                exit_observed_utc_c=now_obs_iso,
+                            )
 
                 _recompute_p14b_mtm(st, live_marks)
                 emitted = ledger.commit_atomic_update(st, evs)
                 tot_emitted += len(emitted)
+                am = _read_portfolio_audit_meta(st["portfolio_id"])
                 port_summaries.append({
                     "portfolio_id": st["portfolio_id"],
                     "strategy_id": st["strategy_id"],
@@ -982,22 +1303,33 @@ def run_phase14b_live_paper_cycle(
                     "liquidation_count": st["liquidation_count"],
                     "last_bar_close_utc": st.get("last_bar_close_utc"),
                     "fail_closed_reason": None,
+                    **am,
                 })
 
             integ = Phase14BLivePaperLedger(p14b_dir, read_only=True).verify_integrity()
-            now_u = utc_now_iso()
+            now_u = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
             status_doc = {
-                "schema": "CRYPTO_PHASE14B_LIVE_STATUS_V2",
+                "schema": "CRYPTO_PHASE14B_LIVE_STATUS_V3_REMEDIATED",
                 "status": overall_status,
                 "updated_at_utc": now_u,
                 "updated_at_beijing": format_beijing(now_u),
                 "safety_contract": safety,
                 "preregistration_sha256": prereg.get("preregistration_sha256"),
+                "preregistered_at_utc": prereg.get("preregistered_at_utc"),
+                "execution_realism_policy": {
+                    "retrospective_catchup_fills_forbidden": True,
+                    "max_signal_entry_delay_seconds": max_signal_entry_delay_seconds,
+                    "max_executable_quote_age_seconds": MAX_EXECUTABLE_QUOTE_AGE_SECONDS,
+                    "max_entry_range_deviation_bps": max_entry_range_deviation_bps,
+                    "conservative_liq_before_stop_on_intrabar_overlap": True,
+                    "live_mark_trade_divergence_buffer_pct": LIVE_MARK_TRADE_DIVERGENCE_BUFFER_PCT,
+                },
                 "portfolios_count": len(port_summaries),
                 "newly_emitted_events_count": tot_emitted,
                 "stale_reasons": stale_reasons,
                 "ledger_integrity": integ,
                 "portfolios": port_summaries,
+                "offline_downtime_shadow_reconstructions": offline_shadow_reconstructions,
             }
             _atomic_write_json(p14b_dir / "phase14b_live_status.json", status_doc)
             return status_doc

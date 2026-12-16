@@ -15,6 +15,7 @@ from crypto_assistant_v1.notifications.wechat_serverchan import (
     dispatch_phase12a_immediate_signal_alerts,
     dispatch_phase13a_immediate_alerts,
     dispatch_phase13b_immediate_alerts,
+    dispatch_phase14b_separate_research_signals,
 )
 from crypto_assistant_v1.phase9.ops_service import run_idempotent_paper_ops_cycle
 from crypto_assistant_v1.phase10.microstructure_extended import collect_synchronized_orderbook_refresh
@@ -28,6 +29,7 @@ from crypto_assistant_v1.phase13b.live_paper_engine import run_phase13b_live_pap
 from crypto_assistant_v1.phase13bc.live_7sleeve_portfolios import run_phase13bc_7sleeve_live_cycle
 from crypto_assistant_v1.phase14.live_10x_paper_engine import run_phase14_10x_live_paper_cycle
 from crypto_assistant_v1.phase14b.live_phase14b_paper_engine import run_phase14b_live_paper_cycle
+from crypto_assistant_v1.phase14c.prospective_validation import run_phase14c_live_validation_cycle
 from crypto_assistant_v1.safety import assert_safety_contract, redact_secrets
 
 
@@ -222,7 +224,7 @@ def main() -> None:
         p14_10x_summary = {"status": "ERROR", "error": redact_secrets(f"{type(exc).__name__}: {exc}")}
 
     # Independent try/except for Phase 14B qualified OI+Funding Close-Confirmed 10x isolated paper portfolios
-    # (ZERO shared state/capital with Phase 13D or Phase 14!)
+    # (ZERO shared state/capital with Phase 13D or Phase 14!) + Separate Phase 14B WeChat Research Channel
     p14b_summary = None
     try:
         p14b = run_phase14b_live_paper_cycle(cfg)
@@ -233,8 +235,23 @@ def main() -> None:
             "newly_emitted_events": p14b.get("newly_emitted_events_count"),
             "ledger_integrity": (p14b.get("ledger_integrity") or {}).get("status"),
         }
+        wx_event_receipts.extend(dispatch_phase14b_separate_research_signals(cfg, p14b, dry_run=False))
     except Exception as exc:
         p14b_summary = {"status": "ERROR", "error": redact_secrets(f"{type(exc).__name__}: {exc}")}
+
+    # Independent try/except for Phase 14C prospective validation monitor, matched benchmarks & checkpoints
+    p14c_summary = None
+    try:
+        p14c = run_phase14c_live_validation_cycle(cfg, write_root_deliverables=False)
+        p14c_summary = {
+            "status": p14c.get("status"),
+            "updated_at_utc": p14c.get("updated_at_utc"),
+            "ledger_integrity": (p14c.get("ledger_integrity") or {}).get("status"),
+            "timestamp_audit": p14c.get("preregistration_timestamp_audit_status"),
+            "pit_store_status": (p14c.get("okx_pit_evidence_store") or {}).get("status"),
+        }
+    except Exception as exc:
+        p14c_summary = {"status": "ERROR", "error": redact_secrets(f"{type(exc).__name__}: {exc}")}
 
     # Immediate CRITICAL_SYSTEM_FAILURE push if any core pipeline step errored or ledger integrity failed
     sys_failures: list[str] = []
@@ -264,6 +281,9 @@ def main() -> None:
     if p14b_summary and (p14b_summary.get("status") in ("ERROR", "DEGRADED_FAIL_CLOSED") or (p14b_summary.get("ledger_integrity") not in (None, "PASS"))):
         sys_failures.append(f"phase14b:{p14b_summary.get('status')}/{p14b_summary.get('ledger_integrity')}")
         sys_areas_bilingual.append("Phase 14B 10倍逐仓隔离模拟盘异常或保护暂停 / Phase 14B 10x isolated paper portfolio error or fail-closed")
+    if p14c_summary and (p14c_summary.get("status") in ("ERROR", "DEGRADED_FAIL_CLOSED") or (p14c_summary.get("ledger_integrity") not in (None, "PASS"))):
+        sys_failures.append(f"phase14c:{p14c_summary.get('status')}/{p14c_summary.get('ledger_integrity')}")
+        sys_areas_bilingual.append("Phase 14C 前瞻验证与基准归因链路异常 / Phase 14C prospective validation error")
     if sys_failures:
         try:
             wx_notifier = ServerChanWeChatNotifier.from_config(cfg, dry_run=False)
@@ -315,6 +335,7 @@ def main() -> None:
                 "phase13d_prospective_monitor": p13d_monitor_summary,
                 "phase14_10x_leveraged_paper_live": p14_10x_summary,
                 "phase14b_oi_funding_closeconf_live": p14b_summary,
+                "phase14c_prospective_validation": p14c_summary,
                 "wechat_event_notifications": wx_event_receipts,
             },
             indent=2,

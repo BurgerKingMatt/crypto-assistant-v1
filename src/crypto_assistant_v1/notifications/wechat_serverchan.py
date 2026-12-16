@@ -34,6 +34,8 @@ from crypto_assistant_v1.notifications.bilingual_ux import (
     format_cst_time,
     render_bilingual_market_risk_alert,
     render_bilingual_phase14_leveraged_daily_summary,
+    render_bilingual_phase14b_research_signal,
+    render_bilingual_phase14c_prospective_daily_report,
     render_bilingual_profitability_report,
     render_bilingual_settlement_notification,
     render_bilingual_signal_notification,
@@ -79,9 +81,11 @@ CATEGORY_PRIORITY: dict[str, str] = {
     "take_profit": "IMMEDIATE",
     "position_settlement": "IMMEDIATE",
     "research_signal": "IMMEDIATE",
+    "phase14b_research_signal": "IMMEDIATE",
     "phase11_initial_report": "SCHEDULED",
     "scheduled_daily_report": "SCHEDULED",
     "phase14_leveraged_daily_report": "SCHEDULED",
+    "phase14c_prospective_daily_report": "SCHEDULED",
 }
 
 
@@ -2096,4 +2100,331 @@ def dispatch_phase14_leveraged_daily_summary(
         "receipt": receipt,
         "quota_before": quota_before,
         "quota_after": quota_after,
+    }
+
+
+def dispatch_phase14b_separate_research_signals(
+    cfg: AppConfig | None = None,
+    p14b_status: dict[str, Any] | None = None,
+    *,
+    emit_no_action_verification: bool = False,
+    dry_run: bool = False,
+    now_utc: datetime | None = None,
+    transport: httpx.BaseTransport | None = None,
+) -> list[dict[str, Any]]:
+    """Phase 14C Req #9 — Publish Phase 14B paper signals strictly through a SEPARATE WeChat research channel
+    (`category='phase14b_research_signal'`, dedup prefix `p14b_sep_res:`), NEVER mixing with primary recommendations.
+
+    Records every dispatch immutably into `Phase14CValidationLedger.append_research_dispatch(...)` so post-publication
+    bid/ask execution audits can trace every published Phase 14B signal independently.
+    """
+    assert_safety_contract()
+    cfg = cfg or load_config()
+    dt_utc = now_utc or datetime.now(timezone.utc)
+    if dt_utc.tzinfo is None:
+        dt_utc = dt_utc.replace(tzinfo=timezone.utc)
+
+    from crypto_assistant_v1.phase12.regime_detector import _open_sqlite_readonly_wal_safe
+    from crypto_assistant_v1.phase14c.prospective_validation import Phase14CValidationLedger
+
+    p14b_dir = cfg.artifacts_dir / "phase14b"
+    db_path = p14b_dir / "phase14b_paper_ledger.db"
+    if not db_path.is_file():
+        return []
+
+    st_doc = p14b_status
+    if st_doc is None and (p14b_dir / "phase14b_live_status.json").is_file():
+        try:
+            st_doc = json.loads((p14b_dir / "phase14b_live_status.json").read_text(encoding="utf-8"))
+        except Exception:
+            st_doc = None
+    port_state_map = {str(p.get("portfolio_id")): p for p in ((st_doc or {}).get("portfolios") or [])}
+
+    notifier = ServerChanWeChatNotifier.from_config(cfg, dry_run=dry_run, transport=transport)
+    p14c_ledger = Phase14CValidationLedger(cfg.artifacts_dir / "phase14c", read_only=False)
+    receipts: list[dict[str, Any]] = []
+
+    con = _open_sqlite_readonly_wal_safe(db_path)
+    if con is None:
+        return []
+    try:
+        rows = con.execute(
+            "SELECT event_id, portfolio_id, strategy_id, event_type, bar_close_utc, recorded_at_utc, payload_json "
+            "FROM p14b_paper_events WHERE event_type NOT IN ('PORTFOLIO_ACTIVATED', 'MISSED_SIGNAL') ORDER BY seq_id DESC LIMIT 20"
+        ).fetchall()
+    finally:
+        con.close()
+
+    existing_dispatches = {
+        str(d.get("dispatch_id"))
+        for d in p14c_ledger.list_research_dispatches()
+        if d.get("delivered")
+    }
+
+    def _already_dispatched(dkey: str) -> bool:
+        if dkey in existing_dispatches or any(x.startswith(f"{dkey}:") for x in existing_dispatches):
+            return True
+        try:
+            if notifier._has_duplicate(dkey) is not None:
+                return True
+        except Exception:
+            pass
+        return False
+
+    emitted_any_trade = False
+    for ev_id, pid, sid, etype, bar_cl_iso, rec_iso, pjson in reversed(rows):
+        et = str(etype)
+        pl = json.loads(pjson or "{}")
+        if pl.get("fill_classification") == "HISTORICAL_RECONSTRUCTION":
+            continue
+        # Only push recent events (<= 6h old) to prevent stale replay blasts
+        rec_dt = datetime.fromisoformat(str(rec_iso).replace("Z", "+00:00"))
+        if abs((dt_utc - rec_dt).total_seconds()) > 6.0 * 3600.0:
+            continue
+        dedup_k = f"p14b_sep_res:{ev_id}"
+        # BLOCKING-B2 FIX: Skip already-delivered events BEFORE calling send_markdown or appending to immutable ledger!
+        if _already_dispatched(dedup_k):
+            emitted_any_trade = True
+            continue
+        sym = str(pl.get("symbol") or "BTC").upper()
+        inst = f"{sym}-USDT"
+        p_st = port_state_map.get(str(pid)) or {}
+        lev_x = float(p_st.get("exchange_leverage_x") or 10.0)
+        cap_marg_pct = float(p_st.get("margin_allocation_pct") or (20.0 if "20PCT" in str(pid) else 10.0))
+        alloc_m_val = float(pl.get("allocated_margin_usdt")) if pl.get("allocated_margin_usdt") is not None else None
+        cur_eq_val = float(p_st.get("wallet_balance_usdt") or 0.0) + float(p_st.get("allocated_margin_usdt") or 0.0)
+        eq_ref = cur_eq_val if cur_eq_val > 0.0 else 10_000.0
+        pos_marg_pct = round((alloc_m_val / eq_ref) * 100.0, 1) if (alloc_m_val is not None and alloc_m_val > 0.0) else 0.0
+        eff_exp = float(p_st.get("effective_exposure_x") or 0.0)
+        lbl_zh = "10x逐仓·20%保证金 OI+费率突破v2" if "20PCT" in str(pid) else "10x逐仓·10%保证金 OI+费率突破v2"
+        lbl_en = "10x ISO / 20% Margin OI+Funding v2" if "20PCT" in str(pid) else "10x ISO / 10% Margin OI+Funding v2"
+
+        obs_px = pl.get("entry_fill_price") or pl.get("exit_price")
+        ref_close = pl.get("bar_close_reference_price") or obs_px
+        e_rng = [round(float(ref_close) * 0.9975, 4), round(float(ref_close) * 1.0025, 4)] if (et in ("OPEN_LONG", "OPEN_SHORT") and ref_close) else None
+        sig_exp = str(pl.get("signal_expiration_utc") or (datetime.fromisoformat(str(bar_cl_iso).replace("Z", "+00:00")) + timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        hard_s = pl.get("hard_stop")
+        trail_s = pl.get("trail_stop")
+        sl_zh = f"盘中4.5%硬灾难止损 {hard_s} + 4H收盘确认软止损 {trail_s}" if hard_s else "盘中4.5%硬灾难止损 + 1.8 ATR 4H收盘确认跟踪止损"
+        sl_en = f"4.5% hard stop {hard_s} + 4H close-confirmed trail {trail_s}" if hard_s else "4.5% hard stop + 1.8 ATR 4H close-confirmed trail"
+        ex_zh = "无固定止盈，采用 1.8 ATR 4H 收盘确认跟踪退出，最长持仓 60 根 4H K线（10天）"
+        ex_en = "1.8 ATR 4H close-confirmed trailing exit, max hold 60x 4H bars (10d)"
+
+        title, body = render_bilingual_phase14b_research_signal(
+            portfolio_label_zh=lbl_zh,
+            portfolio_label_en=lbl_en,
+            instrument=inst,
+            action="LONG" if et == "OPEN_LONG" else ("SHORT" if et == "OPEN_SHORT" else et),
+            observed_price=float(obs_px) if obs_px is not None else None,
+            entry_range=e_rng,
+            stop_loss_text_zh=sl_zh,
+            stop_loss_text_en=sl_en,
+            exit_rule_zh=ex_zh,
+            exit_rule_en=ex_en,
+            signal_expiration_utc=sig_exp,
+            exchange_leverage_x=lev_x,
+            allocated_margin_usdt=alloc_m_val,
+            allocated_margin_pct=pos_marg_pct,
+            portfolio_margin_cap_pct=cap_marg_pct,
+            effective_exposure_x=eff_exp,
+            estimated_liq_price=float(pl.get("liq_price_est")) if pl.get("liq_price_est") is not None else None,
+            observed_at_utc=rec_iso,
+            now_utc=dt_utc,
+        )
+        rec = notifier.send_markdown(
+            title,
+            body,
+            category="phase14b_research_signal",
+            dedup_key=dedup_k,
+            metadata={
+                "separate_channel": "PHASE14B_SEPARATE_RESEARCH_CHANNEL",
+                "mixed_with_primary_channel": False,
+                "event_id": ev_id,
+                "portfolio_id": pid,
+                "strategy_id": sid,
+                "instrument": inst,
+                "action": et,
+            },
+            now_utc=dt_utc,
+        )
+        if rec.get("delivery_mode") != "SKIPPED_DUPLICATE":
+            p14c_ledger.append_research_dispatch({
+                "dispatch_id": dedup_k if rec.get("delivered") else f"{dedup_k}:attempt_{rec.get('receipt_id', '0')}",
+                "channel": "PHASE14B_SEPARATE_RESEARCH_CHANNEL",
+                "wechat_category": "phase14b_research_signal",
+                "portfolio_id": str(pid),
+                "strategy_id": str(sid),
+                "instrument": inst,
+                "action": "LONG" if et == "OPEN_LONG" else ("SHORT" if et == "OPEN_SHORT" else et),
+                "bar_close_utc": str(bar_cl_iso),
+                "signal_expiration_utc": sig_exp,
+                "observed_price": float(obs_px) if obs_px is not None else None,
+                "entry_range": e_rng,
+                "stop_loss_rule": {"hard_stop": hard_s, "trail_stop": trail_s},
+                "exit_rule_text": ex_en,
+                "exchange_leverage_x": lev_x,
+                "allocated_margin_usdt": alloc_m_val,
+                "allocated_margin_pct": pos_marg_pct,
+                "effective_exposure_x": eff_exp,
+                "estimated_liq_price": pl.get("liq_price_est"),
+                "delivery_mode": rec.get("delivery_mode", "UNKNOWN"),
+                "delivered": bool(rec.get("delivered")),
+                "wechat_pushid": rec.get("pushid"),
+                "published_at_utc": rec.get("sent_at_utc") or dt_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "payload": {"title": title, "event_id": ev_id, "portfolio_margin_cap_pct": cap_marg_pct, "fill_classification": pl.get("fill_classification")},
+            })
+            if rec.get("delivered"):
+                existing_dispatches.add(dedup_k)
+        receipts.append({"event_id": ev_id, "portfolio_id": pid, "channel": "PHASE14B_SEPARATE_RESEARCH_CHANNEL", "receipt": rec})
+        emitted_any_trade = True
+
+    # Optional verified NO_ACTION channel acceptance status push (when no active trade signal fired on latest closed bar!)
+    if emit_no_action_verification and not emitted_any_trade and port_state_map:
+        p0 = port_state_map.get("P14B_LIVE_OI_FUND_CLOSECONF_10X_20PCT") or next(iter(port_state_map.values()))
+        last_bar_iso = str(p0.get("last_bar_close_utc") or dt_utc.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        dedup_na = f"p14b_sep_res:NO_ACTION:{last_bar_iso}"
+        if not _already_dispatched(dedup_na):
+            next_exp_iso = (datetime.fromisoformat(last_bar_iso.replace("Z", "+00:00")) + timedelta(hours=4)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            # Fetch latest observed BTC mark price read-only (zero fabrication!)
+            obs_btc = None
+            ms_db = cfg.data_dir / "phase9" / "microstructure_stream.db"
+            if ms_db.is_file():
+                con_m = _open_sqlite_readonly_wal_safe(ms_db)
+                if con_m is not None:
+                    try:
+                        rr = con_m.execute("SELECT mark_price FROM funding_and_basis_snapshots WHERE symbol='BTC' ORDER BY id DESC LIMIT 1").fetchone()
+                        if rr and rr[0] is not None:
+                            obs_btc = float(rr[0])
+                    finally:
+                        con_m.close()
+
+            title_na, body_na = render_bilingual_phase14b_research_signal(
+                portfolio_label_zh="10x逐仓·20% & 10%保证金 OI+费率突破v2（独立研究频道校验）",
+                portfolio_label_en="10x ISO 20% & 10% Margin OI+Funding v2 (Separate Channel Verification)",
+                instrument="BTC-USDT",
+                action="NO_ACTION",
+                observed_price=obs_btc,
+                entry_range=None,
+                stop_loss_text_zh="开仓后触发盘中 4.5% 硬灾难止损 + 1.8 ATR 4H 收盘确认跟踪止损",
+                stop_loss_text_en="4.5% intrabar hard catastrophe stop + 1.8 ATR 4H close-confirmed trailing stop on entry",
+                exit_rule_zh="无固定止盈目标，按 1.8 ATR 4H 收盘确认跟踪止盈止损，最长持仓 60 根 4H K线（10天）",
+                exit_rule_en="Defined trailing exit: 1.8 ATR 4H close-confirmed trail, max hold 60x 4H bars (10d)",
+                signal_expiration_utc=next_exp_iso,
+                exchange_leverage_x=10.0,
+                allocated_margin_usdt=0.0,
+                allocated_margin_pct=0.0,
+                portfolio_margin_cap_pct=20.0,
+                effective_exposure_x=0.0,
+                estimated_liq_price=None,
+                observed_at_utc=last_bar_iso,
+                now_utc=dt_utc,
+            )
+            rec_na = notifier.send_markdown(
+                title_na,
+                body_na,
+                category="phase14b_research_signal",
+                dedup_key=dedup_na,
+                metadata={
+                    "separate_channel": "PHASE14B_SEPARATE_RESEARCH_CHANNEL",
+                    "mixed_with_primary_channel": False,
+                    "action": "NO_ACTION",
+                    "bar_close_utc": last_bar_iso,
+                    "portfolios": list(port_state_map.keys()),
+                },
+                now_utc=dt_utc,
+            )
+            if rec_na.get("delivery_mode") != "SKIPPED_DUPLICATE":
+                p14c_ledger.append_research_dispatch({
+                    "dispatch_id": dedup_na if rec_na.get("delivered") else f"{dedup_na}:attempt_{rec_na.get('receipt_id', '0')}",
+                    "channel": "PHASE14B_SEPARATE_RESEARCH_CHANNEL",
+                    "wechat_category": "phase14b_research_signal",
+                    "portfolio_id": str(p0.get("portfolio_id")),
+                    "strategy_id": str(p0.get("strategy_id")),
+                    "instrument": "BTC-USDT",
+                    "action": "NO_ACTION",
+                    "bar_close_utc": last_bar_iso,
+                    "signal_expiration_utc": next_exp_iso,
+                    "observed_price": obs_btc,
+                    "entry_range": None,
+                    "stop_loss_rule": {"hard_stop_pct": 0.045, "soft_atr_mult": 1.8},
+                    "exit_rule_text": "1.8 ATR 4H close-confirmed trailing exit, max hold 60x 4H bars (10d)",
+                    "exchange_leverage_x": 10.0,
+                    "allocated_margin_usdt": 0.0,
+                    "allocated_margin_pct": 0.0,
+                    "effective_exposure_x": 0.0,
+                    "estimated_liq_price": None,
+                    "delivery_mode": rec_na.get("delivery_mode", "UNKNOWN"),
+                    "delivered": bool(rec_na.get("delivered")),
+                    "wechat_pushid": rec_na.get("pushid"),
+                    "published_at_utc": rec_na.get("sent_at_utc") or dt_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "payload": {"title": title_na, "channel_verification": True, "bar_close_utc": last_bar_iso},
+                })
+            receipts.append({"event_id": dedup_na, "portfolio_id": str(p0.get("portfolio_id")), "channel": "PHASE14B_SEPARATE_RESEARCH_CHANNEL", "title_rendered": title_na, "body_rendered": body_na, "receipt": rec_na})
+
+    return receipts
+
+
+def dispatch_phase14c_prospective_daily_report(
+    cfg: AppConfig | None = None,
+    *,
+    category: str = "phase14c_prospective_daily_report",
+    slot_label: str | None = None,
+    dedup_key: str | None = None,
+    dry_run: bool = False,
+    now_utc: datetime | None = None,
+    transport: httpx.BaseTransport | None = None,
+) -> dict[str, Any]:
+    """Phase 14C Req #10 — Dispatch SEPARATE daily prospective validation report covering realized/unrealized PnL,
+    win rate, drawdown, fees, funding, liquidations, matched benchmarks, and cumulative forward sample size."""
+    assert_safety_contract()
+    cfg = cfg or load_config()
+    dt_utc = now_utc or datetime.now(timezone.utc)
+    if dt_utc.tzinfo is None:
+        dt_utc = dt_utc.replace(tzinfo=timezone.utc)
+    cst = _cst_now(dt_utc)
+
+    p14c_st: dict[str, Any] | None = None
+    p14c_p = cfg.artifacts_dir / "phase14c" / "phase14c_live_status.json"
+    if p14c_p.is_file():
+        try:
+            p14c_st = json.loads(p14c_p.read_text(encoding="utf-8"))
+        except Exception:
+            p14c_st = None
+
+    notifier = ServerChanWeChatNotifier.from_config(cfg, dry_run=dry_run, transport=transport)
+    quota_before = notifier.get_quota_status(dt_utc)
+    slots_cfg = sorted(notifier.scheduled_slots_cst) if notifier.scheduled_slots_cst else list(SCHEDULED_SLOTS_CST)
+    now_mins = cst.hour * 60 + cst.minute
+    best_slot = min(slots_cfg, key=lambda sl: abs(now_mins - (int(sl.split(":")[0]) * 60 + int(sl.split(":")[1]))))
+    if slot_label is None:
+        slot_label = "08:00 早报 / Morning" if best_slot == "08:00" else ("20:00 晚报 / Evening" if best_slot == "20:00" else f"{best_slot} CST")
+    if dedup_key is None:
+        dedup_key = f"p14c_prosp_daily:{cst.strftime('%Y-%m-%d')}:{best_slot}"
+
+    title, body = render_bilingual_phase14c_prospective_daily_report(
+        phase14c_live_status=p14c_st,
+        report_slot_label=slot_label,
+        now_utc=dt_utc,
+    )
+    receipt = notifier.send_markdown(
+        title,
+        body,
+        category=category,
+        dedup_key=dedup_key,
+        metadata={
+            "report_type": "PHASE14C_SEPARATE_PROSPECTIVE_DAILY_VALIDATION_REPORT",
+            "mixed_with_primary_channel": False,
+            "telegram_delivery_disabled": True,
+        },
+        now_utc=dt_utc,
+    )
+    return {
+        "channel": "WECHAT_SERVERCHAN",
+        "separate_prospective_report": True,
+        "telegram_delivery_disabled": True,
+        "title_rendered": title,
+        "body_rendered": body,
+        "receipt": receipt,
+        "quota_before": quota_before,
+        "quota_after": notifier.get_quota_status(dt_utc),
     }

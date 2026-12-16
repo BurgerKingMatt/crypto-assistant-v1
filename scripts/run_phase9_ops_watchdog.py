@@ -39,6 +39,9 @@ from crypto_assistant_v1.phase13d.prospective_monitor import build_prospective_p
 from crypto_assistant_v1.phase14.live_10x_paper_engine import Phase14LeveragedPaperLedger
 from crypto_assistant_v1.phase14b.live_phase14b_paper_engine import Phase14BLivePaperLedger
 from crypto_assistant_v1.phase14b.wechat_fill_audit import Phase14BWeChatFillAuditLedger
+from crypto_assistant_v1.phase14b_r.wechat_fill_audit_v2 import Phase14BRWeChatFillAuditV2Ledger
+from crypto_assistant_v1.phase14c.okx_point_in_time_collector import verify_okx_pit_evidence_store
+from crypto_assistant_v1.phase14c.prospective_validation import Phase14CValidationLedger
 from crypto_assistant_v1.safety import assert_safety_contract, assert_workspace_path, redact_secrets
 
 FAIL_LABEL_MAP: dict[str, str] = {
@@ -55,6 +58,12 @@ FAIL_LABEL_MAP: dict[str, str] = {
     "phase14_10x_paper_ledger_integrity_fail": "10倍逐仓模拟组合账本校验失败 / Phase 14 10x leveraged paper ledger check failed",
     "phase14b_paper_ledger_integrity_fail": "Phase 14B 10倍逐仓账本校验失败 / Phase 14B 10x paper ledger check failed",
     "phase14b_wechat_audit_ledger_integrity_fail": "Phase 14B 微信成交审计账本校验失败 / Phase 14B WeChat fill audit ledger check failed",
+    "phase14b_r_wechat_audit_v2_ledger_integrity_fail": "Phase 14B-R 微信成交修正账本v2校验失败 / Phase 14B-R WeChat audit v2 ledger check failed",
+    "phase14c_validation_ledger_integrity_fail": "Phase 14C 前瞻验证账本校验失败 / Phase 14C prospective validation ledger check failed",
+    "phase14c_okx_pit_store_fail": "Phase 14C 原生OKX实盘取证库异常 / Phase 14C native OKX PIT evidence store failed",
+    "phase14c_live_status_stale": "Phase 14C 前瞻验证状态更新超时 / Phase 14C live status stale",
+    "phase14c_live_status_degraded_fail_closed": "Phase 14C 前瞻验证触发保护暂停 / Phase 14C live status fail-closed",
+    "phase14c_live_status_error": "Phase 14C 前瞻验证状态读取异常 / Phase 14C live status error",
     "phase14b_live_status_stale": "Phase 14B 10倍逐仓模拟盘状态更新超时 / Phase 14B live paper status stale",
     "phase14b_live_status_degraded_fail_closed": "Phase 14B 10倍逐仓模拟盘触发保护暂停 / Phase 14B live paper fail-closed",
     "phase14b_live_status_error": "Phase 14B 10倍逐仓模拟盘状态读取异常 / Phase 14B live paper status error",
@@ -252,9 +261,18 @@ def _reconfirm_failures_once(cfg: AppConfig, initial_failures: list[str], delay_
             elif fail_code == "phase14_10x_paper_ledger_integrity_fail":
                 still_bad = Phase14LeveragedPaperLedger(cfg.artifacts_dir / "phase14", read_only=True).verify_integrity().get("status") != "PASS"
             elif fail_code == "phase14b_paper_ledger_integrity_fail":
-                still_bad = Phase14BLivePaperLedger(cfg.artifacts_dir / "phase14b", read_only=True).verify_integrity().get("status") != "PASS"
+                still_bad = Phase14BLivePaperLedger(cfg.artifacts_dir / "phase14b", read_only=True).verify_integrity(require_initialized=True).get("status") != "PASS"
             elif fail_code == "phase14b_wechat_audit_ledger_integrity_fail":
-                still_bad = Phase14BWeChatFillAuditLedger(cfg.artifacts_dir / "phase14b", read_only=True).verify_integrity().get("status") != "PASS"
+                still_bad = Phase14BWeChatFillAuditLedger(cfg.artifacts_dir / "phase14b", read_only=True).verify_integrity(require_initialized=True).get("status") != "PASS"
+            elif fail_code == "phase14b_r_wechat_audit_v2_ledger_integrity_fail":
+                still_bad = Phase14BRWeChatFillAuditV2Ledger(cfg.artifacts_dir / "phase14b_r", read_only=True).verify_integrity(require_initialized=True).get("status") != "PASS"
+            elif fail_code == "phase14c_validation_ledger_integrity_fail":
+                still_bad = Phase14CValidationLedger(cfg.artifacts_dir / "phase14c", read_only=True).verify_integrity(require_initialized=True).get("status") != "PASS"
+            elif fail_code == "phase14c_okx_pit_store_fail":
+                still_bad = verify_okx_pit_evidence_store(cfg).get("status") != "PASS"
+            elif fail_code.startswith("phase14c_live_status_"):
+                st_cur = str(_check_live_status_freshness(cfg.artifacts_dir / "phase14c" / "phase14c_live_status.json").get("status", ""))
+                still_bad = st_cur in ("STALE", "DEGRADED_FAIL_CLOSED", "ERROR")
             elif fail_code == "parameter_freeze_drift_detected":
                 still_bad = verify_prospective_parameter_freeze(cfg, require_initialized=True).get("status") != "PASS"
             elif fail_code.startswith("phase13a_live_status_"):
@@ -388,8 +406,11 @@ def main() -> None:
     p13bc_wx_rec_integ = WeChatRecommendationProspectiveLedger(cfg.artifacts_dir / "phase13bc", read_only=True).verify_integrity()
     p13bc_7s_integ = Phase13BCSevenSleeveLedger(cfg.artifacts_dir / "phase13bc", read_only=True).verify_integrity()
     p14_10x_integ = Phase14LeveragedPaperLedger(cfg.artifacts_dir / "phase14", read_only=True).verify_integrity()
-    p14b_paper_integ = Phase14BLivePaperLedger(cfg.artifacts_dir / "phase14b", read_only=True).verify_integrity()
-    p14b_wx_audit_integ = Phase14BWeChatFillAuditLedger(cfg.artifacts_dir / "phase14b", read_only=True).verify_integrity()
+    p14b_paper_integ = Phase14BLivePaperLedger(cfg.artifacts_dir / "phase14b", read_only=True).verify_integrity(require_initialized=True)
+    p14b_wx_audit_integ = Phase14BWeChatFillAuditLedger(cfg.artifacts_dir / "phase14b", read_only=True).verify_integrity(require_initialized=True)
+    p14br_wx_v2_integ = Phase14BRWeChatFillAuditV2Ledger(cfg.artifacts_dir / "phase14b_r", read_only=True).verify_integrity(require_initialized=True)
+    p14c_val_integ = Phase14CValidationLedger(cfg.artifacts_dir / "phase14c", read_only=True).verify_integrity(require_initialized=True)
+    p14c_pit_check = verify_okx_pit_evidence_store(cfg)
     param_freeze_check = verify_prospective_parameter_freeze(cfg, require_initialized=True)
 
     p13a_freshness = _check_live_status_freshness(cfg.artifacts_dir / "phase13a" / "phase13a_live_status.json")
@@ -397,6 +418,7 @@ def main() -> None:
     p13bc_7s_freshness = _check_live_status_freshness(cfg.artifacts_dir / "phase13bc" / "phase13bc_7sleeve_live_status.json")
     p14_10x_freshness = _check_live_status_freshness(cfg.artifacts_dir / "phase14" / "phase14_10x_live_status.json")
     p14b_freshness = _check_live_status_freshness(cfg.artifacts_dir / "phase14b" / "phase14b_live_status.json")
+    p14c_freshness = _check_live_status_freshness(cfg.artifacts_dir / "phase14c" / "phase14c_live_status.json")
 
     initial_failures: list[str] = []
     if wd.get("ledger_integrity", {}).get("status") != "PASS":
@@ -425,6 +447,12 @@ def main() -> None:
         initial_failures.append("phase14b_paper_ledger_integrity_fail")
     if p14b_wx_audit_integ.get("status") != "PASS":
         initial_failures.append("phase14b_wechat_audit_ledger_integrity_fail")
+    if p14br_wx_v2_integ.get("status") != "PASS":
+        initial_failures.append("phase14b_r_wechat_audit_v2_ledger_integrity_fail")
+    if p14c_val_integ.get("status") != "PASS":
+        initial_failures.append("phase14c_validation_ledger_integrity_fail")
+    if p14c_pit_check.get("status") != "PASS":
+        initial_failures.append("phase14c_okx_pit_store_fail")
     if param_freeze_check.get("status") != "PASS":
         initial_failures.append("parameter_freeze_drift_detected")
     if p13a_freshness.get("status") in ("STALE", "DEGRADED_FAIL_CLOSED", "ERROR"):
@@ -437,6 +465,8 @@ def main() -> None:
         initial_failures.append(f"phase14_10x_live_status_{str(p14_10x_freshness.get('status')).lower()}")
     if p14b_freshness.get("status") in ("STALE", "DEGRADED_FAIL_CLOSED", "ERROR"):
         initial_failures.append(f"phase14b_live_status_{str(p14b_freshness.get('status')).lower()}")
+    if p14c_freshness.get("status") in ("STALE", "DEGRADED_FAIL_CLOSED", "ERROR"):
+        initial_failures.append(f"phase14c_live_status_{str(p14c_freshness.get('status')).lower()}")
     if str(wd.get("overall_status", "")).upper() == "CRITICAL":
         initial_failures.append("watchdog_overall_status_critical")
 
@@ -525,7 +555,11 @@ def main() -> None:
         "phase14_10x_live_status_freshness": p14_10x_freshness,
         "phase14b_paper_ledger_integrity": p14b_paper_integ,
         "phase14b_wechat_audit_ledger_integrity": p14b_wx_audit_integ,
+        "phase14b_r_wechat_audit_v2_ledger_integrity": p14br_wx_v2_integ,
         "phase14b_live_status_freshness": p14b_freshness,
+        "phase14c_validation_ledger_integrity": p14c_val_integ,
+        "phase14c_okx_pit_evidence_store": p14c_pit_check,
+        "phase14c_live_status_freshness": p14c_freshness,
         "prospective_parameter_freeze_check": param_freeze_check,
         "dynamic_performance_refresh": dyn_refresh_status,
         "phase10b_dashboard_refresh": p10b_refresh_status,

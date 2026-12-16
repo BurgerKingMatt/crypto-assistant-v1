@@ -12,6 +12,7 @@ import json
 from crypto_assistant_v1.config import load_config
 from crypto_assistant_v1.notifications.wechat_serverchan import (
     dispatch_phase14_leveraged_daily_summary,
+    dispatch_phase14c_prospective_daily_report,
     dispatch_scheduled_wechat_profitability_summary,
 )
 from crypto_assistant_v1.phase9.ops_service import _append_ops_event
@@ -64,6 +65,31 @@ def main() -> None:
     except Exception as exc:
         p14_wx = {"status": "ERROR", "error": redact_secrets(f"{type(exc).__name__}: {exc}")}
 
+    # Phase 14C Req #10: Separate bilingual daily prospective validation & benchmark attribution WeChat report
+    p14c_wx = None
+    try:
+        p14c_wx = dispatch_phase14c_prospective_daily_report(
+            cfg,
+            category="phase14c_prospective_daily_report",
+            dry_run=False,
+        )
+        p14c_rec = p14c_wx["receipt"]
+        _append_ops_event(
+            ops_dir,
+            "PHASE14C_PROSPECTIVE_DAILY_REPORT",
+            {
+                "channel": "WECHAT_SERVERCHAN",
+                "separate_prospective_report": True,
+                "delivery_mode": p14c_rec["delivery_mode"],
+                "delivered": p14c_rec["delivered"],
+                "pushid": p14c_rec.get("pushid"),
+                "quota_used_today": p14c_wx["quota_after"]["used_today"],
+                "quota_limit": p14c_wx["quota_after"]["daily_quota_limit"],
+            },
+        )
+    except Exception as exc:
+        p14c_wx = {"status": "ERROR", "error": redact_secrets(f"{type(exc).__name__}: {exc}")}
+
     print(
         json.dumps(
             {
@@ -71,6 +97,9 @@ def main() -> None:
                 "phase14_separate_leveraged_daily_summary": {
                     k: v for k, v in p14_wx.items() if k != "body_rendered"
                 } if isinstance(p14_wx, dict) else p14_wx,
+                "phase14c_separate_prospective_daily_report": {
+                    k: v for k, v in p14c_wx.items() if k != "body_rendered"
+                } if isinstance(p14c_wx, dict) else p14c_wx,
             },
             indent=2,
             ensure_ascii=False,

@@ -229,8 +229,8 @@ def load_resampled_mtf_panels(
                 oid["timestamp"] = pd.to_datetime(oid["timestamp"], utc=True)
                 oid = oid.sort_values("timestamp").drop_duplicates("timestamp")
                 df = df.merge(oid, on="timestamp", how="left")
-                df["oi_chg_4h"] = df["open_interest_ccy"].pct_change(1)
-                df["oi_chg_12h"] = df["open_interest_ccy"].pct_change(3)
+                df["oi_chg_4h"] = df["open_interest_ccy"].pct_change(1, fill_method=None)
+                df["oi_chg_12h"] = df["open_interest_ccy"].pct_change(3, fill_method=None)
                 df["has_real_oi"] = df["open_interest_ccy"].notna()
             else:
                 df["open_interest_ccy"] = np.nan
