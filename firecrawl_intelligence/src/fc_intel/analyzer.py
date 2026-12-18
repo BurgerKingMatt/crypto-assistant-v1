@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import hashlib
+from urllib.parse import urlsplit
+from .quality import parse_to_utc
 import os
 import re
 from typing import Any
@@ -82,18 +85,40 @@ DIRECTION_ZH: dict[str, str] = {
 def _detect_affected_assets(text_low: str, category: str, defaults: list[str]) -> list[str]:
     found: list[str] = []
     for asset, kws in ASSET_KEYWORDS.items():
-        if any(re.search(rf"\b{re.escape(k)}\b", text_low) if len(k) <= 4 else (k in text_low) for k in kws):
+        if any(re.search(rf"(?<![a-z0-9]){re.escape(k)}(?:usdt|usd|usdc)?(?![a-z0-9])", text_low) for k in kws):
             found.append(asset)
-    if not found:
-        if category in MACRO_GLOBAL_CATEGORIES:
-            return ["BTC", "ETH", "SOL"]
-        return list(defaults) if defaults else ["BTC", "ETH"]
-    # Macro events hitting BTC also affect ETH/SOL systemically
-    if category in MACRO_GLOBAL_CATEGORIES:
-        for core in ("BTC", "ETH", "SOL"):
-            if core not in found:
-                found.append(core)
-    return found
+    for asset,word in (("BTC","比特币"),("ETH","以太坊"),("SOL","索拉纳")):
+        if word in text_low and asset not in found:
+            found.append(asset)
+    core = [a for a in found if a in ("BTC","ETH","SOL")]
+    if core:
+        return core
+    if category in MACRO_GLOBAL_CATEGORIES and re.search(r"\b(fomc|powell|cpi|nonfarm|payrolls?|federal reserve|pce|gdp|inflation|treasury yields?)\b",text_low):
+        return ["BTC","ETH","SOL"]
+    return []
+
+
+PROMO = re.compile(r"\b(campaign|giveaway|competition|leaderboard|referral|airdrop|rewards?|prize|promotion|trading contest|bonus|earn up to|share a pool|cashback|zero fees?)\b|交易大赛|瓜分|返佣|抽奖",re.I)
+
+
+def identity(item):
+    # Conservative exact headline and claim match. Preserve numbers, case-fold
+    # text and keep negations, named entities and amounts in the fingerprint.
+    tokens=[" ".join(item[field].casefold().split()) for field in ("title","summary")]
+    return hashlib.sha256(json.dumps([tokens,item["event_category"],sorted(item["affected_assets"]),
+        item["interpretation"]],ensure_ascii=False).encode()).hexdigest()
+
+
+def corroborates(a,b):
+    if a["topic"]!=b["topic"] or a["source_id"]==b["source_id"] or a["source_name"]==b["source_name"]:
+        return False
+    first,second=[urlsplit(x["evidence_url"]) for x in (a,b)]
+    if first.scheme!="https" or second.scheme!="https" or not first.hostname or not second.hostname:
+        return False
+    if first.hostname.split(".")[-2:]==second.hostname.split(".")[-2:]:
+        return False
+    t,u=[parse_to_utc(x["source_published_at_utc"]) for x in (a,b)]
+    return bool(t and u and abs((t-u).total_seconds())<=1800)
 
 
 def _classify_category(base_cat: str, text_low: str) -> str:
@@ -150,7 +175,13 @@ def analyze_events_and_cross_verify(
             continue
         text_low = f"{r['title']} {r['summary']}".lower()
         cat = _classify_category(r["base_category"], text_low)
-        assets = _detect_affected_assets(text_low, cat, r.get("default_assets", []))
+        if not r.get("prompt_injection_detected") and not parse_to_utc(r.get("source_published_at_utc")):
+            continue
+        assets = _detect_affected_assets(r["title"].lower(),cat,[])
+        if re.search(r"(?i)\b(trading competition|earn rewards|win prizes|promotional|giveaway)\b",r["title"]):
+            continue
+        if (not assets or PROMO.search(text_low)) and not r.get("prompt_injection_detected"):
+            continue
         direction, severity, bull_h, bear_h = _score_direction_and_severity(text_low, cat, r["source_tier"])
 
         # Prompt-injection defense: quarantine any flagged item to UNCERTAIN / LOW (never sent to Gemini or WeChat!)
@@ -175,33 +206,18 @@ def analyze_events_and_cross_verify(
             }
         )
 
-    # Step 2: Cross-source verification for material (HIGH / CRITICAL) events
-    # Official Tier-1 primary sources (Fed, BLS, BEA, SEC, CFTC, CISA, OKX/Binance official APIs) are authoritative primary sources.
-    # Media / scraped non-official HIGH/CRITICAL events require >=2 distinct source_ids on the same (category, primary_asset) within the fresh window!
-    topic_sources: dict[tuple[str, str], set[str]] = {}
-    topic_urls: dict[tuple[str, str], list[str]] = {}
     for item in prelim:
-        for a in item["affected_assets"]:
-            key = (item["event_category"], a)
-            topic_sources.setdefault(key, set()).add(item["source_id"])
-            if item["evidence_url"] not in topic_urls.setdefault(key, []):
-                topic_urls[key].append(item["evidence_url"])
-
-    structured_outputs: list[dict[str, Any]] = []
-    gemini_candidates: list[dict[str, Any]] = []
-
+        item["topic"]=identity(item)
+    structured_outputs=[]
+    gemini_candidates=[]
+    eligible=[x for x in prelim if not x.get("prompt_injection_detected") and not x.get("calendar_schedule_snapshot")]
     for item in prelim:
-        corroborating_sources: set[str] = set()
-        evidence_urls: list[str] = [item["evidence_url"]]
-        for a in item["affected_assets"]:
-            corroborating_sources |= topic_sources.get((item["event_category"], a), set())
-            for u in topic_urls.get((item["event_category"], a), []):
-                if u not in evidence_urls:
-                    evidence_urls.append(u)
-
-        is_official = item["source_tier"] == "TIER1_OFFICIAL"
-        multi_source = len(corroborating_sources) >= 2
-        cross_verified = is_official or multi_source
+        peers=[x for x in eligible if corroborates(item,x)] if item in eligible else []
+        evidence_urls=list(dict.fromkeys(x["evidence_url"] for x in [item,*peers]))
+        corroborating_sources={x["source_id"] for x in [item,*peers]}
+        is_official=item["source_tier"]=="TIER1_OFFICIAL" and item in eligible
+        multi_source=bool(peers)
+        cross_verified=is_official or multi_source
 
         lims = list(item["confidence_limitations"])
         effective_severity = item["risk_severity"]
@@ -219,6 +235,10 @@ def analyze_events_and_cross_verify(
 
         out_rec = {
             "event_id": item["event_id"],
+            "topic": item["topic"],
+            "corroborating_sources":sorted(corroborating_sources),
+            "multi_source_verified": multi_source,
+            "verification_basis":"OFFICIAL_PRIMARY" if is_official else "MATCHED_REPORTS" if multi_source else "UNVERIFIED",
             "affected_assets": item["affected_assets"],
             "event_category": item["event_category"],
             "event_category_zh": cat_zh,
@@ -257,10 +277,13 @@ def analyze_events_and_cross_verify(
             and out_rec["cross_source_verified"]
             and out_rec["risk_severity"] in ("HIGH", "CRITICAL")
         ):
-            gemini_candidates.append(out_rec)
+            if out_rec["age_seconds"]<=7200 and not any(e["topic"]==out_rec["topic"] for e in gemini_candidates):
+                gemini_candidates.append(out_rec)
 
     # Step 3: Event-driven Gemini analysis (strictly bounded, never sends full webpages)
     gemini_stats = _run_selective_gemini_analysis(gemini_candidates[:max_gemini_calls])
+    gemini_stats.setdefault("billed_cost",None)
+    gemini_stats.setdefault("usage",[])
 
     # Step 4: Cross-market risk regime summary (strictly factual from current verified quotes)
     cross_risk = _summarize_cross_market_context(cross_market_quotes)
@@ -285,9 +308,9 @@ def _run_selective_gemini_analysis(candidates: list[dict[str, Any]]) -> dict[str
             "calls_made": 0,
             "api_key_configured": bool(api_key),
         }
-    if not api_key:
+    if not api_key or os.environ.get("FC_ENABLE_GEMINI")!="1":
         return {
-            "mode": "DETERMINISTIC_ONLY_NO_GEMINI_KEY",
+            "mode": "DETERMINISTIC_ONLY",
             "calls_made": 0,
             "eligible_material_events": len(candidates),
             "api_key_configured": False,
@@ -296,6 +319,7 @@ def _run_selective_gemini_analysis(candidates: list[dict[str, Any]]) -> dict[str
     proxy_url = os.environ.get("HTTPS_PROXY") or os.environ.get("HTTP_PROXY")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     calls = 0
+    usage=[]
     errors: list[str] = []
 
     client_kwargs: dict[str, Any] = {"timeout": 20.0}
@@ -330,19 +354,12 @@ def _run_selective_gemini_analysis(candidates: list[dict[str, Any]]) -> dict[str
                     },
                 )
                 resp.raise_for_status()
-                raw_txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-                parsed = json.loads(raw_txt)
-                interp = str(parsed.get("interpretation", ev["interpretation"])).upper()
-                if interp in DIRECTION_ZH:
-                    ev["interpretation"] = interp
-                    ev["interpretation_zh"] = DIRECTION_ZH[interp]
-                exp_zh = str(parsed.get("explanation_zh") or "").strip()[:120]
-                if exp_zh:
-                    ev["explanation_zh"] = exp_zh
-                lim_zh = str(parsed.get("confidence_limitation_zh") or "").strip()[:80]
-                if lim_zh:
-                    ev["confidence_limitations"].append(f"GEMINI_NOTE:{lim_zh}")
-                ev["gemini_semantic_review"] = {"reviewed": True, "model": model}
+                result=resp.json()
+                usage.append({k:v for k,v in result.get("usageMetadata",{}).items() if k.endswith("TokenCount") and isinstance(v,int)})
+                parsed=json.loads(result["candidates"][0]["content"]["parts"][0]["text"])
+                opinion=str(parsed.get("interpretation","")).upper()
+                ev["gemini_semantic_review"]={"reviewed":True,"model":model,
+                    "advisory_only":opinion if opinion in DIRECTION_ZH else "UNCERTAIN"}
             except Exception as exc:
                 errors.append(redact_secrets(f"{type(exc).__name__}: {exc}")[:160])
 
@@ -350,6 +367,7 @@ def _run_selective_gemini_analysis(candidates: list[dict[str, Any]]) -> dict[str
         "mode": "EVENT_DRIVEN_GEMINI_LIVE",
         "model": model,
         "calls_made": calls,
+        "usage":usage, "billed_cost":None,
         "errors": errors,
         "api_key_configured": True,
     }
@@ -359,6 +377,8 @@ def _summarize_cross_market_context(quotes: dict[str, Any]) -> dict[str, Any]:
     valid = {k: v for k, v in quotes.items() if v.get("valid_current_quote")}
     stale = {k: v.get("rejection_reason") for k, v in quotes.items() if not v.get("valid_current_quote")}
 
+    valid={k:dict(v,change_pct=v.get("change_pct") if v.get("baseline")=="PREVIOUS_REGULAR_CLOSE" and
+        v.get("market_session")=="REGULAR_TRADING" else None) for k,v in valid.items()}
     risk_flags: list[str] = []
     nq_chg = (valid.get("NQ1_FUTURES") or {}).get("change_pct")
     vix_px = (valid.get("VIX") or {}).get("price")

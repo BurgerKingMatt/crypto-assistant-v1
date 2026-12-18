@@ -44,7 +44,9 @@ def format_concise_chinese_intel_message(event: dict[str, Any]) -> tuple[str, st
 
     assets = " / ".join((event.get("affected_assets") or ["BTC", "ETH"])[:4])
     dir_zh = event.get("interpretation_zh") or "中性"
-    pub_dt = parse_to_utc(event.get("published_at_utc")) or utc_now()
+    pub_dt = parse_to_utc(event.get("published_at_utc"))
+    if pub_dt is None:
+        raise ValueError("MISSING_PUBLICATION")
     bj_hm = pub_dt.astimezone(CST).strftime("%Y-%m-%d %H:%M")
 
     basis = "官方来源" if event.get("is_official_primary_source") else (
@@ -138,18 +140,23 @@ class IsolatedIntelWeChatNotifier:
         """Send only verified, fresh, non-duplicate material intelligence (or 1 explicit controlled acceptance test)."""
         if event.get("prompt_injection_detected"):
             return {"status": "BLOCKED_PROMPT_INJECTION", "delivered": False}
-        if not event.get("published_at_utc") or event.get("age_seconds") is None:
-            return {"status": "BLOCKED_UNVERIFIED_TIMESTAMP", "delivered": False}
-        if not controlled_test:
-            if not event.get("cross_source_verified") or event.get("risk_severity") not in ("HIGH", "CRITICAL"):
-                return {"status": "SKIPPED_LOW_MATERIALITY_OR_UNVERIFIED", "delivered": False}
-
-        title, body = format_concise_chinese_intel_message(event)
+        assert_safety_contract()
         if controlled_test:
-            title = "【市场情报｜验收测试】"
-            body = body.replace("【市场情报｜", "【市场情报｜验收测试·", 1)
-
-        dedup_seed = f"{'CTRL_TEST' if controlled_test else 'LIVE'}|{event['event_id']}|{event.get('title_fingerprint', event['title'][:60])}"
+            title="【市场情报｜通道验收】"
+            body="一次性通道测试。仅核验去重与服务端回执，无市场事件或交易建议。PAPER_RESEARCH_ONLY"
+            event={"event_id":"FC_CHANNEL_ACCEPTANCE_V2"}
+            dedup_seed=event["event_id"]
+        else:
+            published=parse_to_utc(event.get("published_at_utc"))
+            if not published or not 0<=(utc_now()-published).total_seconds()<=7200:
+                return {"status":"BLOCKED_UNVERIFIED_TIMESTAMP","delivered":False}
+            if (event.get("cross_source_verified") is not True or event.get("risk_severity") not in ("HIGH","CRITICAL")
+                    or event.get("calendar_schedule_snapshot") or event.get("is_duplicate")
+                    or not set(event.get("affected_assets",[])) & {"BTC","ETH","SOL"}):
+                return {"status":"SKIPPED_LOW_MATERIALITY_OR_UNVERIFIED","delivered":False}
+            title,body=format_concise_chinese_intel_message(event)
+            body+="\nPAPER_RESEARCH_ONLY"
+            dedup_seed="LIVE|"+str(event.get("topic") or event["event_id"])+"|"+published.date().isoformat()
         dedup_key = hashlib.sha256(dedup_seed.encode("utf-8")).hexdigest()[:28]
         body_sha = hashlib.sha256(body.encode("utf-8")).hexdigest()
         now_dt = utc_now()
@@ -169,12 +176,12 @@ class IsolatedIntelWeChatNotifier:
                     return {
                         "status": "SKIPPED_DUPLICATE",
                         "delivered": False,
-                        "prior_pushid": dup[0],
+                        "confirmed":bool(dup[2]),
                         "prior_sent_at_utc": dup[1],
                     }
 
                 sent_today = con.execute(
-                    "SELECT COUNT(*) FROM intel_wechat_receipts WHERE day_cst = ? AND delivered = 1",
+                    "SELECT COUNT(*) FROM intel_wechat_receipts WHERE day_cst = ?",
                     (day_cst,),
                 ).fetchone()[0]
                 if int(sent_today) >= self.max_daily_alerts:
@@ -183,20 +190,19 @@ class IsolatedIntelWeChatNotifier:
                 sendkey = self._read_sendkey()
                 if dry_run or not sendkey:
                     mode = "DRY_RUN" if dry_run else "NO_KEY_FALLBACK"
-                    con.execute(
-                        """
-                        INSERT INTO intel_wechat_receipts (
-                            dedup_key, event_id, day_cst, title, body_sha256, delivery_mode,
-                            delivered, http_status, api_code, pushid, endpoint_redacted, sent_at_utc, error_redacted
-                        ) VALUES (?, ?, ?, ?, ?, ?, 0, NULL, NULL, NULL, NULL, ?, NULL)
-                        """,
-                        (dedup_key, event["event_id"], day_cst, title, body_sha, mode, now_iso),
-                    )
-                    con.commit()
                     return {"status": mode, "delivered": False, "title": title, "body_preview": body}
 
                 real_url, red_url = _resolve_serverchan_endpoint(sendkey)
-                client_kwargs: dict[str, Any] = {"timeout": 15.0}
+                # Reserve before sending. An interrupted attempt remains uncertain and must not replay.
+                con.execute("""INSERT INTO intel_wechat_receipts
+                    (dedup_key,event_id,day_cst,title,body_sha256,delivery_mode,delivered,sent_at_utc)
+                    VALUES (?,?,?,?,?,'PENDING_CONFIRMATION',0,?)""",
+                    (dedup_key,event["event_id"],day_cst,title,body_sha,now_iso))
+                con.commit()
+                client_kwargs: dict[str, Any] = {"timeout": 15.0,"trust_env":False}
+                proxy=os.environ.get("HTTPS_PROXY")
+                if transport is None and proxy and re.fullmatch(r"http://127[.]0[.]0[.]1:[0-9]+/?",proxy):
+                    client_kwargs["proxy"]=proxy
                 if transport is not None:
                     client_kwargs["transport"] = transport
                 try:
@@ -212,35 +218,18 @@ class IsolatedIntelWeChatNotifier:
                     http_code, api_code, pushid, ok = None, None, None, False
                     err_s = redact_secrets(f"{type(exc).__name__}: {exc}", (sendkey,))[:200]
 
-                con.execute(
-                    """
-                    INSERT INTO intel_wechat_receipts (
-                        dedup_key, event_id, day_cst, title, body_sha256, delivery_mode,
-                        delivered, http_status, api_code, pushid, endpoint_redacted, sent_at_utc, error_redacted
-                    ) VALUES (?, ?, ?, ?, ?, 'SERVERCHAN_LIVE', ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        dedup_key,
-                        event["event_id"],
-                        day_cst,
-                        title,
-                        body_sha,
-                        1 if ok else 0,
-                        http_code,
-                        api_code,
-                        pushid,
-                        red_url,
-                        now_iso,
-                        err_s,
-                    ),
-                )
+                now_iso=format_utc(utc_now())
+                con.execute("""UPDATE intel_wechat_receipts SET delivery_mode='SERVERCHAN_LIVE',
+                    delivered=?,http_status=?,api_code=?,pushid=?,endpoint_redacted=?,sent_at_utc=?,error_redacted=?
+                    WHERE dedup_key=? AND delivery_mode='PENDING_CONFIRMATION'""",
+                    (int(ok),http_code,api_code,pushid,red_url,now_iso,err_s,dedup_key))
                 con.commit()
                 return {
                     "status": "DELIVERED" if ok else "FAILED",
                     "delivered": ok,
                     "http_status": http_code,
                     "api_code": api_code,
-                    "pushid": pushid,
+                    "pushid":pushid if transport is not None else None, "receipt_present":bool(pushid),
                     "endpoint_redacted": red_url,
                     "sent_at_utc": now_iso,
                     "title": title,

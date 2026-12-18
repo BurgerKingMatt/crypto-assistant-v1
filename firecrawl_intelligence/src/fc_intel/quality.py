@@ -190,7 +190,7 @@ def parse_and_validate_tradingview_markdown(
     sess_info = classify_market_session(retr_u, profile=session_profile)
     live_session = sess_info["session"]
 
-    if cache_state == "hit" and (cache_age_sec is None or cache_age_sec > max_cache_age_seconds):
+    if cache_state == "hit" and (cache_age_sec is None or cache_age_sec < 0 or cache_age_sec > max_cache_age_seconds):
         return {
             "symbol": symbol_key,
             "valid_current_quote": False,
@@ -277,7 +277,7 @@ def parse_and_validate_tradingview_markdown(
 
     # Check future timestamp (look-ahead guard)
     quote_age_sec = (retr_u - effective_quote_dt).total_seconds()
-    if quote_age_sec < -60.0:
+    if quote_age_sec < 0:
         return {
             "symbol": symbol_key,
             "valid_current_quote": False,
@@ -335,6 +335,13 @@ def parse_and_validate_tradingview_markdown(
     # Price selection: on TradingView extended-hours pages, prices[0]/prices[1] are regular/close price,
     # and the trailing distinct price (when intraday_dt_u is present and len(prices) >= 3) is extended-hours price.
     regular_price = prices[0]
+    reported=classify_market_session(effective_quote_dt,profile=session_profile)
+    expected="REGULAR_OR_OPEN" if live_session=="REGULAR_TRADING" else live_session
+    if (is_delayed or not sess_info["is_active"] or reported["session"]!=live_session or
+            (session_profile=="US_EQUITY" and (page_session!=expected or
+             (live_session.endswith("EXTENDED") and (intraday_dt_u is None or len(prices)<3))))):
+        return dict(symbol=symbol_key, valid_current_quote=False, rejection_reason="STALE_SESSION_MISMATCH",
+                    market_session=live_session,market_quote_at_utc=format_utc(effective_quote_dt),retrieved_at_utc=format_utc(retr_u))
     extended_price = prices[2] if (intraday_dt_u is not None and len(prices) >= 3 and page_session != "REGULAR_OR_OPEN") else None
     active_price = extended_price if extended_price is not None else regular_price
 
@@ -381,7 +388,7 @@ def validate_event_timestamp_and_freshness(
             "age_seconds": None,
         }
     age_s = (retr_u - pub_dt).total_seconds()
-    if age_s < -clock_skew_tolerance_seconds:
+    if age_s < 0:
         return {
             "timestamp_valid": False,
             "fresh": False,

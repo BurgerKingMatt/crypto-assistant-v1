@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
+import math
+import time
 import json
 import os
 import re
@@ -27,6 +29,18 @@ from .quality import (
 from .safety import redact_secrets, sanitize_untrusted_scraped_text
 
 
+def bounded_get(client, url, **kwargs):
+    for attempt in range(2):
+        try:
+            response=client.get(url,**kwargs)
+            if attempt or response.status_code not in (502,503,504):
+                return response
+        except (httpx.TimeoutException,httpx.ConnectError):
+            if attempt:
+                raise
+        time.sleep(.35)
+
+
 def _build_http_client(cfg: dict[str, Any]) -> httpx.Client:
     rt = cfg.get("runtime", {})
     proxy_cfg = rt.get("proxy", {})
@@ -46,11 +60,11 @@ def _build_http_client(cfg: dict[str, Any]) -> httpx.Client:
 
 
 def _extract_rss_entry_timestamp(entry: Any) -> Any:
-    for attr in ("published", "updated", "pubDate"):
+    for attr in ("published", "pubDate"):
         v = entry.get(attr) if isinstance(entry, dict) else getattr(entry, attr, None)
         if v:
             return v
-    for attr in ("published_parsed", "updated_parsed"):
+    for attr in ("published_parsed",):
         tp = entry.get(attr) if isinstance(entry, dict) else getattr(entry, attr, None)
         if tp:
             try:
@@ -140,6 +154,7 @@ class MultiDomainCollector:
             "source_published_at_utc": pub_iso,
             "retrieved_at_utc": retr_iso,
             "first_seen_at_utc": first_seen,
+            "max_age_s": max_age_s,
             "age_seconds": ts_check["age_seconds"],
             "timestamp_valid": ts_check["timestamp_valid"],
             "is_fresh": ts_check["fresh"],
@@ -154,10 +169,9 @@ class MultiDomainCollector:
     def collect_event_source(self, source: dict[str, Any], client: httpx.Client, force: bool = False) -> dict[str, Any]:
         sid = source["id"]
         min_int = float(source.get("min_interval_seconds", 280.0))
-        if not force:
-            can_run, reason = self.store.can_poll_source(sid, min_int)
-            if not can_run:
-                return {"source_id": sid, "status": "SKIPPED_RATE_LIMIT", "reason": reason, "records": [], "rejected": []}
+        can_run, reason = self.store.can_poll_source(sid, min_int)
+        if not can_run:
+            return {"source_id": sid, "status": "SKIPPED_RATE_LIMIT", "reason": reason, "records": [], "rejected": []}
 
         method = source["method"]
         retr_dt = utc_now()
@@ -166,7 +180,8 @@ class MultiDomainCollector:
 
         try:
             if method == "okx_rest_plus_firecrawl_fallback":
-                r = client.get(source["url"], params={"page": "1"})
+                r = bounded_get(client, source["url"], params={"page": "1"})
+                retr_dt = utc_now()
                 if r.status_code == 200 and r.json().get("code") == "0":
                     body = r.json()
                     details = (body.get("data") or [{}])[0].get("details") or []
@@ -206,7 +221,8 @@ class MultiDomainCollector:
             elif method == "binance_cms_or_firecrawl":
                 used_cms = False
                 try:
-                    r = client.get(source["url"])
+                    r = bounded_get(client, source["url"])
+                    retr_dt = utc_now()
                     if r.status_code == 200:
                         b = r.json()
                         catalogs = (b.get("data") or {}).get("catalogs") or []
@@ -243,7 +259,7 @@ class MultiDomainCollector:
                     for m_dt in re.finditer(r"\[([^\]]{12,160})\]\((https://www\.binance\.com/[^)]+)\)\s*(?:202\d-\d{2}-\d{2})?", fc_res["markdown"]):
                         title_s, link_s = m_dt.group(1), m_dt.group(2)
                         d_m = re.search(r"(202\d-\d{2}-\d{2})", m_dt.group(0))
-                        pub_r = f"{d_m.group(1)}T00:00:00Z" if d_m else None
+                        pub_r = None  # date alone is not a publication instant
                         rec, rej = self._normalize_raw_item(
                             source=source,
                             title=title_s,
@@ -258,7 +274,8 @@ class MultiDomainCollector:
                             (records if not rej else rejected).append(rec)
 
             elif method == "json_api" and sid == "defillama_security_hacks":
-                r = client.get(source["url"])
+                r = bounded_get(client, source["url"])
+                retr_dt = utc_now()
                 r.raise_for_status()
                 hacks = r.json()
                 recent = sorted([h for h in hacks if isinstance(h, dict) and h.get("date")], key=lambda x: x["date"], reverse=True)[:12]
@@ -271,7 +288,7 @@ class MultiDomainCollector:
                         title=title_s,
                         summary=f"Target={h.get('targetType')} Chain={h.get('chain')} Technique={h.get('technique')}",
                         url=str(h.get("source") or source["url"]),
-                        published_raw=h.get("date"),
+                        published_raw=h.get("publishedAt"),  # incident date alone does not prove publication
                         retrieved_dt=retr_dt,
                         raw_evidence_rel=ev_rel,
                         extraction_engine="defillama_rest",
@@ -280,7 +297,8 @@ class MultiDomainCollector:
                         (records if not rej else rejected).append(rec)
 
             elif method == "rss":
-                r = client.get(source["url"])
+                r = bounded_get(client, source["url"])
+                retr_dt = utc_now()
                 r.raise_for_status()
                 parsed = feedparser.parse(r.text)
                 entries = list(parsed.entries or [])[:15]
@@ -319,32 +337,7 @@ class MultiDomainCollector:
                     {"url": source["url"], "scrape_id": fc_res.get("scrape_id"), "cache_state": fc_res.get("cache_state"), "metadata": fc_res.get("metadata"), "markdown_excerpt": md[:4000]},
                     fc_res["retrieved_dt"],
                 )
-                # Extract explicit 'Last Update: Month DD, YYYY' from Federal Reserve page if present
-                m_upd = re.search(r"Last Update:\s*([A-Za-z]+\s+\d{1,2},\s*\d{4})", md, re.IGNORECASE)
-                pub_dt_cal = None
-                if m_upd:
-                    try:
-                        pub_dt_cal = datetime.strptime(m_upd.group(1), "%B %d, %Y").replace(tzinfo=timezone.utc)
-                    except Exception:
-                        pub_dt_cal = None
-                meetings = re.findall(r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}(?:[-–]\d{1,2})?\*?", md)
-                summary_s = f"Official Fed FOMC schedule verified via Firecrawl ({len(meetings)} meeting window markers extracted)."
-                if pub_dt_cal:
-                    rec, rej = self._normalize_raw_item(
-                        source=source,
-                        title=f"Federal Reserve Official FOMC Calendar ({m_upd.group(1)})",
-                        summary=summary_s,
-                        url=source["url"],
-                        published_raw=pub_dt_cal,
-                        retrieved_dt=fc_res["retrieved_dt"],
-                        raw_evidence_rel=ev_rel,
-                        extraction_engine="firecrawl_cli",
-                    )
-                    if rec:
-                        # Official structural calendar remains valid reference context even when updated >48h ago
-                        rec["calendar_schedule_snapshot"] = True
-                        (records if rec["timestamp_valid"] else rejected).append(rec)
-
+                # A date-only schedule is evidence, not a published breaking event.
             elif method == "etf_flows_hybrid":
                 etf_summary: dict[str, Any] = {}
                 for tk in source.get("etf_tickers", ["IBIT", "FBTC", "ETHA"]):
@@ -367,21 +360,7 @@ class MultiDomainCollector:
                             "markdown_excerpt": fc_res["markdown"][:2500],
                         }
                 ev_rel = save_raw_evidence(sid, {"etf_quotes": etf_summary, "firecrawl_farside": fc_meta}, retr_dt)
-                latest_etf_ts = max((v["market_quote_at_utc"] for v in etf_summary.values() if v.get("market_quote_at_utc")), default=None)
-                if etf_summary and latest_etf_ts:
-                    parts = [f"{k}={v['price']} ({v.get('change_pct', 0.0):+.2f}%)" for k, v in etf_summary.items() if v.get("change_pct") is not None]
-                    rec, rej = self._normalize_raw_item(
-                        source=source,
-                        title="Spot BTC & ETH ETF Market Flow Proxy Snapshot (" + ", ".join(parts[:4]) + ")",
-                        summary=f"Verified ETF quotes: {json.dumps(etf_summary)}" + (" + Farside Firecrawl table scraped" if fc_meta else ""),
-                        url=farside_url or "https://query1.finance.yahoo.com",
-                        published_raw=latest_etf_ts,
-                        retrieved_dt=retr_dt,
-                        raw_evidence_rel=ev_rel,
-                        extraction_engine="firecrawl_plus_yahoo_etf" if fc_meta else "yahoo_etf_api",
-                    )
-                    if rec:
-                        (records if not rej else rejected).append(rec)
+                # Keep quotes as raw context. A quote time is not an article publication time.
 
             self.store.record_source_outcome(
                 sid,
@@ -408,10 +387,10 @@ class MultiDomainCollector:
         yahoo_sym: str,
         session_profile: str,
     ) -> dict[str, Any]:
-        retr_dt = utc_now()
-        sess = classify_market_session(retr_dt, profile=session_profile)
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/{yahoo_sym}"
-        r = client.get(url, params={"interval": "5m", "range": "2d", "includePrePost": "true"})
+        r = bounded_get(client, url, params={"interval": "5m", "range": "2d", "includePrePost": "true"})
+        retr_dt = utc_now()
+        sess=classify_market_session(retr_dt,profile=session_profile)
         if r.status_code != 200:
             return {
                 "symbol": key,
@@ -454,16 +433,16 @@ class MultiDomainCollector:
 
         reg_ts = meta.get("regularMarketTime")
         reg_px = meta.get("regularMarketPrice")
-        prev_close = meta.get("chartPreviousClose") or meta.get("previousClose")
+        prev_close = meta.get("previousClose")
 
-        if last_bar_ts and reg_ts and int(last_bar_ts) >= int(reg_ts):
+        if last_bar_ts and (not reg_ts or int(last_bar_ts) >= int(reg_ts)):
             q_dt = parse_to_utc(last_bar_ts)
             px = last_bar_px
         else:
             q_dt = parse_to_utc(reg_ts)
-            px = float(reg_px) if reg_px is not None else last_bar_px
+            px = float(reg_px) if reg_px is not None else None
 
-        if q_dt is None or px is None:
+        if q_dt is None or px is None or not math.isfinite(px) or px<=0 or meta.get("symbol")!=yahoo_sym:
             return {
                 "symbol": key,
                 "yahoo_symbol": yahoo_sym,
@@ -476,7 +455,7 @@ class MultiDomainCollector:
             }
 
         age_s = (retr_dt - q_dt).total_seconds()
-        if age_s < -60.0:
+        if age_s < 0:
             return {
                 "symbol": key,
                 "yahoo_symbol": yahoo_sym,
@@ -496,9 +475,16 @@ class MultiDomainCollector:
             is_current = False
             note = f"STALE_DURING_ACTIVE_SESSION(age_s={age_s:.0f})"
         elif not sess["is_active"]:
+            is_current=False
             note = "MARKET_CLOSED_LAST_SESSION_REFERENCE"
+        elif classify_market_session(q_dt,profile=session_profile)["session"]!=sess["session"]:
+            is_current=False
+            note="QUOTE_SESSION_MISMATCH"
 
-        chg_pct = round(((px - float(prev_close)) / float(prev_close)) * 100.0, 3) if prev_close else None
+        # chartPreviousClose can refer to the start of the requested 2-day range.
+        if not is_current or sess["session"]!="REGULAR_TRADING" or not prev_close or float(prev_close)<=0:
+            prev_close=None
+        chg_pct=round((px/float(prev_close)-1)*100,3) if prev_close else None
         return {
             "symbol": key,
             "yahoo_symbol": yahoo_sym,
@@ -508,6 +494,8 @@ class MultiDomainCollector:
             "price": round(px, 4),
             "previous_close": round(float(prev_close), 4) if prev_close else None,
             "change_pct": chg_pct,
+            "baseline":"PREVIOUS_REGULAR_CLOSE" if prev_close else None,
+            "session_profile":session_profile,
             "volume": last_vol,
             "market_quote_at_utc": format_utc(q_dt),
             "retrieved_at_utc": format_utc(retr_dt),
@@ -542,7 +530,7 @@ class MultiDomainCollector:
                     "label": inst["label"],
                     "valid_current_quote": False,
                     "rejection_reason": redact_secrets(f"{type(exc).__name__}: {exc}")[:200],
-                    "retrieved_at_utc": format_utc(retr_dt),
+                    "retrieved_at_utc": format_utc(utc_now()),
                     "market_quote_at_utc": None,
                 }
 
@@ -581,7 +569,9 @@ class MultiDomainCollector:
                         firecrawl_checks[k] = parsed_tv
                         # Cross-verify price divergence if both Yahoo and Firecrawl TV have fresh quotes!
                         yq = quotes.get(k)
-                        if yq and yq.get("valid_current_quote") and parsed_tv.get("valid_current_quote"):
+                        if (yq and yq.get("valid_current_quote") and parsed_tv.get("valid_current_quote")
+                            and not parsed_tv.get("is_delayed_feed") and yq["market_session"]==parsed_tv["market_session"]
+                            and abs((parse_to_utc(yq["market_quote_at_utc"])-parse_to_utc(parsed_tv["market_quote_at_utc"])).total_seconds())<=300):
                             y_px = float(yq["price"])
                             tv_px = float(parsed_tv["price"])
                             diff_bps = round(abs(tv_px - y_px) / max(y_px, 1e-9) * 10000.0, 1)
@@ -589,20 +579,11 @@ class MultiDomainCollector:
                             yq["firecrawl_tv_price"] = tv_px
                             yq["firecrawl_tv_quote_at_utc"] = parsed_tv["market_quote_at_utc"]
                             yq["cross_source_divergence_bps"] = diff_bps
-                        elif yq and (not yq.get("valid_current_quote")) and parsed_tv.get("valid_current_quote") and not parsed_tv.get("is_delayed_feed"):
-                            # Promote verified fresh pre-market Firecrawl quote when Yahoo lacks pre-market tick
-                            yq.update(
-                                {
-                                    "valid_current_quote": True,
-                                    "quote_status": "VERIFIED_FIRECRAWL_EXTENDED_QUOTE",
-                                    "rejection_reason": None,
-                                    "price": parsed_tv["price"],
-                                    "market_quote_at_utc": parsed_tv["market_quote_at_utc"],
-                                    "quote_age_seconds": parsed_tv["quote_age_seconds"],
-                                    "source": "firecrawl_tradingview_verified",
-                                }
-                            )
+                            if diff_bps>150:
+                                yq.update(valid_current_quote=False,rejection_reason="PRICE_DIVERGENCE",change_pct=None)
 
+        retr_dt=utc_now()
+        raw_bundle["collected_at_utc"]=format_utc(retr_dt)
         ev_rel = save_raw_evidence("cross_market_context", raw_bundle, retr_dt)
         return {
             "collected_at_utc": format_utc(retr_dt),

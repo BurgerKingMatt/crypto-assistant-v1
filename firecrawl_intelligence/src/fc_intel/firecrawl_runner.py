@@ -251,6 +251,8 @@ class FirecrawlRunner:
         self.max_per_cycle = int(budgets.get("max_firecrawl_requests_per_cycle", 6))
         self.max_per_hour = int(budgets.get("max_firecrawl_requests_per_hour", 36))
         self.max_per_day = int(budgets.get("max_firecrawl_requests_per_day", 220))
+        import threading
+        self._limit_lock=threading.Lock()
         self.cycle_calls = 0
         self._local_server_available: bool | None = None
 
@@ -292,6 +294,10 @@ class FirecrawlRunner:
         }
 
     def scrape_url(self, source_id: str, url: str, max_age_ms: int = 0) -> dict[str, Any]:
+        with self._limit_lock:
+            return self._scrape(source_id,url,max_age_ms)
+
+    def _scrape(self,source_id,url,max_age_ms):
         """Run a single bounded Firecrawl scrape with explicit --max-age cache control and JSON metadata capture."""
         now_dt = utc_now()
         now_ep = now_dt.timestamp()
@@ -309,7 +315,8 @@ class FirecrawlRunner:
             return {"ok": False, "error": "FIRECRAWL_CLI_NOT_FOUND", "retrieved_at_utc": format_utc(now_dt)}
 
         self.cycle_calls += 1
-        env = os.environ.copy()
+        env={k:v for k,v in os.environ.items() if k in
+            ("HOME","PATH","LANG","TMPDIR","HTTPS_PROXY","HTTP_PROXY","ALL_PROXY","FIRECRAWL_API_KEY")}
         if self.proxy_cfg.get("http_proxy"):
             env.setdefault("HTTP_PROXY", str(self.proxy_cfg["http_proxy"]))
         if self.proxy_cfg.get("https_proxy"):

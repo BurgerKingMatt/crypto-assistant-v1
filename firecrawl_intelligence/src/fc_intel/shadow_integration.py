@@ -110,7 +110,7 @@ def compare_intelligence_with_models(
     risk_flags = list(cross_summary.get("risk_flags") or [])
 
     sig_gen_dt = parse_to_utc(crypto_signals.get("signals_generated_at_utc"))
-    signals_fresh = bool(crypto_signals.get("available") and sig_gen_dt and (now_dt - sig_gen_dt).total_seconds() <= max_signal_staleness_seconds)
+    signals_fresh = bool(crypto_signals.get("available") and sig_gen_dt and 0 <= (now_dt - sig_gen_dt).total_seconds() <= max_signal_staleness_seconds)
 
     comparisons: dict[str, Any] = {}
     for asset in ("BTC", "ETH", "SOL"):
@@ -123,7 +123,7 @@ def compare_intelligence_with_models(
         bear_cnt = sum(1 for e in asset_events if e["interpretation"] == "BEARISH" and e["cross_source_verified"])
         high_risk_events = [e["event_id"] for e in asset_events if e["risk_severity"] in ("HIGH", "CRITICAL") and e["cross_source_verified"]]
 
-        if not asset_events or not signals_fresh:
+        if not asset_events or not signals_fresh or model_dir not in ("LONG","SHORT","NEUTRAL"):
             intel_dir = "MISSING_OR_STALE"
             alignment = "MISSING_OR_STALE_INTELLIGENCE"
         else:
@@ -160,6 +160,8 @@ def compare_intelligence_with_models(
             else f"SHADOW_HOLD_{model_dir}"
         )
 
+        if intel_dir=="MISSING_OR_STALE":
+            zero_lev_shadow_action="UNAVAILABLE"
         comparisons[asset] = {
             "asset": asset,
             "model_direction": model_dir,
@@ -284,11 +286,11 @@ class ShadowResearchLedger:
                 for r in con.execute("SELECT name FROM sqlite_master WHERE type='trigger'").fetchall()
             }
             prev_h = GENESIS_HASH
-            for r in rows:
+            for expected,r in enumerate(rows,1):
                 seq_id, rec_at, cid, ba, ea, sa, rf, pj, ph, rh = r
                 raw = f"{prev_h}|{rec_at}|{cid}|{ba}|{ea}|{sa}|{rf}|{pj}"
                 calc = hashlib.sha256(raw.encode("utf-8")).hexdigest()
-                if ph != prev_h or calc != rh:
+                if seq_id!=expected or ph != prev_h or calc != rh:
                     return {"status": "FAIL", "failed_seq_id": seq_id}
                 prev_h = rh
             triggers_ok = {"trg_shadow_no_update", "trg_shadow_no_delete"} <= trgs

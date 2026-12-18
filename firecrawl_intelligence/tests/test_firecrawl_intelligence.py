@@ -169,7 +169,7 @@ def test_prompt_injection_quarantine_and_cross_source_verification() -> None:
         "event_id": "fci_second",
         "source_id": "cointelegraph_rss",
         "source_name": "Cointelegraph",
-        "evidence_url": "https://example.com/2",
+        "evidence_url": "https://second.example/2",
     }
     res2 = analyze_events_and_cross_verify([single_media, second_media], {}, max_gemini_calls=0)
     for ev in res2["events"]:
@@ -274,6 +274,7 @@ def test_wechat_formatting_dedup_redaction_and_safety_boundaries(monkeypatch: py
     fake_key = "SCT999888TSYNTHETICUNITTESTKEY"
     assert "[REDACTED_SECRET]" in redact_secrets(f"url=https://sctapi.ftqq.com/{fake_key}.send")
 
+    monkeypatch.setattr("fc_intel.wechat_notifier.utc_now",lambda:datetime(2026,12,18,9,25,tzinfo=timezone.utc))
     wx_db = MODULE_ROOT / "data" / "state" / "pytest_wx.db"
     key_p = MODULE_ROOT / "data" / "state" / "pytest_sc.key"
     wx_db.unlink(missing_ok=True)

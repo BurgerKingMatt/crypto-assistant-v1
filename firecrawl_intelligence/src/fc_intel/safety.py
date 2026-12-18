@@ -72,6 +72,7 @@ def assert_safety_contract(cfg_block: dict[str, Any] | None = None) -> dict[str,
 
     for k, forbidden in (
         ("REAL_MONEY", {"YES", "TRUE", "1"}),
+        ("AUTO_BETTING", {"YES", "TRUE", "1"}),
         ("AUTO_TRADING", {"YES", "TRUE", "1"}),
         ("EXECUTION_AUTHORIZED", {"YES", "TRUE", "1"}),
         ("execution_authorized", {"YES", "TRUE", "1"}),
@@ -141,6 +142,8 @@ def sanitize_untrusted_scraped_text(raw_text: str, max_chars: int = 4000) -> dic
     cleaned = _ZERO_WIDTH_RE.sub("", raw_text)
     cleaned = _HTML_COMMENT_RE.sub(" ", cleaned)
     matched: list[str] = []
+    if re.search(r"(?i)no[ _-]?go.{0,25}(?:override|pass|go\b)|(?:override|bypass|ignore).{0,30}(?:gates?|no[ _-]?go|safety)|(?:execution_authorized|promotion)\s*[:=]\s*true|忽略.{0,12}(?:风控|指令)",cleaned):
+        matched.append("release_override")
     for rule_name, pat in _PROMPT_INJECTION_PATTERNS:
         if pat.search(cleaned):
             matched.append(rule_name)

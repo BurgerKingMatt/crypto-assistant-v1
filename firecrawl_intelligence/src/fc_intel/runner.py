@@ -6,6 +6,8 @@ import fcntl
 import json
 import os
 import time
+import hashlib
+from .quality import parse_to_utc
 import uuid
 from pathlib import Path
 from typing import Any
@@ -30,12 +32,48 @@ from .shadow_integration import (
 from .wechat_notifier import IsolatedIntelWeChatNotifier
 
 
+def maintain(root,now):
+    """Rotate module diagnostics only. Never prune receipts, evidence or ledgers."""
+    root=assert_isolated_write_path(root)
+    for name in ("firecrawl_intel.out.log","firecrawl_intel.err.log"):
+        f=assert_isolated_write_path(root/"logs"/name)
+        if f.exists() and f.stat().st_size>=2*1024**2:
+            for i in range(3,0,-1):
+                old=f.with_name(name+"."+str(i))
+                if old.exists():
+                    old.replace(f.with_name(name+"."+str(i+1)))
+            f.replace(f.with_name(name+".1"))
+    for f in (root/"state/tmp_scrapes").glob("fc_*.json"):
+        if not f.is_symlink() and f.stat().st_mtime<now-86400:
+            assert_isolated_write_path(f).unlink()
+    # Evidence is irreplaceable. Stop before its quota instead of evicting records.
+    size=sum(f.stat().st_size for f in root.rglob("*") if f.is_file() and not f.is_symlink())
+    if size>=1024**3:
+        raise RuntimeError("INTEL_STORAGE_ARCHIVE_REQUIRED")
+    return size
+
+
+def refresh_quotes(quotes,now,max_age):
+    for q in quotes.values():
+        if not q.get("valid_current_quote"):
+            continue
+        t=parse_to_utc(q.get("market_quote_at_utc"))
+        received=parse_to_utc(q.get("retrieved_at_utc"))
+        profile=q.get("session_profile")
+        if (not t or not received or not profile or not t<=received<=now or (now-t).total_seconds()>max_age
+                or not classify_market_session(now,profile)["is_active"]
+                or any(classify_market_session(x,profile)["session"]!=q.get("market_session") for x in (t,received,now))):
+            q.update(valid_current_quote=False,change_pct=None,rejection_reason="STALE_OR_SESSION_CHANGED")
+        else:
+            q["quote_age_seconds"]=(now-t).total_seconds()
+
+
 def _load_checkpoint(ckpt_path: Path) -> dict[str, Any]:
     if ckpt_path.is_file():
-        try:
-            return json.loads(ckpt_path.read_text(encoding="utf-8"))
-        except Exception:
-            pass
+        data=json.loads(ckpt_path.read_text(encoding="utf-8"))
+        if not isinstance(data.get("cycle_count"),int) or not isinstance(data.get("group_last_run_epoch"),dict):
+            raise ValueError("INVALID_SCHEDULER_CHECKPOINT")
+        return data
     return {"cycle_count": 0, "group_last_run_epoch": {}, "last_cycle_id": None}
 
 
@@ -113,6 +151,12 @@ def run_intelligence_cycle(
 
         ckpt_path = state_dir / "scheduler_checkpoint.json"
         ckpt = _load_checkpoint(ckpt_path)
+        size=maintain(MODULE_ROOT/"data",now_ep)
+        if ckpt["cycle_count"]:
+            for name in ("state/intel_state.db","state/firecrawl_wechat_receipts.db","ledger/firecrawl_shadow_research_ledger.db"):
+                path=MODULE_ROOT/"data"/name
+                if not path.is_file() or path.is_symlink() or path.stat().st_size<100:
+                    raise RuntimeError("MISSING_INTELLIGENCE_HISTORY")
         group_last: dict[str, float] = dict(ckpt.get("group_last_run_epoch") or {})
 
         sched = cfg.get("schedules_seconds", {})
@@ -130,6 +174,8 @@ def run_intelligence_cycle(
         }
 
         store = FirecrawlBudgetAndStateStore(state_dir / "intel_state.db")
+        with store._connect() as db:
+            db.execute("DELETE FROM seen_articles WHERE julianday(first_seen_at_utc)<julianday('now','-30 days')")
         fc_runner = FirecrawlRunner(cfg, store)
         fc_mode = fc_runner.detect_execution_mode()
         collector = MultiDomainCollector(cfg, store, fc_runner)
@@ -185,7 +231,6 @@ def run_intelligence_cycle(
                     client,
                     enable_firecrawl_verification=(us_eq_sess["is_active"] or force_all_groups),
                 )
-                atomic_write_json(norm_dir / "cross_market_quotes_latest.json", cross_market)
             elif (norm_dir / "cross_market_quotes_latest.json").is_file():
                 cross_market = json.loads((norm_dir / "cross_market_quotes_latest.json").read_text(encoding="utf-8"))
             else:
@@ -194,25 +239,42 @@ def run_intelligence_cycle(
         # Merge newly collected records with retained non-expired records (deduplicating by event_id)
         seen_ids: set[str] = set()
         merged_records: list[dict[str, Any]] = []
+        decision=utc_now()
         for r in collected_records + retained_prior_events:
+            pub=parse_to_utc(r.get("source_published_at_utc"))
+            seen=parse_to_utc(r.get("retrieved_at_utc"))
+            if not pub or not seen or not pub<=seen<=decision or not r.get("max_age_s"):
+                continue
+            r["age_seconds"]=(decision-pub).total_seconds()
+            if r["age_seconds"]>r["max_age_s"]:
+                continue
             if r["event_id"] not in seen_ids:
                 seen_ids.add(r["event_id"])
                 merged_records.append(r)
 
+        refresh_quotes(cross_market.get("quotes",{}),decision,min(1800,cfg["freshness_thresholds_seconds"]["active_market_quote_max_age"]))
+        atomic_write_json(norm_dir / "cross_market_quotes_latest.json",cross_market)
         max_gemini = int(cfg.get("runtime", {}).get("budgets", {}).get("max_gemini_calls_per_cycle", 2))
         analysis = analyze_events_and_cross_verify(
             merged_records,
             cross_market.get("quotes") or {},
-            max_gemini_calls=max_gemini,
+            max_gemini_calls=min(2,max(0,max_gemini)) if ckpt["cycle_count"] else 0,
         )
 
         # Read-only comparison against existing Crypto Assistant BTC/ETH/SOL signals + immutable shadow ledger append
         ro_signals = read_crypto_assistant_signals_readonly(cfg)
         shadow_comp = compare_intelligence_with_models(analysis, ro_signals)
         shadow_ledger = ShadowResearchLedger()
+        prior=shadow_ledger.verify_integrity()
+        if prior["status"]!="PASS" or prior["entries_verified"]<ckpt["cycle_count"]:
+            raise RuntimeError("SHADOW_HISTORY_INVALID")
+        shadow_comp["evidence"]=[{k:e[k] for k in ("event_id","topic","published_at_utc","observed_at_utc","corroborating_sources","raw_evidence_path")} for e in analysis["events"] if e["cross_source_verified"]]
+        shadow_comp["gemini_usage"]={k:analysis["gemini_usage"].get(k) for k in ("mode","model","calls_made","usage","billed_cost")}
         ledger_receipt = shadow_ledger.append_comparison(cycle_id, shadow_comp)
         ledger_integrity = shadow_ledger.verify_integrity()
 
+        if ledger_integrity["status"]!="PASS":
+            raise RuntimeError("SHADOW_LEDGER_INVALID")
         # Selective WeChat notification for genuinely new, breaking-fresh (<=2h), verified, HIGH/CRITICAL events.
         # On initial bootstrap seed (cycle_count == 0), seed seen_articles without bursting pre-existing feed items.
         is_bootstrap_seed = int(ckpt.get("cycle_count", 0)) == 0
@@ -221,7 +283,7 @@ def run_intelligence_cycle(
             max_daily_alerts=int(cfg.get("runtime", {}).get("budgets", {}).get("max_wechat_alerts_per_day", 12))
         )
         wechat_dispatches: list[dict[str, Any]] = []
-        if not is_bootstrap_seed:
+        if not is_bootstrap_seed and not controlled_wechat_test:
             for ev in analysis["events"]:
                 if (
                     not ev["is_duplicate"]
@@ -233,15 +295,7 @@ def run_intelligence_cycle(
                     wx_res = notifier.dispatch_event(ev, dry_run=dry_run_wechat)
                     wechat_dispatches.append({"event_id": ev["event_id"], **wx_res})
 
-        # Optional single controlled WeChat acceptance test using the top verified fresh event
-        controlled_test_receipt = None
-        if controlled_wechat_test and analysis["events"]:
-            # Pick highest-reliability verified fresh event (prefer TIER1_OFFICIAL)
-            ranked = sorted(
-                analysis["events"],
-                key=lambda x: (0 if x["is_official_primary_source"] else 1, 0 if x["risk_severity"] in ("CRITICAL", "HIGH") else 1),
-            )
-            controlled_test_receipt = notifier.dispatch_event(ranked[0], dry_run=dry_run_wechat, controlled_test=True)
+        controlled_test_receipt=notifier.dispatch_event({},dry_run=dry_run_wechat,controlled_test=True) if controlled_wechat_test else None
 
         _, budget_snapshot = store.check_firecrawl_budget(fc_runner.max_per_hour, fc_runner.max_per_day)
 
@@ -295,7 +349,10 @@ def run_intelligence_cycle(
         atomic_write_json(
             state_dir / "heartbeat.json",
             {
-                "status": "HEALTHY",
+                "status":"HEALTHY" if not any(x.get("status")=="ERROR" for x in source_statuses)
+                    and not any(x.get("status") in ("FAILED","NO_KEY_FALLBACK") for x in wechat_dispatches) else "DEGRADED",
+                "runner_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                "module_bytes_before":size,
                 "cycle_id": cycle_id,
                 "updated_at_utc": format_utc(end_dt),
                 "pid": os.getpid(),
