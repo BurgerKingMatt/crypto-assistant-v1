@@ -1,0 +1,275 @@
+# Isolated Firecrawl Market Intelligence Configuration & Source Registry
+# Safety Contract (Immutable)
+safety_contract:
+  REAL_MONEY: "NO"
+  AUTO_TRADING: "NO"
+  EXECUTION_AUTHORIZED: false
+  execution_authorized: false
+  PROMOTION: false
+  PROFITABILITY_STATUS: "PROFITABILITY_NOT_PROVEN"
+  OPERATION_MODE: "PAPER_RESEARCH_ONLY"
+
+runtime:
+  node_binary: "/opt/homebrew/bin/node"
+  firecrawl_cli_entry: "~/.npm/_npx/f19f78a55038d137/node_modules/firecrawl-cli/dist/index.js"
+  prefer_local_api_url: "http://127.0.0.1:3002"
+  local_probe_timeout_seconds: 0.5
+  proxy:
+    http_proxy: "http://127.0.0.1:7892"
+    https_proxy: "http://127.0.0.1:7892"
+    all_proxy: "socks5://127.0.0.1:7892"
+  budgets:
+    max_concurrency: 2
+    firecrawl_timeout_seconds: 35
+    http_timeout_seconds: 15
+    max_firecrawl_requests_per_cycle: 6
+    max_firecrawl_requests_per_hour: 36
+    max_firecrawl_requests_per_day: 220
+    max_gemini_calls_per_cycle: 2
+    max_wechat_alerts_per_day: 12
+    backoff_base_seconds: 60
+    backoff_max_seconds: 1800
+
+schedules_seconds:
+  major_news_and_announcements: 300
+  cross_market_active_session: 300
+  cross_market_closed_session: 1800
+  economic_calendar: 3600
+  etf_flows: 86400
+
+freshness_thresholds_seconds:
+  breaking_news_max_age: 21600          # 6h
+  standard_news_max_age: 43200          # 12h
+  official_announcement_max_age: 172800 # 48h
+  active_market_quote_max_age: 1800     # 30m during active session
+  firecrawl_realtime_max_age_ms: 0      # Bypass 48h Firecrawl server cache for quotes/breaking pages
+  firecrawl_calendar_max_age_ms: 900000 # 15m max cache for calendars/ETF tables
+  future_clock_skew_tolerance: 60       # Reject >60s future timestamps (look-ahead guard)
+
+readonly_crypto_assistant_paths:
+  signals_json: "../artifacts/latest/CRYPTO_SIGNALS.json"
+  regime_json: "../artifacts/latest/MARKET_REGIME.json"
+
+sources:
+  cryptocurrency:
+    - id: "okx_official_announcements"
+      name: "OKX Official Announcements"
+      tier: "TIER1_OFFICIAL"
+      method: "okx_rest_plus_firecrawl_fallback"
+      url: "https://www.okx.com/api/v5/support/announcements"
+      fallback_url: "https://www.okx.com/help/section/announcements-latest-announcements"
+      cadence_group: "major_news_and_announcements"
+      category: "exchange_announcement"
+      default_assets: ["BTC", "ETH", "SOL"]
+      min_interval_seconds: 280
+
+    - id: "binance_official_announcements"
+      name: "Binance Official Support Announcements"
+      tier: "TIER1_OFFICIAL"
+      method: "binance_cms_or_firecrawl"
+      url: "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&pageNo=1&pageSize=15"
+      fallback_url: "https://www.binance.com/en/support/announcement"
+      cadence_group: "major_news_and_announcements"
+      category: "exchange_announcement"
+      default_assets: ["BTC", "ETH", "SOL"]
+      min_interval_seconds: 280
+
+    - id: "defillama_security_hacks"
+      name: "DeFiLlama Security Incidents Registry"
+      tier: "TIER2_DATA_REGISTRY"
+      method: "json_api"
+      url: "https://api.llama.fi/hacks"
+      cadence_group: "major_news_and_announcements"
+      category: "security_incident"
+      default_assets: ["BTC", "ETH", "SOL"]
+      min_interval_seconds: 600
+
+    - id: "cisa_security_advisories"
+      name: "US CISA Cybersecurity Advisories"
+      tier: "TIER1_OFFICIAL"
+      method: "rss"
+      url: "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+      cadence_group: "major_news_and_announcements"
+      category: "security_incident"
+      default_assets: ["BTC", "ETH"]
+      min_interval_seconds: 900
+
+    - id: "sec_official_press"
+      name: "US SEC Official Press Releases"
+      tier: "TIER1_OFFICIAL"
+      method: "rss"
+      url: "https://www.sec.gov/news/pressreleases.rss"
+      cadence_group: "major_news_and_announcements"
+      category: "regulatory"
+      default_assets: ["BTC", "ETH", "SOL"]
+      min_interval_seconds: 280
+
+    - id: "cftc_official_press"
+      name: "US CFTC Official Press Releases"
+      tier: "TIER1_OFFICIAL"
+      method: "rss"
+      url: "https://www.cftc.gov/RSS/RSSGP/rssgp.xml"
+      cadence_group: "major_news_and_announcements"
+      category: "regulatory"
+      default_assets: ["BTC", "ETH"]
+      min_interval_seconds: 600
+
+    - id: "coindesk_rss"
+      name: "CoinDesk Market & Institutional News"
+      tier: "TIER3_ESTABLISHED_MEDIA"
+      method: "rss"
+      url: "https://www.coindesk.com/arc/outboundfeeds/rss/"
+      cadence_group: "major_news_and_announcements"
+      category: "institutional_and_market"
+      default_assets: ["BTC", "ETH", "SOL"]
+      min_interval_seconds: 280
+
+    - id: "cointelegraph_rss"
+      name: "Cointelegraph Crypto News"
+      tier: "TIER3_ESTABLISHED_MEDIA"
+      method: "rss"
+      url: "https://cointelegraph.com/rss"
+      cadence_group: "major_news_and_announcements"
+      category: "institutional_and_market"
+      default_assets: ["BTC", "ETH", "SOL"]
+      min_interval_seconds: 280
+
+    - id: "btc_eth_spot_etf_flows"
+      name: "Spot BTC & ETH ETF Flows (Farside Firecrawl + Yahoo ETF Verification)"
+      tier: "TIER2_DATA_REGISTRY"
+      method: "etf_flows_hybrid"
+      urls:
+        btc_farside: "https://farside.co.uk/btc/"
+        eth_farside: "https://farside.co.uk/eth/"
+      etf_tickers: ["IBIT", "FBTC", "GBTC", "ETHA", "FETH"]
+      cadence_group: "etf_flows"
+      category: "etf_flows"
+      default_assets: ["BTC", "ETH"]
+      min_interval_seconds: 43200
+
+  macroeconomic:
+    - id: "fed_monetary_press"
+      name: "Federal Reserve Monetary Policy Releases"
+      tier: "TIER1_OFFICIAL"
+      method: "rss"
+      url: "https://www.federalreserve.gov/feeds/press_monetary.xml"
+      cadence_group: "major_news_and_announcements"
+      category: "fed_policy"
+      default_assets: ["BTC", "ETH", "SOL"]
+      min_interval_seconds: 280
+
+    - id: "fed_all_press"
+      name: "Federal Reserve All Press Releases"
+      tier: "TIER1_OFFICIAL"
+      method: "rss"
+      url: "https://www.federalreserve.gov/feeds/press_all.xml"
+      cadence_group: "major_news_and_announcements"
+      category: "fed_policy"
+      default_assets: ["BTC", "ETH"]
+      min_interval_seconds: 600
+
+    - id: "bls_macro_releases"
+      name: "US Bureau of Labor Statistics (CPI / Employment)"
+      tier: "TIER1_OFFICIAL"
+      method: "rss"
+      url: "https://www.bls.gov/feed/bls_latest.rss"
+      cadence_group: "economic_calendar"
+      category: "macro_cpi_employment"
+      default_assets: ["BTC", "ETH", "SOL"]
+      min_interval_seconds: 1800
+
+    - id: "bea_pce_gdp_releases"
+      name: "US Bureau of Economic Analysis (PCE / GDP)"
+      tier: "TIER1_OFFICIAL"
+      method: "rss"
+      url: "https://apps.bea.gov/rss/rss.xml"
+      cadence_group: "economic_calendar"
+      category: "macro_pce_rates"
+      default_assets: ["BTC", "ETH"]
+      min_interval_seconds: 1800
+
+    - id: "official_fomc_calendar_firecrawl"
+      name: "Official Federal Reserve FOMC Calendar (Firecrawl)"
+      tier: "TIER1_OFFICIAL"
+      method: "firecrawl_calendar"
+      url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+      cadence_group: "economic_calendar"
+      category: "economic_calendar"
+      default_assets: ["BTC", "ETH", "SOL"]
+      min_interval_seconds: 3600
+
+  cross_market:
+    instruments:
+      - key: "NQ1_FUTURES"
+        label: "Nasdaq 100 E-mini Futures"
+        yahoo_symbol: "NQ=F"
+        tradingview_url: "https://www.tradingview.com/symbols/CME_MINI-NQ1!/"
+        session_profile: "FUTURES_GLOBEX"
+        firecrawl_priority: true
+      - key: "SP500"
+        label: "S&P 500 Index"
+        yahoo_symbol: "^GSPC"
+        tradingview_url: "https://www.tradingview.com/symbols/SP-SPX/"
+        session_profile: "US_EQUITY"
+        firecrawl_priority: false
+      - key: "DXY"
+        label: "US Dollar Index"
+        yahoo_symbol: "DX-Y.NYB"
+        tradingview_url: "https://www.tradingview.com/symbols/TVC-DXY/"
+        session_profile: "FUTURES_GLOBEX"
+        firecrawl_priority: false
+      - key: "US10Y_YIELD"
+        label: "US 10Y Treasury Yield"
+        yahoo_symbol: "^TNX"
+        fred_series: "DGS10"
+        tradingview_url: "https://www.tradingview.com/symbols/TVC-US10Y/"
+        session_profile: "US_RATES"
+        firecrawl_priority: false
+      - key: "GOLD"
+        label: "Gold Futures"
+        yahoo_symbol: "GC=F"
+        tradingview_url: "https://www.tradingview.com/symbols/COMEX-GC1!/"
+        session_profile: "FUTURES_GLOBEX"
+        firecrawl_priority: false
+      - key: "SOXX"
+        label: "iShares Semiconductor ETF"
+        yahoo_symbol: "SOXX"
+        tradingview_url: "https://www.tradingview.com/symbols/NASDAQ-SOXX/"
+        session_profile: "US_EQUITY"
+        firecrawl_priority: true
+      - key: "SOXL"
+        label: "Direxion Daily Semiconductor Bull 3X ETF"
+        yahoo_symbol: "SOXL"
+        tradingview_url: "https://www.tradingview.com/symbols/AMEX-SOXL/"
+        session_profile: "US_EQUITY"
+        firecrawl_priority: true
+      - key: "NVDA"
+        label: "NVIDIA Corporation"
+        yahoo_symbol: "NVDA"
+        tradingview_url: "https://www.tradingview.com/symbols/NASDAQ-NVDA/"
+        session_profile: "US_EQUITY"
+        firecrawl_priority: true
+      - key: "AMD"
+        label: "Advanced Micro Devices"
+        yahoo_symbol: "AMD"
+        tradingview_url: "https://www.tradingview.com/symbols/NASDAQ-AMD/"
+        session_profile: "US_EQUITY"
+        firecrawl_priority: false
+      - key: "MU"
+        label: "Micron Technology"
+        yahoo_symbol: "MU"
+        tradingview_url: "https://www.tradingview.com/symbols/NASDAQ-MU/"
+        session_profile: "US_EQUITY"
+        firecrawl_priority: false
+      - key: "AVGO"
+        label: "Broadcom Inc."
+        yahoo_symbol: "AVGO"
+        tradingview_url: "https://www.tradingview.com/symbols/NASDAQ-AVGO/"
+        session_profile: "US_EQUITY"
+        firecrawl_priority: false
+      - key: "VIX"
+        label: "CBOE Volatility Index"
+        yahoo_symbol: "^VIX"
+        tradingview_url: "https://www.tradingview.com/symbols/TVC-VIX/"
+        session_profile: "US_EQUITY"
+        firecrawl_priority: false

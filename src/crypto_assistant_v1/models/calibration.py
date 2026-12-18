@@ -17,6 +17,8 @@ def compute_calibration_metrics(
     n_bins: int = 10,
 ) -> dict[str, Any]:
     """Evaluate calibration quality: Brier, BSS, log-loss, ECE, ROC-AUC, and reliability bins."""
+    if not np.isfinite(probs).all() or np.any((probs < 0) | (probs > 1)) or not np.isin(y_true, [0, 1]).all():
+        raise ValueError("INVALID_CALIBRATION_SAMPLE")
     mask = np.isfinite(y_true) & np.isfinite(probs)
     y = y_true[mask].astype(int)
     p = np.clip(probs[mask].astype(float), 1e-6, 1.0 - 1e-6)
@@ -133,6 +135,14 @@ class ProbabilityCalibrator:
                 method="L-BFGS-B",
                 bounds=[(0.0, 10.0), (-10.0, 10.0)],
             )
+            self.optimizer_evidence = dict(
+                success=bool(res.success),
+                status=int(res.status),
+                iterations=int(res.nit),
+                loss=float(res.fun),
+            )
+            if not res.success or not np.isfinite(res.x).all():
+                raise ValueError("PLATT_FIT_UNVERIFIED")
             self.platt_slope = float(max(0.0, res.x[0]))
             self.platt_intercept = float(res.x[1])
         else:

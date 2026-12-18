@@ -193,8 +193,9 @@ class OkxPublicClient:
         for ts in sorted(rows.keys()):
             r = rows[ts]
             # OKX format: [ts, o, h, l, c, vol, volCcy, volCcyQuote, confirm]
-            confirm_flag = int(r[8]) if len(r) > 8 else 1
-            if confirmed_only and confirm_flag != 1:
+            is_confirmed = len(r) > 8 and str(r[8]) == "1"
+            confirm_flag = 1 if is_confirmed else 0
+            if confirmed_only and not is_confirmed:
                 continue
             records.append(
                 {
@@ -208,6 +209,7 @@ class OkxPublicClient:
                     "vol_ccy": float(r[6]) if len(r) > 6 else float(r[5]),
                     "vol_quote": float(r[7]) if len(r) > 7 else float(r[4]) * float(r[5]),
                     "confirm": confirm_flag,
+                    "confirmed": is_confirmed,
                 }
             )
 
@@ -262,8 +264,9 @@ class OkxPublicClient:
         records = []
         for ts in sorted(rows.keys()):
             r = rows[ts]
-            confirm_flag = int(r[5]) if len(r) > 5 else 1
-            if confirmed_only and confirm_flag != 1:
+            is_confirmed = len(r) > 5 and str(r[5]) == "1"
+            confirm_flag = 1 if is_confirmed else 0
+            if confirmed_only and not is_confirmed:
                 continue
             records.append(
                 {
@@ -273,6 +276,8 @@ class OkxPublicClient:
                     f"{kind}_high": float(r[2]),
                     f"{kind}_low": float(r[3]),
                     f"{kind}_close": float(r[4]),
+                    "confirm": confirm_flag,
+                    "confirmed": is_confirmed,
                 }
             )
         df = pd.DataFrame(records)

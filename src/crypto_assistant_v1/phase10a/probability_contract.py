@@ -41,6 +41,12 @@ def build_probability_contract(
     legacy_calibrated_prob: float | None = None,
 ) -> dict[str, Any]:
     """Construct the canonical v2 probability reporting contract explicitly separating p_up from best_side_probability."""
+    if not 0 <= float(p_up) <= 1 or (
+        legacy_calibrated_prob is not None and not 0 <= float(legacy_calibrated_prob) <= 1
+    ):
+        raise ValueError("INVALID_PROBABILITY")
+    if best_ev_side not in ("LONG", "SHORT") or actionable_decision not in ("LONG", "SHORT", "NO_ACTION"):
+        raise ValueError("INVALID_SIDE_OR_ACTION")
     p_up_f = round(max(0.0, min(1.0, float(p_up))), 6)
     p_down_f = round(1.0 - p_up_f, 6)
     if p_up_f > 0.5:

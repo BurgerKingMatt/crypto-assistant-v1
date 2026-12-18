@@ -55,6 +55,7 @@ class BacktestConfig:
     allow_short: bool = True
     is_stress_test_unauthorized: bool = False
     stress_full_leverage_utilization: bool = False
+    strict_funding_required: bool = False
     cost_params: CostParameters = field(default_factory=CostParameters)
 
 
@@ -62,8 +63,13 @@ def run_portfolio_backtest(
     asset_signals: dict[str, pd.DataFrame],
     bt_cfg: BacktestConfig,
     mmr_tiers: dict[str, InstrumentTierSchedule] | None = None,
+    *, funding_provider=None,
 ) -> dict[str, Any]:
     """Simulate chronological portfolio trading with execution delay, fees, funding, slippage, and exact tiered liquidation."""
+    from crypto_assistant_v1 import integrity18 as i18
+    i18.check(0<i18.scalar(bt_cfg.leverage)<=1,"EXPOSURE_CAP")
+    if bt_cfg.market_type=="perp":
+        i18.check(callable(funding_provider),"BACKTEST_REQUIRES_SETTLEMENT_EVIDENCE")
     cost_model = TransactionCostModel(bt_cfg.cost_params)
     tier_schedules = mmr_tiers or DEFAULT_TIER_SCHEDULES
     allow_short = bt_cfg.allow_short and (bt_cfg.market_type == "perp")
@@ -74,13 +80,27 @@ def run_portfolio_backtest(
         if df.empty:
             continue
         sub = df.copy()
-        sub["timestamp"] = pd.to_datetime(sub["timestamp"], utc=True)
+        sub["timestamp"] = sub["timestamp"].map(i18.ts)
+        i18.check(sub["timestamp"].is_unique,"DUPLICATE_BAR")
         sub = sub.sort_values("timestamp").drop_duplicates(subset=["timestamp"]).reset_index(drop=True)
         # Strictly causal expanding median of rv_24 (zero future-volatility look-ahead!)
         if "rv_24" in sub.columns:
             sub["causal_rv_baseline"] = sub["rv_24"].expanding(min_periods=1).median().clip(lower=0.15).fillna(0.55)
         else:
             sub["causal_rv_baseline"] = 0.55
+        if "bar_close_utc" in sub:
+            i18.check(sub["bar_close_utc"].map(i18.ts).iloc[:-1].tolist()==sub.timestamp.iloc[1:].tolist(),"COVERAGE")
+        else:raise ValueError("MISSING_BAR_CLOSE")
+        if "confirmed" in sub.columns:
+            i18.check(
+                sub["confirmed"].map(lambda v: v is True or (type(v) is int and v == 1)).all(),
+                "UNCONFIRMED_BAR",
+            )
+        for r in sub.itertuples():
+            o_v, h_v, l_v, c_v = map(i18.scalar, (r.open, r.high, r.low, r.close))
+            i18.check(0 < l_v <= min(o_v, c_v) <= max(o_v, c_v) <= h_v, "INVALID_CANDLE")
+        for k in ("vol_quote","volume","rv_24","causal_rv_baseline"):
+            if k in sub:sub["prior_"+k]=sub[k].shift(1)
         sub = sub.set_index("timestamp")
         indexed_frames[sym] = sub
         all_ts_set.update(sub.index)
@@ -105,8 +125,14 @@ def run_portfolio_backtest(
     liquidation_count = 0
     liquidity_capped_count = 0
     tier_rejected_entries = 0
+    missing_funding_intervals_count = 0
 
-    for ts in timeline:
+    for index, ts in enumerate(timeline):
+        ends = {i18.ts(frame.loc[ts, "bar_close_utc"]) for frame in indexed_frames.values()
+                if ts in frame.index}
+        i18.check(len(ends) == 1 and min(ends) > ts, "UNALIGNED_BAR_CLOSE")
+        marked_at = min(ends)
+        i18.check(index+1 == len(timeline) or marked_at <= timeline[index+1], "OVERLAPPING_BARS")
         # 1. Execute pending orders generated at prior bar close (enforcing 1-bar execution delay!)
         for sym in list(pending_orders.keys()):
             if sym in open_positions or sym not in indexed_frames or ts not in indexed_frames[sym].index:
@@ -128,12 +154,12 @@ def run_portfolio_backtest(
 
             ct_val = tier_schedules[sym].ct_val if (bt_cfg.market_type == "perp" and sym in tier_schedules) else 1.0
             bar_qvol = (
-                float(row["vol_quote"])
-                if "vol_quote" in row and np.isfinite(row["vol_quote"]) and float(row["vol_quote"]) > 0
-                else float(row["volume"]) * ct_val * raw_open
+                float(row["prior_vol_quote"])
+                if "vol_quote" in row and np.isfinite(row["prior_vol_quote"]) and float(row["prior_vol_quote"]) > 0
+                else float(row["prior_volume"]) * ct_val * raw_open
             )
-            rv_base = float(row["causal_rv_baseline"])
-            rv_now = float(row["rv_24"]) if "rv_24" in row and np.isfinite(row["rv_24"]) else rv_base
+            rv_base = float(row["prior_causal_rv_baseline"])
+            rv_now = float(row["prior_rv_24"]) if "rv_24" in row and np.isfinite(row["prior_rv_24"]) else rv_base
             vol_mult = rv_now / max(rv_base, 0.15)
 
             current_equity = free_cash + sum(p.initial_margin_usdt for p in open_positions.values())
@@ -187,7 +213,7 @@ def run_portfolio_backtest(
             qty = capped_notional / fill_px
             free_cash -= (entry_margin + entry_fee)
             total_fees += entry_fee
-            entry_slip_usdt = capped_notional * slip_rate
+            entry_slip_usdt = qty * abs(fill_px - raw_open)
             total_slippage += entry_slip_usdt
 
             open_positions[sym] = OpenPosition(
@@ -225,21 +251,27 @@ def run_portfolio_backtest(
             bar_cl = float(row["close"])
             ct_val = tier_schedules[sym].ct_val if (bt_cfg.market_type == "perp" and sym in tier_schedules) else 1.0
             bar_qvol = (
-                float(row["vol_quote"])
-                if "vol_quote" in row and np.isfinite(row["vol_quote"]) and float(row["vol_quote"]) > 0
-                else float(row["volume"]) * ct_val * bar_cl
+                float(row["prior_vol_quote"])
+                if "vol_quote" in row and np.isfinite(row["prior_vol_quote"]) and float(row["prior_vol_quote"]) > 0
+                else float(row["prior_volume"]) * ct_val * float(row["open"])
             )
-            rv_base = float(row["causal_rv_baseline"])
-            rv_now = float(row["rv_24"]) if "rv_24" in row and np.isfinite(row["rv_24"]) else rv_base
+            rv_base = float(row["prior_causal_rv_baseline"])
+            rv_now = float(row["prior_rv_24"]) if "rv_24" in row and np.isfinite(row["prior_rv_24"]) else rv_base
             vol_mult = rv_now / max(rv_base, 0.15)
 
-            # 2a. Apply real 8h perpetual funding payments at 00:00, 08:00, 16:00 UTC
-            if bt_cfg.market_type == "perp" and ts.minute == 0 and ts.hour in (0, 8, 16) and pos.bars_held > 0:
-                fr = float(row["funding_rate"]) if "funding_rate" in row and np.isfinite(row["funding_rate"]) else 0.0
-                mark_notional = pos.qty * float(row["open"])
-                cf = cost_model.funding_cashflow_usdt(pos.side, mark_notional, fr)
-                pos.funding_pnl_usdt += cf
-                total_funding += cf
+            # Historical bars require authoritative interval bounds. Intrabar settlement
+            # overlapping an exit is unresolved without finer evidence.
+            if bt_cfg.market_type=="perp":
+                end=i18.ts(row["bar_close_utc"])
+                i18.check(end>ts,"BAR_INTERVAL")
+                key=f"{sym}:{pos.entry_time.isoformat()}"
+                instrument=sym if sym.endswith("-USDT-SWAP") else sym+"-USDT-SWAP"
+                # Only certify bars without interior settlement when an exit is possible.
+                hit=bar_lo<=min(pos.sl_price,pos.tp_price) or bar_hi>=max(pos.sl_price,pos.tp_price)
+                cf=i18.bar_funding(funding_provider,key,instrument,pos.side,pos.entry_time,
+                     ts,end,i18.ts(row["accounting_asof_utc"]),pos.qty,hit,pos.bars_held+1>=pos.max_hold_bars)
+                pos.funding_pnl_usdt+=cf
+                total_funding+=cf
 
             # 2b. Check isolated liquidation FIRST (incorporating accrued funding impact on margin!)
             exit_reason: str | None = None
@@ -257,21 +289,29 @@ def run_portfolio_backtest(
                     net_funding_cashflow_rate=net_fund_rate,
                 )
                 if check_liquidation_triggered(pos.side, bar_hi, bar_lo, liq_px):
+                    raise ValueError("LIQUIDATION_ORDER_UNPROVEN")
                     is_liquidated = True
                     exit_reason = "LIQUIDATION"
                     exit_raw_px = liq_px
 
-            # 2c. Check Stop-Loss BEFORE Take-Profit (conservative tie-break!)
+            # The open resolves a gap. OHLC alone cannot order two later touches.
+            lower, upper = sorted((pos.sl_price, pos.tp_price))
+            i18.check(not (bar_lo <= lower < float(row["open"]) < upper <= bar_hi),
+                      "AMBIGUOUS_BARRIERS")
             if exit_reason is None:
                 if pos.side == "LONG":
-                    if bar_lo <= pos.sl_price:
+                    if float(row["open"])>=pos.tp_price:
+                        exit_reason,exit_raw_px="TAKE_PROFIT",pos.tp_price
+                    elif bar_lo <= pos.sl_price:
                         exit_reason = "STOP_LOSS"
                         exit_raw_px = min(float(row["open"]), pos.sl_price) if float(row["open"]) <= pos.sl_price else pos.sl_price
                     elif bar_hi >= pos.tp_price:
                         exit_reason = "TAKE_PROFIT"
                         exit_raw_px = max(float(row["open"]), pos.tp_price) if float(row["open"]) >= pos.tp_price else pos.tp_price
                 else:
-                    if bar_hi >= pos.sl_price:
+                    if float(row["open"])<=pos.tp_price:
+                        exit_reason,exit_raw_px="TAKE_PROFIT",pos.tp_price
+                    elif bar_hi >= pos.sl_price:
                         exit_reason = "STOP_LOSS"
                         exit_raw_px = max(float(row["open"]), pos.sl_price) if float(row["open"]) >= pos.sl_price else pos.sl_price
                     elif bar_lo <= pos.tp_price:
@@ -317,12 +357,16 @@ def run_portfolio_backtest(
                     free_cash += margin_returned
                     net_pnl = margin_returned - pos.initial_margin_usdt - pos.entry_fee_usdt
 
+                exit_start,exit_end=i18.exit_time_bounds(exit_reason,ts,i18.ts(row["bar_close_utc"]),
+                    float(row["open"]),pos.sl_price,pos.tp_price)
                 trades.append(
                     {
                         "symbol": pos.symbol,
                         "side": pos.side,
                         "entry_time_utc": pos.entry_time.isoformat(),
-                        "exit_time_utc": ts.isoformat(),
+                        "exit_time_utc": exit_end.isoformat(),
+                        "exit_time_bounds_utc":[exit_start.isoformat(),exit_end.isoformat()],
+                        "exit_time_precision":"EXACT_MODEL" if exit_start==exit_end else "UPPER_BOUND",
                         "bars_held": pos.bars_held,
                         "leverage": pos.leverage,
                         "mmr_applied": pos.mmr,
@@ -353,9 +397,9 @@ def run_portfolio_backtest(
                 unreal = pos.qty * (cl - pos.entry_price_fill) if pos.side == "LONG" else pos.qty * (pos.entry_price_fill - cl)
                 mtm_equity += max(0.0, pos.initial_margin_usdt + unreal + pos.funding_pnl_usdt)
             else:
-                mtm_equity += pos.initial_margin_usdt
+                raise ValueError("MISSING_POSITION_MARK")
 
-        equity_curve.append({"timestamp": ts, "equity_usdt": mtm_equity})
+        equity_curve.append({"timestamp": marked_at, "equity_usdt": mtm_equity})
 
         # 4. Generate signals from bar `ts` close -> queued for NEXT bar (`t+1`) open
         for sym, df_sym in indexed_frames.items():
@@ -402,5 +446,6 @@ def run_portfolio_backtest(
             "liquidation_count": liquidation_count,
             "liquidity_capped_entries": liquidity_capped_count,
             "tier_rejected_entries": tier_rejected_entries,
+            "missing_funding_intervals_count": missing_funding_intervals_count,
         },
     }

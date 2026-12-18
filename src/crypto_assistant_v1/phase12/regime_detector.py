@@ -889,8 +889,9 @@ def evaluate_live_market_regime(
     det_df = classify_deterministic_regime_causal(feat)
     stat_df = classify_statistical_regime_causal(feat, det_df)
 
-    # Read latest live L2 orderbook imbalance (WAL-safe, exact column `top20_imbalance`!)
+    # Read latest live L2 orderbook imbalance + cross-exchange basis/funding verification (WAL-safe)
     ob_live: dict[str, Any] = {"available": False, "status": "UNAVAILABLE"}
+    quote_verif_by_sym: dict[str, dict[str, Any]] = {}
     con = _open_sqlite_readonly_wal_safe(ms_db)
     if con is not None:
         try:
@@ -907,14 +908,39 @@ def evaluate_live_market_regime(
                 ).fetchone()
                 if row:
                     snap_dt = to_utc(str(row[0]))
-                    age_s = max(0.0, (now_dt - snap_dt).total_seconds())
+                    age_s = (now_dt - snap_dt).total_seconds()
                     ob_by_inst[inst] = {
                         "snapshot_ts_utc": str(row[0]),
-                        "age_seconds": round(age_s, 1),
-                        "fresh": age_s <= 600.0,
+                        "age_seconds": round(max(0.0, age_s), 1),
+                        "fresh": 0.0 <= age_s <= 600.0,
                         "mid_price": round(float(row[1]), 4) if row[1] is not None else None,
                         "spread_bps": round(float(row[2]), 4) if row[2] is not None else None,
                         "imbalance_top20": round(float(row[3]), 4) if row[3] is not None else None,
+                    }
+                sym_k = inst.split("-")[0]
+                fb_row = con.execute(
+                    """
+                    SELECT snapshot_ts_utc, okx_swap_mid, binance_perp_mid, bybit_perp_mid,
+                           max_exchange_discrepancy_bps, discrepancy_status, funding_rate_current
+                    FROM funding_and_basis_snapshots
+                    WHERE symbol = ?
+                    ORDER BY id DESC LIMIT 1
+                    """,
+                    (sym_k,),
+                ).fetchone()
+                if fb_row:
+                    fb_dt = to_utc(str(fb_row[0]))
+                    fb_age = (now_dt - fb_dt).total_seconds()
+                    quote_verif_by_sym[sym_k] = {
+                        "snapshot_ts_utc": str(fb_row[0]),
+                        "age_seconds": round(max(0.0, fb_age), 1),
+                        "fresh": 0.0 <= fb_age <= 600.0,
+                        "okx_swap_mid": float(fb_row[1]) if fb_row[1] is not None else None,
+                        "binance_perp_mid": float(fb_row[2]) if fb_row[2] is not None else None,
+                        "bybit_perp_mid": float(fb_row[3]) if fb_row[3] is not None else None,
+                        "max_exchange_discrepancy_bps": float(fb_row[4]) if fb_row[4] is not None else None,
+                        "discrepancy_status": str(fb_row[5]) if fb_row[5] is not None else "UNKNOWN",
+                        "funding_rate_current": float(fb_row[6]) if fb_row[6] is not None else None,
                     }
             if ob_by_inst:
                 ob_live = {"available": True, "by_instrument": ob_by_inst}
@@ -1006,6 +1032,7 @@ def evaluate_live_market_regime(
             "dist_ema200_pct": round(float(fl["dist_ema200_pct"]), 2) if np.isfinite(fl["dist_ema200_pct"]) else None,
             "mtf_4h_trend_sign": float(fl["mtf_4h_trend_sign"]) if np.isfinite(fl["mtf_4h_trend_sign"]) else None,
             "orderbook": (ob_live.get("by_instrument") or {}).get(f"{sym}-USDT-SWAP"),
+            "quote_verification": quote_verif_by_sym.get(sym),
         }
 
     def _safe_f(val: Any, mult: float = 1.0, digits: int = 3) -> float | None:

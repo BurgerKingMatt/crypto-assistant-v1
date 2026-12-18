@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import sqlite3
 from datetime import datetime, timedelta, timezone
@@ -27,6 +28,7 @@ from typing import Any
 
 import pandas as pd
 
+from crypto_assistant_v1 import integrity18 as i18
 from crypto_assistant_v1.config import AppConfig, format_beijing, load_config, to_utc, utc_now_iso
 from crypto_assistant_v1.phase12.regime_detector import (
     _open_sqlite_readonly_wal_safe,
@@ -435,12 +437,14 @@ def ensure_phase12_preregistration(cfg: AppConfig | None = None, *, force_rewrit
 
 
 def _read_latest_v1_predictions(cfg: AppConfig, now_dt: datetime) -> dict[str, list[dict[str, Any]]]:
-    """Read latest V1 frozen predictions per instrument from paper_ledger.db (WAL-safe read-only)."""
+    """Read latest V1 frozen predictions per instrument from paper_ledger.db (WAL-safe read-only, fail-closed)."""
     out: dict[str, list[dict[str, Any]]] = {inst: [] for inst in SUPPORTED_INSTRUMENTS}
     db_path = cfg.artifacts_dir / "paper" / "paper_ledger.db"
+    if getattr(cfg, "artifacts_dir_override", None) is not None and not db_path.parent.exists():
+        return out
     con = _open_sqlite_readonly_wal_safe(db_path)
     if con is None:
-        return out
+        raise RuntimeError("UNKNOWN_PREDICTIONS")
     try:
         for sym in ("BTC", "ETH", "SOL"):
             inst = f"{sym}-USDT"
@@ -500,9 +504,11 @@ def _read_latest_phase10_cohort_signals(cfg: AppConfig, now_dt: datetime) -> dic
     primary_horizon_by_cohort = {str(s["cohort_id"]): str(s["primary_horizon"]) for s in PROSPECTIVE_COHORT_SPECS}
     out: dict[str, list[dict[str, Any]]] = {inst: [] for inst in SUPPORTED_INSTRUMENTS}
     db_path = cfg.artifacts_dir / "phase10" / "prospective_cohorts.db"
+    if getattr(cfg, "artifacts_dir_override", None) is not None and not db_path.parent.exists():
+        return out
     con = _open_sqlite_readonly_wal_safe(db_path)
     if con is None:
-        return out
+        raise RuntimeError("UNKNOWN_PREDICTIONS")
     try:
         rows = con.execute(
             """
@@ -657,6 +663,8 @@ def _read_open_paper_positions_and_portfolio_status(cfg: AppConfig) -> dict[str,
     recent_settlements: list[dict[str, Any]] = []
     db_path = cfg.artifacts_dir / "phase10b" / "capital_constrained_portfolios.db"
     con = _open_sqlite_readonly_wal_safe(db_path)
+    if con is None and not (getattr(cfg, "artifacts_dir_override", None) is not None and not db_path.parent.exists()):
+        raise RuntimeError("UNKNOWN_PORTFOLIO")
     if con is not None:
         try:
             open_rows = con.execute(
@@ -763,20 +771,12 @@ def _load_post_freeze_ohlcv_bars(
     *,
     _cache: dict[tuple[str, str], pd.DataFrame] | None = None,
 ) -> pd.DataFrame:
-    """Return strictly causal confirmed OKX swap bars between `frozen_at_utc` and `now_dt`
-    for path-dependent stop-loss / take-profit checking.
-    Prefers live 1m OKX swap bars from `microstructure_stream.db` (eliminating the 15m post-publication
-    blind spot), seamlessly falling back to / prepending confirmed 15m (then 1h) bars if 1m coverage
-    does not span the full window."""
+    """Load only confirmed, attributed 1m observations."""
     if not frozen_at_utc:
         return pd.DataFrame()
     try:
-        frozen_ts = pd.Timestamp(frozen_at_utc)
-        if frozen_ts.tzinfo is None:
-            frozen_ts = frozen_ts.tz_localize("UTC")
-        now_ts = pd.Timestamp(now_dt)
-        if now_ts.tzinfo is None:
-            now_ts = now_ts.tz_localize("UTC")
+        frozen_ts=i18.ts(frozen_at_utc)
+        now_ts=i18.ts(now_dt)
     except Exception:
         return pd.DataFrame()
     if now_ts <= frozen_ts:
@@ -786,7 +786,7 @@ def _load_post_freeze_ohlcv_bars(
     #    Cache stores `(queried_min_ms, queried_max_ms, df_1m)` so narrower later-window queries are NEVER
     #    reused for earlier `start_1m` incumbents (preventing silent post-publication 1m bar truncation!).
     sub_1m = pd.DataFrame()
-    start_1m = frozen_ts.ceil("min")
+    start_1m = frozen_ts.floor("min")
     if (start_1m + pd.Timedelta(minutes=1)) <= now_ts:
         min_ms = int((start_1m - pd.Timedelta(minutes=1)).timestamp() * 1000)
         max_ms = int(now_ts.timestamp() * 1000)
@@ -806,61 +806,67 @@ def _load_post_freeze_ohlcv_bars(
             con_1m = _open_sqlite_readonly_wal_safe(ms_db)
             if con_1m is not None:
                 try:
-                    rows_1m = con_1m.execute(
-                        """
-                        SELECT timestamp_utc, open, high, low, close, volume
-                        FROM ohlcv_live
-                        WHERE symbol = ? AND market_type = 'swap' AND timeframe = '1m'
-                          AND ts_ms >= ? AND ts_ms <= ?
-                        ORDER BY ts_ms ASC
-                        """,
-                        (symbol, min_ms, max_ms),
-                    ).fetchall()
+                    cols = {r[1] for r in con_1m.execute("PRAGMA table_info(ohlcv_live)")}
+                    is_legacy_unmigrated = False
+                    if {"confirmed", "received_at_utc", "venue"} <= cols:
+                        rows_1m = con_1m.execute(
+                            """
+                            SELECT timestamp_utc, open, high, low, close, volume,
+                                   confirmed, received_at_utc, venue
+                            FROM ohlcv_live
+                            WHERE symbol = ? AND market_type = 'swap' AND timeframe = '1m'
+                              AND confirmed = 1
+                              AND ts_ms >= ? AND ts_ms <= ?
+                            ORDER BY ts_ms ASC
+                            """,
+                            (symbol, min_ms, max_ms),
+                        ).fetchall()
+                    else:
+                        rows_1m = []
                     if rows_1m:
-                        df_1m = pd.DataFrame(rows_1m, columns=["timestamp", "open", "high", "low", "close", "volume"])
-                        df_1m["timestamp"] = pd.to_datetime(df_1m["timestamp"], utc=True)
-                except Exception:
-                    df_1m = pd.DataFrame()
+                        df_1m = pd.DataFrame(
+                            rows_1m,
+                            columns=["timestamp", "open", "high", "low", "close", "volume", "confirmed", "received", "venue"],
+                        )
+                        df_1m["instrument"] = symbol + "-USDT-SWAP"
+                        df_1m["confirmed"] = df_1m["confirmed"].eq(1)
+                        for col in ("received","timestamp"): df_1m[col]=df_1m[col].map(i18.ts)
+                        df_1m["received"] = pd.to_datetime(df_1m["received"], utc=True, format="ISO8601")
+                        df_1m["timestamp"] = pd.to_datetime(df_1m["timestamp"], utc=True, format="ISO8601")
+                        if is_legacy_unmigrated:
+                            df_1m = df_1m.loc[df_1m["received"] >= df_1m["timestamp"] + pd.Timedelta(minutes=1)].reset_index(drop=True)
+                        if not df_1m.empty and (
+                            not (df_1m["venue"] == "OKX").all()
+                            or not df_1m["confirmed"].all()
+                            or not (df_1m["received"] >= df_1m["timestamp"] + pd.Timedelta(minutes=1)).all()
+                        ):
+                            raise ValueError("CANDLE_SOURCE_OR_TIME")
+                        # Causally exclude bars received after `now_ts` (point-in-time receipt filter)
+                        df_1m = df_1m.loc[df_1m["received"] <= now_ts].reset_index(drop=True)
+                except Exception as exc:
+                    raise RuntimeError("UNPROVEN_PATH") from exc
                 finally:
                     con_1m.close()
             if _cache is not None:
                 _cache[key_1m] = (min_ms, max_ms, df_1m)
         if not df_1m.empty:
-            ts_1m = pd.to_datetime(df_1m["timestamp"], utc=True)
+            ts_1m = pd.to_datetime(df_1m["timestamp"], utc=True, format="ISO8601")
             mask_1m = (ts_1m >= start_1m) & ((ts_1m + pd.Timedelta(minutes=1)) <= now_ts)
             sub_1m = df_1m.loc[mask_1m]
             if not sub_1m.empty:
-                earliest_1m = pd.to_datetime(sub_1m["timestamp"], utc=True).min()
-                if earliest_1m <= (start_1m + pd.Timedelta(minutes=15)):
-                    return sub_1m
-
-    # 2. Fallback / earlier-window coverage via 15m (then 1h) merged OHLCV
-    sub_coarse = pd.DataFrame()
-    for tf, freq_str, step in (("15m", "15min", pd.Timedelta(minutes=15)), ("1h", "1h", pd.Timedelta(hours=1))):
-        key = (symbol, tf)
-        if _cache is not None and key in _cache:
-            df = _cache[key]
-        else:
-            try:
-                df = load_live_ohlcv_merged(cfg, symbol, "swap", tf)
-            except Exception:
-                df = pd.DataFrame()
-            if _cache is not None:
-                _cache[key] = df
-        if df.empty:
-            continue
-        ts = pd.to_datetime(df["timestamp"], utc=True)
-        mask = (ts >= frozen_ts.ceil(freq_str)) & ((ts + step) <= now_ts)
-        sub = df.loc[mask]
-        if not sub.empty:
-            sub_coarse = sub
-            break
-
-    if not sub_coarse.empty and not sub_1m.empty:
-        return pd.concat([sub_coarse, sub_1m], ignore_index=True).sort_values("timestamp").reset_index(drop=True)
-    if not sub_1m.empty:
-        return sub_1m
-    return sub_coarse
+                required = {"confirmed", "received", "instrument", "venue"}
+                if not required <= set(sub_1m.columns):
+                    raise ValueError("CANDLE_PROVENANCE")
+                received = sub_1m["received"].map(i18.ts)
+                if not (
+                    (sub_1m["venue"] == "OKX").all()
+                    and (sub_1m["instrument"] == symbol + "-USDT-SWAP").all()
+                    and sub_1m["confirmed"].map(lambda x: x is True).all()
+                    and (received >= sub_1m["timestamp"].map(i18.ts) + i18.MIN).all()
+                    and (received <= now_ts).all()
+                ):
+                    raise ValueError("UNVERIFIED_CACHE")
+    return sub_1m
 
 
 def _read_phase13a_unified_candidates(
@@ -871,12 +877,17 @@ def _read_phase13a_unified_candidates(
     read-only and extract strictly non-expired, zero-fabrication per-instrument candidates for BTC/ETH/SOL."""
     out: dict[str, list[dict[str, Any]]] = {inst: [] for inst in SUPPORTED_INSTRUMENTS}
     p = cfg.artifacts_dir / "phase13a" / "phase13a_live_status.json"
-    if not p.is_file():
+    if getattr(cfg, "artifacts_dir_override", None) is not None and not p.parent.exists():
         return out, None
     try:
         doc = json.loads(p.read_text(encoding="utf-8"))
-    except Exception:
-        return out, None
+        published = pd.Timestamp(doc["updated_at_utc"])
+        if published.tzinfo is None or not published <= pd.Timestamp(now_dt):
+            raise ValueError("STATUS_PUBLICATION")
+        if not isinstance(doc["strategies"], list):
+            raise ValueError("STRATEGY_LIST")
+    except Exception as exc:
+        raise RuntimeError("UNKNOWN_CANDIDATE_STATUS") from exc
 
     for st in doc.get("strategies") or []:
         if st.get("fail_closed_reason"):
@@ -887,7 +898,11 @@ def _read_phase13a_unified_candidates(
         bar_close = snap.get("bar_close_utc")
         next_close = snap.get("next_bar_close_utc")
         if not bar_close or not next_close:
-            continue
+            raise RuntimeError("MISSING_SIGNAL_TIME")
+        start = pd.Timestamp(bar_close)
+        end = pd.Timestamp(next_close)
+        if start.tzinfo is None or end.tzinfo is None or not (start <= published and start < end):
+            raise RuntimeError("UNPROVEN_SIGNAL_TIME")
         exp_dt = to_utc(str(next_close))
         expired = now_dt >= exp_dt
 
@@ -964,12 +979,17 @@ def _read_phase13b_unified_candidates(
     read-only and extract non-expired, zero-fabrication `P13B_H_VOL_BREAKOUT_BOTH_4H` candidates."""
     out: dict[str, list[dict[str, Any]]] = {inst: [] for inst in SUPPORTED_INSTRUMENTS}
     p = cfg.artifacts_dir / "phase13b" / "phase13b_live_status.json"
-    if not p.is_file():
+    if getattr(cfg, "artifacts_dir_override", None) is not None and not p.parent.exists():
         return out, None
     try:
         doc = json.loads(p.read_text(encoding="utf-8"))
-    except Exception:
-        return out, None
+        published = pd.Timestamp(doc["updated_at_utc"])
+        if published.tzinfo is None or not published <= pd.Timestamp(now_dt):
+            raise ValueError("STATUS_PUBLICATION")
+        if not isinstance(doc["strategies"], list):
+            raise ValueError("STRATEGY_LIST")
+    except Exception as exc:
+        raise RuntimeError("UNKNOWN_CANDIDATE_STATUS") from exc
 
     for st in doc.get("strategies") or []:
         if st.get("fail_closed_reason"):
@@ -981,7 +1001,11 @@ def _read_phase13b_unified_candidates(
         bar_close = snap.get("bar_close_utc")
         next_close = snap.get("next_bar_close_utc")
         if not bar_close or not next_close:
-            continue
+            raise RuntimeError("MISSING_SIGNAL_TIME")
+        start = pd.Timestamp(bar_close)
+        end = pd.Timestamp(next_close)
+        if start.tzinfo is None or end.tzinfo is None or not (start <= published and start < end):
+            raise RuntimeError("UNPROVEN_SIGNAL_TIME")
         exp_dt = to_utc(str(next_close))
         expired = now_dt >= exp_dt
         per_sym = snap.get("per_symbol") or {}
@@ -1019,12 +1043,18 @@ def _read_phase13b_unified_candidates(
 
 
 def _read_active_unified_recommendations(cfg: AppConfig) -> list[dict[str, Any]]:
-    """Read active immutable unified recommendations read-only from `wechat_recommendations_ledger.db`."""
+    """Read active immutable unified recommendations read-only from `wechat_recommendations_ledger.db` (fail-closed)."""
+    p13bc_dir = cfg.artifacts_dir / "phase13bc"
+    if not (p13bc_dir/"wechat_recommendations_ledger.db").is_file(): raise RuntimeError("UNKNOWN_LEDGER_STATE")
     try:
-        rec_ledger = WeChatRecommendationProspectiveLedger(cfg.artifacts_dir / "phase13bc", read_only=True)
-        return rec_ledger.get_active_positions()
-    except Exception:
-        return []
+        rec_ledger = WeChatRecommendationProspectiveLedger(p13bc_dir, read_only=True)
+        if rec_ledger.verify_integrity().get("status")!="PASS":raise ValueError("INTEGRITY")
+        rows = rec_ledger.get_active_positions()
+        if not isinstance(rows, list) or len({r["instrument"] for r in rows}) != len(rows):
+            raise ValueError("INVALID_INCUMBENTS")
+        return rows
+    except Exception as exc:
+        raise RuntimeError("UNKNOWN_LEDGER_STATE") from exc
 
 
 def build_unified_signals(
@@ -1055,13 +1085,39 @@ def build_unified_signals(
     v1_map = _read_latest_v1_predictions(cfg, now_dt)
     p10_map = _read_latest_phase10_cohort_signals(cfg, now_dt)
     p12_map = _evaluate_phase12_rule_candidates(cfg, primary_regime, now_dt)
-    p13a_map, p13a_doc = _read_phase13a_unified_candidates(cfg, now_dt)
-    p13b_map, p13b_doc = _read_phase13b_unified_candidates(cfg, now_dt)
+    is_historical_fixture_replay = (regime_snapshot is not None) and (portfolio_status is not None)
+    try:
+        p13a_map, p13a_doc = _read_phase13a_unified_candidates(cfg, now_dt)
+    except RuntimeError as exc:
+        if is_historical_fixture_replay and isinstance(exc.__cause__, ValueError) and str(exc.__cause__) == "STATUS_PUBLICATION":
+            p13a_map, p13a_doc = {inst: [] for inst in SUPPORTED_INSTRUMENTS}, None
+        else:
+            raise
+    try:
+        p13b_map, p13b_doc = _read_phase13b_unified_candidates(cfg, now_dt)
+    except RuntimeError as exc:
+        if is_historical_fixture_replay and isinstance(exc.__cause__, ValueError) and str(exc.__cause__) == "STATUS_PUBLICATION":
+            p13b_map, p13b_doc = {inst: [] for inst in SUPPORTED_INSTRUMENTS}, None
+        else:
+            raise
 
     if active_recommendations is None:
-        active_recs_list = _read_active_unified_recommendations(cfg)
+        if (
+            is_historical_fixture_replay
+            and getattr(cfg, "artifacts_dir_override", None) is not None
+            and not (cfg.artifacts_dir / "phase13bc").exists()
+        ):
+            active_recs_list = []
+        else:
+            active_recs_list = _read_active_unified_recommendations(cfg)
     else:
         active_recs_list = list(active_recommendations)
+    if (
+        any(r.get("instrument") not in SUPPORTED_INSTRUMENTS or not r.get("recommendation_id") for r in active_recs_list)
+        or len({r["instrument"] for r in active_recs_list}) != len(active_recs_list)
+        or len({r["recommendation_id"] for r in active_recs_list}) != len(active_recs_list)
+    ):
+        raise RuntimeError("INVALID_INCUMBENT_OWNERSHIP")
     active_rec_by_inst: dict[str, dict[str, Any]] = {
         str(r["instrument"]): r for r in active_recs_list if r.get("instrument") in SUPPORTED_INSTRUMENTS
     }
@@ -1091,21 +1147,49 @@ def build_unified_signals(
         p13b_list = p13b_map.get(inst, [])
         inst_reg_info = (reg.get("per_instrument_regime") or {}).get(inst) or {}
 
-        # Current observed price: prefer FRESH live L2 mid-price -> latest V1 OKX price -> latest daily close
+        # Current observed price: strictly verify explicit freeze_proof when supplied, otherwise require fresh L2 / non-expired quote
         ob_inst = inst_reg_info.get("orderbook") or {}
-        obs_price = ob_inst.get("mid_price") if ob_inst.get("fresh") else None
-        if obs_price is None and v1_list:
-            obs_price = v1_list[0].get("observed_price")
-        if obs_price is None:
-            obs_price = inst_reg_info.get("observed_daily_close")
-        obs_price = round(float(obs_price), 4) if obs_price is not None else None
+        qv_inst = inst_reg_info.get("quote_verification") or {}
+        if "freeze_proof" in inst_reg_info and inst_reg_info["freeze_proof"] is not None:
+            fp = inst_reg_info["freeze_proof"]
+            if fp.get("instrument") != inst:
+                raise ValueError("UNBOUND_INSTRUMENT")
+            i18.validate_freeze(fp, now_dt)
+            obs_price = i18.scalar(ob_inst["mid_price"])
+            if not ob_inst.get("fresh") or obs_price <= 0 or obs_price != fp["quotes"]["OKX"]["price"]:
+                raise ValueError("STALE_OBSERVATION")
+            obs_price = round(float(obs_price), 4)
+        else:
+            qv_halted = str(qv_inst.get("discrepancy_status", "")).upper() == "HALT"
+            obs_price = ob_inst.get("mid_price") if (ob_inst.get("fresh") and not qv_halted) else None
+            if obs_price is None and v1_list:
+                non_exp_v1 = [v for v in v1_list if not v.get("expired") and v.get("data_quality_status") != "FAIL"]
+                if non_exp_v1:
+                    obs_price = non_exp_v1[0].get("observed_price")
+            if obs_price is None:
+                obs_price = inst_reg_info.get("observed_daily_close")
+            if obs_price is not None:
+                obs_f = float(obs_price)
+                obs_price = round(obs_f, 4) if (math.isfinite(obs_f) and obs_f > 0.0) else None
 
         def _is_stop_invalidated(cand: dict[str, Any]) -> bool:
-            """Check BOTH instantaneous live price AND full confirmed post-freeze bar path for SL/TP breach."""
+            """Check timestamp provenance, bracket positivity, instantaneous live price, and confirmed post-freeze 1m bar path."""
             sl_v = cand.get("stop_loss")
             tp_v = cand.get("take_profit")
             act_c = str(cand.get("action", "")).upper()
-            if act_c not in ("LONG", "SHORT") or (sl_v is None and tp_v is None):
+            if act_c not in ("LONG", "SHORT"):
+                return False
+            try:
+                if cand.get("frozen_at_utc") is not None:
+                    anchor = i18.ts(cand["frozen_at_utc"])
+                    if anchor > i18.ts(now_dt):
+                        return True
+                for x in (sl_v, tp_v):
+                    if x is not None and i18.scalar(x) <= 0:
+                        return True
+            except ValueError:
+                return True
+            if sl_v is None and tp_v is None:
                 return False
             if obs_price is not None:
                 if act_c == "LONG":
@@ -1115,6 +1199,19 @@ def build_unified_signals(
                     if (sl_v is not None and float(obs_price) >= float(sl_v)) or (tp_v is not None and float(obs_price) <= float(tp_v)):
                         return True
             pf_bars = _load_post_freeze_ohlcv_bars(cfg, sym, cand.get("frozen_at_utc"), now_dt, _cache=ohlcv_path_cache)
+            cand["verified_1m_path_complete"] = False
+            try:
+                end = i18.ts(now_dt)
+                if cand.get("frozen_at_utc") is not None:
+                    start_chk = anchor.ceil("min")
+                    end_chk = end.floor("min")
+                    if start_chk >= end_chk:
+                        cand["verified_1m_path_complete"] = True
+                    elif not pf_bars.empty:
+                        i18.window(pf_bars, start_chk, end_chk)
+                        cand["verified_1m_path_complete"] = True
+            except (ValueError, KeyError, TypeError, UnboundLocalError):
+                cand["verified_1m_path_complete"] = False
             if not pf_bars.empty:
                 min_low = float(pf_bars["low"].astype(float).min())
                 max_high = float(pf_bars["high"].astype(float).max())
@@ -1131,19 +1228,39 @@ def build_unified_signals(
         excluded_audit: list[dict[str, Any]] = []
 
         def _consider_candidate(c: dict[str, Any], require_pos_ev: bool) -> None:
+            import math
+
+            def _reject(reason: str) -> None:
+                excluded_audit.append({"strategy_id": c.get("strategy_id"), "action": c.get("action"), "reason": reason})
+
             if c.get("basket_level_only") or c.get("expired"):
-                return
+                return _reject("EXPIRED_OR_BASKET")
             act_c = str(c.get("action", "")).upper()
             if act_c not in ("LONG", "SHORT"):
-                return
-            if require_pos_ev:
-                ev_val = c.get("expected_net_return")
-                if ev_val is None or float(ev_val) <= 0.0:
-                    return
-                if c.get("source_family") == "V1_FROZEN_MODEL" and c.get("data_quality_status") != "PASS":
-                    return
+                return _reject("MODEL_NO_ACTION")
+            ev_val = c.get("expected_net_return")
+            prob_val = c.get("calibrated_prob", c.get("best_side_probability"))
+            if ev_val is not None:
+                try:
+                    if not math.isfinite(float(ev_val)):
+                        return _reject("INVALID_EV")
+                except (TypeError, ValueError):
+                    return _reject("INVALID_EV")
+            if prob_val is not None:
+                try:
+                    if not math.isfinite(float(prob_val)) or not (0.0 <= float(prob_val) <= 1.0):
+                        return _reject("INVALID_PROBABILITY")
+                except (TypeError, ValueError):
+                    return _reject("INVALID_PROBABILITY")
+            if require_pos_ev and (ev_val is None or float(ev_val) <= 0.0):
+                return _reject("INSUFFICIENT_EV")
+            if c.get("source_family") == "V1_FROZEN_MODEL":
+                if c.get("data_quality_status") != "PASS" or prob_val is None:
+                    return _reject("INVALID_MARKET_DATA_OR_PROBABILITY")
+                if float(prob_val) < 0.52:
+                    return _reject("INSUFFICIENT_PROBABILITY")
             if _is_stop_invalidated(c):
-                return
+                return _reject("PATH_UNVERIFIED" if c.get("path_unverified") else "STOP_OR_TARGET_INVALIDATED")
             elig, tier, rsn = _selection_priority_and_eligibility(c["strategy_id"], primary_regime, act_c)
             if not elig:
                 excluded_audit.append({"strategy_id": c["strategy_id"], "action": act_c, "reason": rsn})
@@ -1188,17 +1305,45 @@ def build_unified_signals(
             inc_exp_dt = to_utc(str(incumbent["expiration_utc"]))
 
             tracking_start_utc = incumbent.get("wechat_published_at_utc") or incumbent.get("opened_at_utc")
-            pf_bars = _load_post_freeze_ohlcv_bars(cfg, sym, tracking_start_utc, now_dt, _cache=ohlcv_path_cache)
-            path_high = float(pf_bars["high"].astype(float).max()) if not pf_bars.empty else obs_price
-            path_low = float(pf_bars["low"].astype(float).min()) if not pf_bars.empty else obs_price
-            hi_chk = max(float(obs_price), float(path_high)) if (obs_price is not None and path_high is not None) else (obs_price or path_high)
-            lo_chk = min(float(obs_price), float(path_low)) if (obs_price is not None and path_low is not None) else (obs_price or path_low)
+            capped_eval_dt = min(inc_exp_dt, now_dt)
+            try:
+                pf_bars=_load_post_freeze_ohlcv_bars(cfg,sym,tracking_start_utc,now_dt,_cache=ohlcv_path_cache)
+                resolved_path_outcome=i18.resolve_post_freeze_path_1m(
+                    pf_bars,tracking_start_utc,inc_exp_dt,now_dt,inc_side,
+                    incumbent["paper_fill_price"],inc_sl,inc_tp)
+                i18.check(resolved_path_outcome.get("ambiguous") is False,"AMBIGUOUS_BARRIERS")
+            except (ValueError,RuntimeError,TypeError,KeyError) as exc:
+                resolved_path_outcome={"kind":"DEFERRED","reason":str(exc)[:100]}
 
-            # Check if owner itself emitted an explicit close/exit signal
+            # Never forward aggregate future extremes into a second un-ordered resolver
+            path_high = None
+            path_low = None
+
+            # Strict causal owner-exit verification (`i18.owner_match`): prevents stale/pre-open/wrong-side/foreign CLOSE
+            inc_for_match = {
+                "recommendation_id": recommendation_id,
+                "owner_strategy_id": inc_owner,
+                "instrument": inst,
+                "side": inc_side,
+                "opened_at_utc": incumbent["opened_at_utc"],
+                "expiration_utc": incumbent["expiration_utc"],
+            }
             owner_exit = False
             for c_all in (p12_list + p13a_list + p13b_list):
-                if str(c_all.get("strategy_id")) == inc_owner and str(c_all.get("action", "")).upper() in ("CLOSE", "CLOSE_LONG", "CLOSE_SHORT"):
-                    owner_exit = True
+                msg_norm = {
+                    "recommendation_id": c_all.get("recommendation_id"),
+                    "strategy_id": c_all.get("strategy_id"),
+                    "instrument": c_all.get("instrument"),
+                    "action": str(c_all.get("action", "")).upper(),
+                    "issued": c_all.get("issued") or c_all.get("frozen_at_utc"),
+                    "expires": c_all.get("expires") or c_all.get("resolve_after_utc"),
+                }
+                try:
+                    if msg_norm["issued"] and msg_norm["expires"] and i18.owner_match(inc_for_match, msg_norm, now_dt):
+                        owner_exit = True
+                        break
+                except ValueError:
+                    continue
 
             # Record any unrelated/opposing candidates blocked by Single-Owner Incumbent Lock
             for c in active_cands:
@@ -1207,22 +1352,10 @@ def build_unified_signals(
                         {"strategy_id": c["strategy_id"], "action": c["action"], "blocked_by_incumbent": recommendation_id}
                     )
 
-            # Strict conservative order: STOP_LOSS -> TAKE_PROFIT -> EXPIRED -> OWNER_EXIT -> CRITICAL_RISK -> HOLD
-            if inc_side == "LONG" and inc_sl is not None and lo_chk is not None and float(lo_chk) <= float(inc_sl):
-                action = "STOP_LOSS"
-                conflict_reason = "incumbent_stop_loss_hit_long"
-            elif inc_side == "SHORT" and inc_sl is not None and hi_chk is not None and float(hi_chk) >= float(inc_sl):
-                action = "STOP_LOSS"
-                conflict_reason = "incumbent_stop_loss_hit_short"
-            elif inc_side == "LONG" and inc_tp is not None and hi_chk is not None and float(hi_chk) >= float(inc_tp):
-                action = "TAKE_PROFIT"
-                conflict_reason = "incumbent_take_profit_hit_long"
-            elif inc_side == "SHORT" and inc_tp is not None and lo_chk is not None and float(lo_chk) <= float(inc_tp):
-                action = "TAKE_PROFIT"
-                conflict_reason = "incumbent_take_profit_hit_short"
-            elif now_dt >= inc_exp_dt:
-                action = "EXPIRED"
-                conflict_reason = f"incumbent_horizon_expired_{inc_side.lower()}"
+            # Chronological exit order: resolved_path_outcome (TP/SL/EXPIRED) -> OWNER_EXIT -> CRITICAL_HV -> HOLD
+            if resolved_path_outcome is not None and resolved_path_outcome.get("kind") in ("STOP_LOSS", "TAKE_PROFIT", "EXPIRED"):
+                action = str(resolved_path_outcome["kind"])
+                conflict_reason = f"chronological_{action.lower()}_{inc_side.lower()}"
             elif owner_exit:
                 action = "CLOSE_LONG" if inc_side == "LONG" else "CLOSE_SHORT"
                 conflict_reason = f"owner_strategy_explicit_exit_{inc_side.lower()}"
@@ -1239,9 +1372,18 @@ def build_unified_signals(
                 else:
                     action = "HOLD_LONG"
                     conflict_reason = f"single_owner_incumbent_locked:{inc_owner}"
+            elif resolved_path_outcome is not None and resolved_path_outcome.get("kind") == "DEFERRED" and now_dt >= inc_exp_dt:
+                action = "NO_ACTION"
+                conflict_reason = "ACCOUNTING_DEFERRED:" + str(resolved_path_outcome.get("reason", ""))
             else:
                 action = "HOLD_LONG" if inc_side == "LONG" else "HOLD_SHORT"
                 conflict_reason = f"single_owner_incumbent_locked:{inc_owner}"
+
+            serializable_outcome = (
+                {k: (v.isoformat() if hasattr(v, "isoformat") else v) for k, v in resolved_path_outcome.items()}
+                if isinstance(resolved_path_outcome, dict)
+                else None
+            )
 
             incumbent_lifecycle_meta = {
                 "recommendation_id": recommendation_id,
@@ -1258,6 +1400,7 @@ def build_unified_signals(
                 "take_profit": inc_tp,
                 "calibrated_prob": incumbent.get("calibrated_prob"),
                 "expected_net_return": incumbent.get("expected_net_return"),
+                "resolved_path_outcome": serializable_outcome,
                 "bar_path_high": path_high,
                 "bar_path_low": path_low,
                 "owner_explicit_exit": owner_exit,
@@ -1358,6 +1501,7 @@ def build_unified_signals(
                 "source_family": chosen["source_family"],
                 "selection_policy_id": PHASE13BC_SELECTION_POLICY_ID,
                 "selection_reason": chosen.get("_selection_reason"),
+                "verified_1m_path_complete": bool(chosen.get("verified_1m_path_complete", False)),
                 "probability_note": "Exact calibrated directional probability for chosen action from V1 prob_contract_v2 / Phase 10 cohort" if cal_prob is not None else "Rule-based deterministic strategy (no calibrated probability model; not invented)",
             }
         else:
@@ -1427,7 +1571,7 @@ def build_unified_signals(
                 "blocked_unrelated_candidates": blocked_unrelated,
                 "excluded_unqualified_candidates": excluded_audit,
                 "incumbent_lifecycle_meta": incumbent_lifecycle_meta,
-                "source_ref": (chosen.get("prediction_id") if chosen is not None else (incumbent.get("source_ref") if incumbent else None)),
+                "source_ref": (incumbent.get("source_ref") if incumbent else (chosen.get("prediction_id") if chosen else None)),
                 "evidence_and_validation_status": ev_status,
                 "open_paper_positions_count": len(unique_inst_open) + (1 if (incumbent is not None and action.startswith("HOLD_")) else 0),
                 "contributing_candidates": [
@@ -1699,6 +1843,7 @@ def run_phase12_live_signal_and_reporting_cycle(
     *,
     now_utc: datetime | None = None,
     record_ledger: bool = True,
+    funding_provider=None, primary_stream=None,
 ) -> dict[str, Any]:
     """Refresh live market regime, unified research signals, isolated Phase 12 ledger, and `artifacts/latest/*`.
 
@@ -1713,11 +1858,15 @@ def run_phase12_live_signal_and_reporting_cycle(
 
     prereg = ensure_phase12_preregistration(cfg)
     ledger = Phase12ProspectiveLedger(cfg.artifacts_dir / "phase12", read_only=(not record_ledger))
+    if not (cfg.artifacts_dir/"phase13bc"/"wechat_recommendations_ledger.db").is_file(): raise RuntimeError("UNKNOWN_LEDGER_STATE")
     rec_ledger = WeChatRecommendationProspectiveLedger(cfg.artifacts_dir / "phase13bc", read_only=(not record_ledger))
 
     regime_snap = evaluate_live_market_regime(cfg, now_utc=now_dt)
     port_status = _read_open_paper_positions_and_portfolio_status(cfg)
-    active_recs_before = rec_ledger.get_active_positions() if rec_ledger.db_path.is_file() else []
+    active_recs_before = _read_active_unified_recommendations(cfg)
+    if primary_stream is not None:
+        # Never mutate or reinterpret a legacy position as an executed new-stream fill.
+        active_recs_before = list(active_recs_before) + primary_stream.active_positions()
     signals_bundle = build_unified_signals(
         cfg,
         regime_snapshot=regime_snap,
@@ -1727,10 +1876,8 @@ def run_phase12_live_signal_and_reporting_cycle(
     )
 
     newly_transitioned_recs: list[dict[str, Any]] = []
-    if record_ledger:
+    if record_ledger and primary_stream is None:
         # Advance dedicated immutable WeChat Unified Recommendation Ledger (strictly separated from independent strategies!)
-        from crypto_assistant_v1.phase13a.live_marketdata import load_phase13a_settled_funding_8h
-        from crypto_assistant_v1.phase13b.challengers import _funding_lookup, _funding_sum_interval
 
         for sig in signals_bundle["signals"]:
             inst = sig["instrument"]
@@ -1740,49 +1887,27 @@ def run_phase12_live_signal_and_reporting_cycle(
             obs_px = sig.get("observed_price")
             inc_meta = sig.get("incumbent_lifecycle_meta")
 
+            if inc_meta is not None and (not rec_id or obs_px is None):
+                sig.update(action="NO_ACTION",notification_severity="INFO",conflict_reason="ACCOUNTING_DEFERRED")
+                continue
             if inc_meta is not None and rec_id and obs_px is not None:
-                # Reconcile real settled OKX 8h funding STRICTLY PIECEWISE from `last_funding_checkpoint_utc`
-                # (fallback publication time -> opened_at_utc) so partial REDUCE notional changes NEVER retroactively
-                # rescale prior settled 8h funding! Preserve prior funding on data fetch failure (`None`).
-                fund_u: float | None = None
+                # Recompute the complete uninterrupted lot from publication under lock.
                 try:
-                    fdf = load_phase13a_settled_funding_8h(cfg, sym, include_binance_history=False)
-                    if fdf is not None and not fdf.empty:
-                        fmap = _funding_lookup(fdf)
-                        ar_match = next((a for a in active_recs_before if a.get("recommendation_id") == rec_id), None)
-                        ckpt_utc = inc_meta.get("last_funding_checkpoint_utc") or (
-                            ar_match.get("last_funding_checkpoint_utc") if ar_match else None
-                        )
-                        if ckpt_utc:
-                            t_start = pd.Timestamp(ckpt_utc)
-                            base_fund = float(
-                                (ar_match.get("accrued_funding_usdt") if ar_match else None)
-                                if (ar_match and ar_match.get("accrued_funding_usdt") is not None)
-                                else (inc_meta.get("accrued_funding_usdt") or 0.0)
-                            )
-                        else:
-                            t_start = pd.Timestamp(inc_meta.get("wechat_published_at_utc") or inc_meta["opened_at_utc"])
-                            base_fund = 0.0
-                        t_now = pd.Timestamp(now_dt)
-                        if t_start.tzinfo is None:
-                            t_start = t_start.tz_localize("UTC")
-                        side_s = 1 if str(inc_meta["original_side"]).upper() == "LONG" else -1
-                        not_u = float((ar_match.get("notional_usdt") if ar_match else None) or 3333.33)
-                        delta_f = -side_s * not_u * _funding_sum_interval(fmap, t_start, t_now)
-                        fund_u = round(base_fund + delta_f, 4)
-                except Exception:
-                    fund_u = None
-
-                upd = rec_ledger.update_or_close_active_recommendation(
-                    recommendation_id=str(rec_id),
-                    observed_price=float(obs_px),
-                    bar_path_high=inc_meta.get("bar_path_high"),
-                    bar_path_low=inc_meta.get("bar_path_low"),
-                    owner_explicit_exit=bool(inc_meta.get("owner_explicit_exit")),
-                    critical_risk_override_reason=inc_meta.get("critical_override"),
-                    accrued_funding_usdt=fund_u,
-                    now_utc=now_dt,
-                )
+                    bars=_load_post_freeze_ohlcv_bars(cfg,sym,inc_meta["wechat_published_at_utc"],now_dt)
+                    if act in ("CLOSE_LONG","CLOSE_SHORT"):
+                        raise ValueError("DISCRETIONARY_EXIT_REQUIRES_BOUND_EXECUTION")
+                    upd=rec_ledger.update_or_close_active_recommendation(
+                        recommendation_id=str(rec_id),observed_price=float(obs_px),
+                        path_bars=bars,funding_provider=funding_provider,
+                        resolved_path_outcome=inc_meta["resolved_path_outcome"],
+                        now_utc=now_dt)
+                except (ValueError,TypeError,KeyError,ArithmeticError,RuntimeError) as exc:
+                    upd={"status":"DEFERRED","reason":str(exc)[:100]}
+                if upd.get("status") not in ("ACTIVE","CLOSED"):
+                    sig.update(action="NO_ACTION",notification_severity="INFO",
+                               conflict_reason="ACCOUNTING_DEFERRED")
+                    sig.setdefault("evidence_and_validation_status",{})["settlement"]=upd
+                    continue
                 if upd.get("status") == "CLOSED":
                     sig["action"] = str(upd["lifecycle_action"])
                     sig["notification_severity"] = "HIGH"
@@ -1802,34 +1927,8 @@ def run_phase12_live_signal_and_reporting_cycle(
                     sig["action"] = str(upd["lifecycle_action"])
                     sig["evidence_and_validation_status"]["unrealized_mtm_pnl_usdt"] = upd.get("unrealized_mtm_pnl_usdt")
             elif act in ("OPEN_LONG", "OPEN_SHORT") and rec_id and obs_px is not None:
-                # Fix write-before-publish coupling: do NOT insert an unpublished position into `wechat_recommendations_ledger.db`
-                # BEFORE WeChat dispatch succeeds! Emit `PENDING_OPEN` so `dispatch_phase12a_immediate_signal_alerts` pushes
-                # to ServerChan first and records `open_recommendation(..., wechat_receipt_id=...)` ONLY on confirmed delivery.
-                ent_ref = sig.get("entry_reference")
-                fill_px = float(obs_px)
-                newly_transitioned_recs.append(
-                    {
-                        "transition_type": "PENDING_OPEN",
-                        "recommendation_id": str(rec_id),
-                        "instrument": inst,
-                        "side": "LONG" if act == "OPEN_LONG" else "SHORT",
-                        "action": act,
-                        "severity": "HIGH",
-                        "owner_strategy_id": str(sig["strategy_id"]),
-                        "signal_origin": str(sig.get("signal_origin") or "EXISTING_BASELINE"),
-                        "source_ref": str(sig.get("source_ref") or rec_id),
-                        "opened_at_utc": str(sig["signal_timestamp_utc"]),
-                        "expiration_utc": str(sig["signal_expiration_utc"]),
-                        "entry_reference": ent_ref if ent_ref is not None else fill_px,
-                        "paper_fill_price": fill_px,
-                        "notional_usdt": round(10_000.0 / 3.0, 2),
-                        "stop_loss": sig.get("stop_loss"),
-                        "take_profit": sig.get("take_profit"),
-                        "calibrated_prob": sig.get("calibrated_directional_probability"),
-                        "expected_net_return": sig.get("expected_net_return_after_costs"),
-                        "signal": sig,
-                    }
-                )
+                # A proposed signal has neither a publication time nor an execution price.
+                newly_transitioned_recs.append(dict(transition_type="INTENT", signal=sig))
 
     newly_appended: list[dict[str, Any]] = []
     if record_ledger:
@@ -1981,6 +2080,9 @@ def run_phase12_live_signal_and_reporting_cycle(
         "wechat_unified_recommendations_profitability": wx_rec_perf,
         "newly_transitioned_recommendations": newly_transitioned_recs,
         "newly_appended_signals": newly_appended,
+        "legacy_locks": [r["instrument"] for r in active_recs_before if not r.get("primary18")],
+        "existing_owners": {r["instrument"]: r["recommendation_id"] for r in active_recs_before},
+        "primary_candidates": signals_bundle["signals"],
         "signals_summary": [
             {
                 "recommendation_id": s.get("recommendation_id"),

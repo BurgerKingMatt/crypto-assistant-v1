@@ -101,8 +101,20 @@ def _fit_and_predict_split(
     ensemble = CalibratedEnsembleModel(family_names=family_names)
     ensemble.fit_on_validation(val_probs, val_gb, T_val, purge_bars=purge_bars)
 
-    fr_test = X_test["funding_rate"].fillna(0.0).to_numpy(dtype=np.float64)
-    exp_funding_long = fr_test * (horizon_hours / 8.0) if cost_model.params.market_type == "perp" else np.zeros(len(X_test))
+    if cost_model.params.market_type == "perp":
+        key = f"forecast_funding_long_{int(horizon_hours * 60)}m"
+        if key in X_test.columns or f"{key}_venue" in X_test.columns or f"{key}_available" in X_test.columns:
+            if not (X_test[key + "_venue"] == "OKX").all() or not (
+                pd.to_datetime(X_test[key + "_available"], utc=True) <= pd.to_datetime(X_test["timestamp"], utc=True)
+            ).all():
+                raise ValueError("FORECAST_LINEAGE")
+            exp_funding_long = X_test[key].to_numpy(dtype=float)
+            if not np.isfinite(exp_funding_long).all():
+                raise ValueError("MISSING_FUNDING_FORECAST")
+        else:
+            raise ValueError("MISSING_CAUSAL_HORIZON_FORECAST")
+    else:
+        exp_funding_long = np.zeros(len(X_test))
     rt_cost_arr = _causal_round_trip_cost_array(X_test, cost_model)
 
     pred_df = ensemble.predict_and_decide(
@@ -207,7 +219,7 @@ def run_purged_walk_forward(
                 df_feat.loc[
                     pred_df.index,
                     [
-                        "timestamp",
+                        *[col for col in ("bar_close_utc","accounting_asof_utc") if col in df_feat.columns], "timestamp",
                         "open",
                         "high",
                         "low",
@@ -323,10 +335,11 @@ def run_purged_walk_forward(
             "NO_ACTION": int(np.sum(act == "NO_ACTION")),
             "action_rate_pct": round(float(np.mean(act != "NO_ACTION") * 100.0), 2),
         },
-        "executable_signal_post_cost_summary": {
+        "barrier_diagnostic_excluding_realized_funding": {
+            "classification":"NOT_SETTLED_PNL",
             "n_signals": int(len(exec_rets)),
-            "mean_net_return_bps": round(float(np.mean(exec_rets) * 10000.0), 3) if len(exec_rets) else None,
-            "median_net_return_bps": round(float(np.median(exec_rets) * 10000.0), 3) if len(exec_rets) else None,
+            "mean_before_funding_bps": round(float(np.mean(exec_rets) * 10000.0), 3) if len(exec_rets) else None,
+            "median_before_funding_bps": round(float(np.median(exec_rets) * 10000.0), 3) if len(exec_rets) else None,
             "win_rate_after_cost_pct": round(float(np.mean(exec_rets > 0) * 100.0), 2) if len(exec_rets) else None,
         },
     }
@@ -334,14 +347,25 @@ def run_purged_walk_forward(
 
 
 def _re_gate_for_spot(df_signals: pd.DataFrame, spot_cost_model: TransactionCostModel, min_net_ev: float) -> pd.DataFrame:
-    """Re-gate LONG signals using true Spot 1x round-trip costs (~25 bps) rather than perp costs."""
+    """Re-gate LONG signals using true Spot 1x round-trip costs (~25 bps) and remove residual perpetual funding."""
     df = df_signals.copy()
     spot_rt = _causal_round_trip_cost_array(df, spot_cost_model)
-    perp_rt = df["gated_round_trip_cost_rate"].to_numpy(dtype=np.float64)
-    delta_cost = spot_rt - perp_rt
-    # Adjust LONG net EV upward/downward for spot fee differential and disable SHORT
-    adj_long_ev = df["net_ev_long"].to_numpy(dtype=np.float64) - delta_cost
+    if "gross_ev_long" in df.columns:
+        gross = df["gross_ev_long"].to_numpy(dtype=float)
+    else:
+        perp_rt = df["gated_round_trip_cost_rate"].to_numpy(dtype=np.float64)
+        fund = df["expected_funding_long"].to_numpy(dtype=np.float64) if "expected_funding_long" in df.columns else 0.0
+        gross = df["net_ev_long"].to_numpy(dtype=np.float64) + perp_rt + fund
+    if not np.isfinite([gross, spot_rt]).all() or (spot_rt < 0).any():
+        raise ValueError("SPOT_COST")
+    adj_long_ev = gross - spot_rt
+    df["expected_funding_long"] = 0.0
+    df["net_ev_long"] = adj_long_ev
+    df["net_ev_short"] = np.nan
+    df["decision_best_side"] = "LONG"
     p_up = df["p_up_calibrated"].to_numpy(dtype=np.float64)
+    if not np.isfinite(p_up).all() or ((p_up < 0) | (p_up > 1)).any():
+        raise ValueError("BAD_PROBABILITY")
     new_act = np.where((df["action"].to_numpy() == "LONG") & (adj_long_ev >= min_net_ev) & (p_up >= 0.52), "LONG", "NO_ACTION")
     df["action"] = new_act
     df["decision_net_ev"] = adj_long_ev
@@ -350,10 +374,19 @@ def _re_gate_for_spot(df_signals: pd.DataFrame, spot_cost_model: TransactionCost
     return df
 
 
-def run_phase3_and_phase4_research(cfg: AppConfig | None = None) -> dict[str, Any]:
+def run_phase3_and_phase4_research(
+    cfg: AppConfig | None = None,
+    *,
+    allow_frozen_model_overwrite: bool = False,
+    funding_provider=None,
+) -> dict[str, Any]:
     """Run strictly non-overlapping Phase 3 modelling and Phase 4 walk-forward + untouched holdout backtests."""
     assert_safety_contract()
     cfg = cfg or load_config()
+    if allow_frozen_model_overwrite or any((cfg.artifacts_dir / "models").glob("model_*.joblib")):
+        raise RuntimeError("FROZEN_MODEL_OVERWRITE_BLOCKED")
+    if not callable(funding_provider):
+        raise RuntimeError("OFFLINE_TRAINING_UNBOUND")
 
     core_dir = assert_workspace_path(cfg.data_dir / "core")
     intel_dir = assert_workspace_path(cfg.data_dir / "intelligence")
@@ -577,7 +610,7 @@ def run_phase3_and_phase4_research(cfg: AppConfig | None = None) -> dict[str, An
                         df_f.loc[
                             pred_df.index,
                             [
-                                "timestamp",
+                                *[col for col in ("bar_close_utc","accounting_asof_utc") if col in df_f.columns], "timestamp",
                                 "open",
                                 "high",
                                 "low",
@@ -629,6 +662,8 @@ def run_phase3_and_phase4_research(cfg: AppConfig | None = None) -> dict[str, An
                         "training_scope_note": "100%_historical_80_train_20_purged_cal_for_prospective_paper_only",
                         "round_trip_cost_est": perp_rt_est,
                         "min_net_ev": min_net_ev,
+                        "tp_atr_mult": tp_mult,
+                        "sl_atr_mult": sl_mult,
                         "wf_oos_calibration_summary": {
                             "n_samples": ens_m.get("n_samples"),
                             "ece": ens_m.get("ece"),
@@ -704,12 +739,13 @@ def run_phase3_and_phase4_research(cfg: AppConfig | None = None) -> dict[str, An
                 allow_short=False,
                 cost_params=spot_cost_params,
             ),
-            mmr_tiers=mmr_tiers,
+            mmr_tiers=mmr_tiers, funding_provider=funding_provider,
         )
         m_spot = evaluate_backtest_metrics(res_spot, target_daily, bt_iter, bt_block, ruin_dd)
         phase4_results["walk_forward_oos_by_horizon_and_leverage"][horizon]["spot_1x"] = m_spot
 
         for lev in eval_levs:
+            if lev>1: continue
             key = f"perp_{int(lev)}x"
             res_p = run_portfolio_backtest(
                 sig_map,
@@ -721,7 +757,7 @@ def run_phase3_and_phase4_research(cfg: AppConfig | None = None) -> dict[str, An
                     allow_short=True,
                     cost_params=perp_cost_params,
                 ),
-                mmr_tiers=mmr_tiers,
+                mmr_tiers=mmr_tiers, funding_provider=funding_provider,
             )
             m_p = evaluate_backtest_metrics(res_p, target_daily, bt_iter, bt_block, ruin_dd)
             phase4_results["walk_forward_oos_by_horizon_and_leverage"][horizon][key] = m_p
@@ -745,6 +781,7 @@ def run_phase3_and_phase4_research(cfg: AppConfig | None = None) -> dict[str, An
             ("perp", 3.0, True, perp_cost_params, u_map),
             ("perp", 5.0, True, perp_cost_params, u_map),
         ):
+            if lev>1:continue
             lbl = f"{mtype}_{int(lev)}x"
             res_u = run_portfolio_backtest(
                 smap,
@@ -756,7 +793,7 @@ def run_phase3_and_phase4_research(cfg: AppConfig | None = None) -> dict[str, An
                     allow_short=allow_s,
                     cost_params=cparams,
                 ),
-                mmr_tiers=mmr_tiers,
+                mmr_tiers=mmr_tiers, funding_provider=funding_provider,
             )
             phase4_results["untouched_holdout_oos_verification"][horizon][lbl] = evaluate_backtest_metrics(
                 res_u, target_daily, bt_iter, bt_block, ruin_dd
@@ -808,6 +845,7 @@ def run_phase3_and_phase4_research(cfg: AppConfig | None = None) -> dict[str, An
             ("perp", 3.0, True, perp_cost_params, primary_wf_map, primary_uh_map),
             ("perp", 5.0, True, perp_cost_params, primary_wf_map, primary_uh_map),
         ):
+            if lev>1:continue
             lbl = f"{mtype}_{int(lev)}x"
             res_c = run_portfolio_backtest(
                 wf_smap,
@@ -819,7 +857,7 @@ def run_phase3_and_phase4_research(cfg: AppConfig | None = None) -> dict[str, An
                     allow_short=allow_s,
                     cost_params=cparams,
                 ),
-                mmr_tiers=mmr_tiers,
+                mmr_tiers=mmr_tiers, funding_provider=funding_provider,
             )
             phase4_results["capital_scenario_200_usdt_matrix"][cap_key][lbl] = evaluate_backtest_metrics(
                 res_c, target_daily, bt_iter, bt_block, ruin_dd
@@ -835,7 +873,7 @@ def run_phase3_and_phase4_research(cfg: AppConfig | None = None) -> dict[str, An
                         allow_short=allow_s,
                         cost_params=cparams,
                     ),
-                    mmr_tiers=mmr_tiers,
+                    mmr_tiers=mmr_tiers, funding_provider=funding_provider,
                 )
                 phase4_results["capital_scenario_200_usdt_matrix_untouched_holdout"][cap_key][lbl] = evaluate_backtest_metrics(
                     res_uh, target_daily, bt_iter, bt_block, ruin_dd
@@ -843,6 +881,7 @@ def run_phase3_and_phase4_research(cfg: AppConfig | None = None) -> dict[str, An
 
     # 4d. High-Leverage Risk Stress Test ONLY (10x, 20x — EXPLICITLY UNAUTHORIZED)
     for lev in stress_levs:
+        if lev>1: continue
         res_st = run_portfolio_backtest(
             primary_wf_map,
             BacktestConfig(
@@ -855,7 +894,7 @@ def run_phase3_and_phase4_research(cfg: AppConfig | None = None) -> dict[str, An
                 stress_full_leverage_utilization=True,
                 cost_params=perp_cost_params,
             ),
-            mmr_tiers=mmr_tiers,
+            mmr_tiers=mmr_tiers, funding_provider=funding_provider,
         )
         m_st = evaluate_backtest_metrics(res_st, target_daily, bt_iter, bt_block, ruin_dd)
         m_st["execution_authorized"] = False

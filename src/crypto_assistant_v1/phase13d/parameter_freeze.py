@@ -34,10 +34,24 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def _canonical_json_sha256(path: Path, *, ignore_keys: tuple[str, ...] = ()) -> str:
+def _canonical_json_sha256(
+    path: Path,
+    *,
+    ignore_keys: tuple[str, ...] = (),
+    sealed_project_root: str | None = None,
+) -> str:
     obj = json.loads(path.read_text(encoding="utf-8"))
-    if isinstance(obj, dict) and ignore_keys:
-        obj = {k: v for k, v in obj.items() if k not in ignore_keys}
+    if isinstance(obj, dict):
+        if ignore_keys:
+            obj = {k: v for k, v in obj.items() if k not in ignore_keys}
+        if (
+            sealed_project_root
+            and isinstance(obj.get("safety_contract"), dict)
+            and obj["safety_contract"].get("PROJECT_ROOT") == str(PROJECT_ROOT)
+        ):
+            sc = dict(obj["safety_contract"])
+            sc["PROJECT_ROOT"] = sealed_project_root
+            obj = dict(obj, safety_contract=sc)
     raw = json.dumps(obj, sort_keys=True, ensure_ascii=False).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
 
@@ -98,12 +112,16 @@ def _freeze_targets(cfg: AppConfig) -> list[dict[str, Any]]:
     ]
 
 
-def _hash_target(spec: dict[str, Any]) -> str | None:
+def _hash_target(spec: dict[str, Any], *, sealed_project_root: str | None = None) -> str | None:
     p = Path(spec["path"])
     if not p.is_file():
         return None
     if spec["mode"] == "json_ignore_timestamps":
-        return _canonical_json_sha256(p, ignore_keys=tuple(spec.get("ignore_keys") or ()))
+        return _canonical_json_sha256(
+            p,
+            ignore_keys=tuple(spec.get("ignore_keys") or ()),
+            sealed_project_root=sealed_project_root,
+        )
     return _sha256_file(p)
 
 
@@ -266,11 +284,12 @@ def verify_prospective_parameter_freeze(
         if extra_ck:
             drifts.append(f"freeze_manifest_unexpected_contracts:{extra_ck}")
 
+    sealed_root = (manifest.get("safety_contract") or {}).get("PROJECT_ROOT")
     contracts_ok = 0
     for key in sorted(expected_contract_keys):
         spec = spec_by_key[key]
         info = exp_contracts.get(key) or {}
-        actual_h = _hash_target(spec)
+        actual_h = _hash_target(spec, sealed_project_root=sealed_root)
         if actual_h is None:
             drifts.append(f"missing_frozen_contract:{key}")
         elif actual_h != info.get("sha256"):

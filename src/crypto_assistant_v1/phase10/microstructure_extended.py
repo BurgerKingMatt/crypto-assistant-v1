@@ -166,8 +166,37 @@ def init_phase10_microstructure_db(db_path: Path) -> Path:
                 volume REAL NOT NULL,
                 vol_quote REAL NOT NULL,
                 ingested_at_utc TEXT NOT NULL,
+                confirmed INTEGER NOT NULL DEFAULT 0,
+                received_at_utc TEXT,
+                venue TEXT NOT NULL DEFAULT 'OKX',
                 PRIMARY KEY (symbol, market_type, timeframe, ts_ms)
             )
+            """
+        )
+        ohlcv_cols = {row[1] for row in conn.execute("PRAGMA table_info(ohlcv_live)").fetchall()}
+        if "confirmed" not in ohlcv_cols:
+            conn.execute("ALTER TABLE ohlcv_live ADD COLUMN confirmed INTEGER NOT NULL DEFAULT 0")
+        if "received_at_utc" not in ohlcv_cols:
+            conn.execute("ALTER TABLE ohlcv_live ADD COLUMN received_at_utc TEXT")
+        if "venue" not in ohlcv_cols:
+            conn.execute("ALTER TABLE ohlcv_live ADD COLUMN venue TEXT NOT NULL DEFAULT 'OKX'")
+        conn.execute("UPDATE ohlcv_live SET received_at_utc = ingested_at_utc WHERE received_at_utc IS NULL")
+        conn.execute(
+            """
+            UPDATE ohlcv_live
+            SET confirmed = 0
+            WHERE confirmed = 1
+              AND COALESCE(received_at_utc, ingested_at_utc) IS NOT NULL
+              AND CAST(strftime('%s', substr(COALESCE(received_at_utc, ingested_at_utc), 1, 19)) AS INTEGER) * 1000
+                  < ts_ms + CASE timeframe
+                      WHEN '1m' THEN 60000
+                      WHEN '5m' THEN 300000
+                      WHEN '15m' THEN 900000
+                      WHEN '1h' THEN 3600000
+                      WHEN '4h' THEN 14400000
+                      WHEN '1d' THEN 86400000
+                      ELSE 60000
+                  END
             """
         )
         conn.execute("CREATE INDEX IF NOT EXISTS idx_ob_sym_ts ON orderbook_snapshots(symbol, snapshot_ts_utc)")
@@ -837,7 +866,15 @@ def collect_phase10_full_microstructure_cycle(
                             inserted["liquidation_records"] += max(0, cur.rowcount)
                         conn.commit()
 
-            # 5. Live Multi-Timeframe OHLCV (per-feed ingested_at_utc + short per-symbol commit!)
+            # 5. Live Multi-Timeframe OHLCV (per-feed microsecond received_at_utc + causal bar-close guard!)
+            _tf_deltas = {
+                "1m": pd.Timedelta(minutes=1),
+                "5m": pd.Timedelta(minutes=5),
+                "15m": pd.Timedelta(minutes=15),
+                "1h": pd.Timedelta(hours=1),
+                "4h": pd.Timedelta(hours=4),
+                "1d": pd.Timedelta(days=1),
+            }
             if collect_ohlcv_all_tfs:
                 for sym, spec in cfg.core_instruments.items():
                     sym_ohlcv_batch: list[tuple[Any, ...]] = []
@@ -845,17 +882,26 @@ def collect_phase10_full_microstructure_cycle(
                         for tf_lbl, okx_bar, t_bars in ALL_OHLCV_TIMEFRAMES:
                             try:
                                 df_c = okx.get_candles_paginated(inst_id, okx_bar, target_bars=t_bars, confirmed_only=True)
-                                feed_ing_iso = utc_now_iso()
+                                recv_dt = utc_now()
+                                feed_ing_iso = recv_dt.isoformat()
+                                recv_ts = pd.Timestamp(recv_dt)
+                                tf_td = _tf_deltas.get(tf_lbl, pd.Timedelta(minutes=1))
                                 if df_c.empty:
                                     continue
                                 for r in df_c.itertuples(index=False):
+                                    if getattr(r, "confirmed", None) is not True:
+                                        raise ValueError("MISSING_POSITIVE_CONFIRMATION")
+                                    r_ts = pd.Timestamp(r.timestamp)
+                                    r_ts_utc = r_ts.tz_convert("UTC") if r_ts.tzinfo is not None else r_ts.tz_localize("UTC")
+                                    if recv_ts < r_ts_utc + tf_td:
+                                        continue
                                     sym_ohlcv_batch.append(
                                         (
                                             sym,
                                             mtype,
                                             tf_lbl,
                                             int(r.ts_ms),
-                                            pd.Timestamp(r.timestamp).isoformat(),
+                                            r_ts_utc.isoformat(),
                                             float(r.open),
                                             float(r.high),
                                             float(r.low),
@@ -876,10 +922,11 @@ def collect_phase10_full_microstructure_cycle(
                                     """
                                     INSERT OR IGNORE INTO ohlcv_live (
                                         symbol, market_type, timeframe, ts_ms, timestamp_utc,
-                                        open, high, low, close, volume, vol_quote, ingested_at_utc
-                                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                        open, high, low, close, volume, vol_quote, ingested_at_utc,
+                                        confirmed, received_at_utc, venue
+                                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, 'OKX')
                                     """,
-                                    row_t,
+                                    (*row_t, row_t[-1]),
                                 )
                                 inserted["ohlcv_live_rows"] += max(0, cur.rowcount)
                             conn.commit()

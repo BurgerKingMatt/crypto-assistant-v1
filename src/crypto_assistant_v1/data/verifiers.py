@@ -123,6 +123,7 @@ class BinancePublicVerifier:
         ask = float(book["askPrice"]) if book and "askPrice" in book else float("nan")
         return {
             "exchange": "binance_fapi",
+            "ts_ms": book.get("time") if book and book.get("symbol") == symbol else None,
             "symbol": symbol,
             "bid": bid,
             "ask": ask,
@@ -254,6 +255,8 @@ class BybitPublicVerifier:
         ask = float(row["ask1Price"]) if row.get("ask1Price") else float("nan")
         out: dict[str, Any] = {
             "exchange": f"bybit_{category}",
+            # Only a matching book event has a usable clock. HTTP time is not a quote.
+            "ts_ms": row.get("cts") if row.get("symbol") == symbol else None,
             "symbol": symbol,
             "last": float(row["lastPrice"]) if row.get("lastPrice") else float("nan"),
             "bid": bid,

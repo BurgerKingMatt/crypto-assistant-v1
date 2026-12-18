@@ -13,6 +13,7 @@ Eliminates:
 from __future__ import annotations
 
 import hashlib
+from crypto_assistant_v1 import integrity18 as i18
 import json
 import os
 import sqlite3
@@ -463,7 +464,9 @@ class WeChatRecommendationProspectiveLedger:
         one_side = float(cp_use.perp_taker_fee + cp_use.perp_half_spread + cp_use.base_slippage)
         side_u = str(side).upper()
         act = "OPEN_LONG" if side_u == "LONG" else "OPEN_SHORT"
-        qty = float(notional_usdt) / max(float(paper_fill_price), 1e-9)
+        i18.check(side_u in ("LONG","SHORT") and i18.scalar(paper_fill_price)>0 and
+                  0<i18.scalar(notional_usdt)<=10000 and 0<=i18.scalar(one_side)<1,"INVALID_ENTRY")
+        qty = float(notional_usdt) / float(paper_fill_price)
         ent_fric = round(float(notional_usdt) * one_side, 6)
         now_u = utc_now_iso()
 
@@ -478,6 +481,9 @@ class WeChatRecommendationProspectiveLedger:
                 con.commit()
                 return {"status": "ALREADY_EXISTS", "recommendation_id": recommendation_id, "position_status": str(ex[1])}
 
+            totals=con.execute("SELECT COALESCE(SUM(notional_usdt),0),COALESCE(SUM(entry_friction_usdt),0) FROM unified_rec_positions WHERE status='ACTIVE'").fetchone()
+            realized=con.execute("SELECT COALESCE(SUM(net_pnl_usdt),0) FROM unified_rec_positions WHERE status='CLOSED'").fetchone()[0]
+            i18.check(totals[0]+notional_usdt+ent_fric+totals[1]<=min(10000,10000+realized),"INITIAL_CAPITAL_CAP")
             # Enforce non-overlapping single active recommendation per instrument
             active_same = con.execute(
                 "SELECT recommendation_id, side, owner_strategy_id FROM unified_rec_positions WHERE instrument = ? AND status = 'ACTIVE'",
@@ -550,6 +556,10 @@ class WeChatRecommendationProspectiveLedger:
                     "wechat_receipt_id": wechat_receipt_id,
                     "wechat_pushid": wechat_pushid,
                     **(extra_payload or {}),
+                    "execution_v2":{"one_side":one_side,"side":side_u,"instrument":instrument,
+                                    "entry":paper_fill_price,"qty":qty,"expiry":expiration_utc,
+                                    "sl":stop_loss,"tp":take_profit,"owner":owner_strategy_id,
+                                    "publication":wechat_published_at_utc,"executed":opened_at_utc},
                 },
                 now_u=now_u,
             )
@@ -688,21 +698,20 @@ class WeChatRecommendationProspectiveLedger:
         owner_explicit_exit: bool = False,
         critical_risk_override_reason: str | None = None,
         accrued_funding_usdt: float | None = None,
+        resolved_path_outcome: dict[str, Any] | None = None,
+        path_bars=None, funding_provider=None,
+        funding_checkpoint_utc: str | None = None,
         cp: ExecutionCostProfile | None = None,
         now_utc: datetime | None = None,
     ) -> dict[str, Any]:
-        """Advance an ACTIVE recommendation strictly according to Single-Owner Lifecycle rules:
-          1. Preserves original entry_ref, stop_loss, take_profit, expiration_utc untouched.
-          2. Evaluates SL -> TP -> EXPIRY -> OWNER_EXIT -> CRITICAL_RISK_OVERRIDE in strict conservative order.
-          3. NEVER allows unrelated strategies to implicitly close it; otherwise keeps HOLD_LONG / HOLD_SHORT!
-        """
-        assert not self.read_only
-        cp_use = cp or ExecutionCostProfile()
-        one_side = float(cp_use.perp_taker_fee + cp_use.perp_half_spread + cp_use.base_slippage)
-        now_dt = now_utc or datetime.now(timezone.utc)
-        if now_dt.tzinfo is None:
-            now_dt = now_dt.replace(tzinfo=timezone.utc)
-        now_u = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+        """Recompute before mutating. Unsupported paths and legacy contracts remain open."""
+        i18.check(not self.read_only,"READ_ONLY")
+        now_dt=i18.ts(now_utc or datetime.now(timezone.utc))
+        now_u=now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+        if (owner_explicit_exit or critical_risk_override_reason or bar_path_high is not None
+                or bar_path_low is not None or not resolved_path_outcome or path_bars is None):
+            return {"status":"DEFERRED","reason":"NO_BOUND_EXIT_PATH"}
+        i18.check(i18.scalar(observed_price)>0,"INVALID_MARK")
 
         con = self._connect()
         try:
@@ -742,45 +751,48 @@ class WeChatRecommendationProspectiveLedger:
                 con.commit()
                 return {"status": "ALREADY_CLOSED", "recommendation_id": recommendation_id}
 
-            side_sign = 1 if str(side).upper() == "LONG" else -1
-            hi = max(float(observed_price), float(bar_path_high)) if bar_path_high is not None else float(observed_price)
-            lo = min(float(observed_price), float(bar_path_low)) if bar_path_low is not None else float(observed_price)
-            fund_v = float(accrued_funding_usdt) if accrued_funding_usdt is not None else float(prev_fund or 0.0)
-            exp_dt = to_utc(str(exp_u))
+            side_sign=1 if side=="LONG" else -1
+            pub,ckpt,executed=con.execute("SELECT wechat_published_at_utc,last_funding_checkpoint_utc,opened_at_utc FROM unified_rec_positions WHERE recommendation_id=?",(recommendation_id,)).fetchone()
+            opens=con.execute("SELECT payload_json FROM unified_rec_events WHERE recommendation_id=? AND lifecycle_action=?",(recommendation_id,"OPEN_"+side)).fetchall()
+            if len(opens)!=1 or not pub or prev_real_ent_fric or prev_real_fund or prev_ex_fric:
+                return {"status":"DEFERRED","reason":"LEGACY_OR_SPLIT"}
+            c=json.loads(opens[0][0]).get("execution_v2")
+            if not c or c!={"one_side":c.get("one_side"),"side":side,"instrument":inst,"entry":fill_px,
+                            "qty":qty,"expiry":exp_u,"sl":sl,"tp":tp,"owner":owner,"publication":pub,"executed":executed}:
+                return {"status":"DEFERRED","reason":"COST_CONTRACT_UNPROVEN"}
+            i18.check(i18.ts(pub)<=i18.ts(executed)<i18.ts(exp_u),"EXECUTION_ORDER")
+            one_side=i18.scalar(c["one_side"])
+            i18.check(0<=one_side<1 and (not ckpt or i18.ts(ckpt)<now_dt),"COST_OR_STALE_CHECKPOINT")
+            i18.check({"venue","instrument","received"}<=set(path_bars) and
+                      (path_bars.venue=="OKX").all() and (path_bars.instrument==inst+"-SWAP").all(),"PATH_SOURCE")
+            ex=i18.resolve_post_freeze_path_1m(path_bars,executed,exp_u,now_dt,side,fill_px,sl,tp)
+            if ex.get("ambiguous") is not False: return {"status":"DEFERRED","reason":"AMBIGUOUS_BARRIERS"}
+            i18.check(ex["kind"]==resolved_path_outcome["kind"],"STALE_OWNER_PATH")
+            closed=ex["kind"] in ("STOP_LOSS","TAKE_PROFIT","EXPIRED")
+            hi=ex["latest"] if closed else now_dt
+            lo=ex["earliest"] if closed else now_dt
+            audit=i18.position_funding(funding_provider,recommendation_id,inst+"-SWAP",side,executed,lo,hi,now_dt,qty)
+            fund_v=audit["funding_usdt"]
+            accrued_funding_usdt=fund_v
+            funding_checkpoint_utc=hi.isoformat()
+            resolved_path_outcome=ex
+            exp_dt=i18.ts(exp_u)
 
             close_action: str | None = None
             exit_px: float | None = None
             exit_rsn: str | None = None
+            effective_exit_u = now_u
 
-            # Strict conservative order: STOP_LOSS checked before TAKE_PROFIT!
-            if side_sign == 1 and sl is not None and lo <= float(sl):
-                close_action = "STOP_LOSS"
-                exit_px = float(sl)
-                exit_rsn = "stop_loss_hit_long"
-            elif side_sign == -1 and sl is not None and hi >= float(sl):
-                close_action = "STOP_LOSS"
-                exit_px = float(sl)
-                exit_rsn = "stop_loss_hit_short"
-            elif side_sign == 1 and tp is not None and hi >= float(tp):
-                close_action = "TAKE_PROFIT"
-                exit_px = float(tp)
-                exit_rsn = "take_profit_hit_long"
-            elif side_sign == -1 and tp is not None and lo <= float(tp):
-                close_action = "TAKE_PROFIT"
-                exit_px = float(tp)
-                exit_rsn = "take_profit_hit_short"
-            elif now_dt >= exp_dt:
-                close_action = "EXPIRED"
-                exit_px = float(observed_price)
-                exit_rsn = "horizon_expired_long" if side_sign == 1 else "horizon_expired_short"
-            elif owner_explicit_exit:
-                close_action = "CLOSE_LONG" if side_sign == 1 else "CLOSE_SHORT"
-                exit_px = float(observed_price)
-                exit_rsn = "owner_strategy_exit_long" if side_sign == 1 else "owner_strategy_exit_short"
-            elif critical_risk_override_reason:
-                close_action = "CLOSE_LONG" if side_sign == 1 else "CLOSE_SHORT"
-                exit_px = float(observed_price)
-                exit_rsn = f"critical_risk_override:{critical_risk_override_reason}"
+            if resolved_path_outcome is not None and resolved_path_outcome.get("kind") in ("STOP_LOSS", "TAKE_PROFIT", "EXPIRED"):
+                close_action = str(resolved_path_outcome["kind"])
+                exit_px = float(resolved_path_outcome["price"])
+                gap_tag = "_gap" if resolved_path_outcome.get("gap") else ""
+                amb_tag = "_ambiguous_same_bar" if resolved_path_outcome.get("ambiguous") else ""
+                exit_rsn = f"chronological_{close_action.lower()}_{'long' if side_sign == 1 else 'short'}{gap_tag}{amb_tag}"
+                lat_val = resolved_path_outcome.get("latest")
+                if lat_val is not None:
+                    effective_exit_u = to_utc(str(lat_val)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            ckpt_to_store = funding_checkpoint_utc or effective_exit_u
 
             if close_action is not None and exit_px is not None:
                 leg_gp = side_sign * float(qty) * (exit_px - float(fill_px))
@@ -805,9 +817,9 @@ class WeChatRecommendationProspectiveLedger:
                         close_action,
                         fund_v,
                         accrued_funding_usdt,
-                        now_u,
+                        ckpt_to_store,
                         exit_px,
-                        now_u,
+                        effective_exit_u,
                         exit_rsn,
                         total_ex_fric,
                         total_gp,
@@ -829,6 +841,7 @@ class WeChatRecommendationProspectiveLedger:
                         "entry_fill_price": round(float(fill_px), 4),
                         "exit_price": round(exit_px, 4),
                         "exit_reason": exit_rsn,
+                        "funding_audit":audit,"exit_bounds":[lo.isoformat(),hi.isoformat()],
                         "gross_pnl_usdt": total_gp,
                         "total_friction_usdt": total_friction,
                         "funding_pnl_usdt": total_funding,
@@ -846,6 +859,7 @@ class WeChatRecommendationProspectiveLedger:
                     "owner_strategy_id": str(owner),
                     "entry_fill_price": round(float(fill_px), 4),
                     "exit_price": round(exit_px, 4),
+                    "exit_utc": effective_exit_u,
                     "exit_reason": exit_rsn,
                     "gross_pnl_usdt": total_gp,
                     "total_friction_usdt": total_friction,
@@ -860,6 +874,7 @@ class WeChatRecommendationProspectiveLedger:
             gp_u = side_sign * float(qty) * (float(observed_price) - float(fill_px))
             est_ex = float(qty) * float(observed_price) * one_side
             unr_net = round(gp_u + fund_v - float(ent_fric) - est_ex, 4)
+            ckpt_to_store = str(funding_checkpoint_utc) if funding_checkpoint_utc else now_u
             con.execute(
                 """
                 UPDATE unified_rec_positions
@@ -868,7 +883,7 @@ class WeChatRecommendationProspectiveLedger:
                     unrealized_mtm_pnl_usdt = ?, updated_at_utc = ?
                 WHERE recommendation_id = ?
                 """,
-                (hold_act, fund_v, accrued_funding_usdt, now_u, unr_net, now_u, recommendation_id),
+                (hold_act, fund_v, accrued_funding_usdt, ckpt_to_store, unr_net, now_u, recommendation_id),
             )
             con.commit()
             return {
@@ -906,145 +921,7 @@ class WeChatRecommendationProspectiveLedger:
         on the trimmed leg (exact algebraic conservation + piecewise funding checkpoint), and keeps
         the remaining position ACTIVE."""
         assert not self.read_only
-        frac = float(reduce_fraction)
-        if not (0.0 < frac < 1.0):
-            raise ValueError(f"reduce_fraction must be strictly in (0, 1); got {frac}")
-        cp_use = cp or ExecutionCostProfile()
-        one_side = float(cp_use.perp_taker_fee + cp_use.perp_half_spread + cp_use.base_slippage)
-        now_dt = now_utc or datetime.now(timezone.utc)
-        if now_dt.tzinfo is None:
-            now_dt = now_dt.replace(tzinfo=timezone.utc)
-        now_u = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-
-        con = self._connect()
-        try:
-            con.execute("BEGIN IMMEDIATE;")
-            row = con.execute(
-                """
-                SELECT instrument, side, owner_strategy_id, paper_fill_price, notional_usdt, qty,
-                       status, entry_friction_usdt, accrued_funding_usdt, gross_pnl_usdt, net_pnl_usdt,
-                       exit_friction_usdt, realized_entry_friction_usdt, realized_funding_usdt
-                FROM unified_rec_positions WHERE recommendation_id = ?
-                """,
-                (recommendation_id,),
-            ).fetchone()
-            if not row:
-                con.commit()
-                return {"status": "NOT_FOUND", "recommendation_id": recommendation_id}
-            (
-                inst,
-                side,
-                owner,
-                fill_px,
-                notional,
-                qty,
-                st,
-                ent_fric,
-                prev_fund,
-                prev_gp,
-                prev_net,
-                prev_ex_fric,
-                prev_real_ent_fric,
-                prev_real_fund,
-            ) = row
-            if str(st) != "ACTIVE":
-                con.commit()
-                return {"status": "ALREADY_CLOSED", "recommendation_id": recommendation_id}
-
-            side_sign = 1 if str(side).upper() == "LONG" else -1
-            red_act = "REDUCE_LONG" if side_sign == 1 else "REDUCE_SHORT"
-            cur_fund = float(accrued_funding_usdt) if accrued_funding_usdt is not None else float(prev_fund or 0.0)
-            red_qty = float(qty) * frac
-            rem_qty = float(qty) - red_qty
-            rem_notional = round(float(notional) * (1.0 - frac), 4)
-            red_ent_fric = round(float(ent_fric) * frac, 6)
-            rem_ent_fric = round(float(ent_fric) - red_ent_fric, 6)
-            red_ex_fric = round(red_qty * float(observed_price) * one_side, 6)
-            red_fund = round(cur_fund * frac, 6)
-            rem_fund = round(cur_fund - red_fund, 6)
-            red_gp = side_sign * red_qty * (float(observed_price) - float(fill_px))
-            red_net = round(red_gp + red_fund - red_ent_fric - red_ex_fric, 4)
-
-            new_gp = round(float(prev_gp or 0.0) + red_gp, 4)
-            new_net = round(float(prev_net or 0.0) + red_net, 4)
-            new_ex_fric = round(float(prev_ex_fric or 0.0) + red_ex_fric, 6)
-            new_real_ent_fric = round(float(prev_real_ent_fric or 0.0) + red_ent_fric, 6)
-            new_real_fund = round(float(prev_real_fund or 0.0) + red_fund, 6)
-            rem_gp_u = side_sign * rem_qty * (float(observed_price) - float(fill_px))
-            rem_est_ex = rem_qty * float(observed_price) * one_side
-            rem_unr = round(rem_gp_u + rem_fund - rem_ent_fric - rem_est_ex, 4)
-
-            con.execute(
-                """
-                UPDATE unified_rec_positions
-                SET current_action = ?, notional_usdt = ?, qty = ?, entry_friction_usdt = ?,
-                    exit_friction_usdt = ?, realized_entry_friction_usdt = ?,
-                    accrued_funding_usdt = ?, realized_funding_usdt = ?, last_funding_checkpoint_utc = ?,
-                    gross_pnl_usdt = ?, net_pnl_usdt = ?,
-                    unrealized_mtm_pnl_usdt = ?, updated_at_utc = ?
-                WHERE recommendation_id = ?
-                """,
-                (
-                    red_act,
-                    rem_notional,
-                    rem_qty,
-                    rem_ent_fric,
-                    new_ex_fric,
-                    new_real_ent_fric,
-                    rem_fund,
-                    new_real_fund,
-                    now_u,
-                    new_gp,
-                    new_net,
-                    rem_unr,
-                    now_u,
-                    recommendation_id,
-                ),
-            )
-            self._append_event_in_tx(
-                con,
-                event_id=f"{recommendation_id}:{red_act}:{now_u}",
-                recommendation_id=recommendation_id,
-                instrument=str(inst),
-                lifecycle_action=red_act,
-                severity="HIGH",
-                owner_strategy_id=str(owner),
-                payload={
-                    "original_side": str(side),
-                    "reduce_fraction": round(frac, 4),
-                    "observed_price": round(float(observed_price), 4),
-                    "reason": reason,
-                    "reduced_leg_gross_pnl_usdt": round(red_gp, 4),
-                    "reduced_leg_funding_pnl_usdt": round(red_fund, 4),
-                    "reduced_leg_friction_usdt": round(red_ent_fric + red_ex_fric, 4),
-                    "reduced_leg_net_pnl_usdt": red_net,
-                    "remaining_notional_usdt": rem_notional,
-                },
-                now_u=now_u,
-            )
-            con.commit()
-            return {
-                "status": "REDUCED",
-                "recommendation_id": recommendation_id,
-                "lifecycle_action": red_act,
-                "original_side": str(side),
-                "instrument": str(inst),
-                "owner_strategy_id": str(owner),
-                "reduce_fraction": round(frac, 4),
-                "observed_price": round(float(observed_price), 4),
-                "realized_leg_funding_pnl_usdt": round(red_fund, 4),
-                "realized_leg_friction_usdt": round(red_ent_fric + red_ex_fric, 4),
-                "realized_leg_net_pnl_usdt": red_net,
-                "remaining_notional_usdt": rem_notional,
-                "unrealized_mtm_pnl_usdt": rem_unr,
-                "severity": "HIGH",
-                "emit_immediate_wechat": True,
-            }
-        except Exception:
-            con.rollback()
-            raise
-        finally:
-            con.close()
+        raise ValueError("SPLIT_LOT_REQUIRES_BOUND_FUNDING_HISTORY")
 
     def invalidate_active_recommendation(
         self,
@@ -1202,8 +1079,7 @@ class WeChatRecommendationProspectiveLedger:
             con.close()
 
     def get_active_positions(self) -> list[dict[str, Any]]:
-        if not self.db_path.is_file():
-            return []
+        if not self.db_path.is_file():raise RuntimeError("UNKNOWN_LEDGER_STATE")
         con = self._connect()
         try:
             rows = con.execute(
@@ -1250,20 +1126,7 @@ class WeChatRecommendationProspectiveLedger:
 
     def compute_profitability_summary(self, initial_capital_usdt: float = 10_000.0) -> dict[str, Any]:
         """Compute strictly independent profitability of ACTUAL published WeChat unified recommendations."""
-        if not self.db_path.is_file():
-            return {
-                "available": False,
-                "initial_capital_usdt": initial_capital_usdt,
-                "settled_recommendations": 0,
-                "active_recommendations": 0,
-                "realized_net_pnl_usdt": 0.0,
-                "unrealized_mtm_pnl_usdt": 0.0,
-                "total_mtm_pnl_usdt": 0.0,
-                "mtm_roi_pct": 0.0,
-                "max_drawdown_pct": 0.0,
-                "effective_independent_sample_size": 0,
-                "profitability_status": "PROFITABILITY_NOT_PROVEN",
-            }
+        if not self.db_path.is_file():raise RuntimeError("UNKNOWN_LEDGER_STATE")
         con = self._connect()
         try:
             # Strictly include ONLY recommendations with a confirmed WeChat publication receipt!
@@ -1356,7 +1219,7 @@ class WeChatRecommendationProspectiveLedger:
         )
         if not self.db_path.is_file():
             return {
-                "status": "FAIL" if initialized_marker else "PASS",
+                "status": "FAIL" if initialized_marker else "NOT_TESTED",
                 "events_checked": 0,
                 "immutability_triggers_verified": False,
                 "note": "missing_wechat_rec_ledger_after_initialization" if initialized_marker else "not_yet_initialized",
@@ -1414,489 +1277,5 @@ def reconcile_dec14_btc_short_recommendation(
     *,
     now_utc: datetime | None = None,
 ) -> dict[str, Any]:
-    """Forensically reconcile the previously published Dec 14 BTC SHORT WeChat recommendation
-    (`pred_63447e7c38ac4511` / Receipt #11 `pushid=75357676` + Receipt #15 `pushid=75361078`),
-    seed it idempotently into `wechat_recommendations_ledger.db`, preserve its original
-    entry/SL/TP/expiration untouched, evaluate live OKX price path, and explicitly disassociate
-    unrelated COHORT_H generic CLOSE notifications (#21 / #32).
-    """
-    assert_safety_contract()
-    cfg = cfg or load_config()
-    now_dt = now_utc or datetime.now(timezone.utc)
-    if now_dt.tzinfo is None:
-        now_dt = now_dt.replace(tzinfo=timezone.utc)
-    now_iso = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-
-    # 1. Read BOTH exact Dec 14 BTC 12h SHORT V1 predictions from paper_ledger.db:
-    #    - `pred_63447e7c38ac4511` (16:39:55 CST freeze -> published 16:59:28 CST in Receipt #11 / pushid=75357676)
-    #    - `pred_d5527780e84a4619` (17:00:40 CST freeze -> published 17:15:03 CST in Receipt #15 / pushid=75361078)
-    paper_db = cfg.artifacts_dir / "paper" / "paper_ledger.db"
-    orig_pred: dict[str, Any] = {}
-    pred_1700: dict[str, Any] = {}
-    con_p = _open_sqlite_readonly_wal_safe(paper_db)
-    if con_p is not None:
-        try:
-            for pid_target, target_dict in (
-                ("pred_63447e7c38ac4511", orig_pred),
-                ("pred_d5527780e84a4619", pred_1700),
-            ):
-                row = con_p.execute(
-                    """
-                    SELECT prediction_id, frozen_at_utc, resolve_after_utc, direction, observed_price_okx,
-                           entry_zone_low, entry_zone_high, invalidation_price, take_profit_price,
-                           calibrated_prob, net_ev_after_costs, data_quality_status
-                    FROM predictions WHERE prediction_id = ?
-                    """,
-                    (pid_target,),
-                ).fetchone()
-                if row:
-                    target_dict.update(
-                        {
-                            "prediction_id": str(row[0]),
-                            "frozen_at_utc": str(row[1]),
-                            "resolve_after_utc": str(row[2]),
-                            "direction": str(row[3]),
-                            "observed_price_okx": float(row[4]),
-                            "entry_zone": [round(float(row[5]), 4), round(float(row[6]), 4)],
-                            "stop_loss": round(float(row[7]), 4),
-                            "take_profit": round(float(row[8]), 4),
-                            "calibrated_prob": round(float(row[9]), 4),
-                            "expected_net_return": round(float(row[10]), 6),
-                            "data_quality_status": str(row[11]),
-                        }
-                    )
-        finally:
-            con_p.close()
-
-    if not orig_pred:
-        orig_pred = {
-            "prediction_id": "pred_63447e7c38ac4511",
-            "frozen_at_utc": "2026-12-14T08:39:55Z",
-            "resolve_after_utc": "2026-12-14T20:39:55Z",
-            "direction": "SHORT",
-            "observed_price_okx": 46864.85,
-            "entry_zone": [46817.9852, 46911.7149],
-            "stop_loss": 47675.8491,
-            "take_profit": 45648.3514,
-            "calibrated_prob": 0.7137,
-            "expected_net_return": 0.004282,
-            "data_quality_status": "PASS",
-        }
-    if not pred_1700:
-        pred_1700 = {
-            "prediction_id": "pred_d5527780e84a4619",
-            "frozen_at_utc": "2026-12-14T09:00:40Z",
-            "resolve_after_utc": "2026-12-14T21:00:40Z",
-            "direction": "SHORT",
-            "observed_price_okx": 47014.25,
-            "entry_zone": [46967.2357, 47061.2642],
-            "stop_loss": 47827.8344,
-            "take_profit": 45793.8733,
-            "calibrated_prob": 0.7137,
-            "expected_net_return": 0.004286,
-            "data_quality_status": "PASS",
-        }
-
-    # 2. Read ALL Dec 14 WeChat delivery receipts (#11/#15 original SHORT + ALL Dec 14 ambiguous generic CLOSE BTC alerts including #21, #32, #36, #37!)
-    wx_db = cfg.artifacts_dir / "notifications" / "wechat_serverchan.db"
-    receipts_evidence: dict[str, Any] = {}
-    unrelated_close_alerts: list[dict[str, Any]] = []
-    con_w = _open_sqlite_readonly_wal_safe(wx_db)
-    if con_w is not None:
-        try:
-            for r in con_w.execute(
-                """
-                SELECT id, category, title, delivery_mode, delivered, pushid, sent_at_utc, sent_at_beijing, metadata_json
-                FROM wechat_delivery_receipts
-                WHERE (
-                    id IN (11, 15)
-                    OR (
-                        delivered = 1
-                        AND sent_at_utc >= '2026-12-14T08:39:55Z'
-                        AND sent_at_utc <= '2026-12-14T20:39:55Z'
-                        AND title LIKE '%平仓信号 | CLOSE%'
-                        AND title LIKE '%BTC%'
-                    )
-                )
-                ORDER BY id ASC
-                """
-            ).fetchall():
-                item = {
-                    "receipt_id": int(r[0]),
-                    "category": str(r[1]),
-                    "title": str(r[2]),
-                    "delivery_mode": str(r[3]),
-                    "delivered": bool(r[4]),
-                    "pushid": str(r[5]) if r[5] else None,
-                    "sent_at_utc": str(r[6]),
-                    "sent_at_beijing": str(r[7]),
-                    "metadata": json.loads(r[8]) if r[8] else {},
-                }
-                if int(r[0]) in (11, 15):
-                    receipts_evidence[f"receipt_{r[0]}"] = item
-                else:
-                    src_strats = list(item["metadata"].get("strategy_ids") or [])
-                    unrelated_close_alerts.append(
-                        {
-                            **item,
-                            "closed_primary_btc_short": False,
-                            "actual_source_strategies": src_strats,
-                            "root_cause_of_ambiguity": (
-                                "Legacy pre-Phase-13BC dispatcher sent ambiguous generic '🟡 平仓信号 | CLOSE' alert "
-                                f"from unrelated strategies {sorted(set(src_strats))} without recommendation_id or "
-                                "directional CLOSE_LONG/CLOSE_SHORT distinction."
-                            ),
-                        }
-                    )
-        finally:
-            con_w.close()
-
-    # 3. Verify live OKX BTC price trajectories strictly AFTER each recommendation's ACTUAL publication time!
-    r11 = receipts_evidence.get("receipt_11") or {}
-    r15 = receipts_evidence.get("receipt_15") or {}
-    r11_pub_u = str(r11.get("sent_at_utc") or "2026-12-14T08:59:28Z")
-    r15_pub_u = str(r15.get("sent_at_utc") or "2026-12-14T09:15:03Z")
-
-    def _evaluate_post_publication_path(pub_utc: str, fallback_px: float) -> dict[str, Any]:
-        pub_ts = pd.Timestamp(to_utc(pub_utc))
-        pub_px = float(fallback_px)
-        p_hi: float | None = None
-        p_lo: float | None = None
-        last_px = float(fallback_px)
-        last_ts = pub_utc
-        bars_1m_cnt = 0
-        try:
-            df1m = load_live_ohlcv_merged(cfg, "BTC", "swap", "1m")
-            if not df1m.empty:
-                df1m["timestamp"] = pd.to_datetime(df1m["timestamp"], utc=True)
-                # Strictly bars starting at or after actual publication minute (zero pre-publication leakage!)
-                sub1 = df1m[df1m["timestamp"] >= pub_ts.floor("min")].sort_values("timestamp")
-                if not sub1.empty:
-                    bars_1m_cnt = int(len(sub1))
-                    pub_px = float(sub1["open"].astype(float).iloc[0])
-                    p_hi = float(sub1["high"].astype(float).max())
-                    p_lo = float(sub1["low"].astype(float).min())
-                    last_px = float(sub1["close"].astype(float).iloc[-1])
-                    last_ts = pd.Timestamp(sub1["timestamp"].iloc[-1]).strftime("%Y-%m-%dT%H:%M:%SZ")
-        except Exception:
-            pass
-        con_ms_local = _open_sqlite_readonly_wal_safe(cfg.data_dir / "phase9" / "microstructure_stream.db")
-        if con_ms_local is not None:
-            try:
-                row_pub = con_ms_local.execute(
-                    "SELECT mid_price FROM orderbook_snapshots WHERE inst_id='BTC-USDT-SWAP' AND snapshot_ts_utc >= ? ORDER BY id ASC LIMIT 1",
-                    (pub_utc,),
-                ).fetchone()
-                row_mm = con_ms_local.execute(
-                    "SELECT MIN(mid_price), MAX(mid_price) FROM orderbook_snapshots WHERE inst_id='BTC-USDT-SWAP' AND snapshot_ts_utc >= ?",
-                    (pub_utc,),
-                ).fetchone()
-                row_lt = con_ms_local.execute(
-                    "SELECT snapshot_ts_utc, mid_price FROM orderbook_snapshots WHERE inst_id='BTC-USDT-SWAP' ORDER BY id DESC LIMIT 1"
-                ).fetchone()
-                if row_pub and row_pub[0] is not None and bars_1m_cnt == 0:
-                    pub_px = float(row_pub[0])
-                if row_mm and row_mm[0] is not None:
-                    p_lo = min(p_lo, float(row_mm[0])) if p_lo is not None else float(row_mm[0])
-                    p_hi = max(p_hi, float(row_mm[1])) if p_hi is not None else float(row_mm[1])
-                if row_lt and row_lt[1] is not None:
-                    last_px = float(row_lt[1])
-                    last_ts = str(row_lt[0])
-            finally:
-                con_ms_local.close()
-        return {
-            "publication_time_utc": pub_utc,
-            "publication_time_beijing": format_beijing(pub_utc),
-            "publication_price_okx": round(pub_px, 4),
-            "post_publication_1m_bars_checked": bars_1m_cnt,
-            "post_publication_max_high": round(p_hi if p_hi is not None else last_px, 4),
-            "post_publication_min_low": round(p_lo if p_lo is not None else last_px, 4),
-            "current_observed_price": round(last_px, 4),
-            "latest_price_ts_utc": last_ts,
-        }
-
-    path_r11 = _evaluate_post_publication_path(r11_pub_u, orig_pred["observed_price_okx"])
-    path_r15_1700 = _evaluate_post_publication_path(r15_pub_u, pred_1700["observed_price_okx"])
-    obs_px = float(path_r11["current_observed_price"])
-    path_hi = float(path_r11["post_publication_max_high"])
-    path_lo = float(path_r11["post_publication_min_low"])
-    latest_ts_s = str(path_r11["latest_price_ts_utc"])
-
-    # Check exact settled funding strictly from actual publication time (`r11_pub_u` and `r15_pub_u`)
-    cp_std = ExecutionCostProfile()
-    one_side_rate = float(cp_std.perp_taker_fee + cp_std.perp_half_spread + cp_std.base_slippage)
-    notional_1_3 = round(10_000.0 / 3.0, 2)
-
-    fund_pnl = 0.0
-    fund_pnl_1700 = 0.0
-    try:
-        fdf = load_phase13a_settled_funding_8h(cfg, "BTC", include_binance_history=False, now_utc=now_dt)
-        fmap = _funding_lookup(fdf)
-        fr_sum = _funding_sum_interval(fmap, pd.Timestamp(to_utc(r11_pub_u)), pd.Timestamp(now_dt))
-        fr_sum_1700 = _funding_sum_interval(fmap, pd.Timestamp(to_utc(r15_pub_u)), pd.Timestamp(now_dt))
-        fund_pnl = round(fr_sum * notional_1_3, 4)
-        fund_pnl_1700 = round(fr_sum_1700 * notional_1_3, 4)
-    except Exception:
-        fund_pnl = 0.0
-        fund_pnl_1700 = 0.0
-
-    # Standalone publication-time reconciliation of the exact BTC 17:00 recommendation (`pred_d5527780e84a4619` / pushid 75361078)
-    pub_px_1700 = float(path_r15_1700["publication_price_okx"])
-    obs_px_1700 = float(path_r15_1700["current_observed_price"])
-    hi_1700 = float(path_r15_1700["post_publication_max_high"])
-    lo_1700 = float(path_r15_1700["post_publication_min_low"])
-    sl_hit_1700 = bool(hi_1700 >= float(pred_1700["stop_loss"]))
-    tp_hit_1700 = bool(lo_1700 <= float(pred_1700["take_profit"]))
-    exp_1700 = bool(now_dt >= to_utc(pred_1700["resolve_after_utc"]))
-    if sl_hit_1700:
-        state_1700 = "STOP_LOSS"
-        ref_exit_1700 = float(pred_1700["stop_loss"])
-    elif tp_hit_1700:
-        state_1700 = "TAKE_PROFIT"
-        ref_exit_1700 = float(pred_1700["take_profit"])
-    elif exp_1700:
-        state_1700 = "EXPIRED"
-        ref_exit_1700 = obs_px_1700
-    else:
-        state_1700 = "HOLD_SHORT"
-        ref_exit_1700 = obs_px_1700
-
-    qty_1700_pub = notional_1_3 / max(pub_px_1700, 1e-9)
-    gross_1700_pub = -qty_1700_pub * (ref_exit_1700 - pub_px_1700)
-    fric_1700_pub = notional_1_3 * one_side_rate + qty_1700_pub * ref_exit_1700 * one_side_rate
-    net_1700_pub = round(gross_1700_pub + fund_pnl_1700 - fric_1700_pub, 4)
-
-    pub_in_entry_zone_1700 = bool(
-        float(pred_1700["entry_zone"][0]) <= pub_px_1700 <= float(pred_1700["entry_zone"][1])
-    )
-    rec_1700_id_ref = make_immutable_recommendation_id("BTC-USDT", "SHORT", pred_1700["frozen_at_utc"], pred_1700["prediction_id"])
-
-    btc_1700_reconciliation_block = {
-        "forensic_reference_id": rec_1700_id_ref,
-        "source_prediction_id": pred_1700["prediction_id"],
-        "owner_strategy_id": "V1_12H_SHORT",
-        "instrument": "BTC-USDT",
-        "side": "SHORT",
-        "wechat_receipt": {
-            "receipt_id": r15.get("receipt_id", 15),
-            "pushid": r15.get("pushid", "75361078"),
-            "title": r15.get("title", "🔴 做空信号 | SHORT · BTC空（持仓中） / SOL平仓"),
-            "sent_at_utc": r15_pub_u,
-            "sent_at_beijing": format_beijing(r15_pub_u),
-            "delivery_mode": r15.get("delivery_mode", "SERVERCHAN_LIVE_API"),
-            "delivered": bool(r15.get("delivered", True)),
-        },
-        "immutable_original_parameters": {
-            "frozen_at_utc": pred_1700["frozen_at_utc"],
-            "frozen_at_beijing": format_beijing(pred_1700["frozen_at_utc"]),
-            "expiration_utc": pred_1700["resolve_after_utc"],
-            "expiration_beijing": format_beijing(pred_1700["resolve_after_utc"]),
-            "observed_price_at_freeze": pred_1700["observed_price_okx"],
-            "entry_reference_range": pred_1700["entry_zone"],
-            "stop_loss": pred_1700["stop_loss"],
-            "take_profit": pred_1700["take_profit"],
-            "calibrated_prob_down": pred_1700["calibrated_prob"],
-            "expected_net_return": pred_1700["expected_net_return"],
-            "data_quality_status": pred_1700.get("data_quality_status", "PASS"),
-        },
-        "actual_publication_time_tracking": {
-            **path_r15_1700,
-            "publication_price_inside_entry_zone": pub_in_entry_zone_1700,
-            "stop_loss_hit_post_publication": sl_hit_1700,
-            "take_profit_hit_post_publication": tp_hit_1700,
-            "expired": exp_1700,
-            "standalone_lifecycle_state": state_1700,
-            "notional_reference_usdt": notional_1_3,
-            "gross_pnl_from_pub_price_usdt": round(gross_1700_pub, 4),
-            "estimated_roundtrip_friction_usdt": round(fric_1700_pub, 4),
-            "accrued_funding_post_publication_usdt": fund_pnl_1700,
-            "net_mtm_pnl_from_pub_price_usdt": net_1700_pub,
-            "net_mtm_roi_on_10k_pct": round((net_1700_pub / 10_000.0) * 100.0, 4),
-        },
-        "capital_accounting_linkage": {
-            "linked_primary_incumbent_id": make_immutable_recommendation_id("BTC-USDT", "SHORT", orig_pred["frozen_at_utc"], orig_pred["prediction_id"]),
-            "double_counted_in_unified_ledger": False,
-            "explanation_zh": (
-                "17:15:03 CST 推送的微信回执 #15（pushid=75361078，标题已标注“BTC空（持仓中）”）对应 17:00:40 CST 冻结的 V1 12h BTC 做空预测 "
-                "`pred_d5527780e84a4619`（入场参考 $46,967.24–$47,061.26，止损 $47,827.83，止盈 $45,793.87，到期 12-15 05:00:40 CST）。"
-                "按单主推荐持仓锁（单标的不重叠开仓、严禁双重计入资金）治理规则，该推送作为已开仓主推荐 `REC-BTC-SHORT-20261214T083955Z-63447e7c`（16:59:28 CST / pushid=75357676）"
-                "的同向在途跟踪回执关联记录，同时独立完整保留其原参数并从实际发布时刻（17:15:03 CST）起逐分钟核验路径与盯市盈亏。"
-            ),
-        },
-    }
-
-    # 4. Seed & reconcile immutable recommendation in dedicated WeChat Recommendation Prospective Ledger
-    rec_id = make_immutable_recommendation_id("BTC-USDT", "SHORT", orig_pred["frozen_at_utc"], orig_pred["prediction_id"])
-    ledger = WeChatRecommendationProspectiveLedger(cfg.artifacts_dir / "phase13bc", read_only=False)
-    ledger.open_recommendation(
-        recommendation_id=rec_id,
-        instrument="BTC-USDT",
-        side="SHORT",
-        owner_strategy_id="V1_12H_SHORT",
-        signal_origin="EXISTING_BASELINE",
-        source_ref=orig_pred["prediction_id"],
-        opened_at_utc=orig_pred["frozen_at_utc"],
-        expiration_utc=orig_pred["resolve_after_utc"],
-        entry_reference=orig_pred["entry_zone"],
-        paper_fill_price=orig_pred["observed_price_okx"],
-        notional_usdt=notional_1_3,
-        stop_loss=orig_pred["stop_loss"],
-        take_profit=orig_pred["take_profit"],
-        calibrated_prob=orig_pred["calibrated_prob"],
-        expected_net_return=orig_pred["expected_net_return"],
-        wechat_receipt_id=r11.get("receipt_id", 11),
-        wechat_pushid=r11.get("pushid", "75357676"),
-        wechat_published_at_utc=r11_pub_u,
-        extra_payload={"reconciled_from_dec14_publication": True},
-    )
-    if "receipt_15" in receipts_evidence:
-        ledger.link_wechat_receipt(
-            recommendation_id=rec_id,
-            receipt_id=r15["receipt_id"],
-            pushid=r15["pushid"],
-            published_at_utc=r15["sent_at_utc"],
-        )
-    # Record idempotent append-only forensic linkage event for the exact 17:00 prediction (`pred_d5527780e84a4619` / pushid 75361078)
-    con_ev = ledger._connect()
-    try:
-        con_ev.execute("BEGIN IMMEDIATE;")
-        ledger._append_event_in_tx(
-            con_ev,
-            event_id=f"{rec_id}:DEC14_BTC_1700_RECEIPT_75361078_RECONCILED",
-            recommendation_id=rec_id,
-            instrument="BTC-USDT",
-            lifecycle_action="DEC14_BTC_1700_RECEIPT_75361078_RECONCILED",
-            severity="INFO",
-            owner_strategy_id="V1_12H_SHORT",
-            payload={
-                "linked_1700_prediction_id": pred_1700["prediction_id"],
-                "linked_1700_reference_id": rec_1700_id_ref,
-                "wechat_receipt_id": r15.get("receipt_id", 15),
-                "wechat_pushid": r15.get("pushid", "75361078"),
-                "published_at_utc": r15_pub_u,
-                "frozen_at_utc": pred_1700["frozen_at_utc"],
-                "expiration_utc": pred_1700["resolve_after_utc"],
-                "entry_reference_range": pred_1700["entry_zone"],
-                "stop_loss": pred_1700["stop_loss"],
-                "take_profit": pred_1700["take_profit"],
-                "publication_price_okx": pub_px_1700,
-                "double_counted_in_unified_ledger": False,
-            },
-            now_u=now_iso,
-        )
-        con_ev.commit()
-    except Exception:
-        con_ev.rollback()
-        raise
-    finally:
-        con_ev.close()
-
-    step_res = ledger.update_or_close_active_recommendation(
-        recommendation_id=rec_id,
-        observed_price=obs_px,
-        bar_path_high=path_hi,
-        bar_path_low=path_lo,
-        owner_explicit_exit=False,
-        accrued_funding_usdt=fund_pnl,
-        now_utc=now_dt,
-    )
-    integ = ledger.verify_integrity()
-    prof_summary = ledger.compute_profitability_summary()
-
-    # Write CRYPTO_PHASE13BC_BTC_RECONCILIATION.json & CRYPTO_PHASE13D_BTC_1700_RECONCILIATION.json
-    recon_doc = {
-        "phase": "PHASE_13D_DEC14_BTC_FULL_AND_1700_RECONCILIATION",
-        "generated_at_utc": now_iso,
-        "generated_at_beijing": format_beijing(now_iso),
-        "safety_contract": assert_safety_contract(),
-        "immutable_recommendation_id": rec_id,
-        "instrument": "BTC-USDT",
-        "owner_strategy_id": "V1_12H_SHORT",
-        "original_parameters_preserved_unchanged": {
-            "source_prediction_id": orig_pred["prediction_id"],
-            "frozen_at_utc": orig_pred["frozen_at_utc"],
-            "frozen_at_beijing": format_beijing(orig_pred["frozen_at_utc"]),
-            "actual_publication_time_utc": r11_pub_u,
-            "actual_publication_time_beijing": format_beijing(r11_pub_u),
-            "expiration_utc": orig_pred["resolve_after_utc"],
-            "expiration_beijing": format_beijing(orig_pred["resolve_after_utc"]),
-            "entry_reference_range": orig_pred["entry_zone"],
-            "paper_fill_price": orig_pred["observed_price_okx"],
-            "publication_price_okx": path_r11["publication_price_okx"],
-            "stop_loss": orig_pred["stop_loss"],
-            "take_profit": orig_pred["take_profit"],
-            "calibrated_prob_down": orig_pred["calibrated_prob"],
-            "expected_net_return": orig_pred["expected_net_return"],
-        },
-        "wechat_publication_receipts": receipts_evidence,
-        "live_market_path_verification": {
-            "checked_at_utc": now_iso,
-            "tracked_from_actual_publication_utc": r11_pub_u,
-            "latest_price_ts_utc": latest_ts_s,
-            "publication_price_okx": path_r11["publication_price_okx"],
-            "post_publication_1m_bars_checked": path_r11["post_publication_1m_bars_checked"],
-            "current_observed_price": round(obs_px, 4),
-            "post_publication_min_low": round(path_lo, 4),
-            "post_publication_max_high": round(path_hi, 4),
-            "stop_loss_hit": bool(path_hi >= orig_pred["stop_loss"]),
-            "take_profit_hit": bool(path_lo <= orig_pred["take_profit"]),
-            "expired": bool(now_dt >= to_utc(orig_pred["resolve_after_utc"])),
-        },
-        "reconciled_lifecycle_state": step_res,
-        "btc_1700_recommendation_pushid_75361078": btc_1700_reconciliation_block,
-        "unrelated_ambiguous_close_alerts_disassociated": unrelated_close_alerts,
-        "reconciliation_verdict_zh": (
-            f"12月14日两次发布的 BTC 12小时做空主推荐均已完成基于实际微信发布时刻的逐分钟核验："
-            f"(1) 首笔开仓主推荐 `{rec_id}`（预测 `pred_63447e7c38ac4511`，实际发布 `16:59:28 CST` / `pushid=75357676`，入场参考 `${orig_pred['entry_zone'][0]:,.2f}–${orig_pred['entry_zone'][1]:,.2f}`，止损 `${orig_pred['stop_loss']:,.2f}`，止盈 `${orig_pred['take_profit']:,.2f}`，到期 `{format_beijing(orig_pred['resolve_after_utc'])}`）截至 `{format_beijing(now_iso)}` 未触及止损/止盈且未到期，状态为 `{step_res.get('lifecycle_action')}`；"
-            f"(2) 17:00 批次推荐 `pred_d5527780e84a4619`（实际发布 `17:15:03 CST` / 回执 `#15` / `pushid=75361078`，标题标注“BTC空（持仓中）”，入场参考 `${pred_1700['entry_zone'][0]:,.2f}–${pred_1700['entry_zone'][1]:,.2f}`，发布时刻 OKX 实盘价 `${pub_px_1700:,.2f}`，{'位于参考入场区间内' if pub_in_entry_zone_1700 else '紧贴参考入场区间外沿（偏差小于 2 bps）'}，止损 `${pred_1700['stop_loss']:,.2f}`，止盈 `${pred_1700['take_profit']:,.2f}`，到期 `{format_beijing(pred_1700['resolve_after_utc'])}`）同样未触及止损/止盈且未到期，独立状态 `{state_1700}`（按发布时刻价折算净盯市 `{net_1700_pub:+.2f} USDT`），且按单标的不重叠锁作为同一主推荐跟踪回执关联（严禁双重计入资金）。"
-            f"此前 {len(unrelated_close_alerts)} 条无关模糊 `CLOSE` 告警（#{', #'.join(str(x['receipt_id']) for x in unrelated_close_alerts)}）全部解耦辟谣。"
-        ),
-        "wechat_recommendation_ledger_integrity": integ,
-        "wechat_recommendation_profitability_summary": prof_summary,
-    }
-    _atomic_write_json(PROJECT_ROOT / "CRYPTO_PHASE13BC_BTC_RECONCILIATION.json", recon_doc)
-    _atomic_write_json(PROJECT_ROOT / "CRYPTO_PHASE13D_BTC_1700_RECONCILIATION.json", recon_doc)
-
-    # Also write CRYPTO_PHASE13BC_RECOMMENDATION_CONTRACT.json & CRYPTO_PHASE13BC_NOTIFICATION_POLICY.json
-    rec_contract = {
-        "schema": "CRYPTO_PHASE13D_UNIFIED_RECOMMENDATION_LIFECYCLE_CONTRACT_V2",
-        "generated_at_utc": now_iso,
-        "generated_at_beijing": format_beijing(now_iso),
-        "safety_contract": assert_safety_contract(),
-        "immutable_id_format": "REC-{SYMBOL}-{LONG|SHORT}-{YYYYMMDDTHHMMSSZ}-{HASH8}",
-        "lifecycle_families": list(UNIFIED_LIFECYCLE_FAMILIES),
-        "allowed_lifecycle_actions": list(UNIFIED_LIFECYCLE_ACTIONS),
-        "generic_close_forbidden": True,
-        "db_level_original_parameter_immutability_trigger": "trg_urec_pos_immutable_params",
-        "tracked_strictly_from_actual_publication_time": True,
-        "single_owner_lifecycle_lock": {
-            "enabled": True,
-            "rule": "Unrelated strategies and lower-ranked sub-models CANNOT implicitly close, reduce, invalidate, overwrite SL/TP/entry/expiration, or emit CLOSE alerts against an active primary unified recommendation.",
-            "permitted_transitions": [
-                "OPEN_LONG / OPEN_SHORT (written ONLY after confirmed WeChat delivery; anchored at actual wechat_published_at_utc)",
-                "HOLD_LONG / HOLD_SHORT (preserves original entry/SL/TP/expiration untouched)",
-                "REDUCE_LONG / REDUCE_SHORT (proportional partial risk reduction realizing leg P&L while keeping remaining position ACTIVE with immutable original parameters)",
-                "STOP_LOSS (live price or post-publication bar path hits preserved stop_loss)",
-                "TAKE_PROFIT (live price or post-publication bar path hits preserved take_profit)",
-                "EXPIRED (wall clock >= preserved expiration_utc)",
-                "CLOSE_LONG / CLOSE_SHORT via owner_strategy_id explicit exit or CRITICAL risk override",
-                "INVALIDATED (explicit pre-fill gap / data-quality / governance invalidation preserving immutable original parameters)",
-            ],
-        },
-        "channel_separation": {
-            "PRIMARY_UNIFIED_RECOMMENDATION": "Tracked in dedicated immutable `artifacts/phase13bc/wechat_recommendations_ledger.db`; emits HIGH immediate alerts on OPEN/REDUCE/CLOSE/TP/SL/EXPIRED/INVALIDATED and INFO on HOLD/NO_ACTION.",
-            "INDEPENDENT_STRATEGY_EVENT": "Tracked in each strategy's isolated ledger (Phase 10 / 13A / 13B / 13BC 7-Sleeve); explicitly labeled as Independent Strategy Event so users NEVER confuse it with their primary unified recommendation.",
-        },
-        "profitability_accounting_separation": "Unified WeChat recommendation P&L is tracked strictly in `wechat_recommendations_ledger.db` (10,000 USDT / 1x, 1/3 per instrument BTC/ETH/SOL, realistic OKX taker fees + L2 spread/slippage + funding) and NEVER substituted by independent strategy profitability.",
-    }
-    _atomic_write_json(PROJECT_ROOT / "CRYPTO_PHASE13BC_RECOMMENDATION_CONTRACT.json", rec_contract)
-    _atomic_write_json(
-        PROJECT_ROOT / "CRYPTO_PHASE13BC_NOTIFICATION_POLICY.json",
-        {
-            **NOTIFICATION_SEVERITY_POLICY,
-            "generated_at_utc": now_iso,
-            "generated_at_beijing": format_beijing(now_iso),
-            "safety_contract": assert_safety_contract(),
-        },
-    )
-    return recon_doc
+    """Historical outcomes must only be corrected via append-only shadow evidence."""
+    raise ValueError("LEGACY_HISTORICAL_WRITE_DISABLED")

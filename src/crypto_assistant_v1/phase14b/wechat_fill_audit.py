@@ -342,6 +342,7 @@ def run_wechat_fill_audit_and_immutable_ledger(
         wx_db = PROJECT_ROOT / "artifacts" / "notifications" / "wechat_serverchan.db"
 
     audit_items: list[dict[str, Any]] = []
+    unsettled = []
 
     # 1. Audit ALL primary unified recommendations from `wechat_recommendations_ledger.db` (strictly read-only!)
     con_r = _open_sqlite_readonly_wal_safe(rec_db)
@@ -390,6 +391,15 @@ def run_wechat_fill_audit_and_immutable_ledger(
             else:
                 chase_bps_recorded = 0.0
 
+            # An active mark cannot be compared with a completed round trip.
+            # Keep signed execution deviations visible, including price improvement.
+            if d["status"] != "CLOSED":
+                unsettled.append(dict(recommendation_id=rid, status=d["status"],
+                    published_entry_range=[e_low, e_high], recorded_paper_fill_price=paper_fill,
+                    recorded_fill_outside_published_range=paper_outside,
+                    recorded_adverse_chase_bps=round(chase_bps_recorded, 2),
+                    unrealized_mtm_pnl_usdt=d.get("unrealized_mtm_pnl_usdt")))
+                continue
             df1m = bars_1m.get(sym, pd.DataFrame())
             # Inspect actual OKX 1m market STRICTLY AFTER publication + 30s and publication + 60s
             # Using ceil("min") guarantees ZERO sub-minute look-ahead prior to WeChat delivery!
@@ -635,12 +645,14 @@ def run_wechat_fill_audit_and_immutable_ledger(
             "executable_pnl_impact_30s_taker_vs_recorded_usdt": round(tot_30s_pnl - tot_rec_pnl, 4),
             "key_finding": (
                 f"{outside_recorded_cnt}/{len(audit_items)} published primary unified recommendations had recorded "
-                f"paper_fill_price OUTSIDE the published entry range (adverse chase on SHORT entries). "
+                f"paper_fill_price OUTSIDE the published entry range (signed deviation measured separately). "
                 f"Enforcing strict entry-range limit-only execution (strictly post-publication + 30s) fills "
                 f"{limit_filled_cnt}/{len(audit_items)} trades (net {tot_limit_pnl:+.2f} USDT vs recorded {tot_rec_pnl:+.2f} USDT); "
-                f"realistic pub+30s taker chase yields {tot_30s_pnl:+.2f} USDT."
+                f"legacy pub+30s scenario yields {tot_30s_pnl:+.2f} USDT."
             ),
         },
+        "unsettled_publications": unsettled,
+        "comparison_scope": "CLOSED_ONLY_LEGACY_SCENARIOS_NOT_EXECUTABLE_FILLS",
         "primary_unified_recommendations_detail": audit_items,
         "standalone_published_alerts_detail": standalone_items,
         "isolation_note": "Original `artifacts/phase13bc/wechat_recommendations_ledger.db` was read strictly read-only and NEVER modified.",

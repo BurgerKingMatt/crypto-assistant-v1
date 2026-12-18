@@ -1058,12 +1058,7 @@ def _compute_realized_funding_pnl(
     exit_ts: pd.Timestamp,
     funding_events: list[tuple[pd.Timestamp, float]],
 ) -> float:
-    """Sum exact OKX 8h perpetual funding cashflows occurring strictly in (frozen_ts, exit_ts]."""
-    total = 0.0
-    for f_ts, fr in funding_events:
-        if frozen_ts < f_ts <= exit_ts:
-            total += TransactionCostModel.funding_cashflow_usdt(side, notional_usdt, fr)
-    return float(total)
+    raise ValueError("RATE_ONLY_TAPE_CANNOT_SETTLE")
 
 
 def _reconcile_cohort_outcomes(
@@ -1073,8 +1068,10 @@ def _reconcile_cohort_outcomes(
     cfg: AppConfig | None = None,
     allow_live_network_catchup: bool = True,
     funding_history_override: dict[str, list[tuple[pd.Timestamp, float]]] | None = None,
+    *, funding_provider=None, cost_provider=None,
 ) -> dict[str, int]:
-    """Reconcile all matured cohort forecasts and simulated trades with sleep catch-up, path continuity, and 8h funding."""
+    """Reject unproven paths, schedules or original costs."""
+    from crypto_assistant_v1 import integrity18 as i18
     as_of_iso = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     cm = TransactionCostModel(
         CostParameters(
@@ -1091,14 +1088,20 @@ def _reconcile_cohort_outcomes(
         return {"reconciled_forecasts": 0, "reconciled_trades": 0, "sleep_catchup_bars_fetched": 0}
 
     def _load_c1m(sym: str) -> pd.DataFrame:
+        oh_cols = {row[1] for row in ms_conn.execute("PRAGMA table_info(ohlcv_live)").fetchall()}
+        if not ({"confirmed", "received_at_utc", "venue"} <= oh_cols):
+            return pd.DataFrame()
         df = pd.read_sql_query(
-            "SELECT ts_ms, timestamp_utc, open, high, low, close, vol_quote FROM ohlcv_live WHERE symbol = ? AND market_type = 'swap' AND timeframe = '1m' ORDER BY ts_ms ASC",
+            "SELECT ts_ms, timestamp_utc, open, high, low, close, vol_quote,confirmed,received_at_utc AS received FROM ohlcv_live WHERE symbol = ? AND market_type = 'swap' AND timeframe = '1m' AND confirmed=1 AND venue='OKX' ORDER BY ts_ms ASC",
             ms_conn,
             params=(sym,),
         )
         if not df.empty:
-            df["timestamp"] = pd.to_datetime(df["timestamp_utc"], utc=True)
+            df["timestamp"] = pd.to_datetime(df["timestamp_utc"], utc=True, format="ISO8601")
             df["bar_close"] = df["timestamp"] + pd.Timedelta(minutes=1)
+            df["confirmed"]=df["confirmed"].eq(1)
+            received=df["received"].map(i18.ts)
+            df=df[(received>=df["bar_close"]) & (received<=now_dt)]
         return df
 
     c1m_map: dict[str, pd.DataFrame] = {sym: _load_c1m(sym) for sym in ("BTC", "ETH", "SOL")}
@@ -1137,52 +1140,45 @@ def _reconcile_cohort_outcomes(
                         max_e = max(b for _, b in ranges)
                         hist = _fetch_okx_historical_1m_window(okx, inst_id, min_s, max_e)
                         if not hist.empty:
-                            ing_iso = utc_now_iso()
+                            recv_dt = utc_now()
+                            ing_iso = recv_dt.isoformat()
+                            recv_ts = pd.Timestamp(recv_dt)
+                            oh_cols = {row[1] for row in ms_conn.execute("PRAGMA table_info(ohlcv_live)").fetchall()}
+                            has_lineage_cols = {"confirmed", "received_at_utc", "venue"} <= oh_cols
                             for r in hist.itertuples(index=False):
+                                if not has_lineage_cols or getattr(r,"confirmed",None) is not True: continue
+                                r_ts = pd.Timestamp(r.timestamp)
+                                r_ts_utc = r_ts.tz_convert("UTC") if r_ts.tzinfo is not None else r_ts.tz_localize("UTC")
+                                if recv_ts < r_ts_utc + pd.Timedelta(minutes=1):
+                                    continue
                                 vq = float(getattr(r, "vol_quote", float(r.close) * float(r.volume)))
-                                cur = ms_conn.execute(
-                                    """
-                                    INSERT OR IGNORE INTO ohlcv_live (
-                                        symbol, market_type, timeframe, ts_ms, timestamp_utc,
-                                        open, high, low, close, volume, vol_quote, ingested_at_utc
-                                    ) VALUES (?, 'swap', '1m', ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                                    """,
-                                    (sym, int(r.ts_ms), pd.Timestamp(r.timestamp).isoformat(), float(r.open), float(r.high), float(r.low), float(r.close), float(r.volume), vq, ing_iso),
-                                )
+                                if has_lineage_cols:
+                                    cur = ms_conn.execute(
+                                        """
+                                        INSERT OR IGNORE INTO ohlcv_live (
+                                            symbol, market_type, timeframe, ts_ms, timestamp_utc,
+                                            open, high, low, close, volume, vol_quote, ingested_at_utc,
+                                            confirmed, received_at_utc, venue
+                                        ) VALUES (?, 'swap', '1m', ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, 'OKX')
+                                        """,
+                                        (sym, int(r.ts_ms), r_ts_utc.isoformat(), float(r.open), float(r.high), float(r.low), float(r.close), float(r.volume), vq, ing_iso, ing_iso),
+                                    )
+                                else:
+                                    cur = ms_conn.execute(
+                                        """
+                                        INSERT OR IGNORE INTO ohlcv_live (
+                                            symbol, market_type, timeframe, ts_ms, timestamp_utc,
+                                            open, high, low, close, volume, vol_quote, ingested_at_utc
+                                        ) VALUES (?, 'swap', '1m', ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                        """,
+                                        (sym, int(r.ts_ms), r_ts_utc.isoformat(), float(r.open), float(r.high), float(r.low), float(r.close), float(r.volume), vq, ing_iso),
+                                    )
                                 catchup_bars += max(0, cur.rowcount)
                             ms_conn.commit()
                             c1m_map[sym] = _load_c1m(sym)
 
-                    # Fetch settled OKX 8h funding history for exact perpetual funding cashflows
-                    if matured_trs and not funding_history_override:
-                        for sym in {tr["symbol"] for tr in matured_trs}:
-                            if sym in cfg.core_instruments:
-                                fh = okx.get_funding_rate_history(cfg.core_instruments[sym].okx_swap, target_records=60)
-                                if not fh.empty:
-                                    funding_events_map[sym] = [
-                                        (pd.Timestamp(r.timestamp).tz_convert("UTC"), float(r.funding_rate))
-                                        for r in fh.itertuples(index=False)
-                                    ]
-            except Exception:
-                pass
-
-    # Fallback local funding rates from funding_and_basis_snapshots if live API unavailable
-    for sym in ("BTC", "ETH", "SOL"):
-        if sym not in funding_events_map:
-            rows = ms_conn.execute(
-                "SELECT snapshot_ts_utc, funding_rate_current FROM funding_and_basis_snapshots WHERE symbol = ? AND funding_rate_current IS NOT NULL ORDER BY id ASC",
-                (sym,),
-            ).fetchall()
-            # Map nearest snapshot rate to any 8h boundary (00:00, 08:00, 16:00 UTC) within 2h
-            evs: list[tuple[pd.Timestamp, float]] = []
-            seen_b: set[pd.Timestamp] = set()
-            for ts_s, fr_v in rows:
-                t = pd.Timestamp(to_utc(str(ts_s)))
-                b = t.floor("8h")
-                if b not in seen_b and abs((t - b).total_seconds()) <= 7200.0:
-                    seen_b.add(b)
-                    evs.append((b, float(fr_v)))
-            funding_events_map[sym] = evs
+            except Exception as exc:
+                raise RuntimeError("COHORT_CATCHUP_UNVERIFIED") from exc
 
     def _lookup_path(sym: str, frozen_str: str, resolve_str: str, horizon: str, require_full_path: bool) -> tuple[pd.DataFrame, float | None]:
         df = c1m_map.get(sym, pd.DataFrame())
@@ -1190,18 +1186,12 @@ def _reconcile_cohort_outcomes(
             return pd.DataFrame(), None
         f_ts = pd.Timestamp(to_utc(frozen_str))
         r_ts = pd.Timestamp(to_utc(resolve_str))
-        win = df[(df["timestamp"] >= f_ts.ceil("min")) & (df["bar_close"] <= r_ts)]
-        cand = df[df["bar_close"] <= r_ts]
-        if cand.empty:
-            return win, None
-        max_gap = 60.0 if horizon == "15m" else 120.0
-        if abs((r_ts - cand["bar_close"].iloc[-1]).total_seconds()) > max_gap:
-            return win, None
-        if require_full_path:
-            expected_bars = max(1, int((r_ts - f_ts.ceil("min")).total_seconds() // 60))
-            if len(win) < max(1, int(expected_bars * 0.90)):
-                return win, None
-        return win, float(cand["close"].iloc[-1])
+        try:
+            win=i18.window(df,f_ts,r_ts)
+            if win.empty:return win,None
+            return win,float(win.close.iloc[-1])
+        except (ValueError,TypeError,KeyError):
+            return pd.DataFrame(),None
 
     reconciled_forecasts = 0
     reconciled_trades = 0
@@ -1264,56 +1254,27 @@ def _reconcile_cohort_outcomes(
         f_ts = pd.Timestamp(to_utc(tr["frozen_at_utc"]))
         r_ts = pd.Timestamp(to_utc(tr["resolve_after_utc"]))
 
-        exit_reason = "HORIZON_EXPIRED"
-        exit_raw_px = mat_px
-        actual_exit_ts = r_ts
-        tbs_hit: int | None = None
-        for r in win.itertuples(index=False):
-            if side == "LONG":
-                if float(r.low) <= sl_px:
-                    exit_reason = "STOP_LOSS"
-                    exit_raw_px = min(float(r.open), sl_px)
-                    actual_exit_ts = pd.Timestamp(r.bar_close)
-                    tbs_hit = 0
-                    break
-                if float(r.high) >= tp_px:
-                    exit_reason = "TAKE_PROFIT"
-                    exit_raw_px = max(float(r.open), tp_px)
-                    actual_exit_ts = pd.Timestamp(r.bar_close)
-                    tbs_hit = 1
-                    break
-            else:
-                if float(r.high) >= sl_px:
-                    exit_reason = "STOP_LOSS"
-                    exit_raw_px = max(float(r.open), sl_px)
-                    actual_exit_ts = pd.Timestamp(r.bar_close)
-                    tbs_hit = 0
-                    break
-                if float(r.low) <= tp_px:
-                    exit_reason = "TAKE_PROFIT"
-                    exit_raw_px = min(float(r.open), tp_px)
-                    actual_exit_ts = pd.Timestamp(r.bar_close)
-                    tbs_hit = 1
-                    break
-
-        qvol = float(win["vol_quote"].median()) * 60.0 if (not win.empty and "vol_quote" in win.columns) else 20_000_000.0
-        slip_in = cm.one_way_slippage_rate(notional, qvol, 1.0)
-        slip_out = cm.one_way_slippage_rate(notional, qvol, 1.5 if exit_reason == "STOP_LOSS" else 1.0)
-        raw_ret = ((exit_raw_px - entry_px) / entry_px) if side == "LONG" else ((entry_px - exit_raw_px) / entry_px)
-        gross_usdt = notional * raw_ret
-        cost_usdt = notional * (cm.entry_fee_rate + cm.exit_fee_rate + slip_in + slip_out)
-        funding_pnl = _compute_realized_funding_pnl(
-            side=side,
-            notional_usdt=notional,
-            frozen_ts=f_ts,
-            exit_ts=actual_exit_ts,
-            funding_events=funding_events_map.get(tr["symbol"], []),
-        )
+        if not callable(cost_provider) or not callable(funding_provider):
+            continue
+        ex=i18.resolve_post_freeze_path_1m(win,f_ts,r_ts,now_dt,side,entry_px,sl_px,tp_px)
+        if ex.get("ambiguous") is not False: continue
+        actual_exit_ts=ex["latest"]
+        exit_reason="HORIZON_EXPIRED" if ex["kind"]=="EXPIRED" else ex["kind"]
+        tbs_hit={"TAKE_PROFIT":1,"STOP_LOSS":0}.get(exit_reason)
+        gross_usdt=(1 if side=="LONG" else -1)*notional*(ex["price"]/entry_px-1)
+        terms=cost_provider(tr["trade_id"])
+        i18.check(terms["trade_id"]==tr["trade_id"] and i18.digest(terms)==tr.get("frozen_cost_sha256"),"NO_BOUND_COST")
+        rate=i18.scalar(terms["round_trip_cost"])
+        i18.check(0<=rate<1,"INVALID_COST")
+        cost_usdt=notional*rate
+        funding_pnl=i18.position_funding(funding_provider,tr["trade_id"],tr["symbol"]+"-USDT-SWAP",
+            side,f_ts,ex["earliest"],actual_exit_ts,now_dt,notional/entry_px)["funding_usdt"]
         net_usdt = gross_usdt - cost_usdt + funding_pnl
 
         y_up = 1 if mat_px > entry_px else 0
         linked_p = ledger.get_forecast_p_up(tr["forecast_id"])
-        p = float(np.clip(linked_p if linked_p is not None else (0.56 if side == "LONG" else 0.44), 1e-5, 1.0 - 1e-5))
+        if linked_p is None or not 0<=i18.scalar(linked_p)<=1: continue
+        p=float(np.clip(linked_p,1e-5,1-1e-5))
         dir_ok = 1 if ((side == "LONG" and mat_px > entry_px) or (side == "SHORT" and mat_px < entry_px)) else 0
 
         ledger.record_outcome(
@@ -1346,6 +1307,7 @@ def _reconcile_cohort_outcomes(
         "reconciled_forecasts": reconciled_forecasts,
         "reconciled_trades": reconciled_trades,
         "sleep_catchup_bars_fetched": catchup_bars,
+        "deferred_trades":len(matured_trs)-reconciled_trades,
     }
 
 
@@ -1356,6 +1318,7 @@ def run_phase10_prospective_cohort_cycle(
     ms_db_path: Path | None = None,
     ledger_dir: Path | None = None,
     pre_freeze_hook: Any | None = None,
+    *, funding_provider=None, cost_provider=None,
 ) -> dict[str, Any]:
     """Lock-protected prospective Cohort A–H cycle with per-symbol monotonic watermarks & atomic state."""
     assert_safety_contract()
@@ -1376,9 +1339,11 @@ def run_phase10_prospective_cohort_cycle(
         reconcile_now_dt = pd.Timestamp(utc_now())
         if not target_ms_db.is_file():
             return {"status": "SKIPPED_NO_MICROSTRUCTURE_DB", "timestamp_utc": reconcile_now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")}
+        from crypto_assistant_v1.phase10.microstructure_extended import init_phase10_microstructure_db
+
+        init_phase10_microstructure_db(target_ms_db)
 
         spec_by_id = {c["cohort_id"]: c for c in PROSPECTIVE_COHORT_SPECS}
-        rt_cost = 0.0014
         frozen_forecasts = 0
         frozen_trades = 0
         sample_notifications: list[dict[str, Any]] = []
@@ -1393,6 +1358,7 @@ def run_phase10_prospective_cohort_cycle(
                 reconcile_now_dt,
                 cfg=cfg,
                 allow_live_network_catchup=allow_live_network_catchup,
+                funding_provider=funding_provider,cost_provider=cost_provider,
             )
 
         # Step 2: Optional synchronized pre-freeze L2 orderbook refresh (strictly BEFORE capturing freeze now_dt!)
@@ -1468,15 +1434,22 @@ def run_phase10_prospective_cohort_cycle(
                                     sl_px = obs_px * (1.0 - sl_pct) if side == "LONG" else obs_px * (1.0 + sl_pct)
                                     tp_px = obs_px * (1.0 + tp_pct) if side == "LONG" else obs_px * (1.0 - tp_pct)
                                     p_dir = ev["p_up"] if side == "LONG" else (1.0 - ev["p_up"])
+                                    tr_id = f"tr_{cid}_{sym}_{horizon}_{bar_tag}"
+                                    if callable(cost_provider):
+                                        from crypto_assistant_v1 import integrity18 as i18
+                                        terms=cost_provider(tr_id)
+                                        i18.check(terms["trade_id"]==tr_id and i18.ts(terms["available"])<=i18.ts(now_iso)
+                                            and 0<=i18.scalar(terms["round_trip_cost"])<1,"UNBOUND_COHORT_COST")
+                                    else:
+                                        continue
                                     exp_net = compute_barrier_consistent_expected_net_return(
                                         p_dir=p_dir,
                                         sl_pct=sl_pct,
                                         tp_pct=tp_pct,
                                         atr_1h_pct=atr_pct,
                                         horizon_minutes=h_mins,
-                                        rt_cost=rt_cost,
+                                        rt_cost=terms["round_trip_cost"],
                                     )
-                                    tr_id = f"tr_{cid}_{sym}_{horizon}_{bar_tag}"
                                     tr_rec = {
                                         "trade_id": tr_id,
                                         "forecast_id": fc_id,
@@ -1496,6 +1469,7 @@ def run_phase10_prospective_cohort_cycle(
                                         "notional_usdt": SIMULATED_EXECUTION_RULES["notional_per_trade_usdt"],
                                         "preregistration_sha256": prereg["preregistration_sha256"],
                                     }
+                                    tr_rec["frozen_cost_sha256"]=i18.digest(terms)
                                     ledger.freeze_simulated_trade(tr_rec)
                                     frozen_trades += 1
                                     if len(sample_notifications) < 5:

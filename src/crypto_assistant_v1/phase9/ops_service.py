@@ -188,6 +188,7 @@ def run_idempotent_paper_ops_cycle(
     cfg: AppConfig | None = None,
     expected_interval_seconds: float = 900.0,
     allow_live_network: bool = True,
+    *, forecast_provider=None, funding_provider=None, verifier_provider=None,
 ) -> dict[str, Any]:
     """Operational wrapper around Phase 5 live paper cycle with lock, stale-gate, dedupe+reconcile, and recovery."""
     safety = assert_safety_contract()
@@ -289,6 +290,9 @@ def run_idempotent_paper_ops_cycle(
                 cfg,
                 offline_replay_safe=(not allow_live_network),
                 freeze_new_predictions=(not duplicate_bar_detected),
+                **{key: fn for key, fn in dict(forecast_provider=forecast_provider,
+                    funding_provider=funding_provider, verifier_provider=verifier_provider).items()
+                    if fn is not None},
             )
         except SafetyViolationError:
             raise

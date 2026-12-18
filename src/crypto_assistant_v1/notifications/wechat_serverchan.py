@@ -157,7 +157,8 @@ class ServerChanWeChatNotifier:
 
         env_override = os.environ.get("CRYPTO_SERVERCHAN_KEY_FILE", "").strip()
         self.key_file = key_file or (Path(env_override).expanduser() if env_override else DEFAULT_SERVERCHAN_KEY_PATH)
-        self._sendkey = self._load_sendkey()
+        self._recording = type(transport) is httpx.MockTransport
+        self._sendkey = "mock-only" if (self._recording and not self.key_file.is_file()) else self._load_sendkey()
         self.credentials_configured = bool(self._sendkey)
         self.dry_run = self.explicit_dry_run or (not self.credentials_configured)
         self._init_db()
@@ -860,7 +861,10 @@ def format_wechat_phase12_research_signal_zh(
     observed_at_utc: datetime | str | None = None,
     now_utc: datetime | None = None,
 ) -> tuple[str, str]:
-    """Delegate unified research signal(s) to shared bilingual Phase 12B renderer."""
+    """Keep publication identity outside presentation."""
+    if len(signals)==1 and signals[0].get("action") in ("OPEN_LONG","OPEN_SHORT","CLOSE_LONG","CLOSE_SHORT"):
+        from crypto_assistant_v1 import integrity18 as i18
+        return i18.render_action(signals[0],now_utc or datetime.now(timezone.utc))
     return render_bilingual_signal_notification(
         signals,
         open_positions=open_positions,
@@ -1181,8 +1185,7 @@ def dispatch_phase12a_immediate_signal_alerts(
     #    - `CLOSED` (STOP_LOSS / TAKE_PROFIT / EXPIRED / CLOSE_LONG / CLOSE_SHORT): render via
     #      `render_bilingual_settlement_notification` so exit price, realized net P&L, friction, and
     #      `recommendation_id` are delivered cleanly with exact `stop_loss`/`take_profit`/`position_settlement` category!
-    #    - `PENDING_OPEN` (OPEN_LONG / OPEN_SHORT): push to WeChat FIRST, and ONLY upon confirmed
-    #      delivery (`delivered=True`) call `rec_ledger.open_recommendation(..., wechat_receipt_id=...)` (ZERO write-before-publish!).
+    # New entries require the Phase 18 primary stream.
     for tr in p12_cycle_res.get("newly_transitioned_recommendations") or []:
         t_type = str(tr.get("transition_type", "")).upper()
         rid = str(tr.get("recommendation_id") or "")
@@ -1205,11 +1208,17 @@ def dispatch_phase12a_immediate_signal_alerts(
                 "entry_fill_price": st_sum.get("entry_fill_price"),
                 "exit_price": st_sum.get("exit_price"),
                 "exit_reason": str(st_sum.get("exit_reason") or act_t),
-                "actual_exit_utc": str(obs_ts),
+                "actual_exit_utc": str(st_sum.get("exit_utc") or obs_ts),
                 "total_friction_usdt": st_sum.get("total_friction_usdt", 0.0),
                 "net_pnl_usdt": st_sum.get("net_pnl_usdt", 0.0),
             }
             cat_c, ttl_c, body_c = render_bilingual_settlement_notification([settle_item], now_utc=dt_utc)
+            if settle_item["side"] not in ("LONG","SHORT"):
+                raise ValueError("UNKNOWN_EXIT_SIDE")
+            from crypto_assistant_v1 import integrity18 as i18
+            ttl_c,body_c=i18.render_action(dict(sig_t,action="CLOSE_"+settle_item["side"],
+                exit_price=settle_item["exit_price"],exit_time=st_sum.get("exit_utc"),
+                exit_reason=act_t),dt_utc)
             rec_c = wx.send_markdown(
                 ttl_c,
                 body_c,
@@ -1236,60 +1245,13 @@ def dispatch_phase12a_immediate_signal_alerts(
                         published_at_utc=str(rec_c.get("sent_at_utc") or dt_utc.strftime("%Y-%m-%dT%H:%M:%SZ")),
                         delivery_mode=str(rec_c.get("delivery_mode") or "SERVERCHAN_LIVE_API"),
                     )
-                except Exception:
-                    pass
+                except Exception as exc:
+                    raise RuntimeError("RECEIPT_LINK_FAILED") from exc
             receipts.append(rec_c)
 
-        elif t_type == "PENDING_OPEN" and rid and act_t in ("OPEN_LONG", "OPEN_SHORT"):
-            handled_rec_keys.add((inst_t, act_t))
-            sig_t.setdefault("channel", "PRIMARY_UNIFIED_RECOMMENDATION")
-            sig_t.setdefault("notification_severity", "HIGH")
-            # Pass open_positions=[] for brand-new Primary Unified OPEN_LONG/OPEN_SHORT so independent
-            # Phase 10B baseline positions NEVER mislabel a new primary recommendation as Existing Position!
-            ttl_o, body_o = format_wechat_phase12_research_signal_zh(
-                [sig_t], open_positions=[], observed_at_utc=obs_ts, now_utc=dt_utc
-            )
-            rec_o = wx.send_markdown(
-                ttl_o,
-                body_o,
-                category="research_signal",
-                dedup_key=f"p13bc_rec_open:{rid}",
-                metadata={
-                    "event_type": act_t,
-                    "channel": "PRIMARY_UNIFIED_RECOMMENDATION",
-                    "severity": "HIGH",
-                    "recommendation_id": rid,
-                    "instrument": inst_t,
-                    "strategy_id": tr.get("owner_strategy_id") or sig_t.get("strategy_id"),
-                },
-                now_utc=dt_utc,
-            )
-            # Write-after-publish guarantee: open in immutable WeChat Recommendation Ledger ONLY on confirmed delivery!
-            if rec_o.get("delivered") and not dry_run:
-                try:
-                    WeChatRecommendationProspectiveLedger(cfg.artifacts_dir / "phase13bc", read_only=False).open_recommendation(
-                        recommendation_id=rid,
-                        instrument=inst_t,
-                        side=str(tr.get("side") or ("LONG" if act_t == "OPEN_LONG" else "SHORT")),
-                        owner_strategy_id=str(tr.get("owner_strategy_id") or sig_t.get("strategy_id")),
-                        signal_origin=str(tr.get("signal_origin") or "EXISTING_BASELINE"),
-                        source_ref=str(tr.get("source_ref") or rid),
-                        opened_at_utc=str(tr.get("opened_at_utc") or sig_t.get("signal_timestamp_utc")),
-                        expiration_utc=str(tr.get("expiration_utc") or sig_t.get("signal_expiration_utc")),
-                        entry_reference=tr.get("entry_reference"),
-                        paper_fill_price=float(tr.get("paper_fill_price") or sig_t.get("observed_price")),
-                        notional_usdt=float(tr.get("notional_usdt") or round(10_000.0 / 3.0, 2)),
-                        stop_loss=tr.get("stop_loss"),
-                        take_profit=tr.get("take_profit"),
-                        calibrated_prob=tr.get("calibrated_prob"),
-                        expected_net_return=tr.get("expected_net_return"),
-                        wechat_receipt_id=rec_o.get("receipt_id"),
-                        wechat_pushid=rec_o.get("pushid"),
-                        wechat_published_at_utc=str(rec_o.get("sent_at_utc") or dt_utc.strftime("%Y-%m-%dT%H:%M:%SZ")),
-                    )
-                except Exception:
-                    pass
-            receipts.append(rec_o)
+        elif t_type in ("PENDING_OPEN", "INTENT"):
+            # Legacy dry-run reporting may never open a position.
+            continue
 
         elif t_type in ("REDUCED", "INVALIDATED") and rid and act_t in ("REDUCE_LONG", "REDUCE_SHORT", "INVALIDATED"):
             handled_rec_keys.add((inst_t, act_t))
@@ -1342,7 +1304,7 @@ def dispatch_phase12a_immediate_signal_alerts(
         inst_e = str(ev.get("instrument", ""))
         if (inst_e, act) in handled_rec_keys:
             continue
-        if act not in immediate_actions:
+        if act not in immediate_actions or act not in ("INVALIDATED","REDUCE_LONG","REDUCE_SHORT"):
             # HOLD_LONG / HOLD_SHORT / NO_ACTION are INFO severity -> never spam immediate WeChat alerts!
             continue
         prev_act = str(ev.get("previous_action", "NONE")).upper()
@@ -1381,8 +1343,8 @@ def dispatch_phase12a_immediate_signal_alerts(
                         published_at_utc=str(rec.get("sent_at_utc") or dt_utc.strftime("%Y-%m-%dT%H:%M:%SZ")),
                         delivery_mode=str(rec.get("delivery_mode") or "SERVERCHAN_LIVE_API"),
                     )
-        except Exception:
-            pass
+        except Exception as exc:
+            raise RuntimeError("RECEIPT_LINK_FAILED") from exc
 
     if reversals:
         ttl, body = format_wechat_phase12_research_signal_zh(
@@ -1612,6 +1574,8 @@ def dispatch_latest_valid_unified_signal_to_wechat(
     if dt_utc.tzinfo is None:
         dt_utc = dt_utc.replace(tzinfo=timezone.utc)
 
+    if not dry_run:
+        return {"status":"STALE_FILE_DISPATCH_BLOCKED","delivered":False,"signals_count":0}
     sig_path = cfg.artifacts_dir / "latest" / "CRYPTO_SIGNALS.json"
     if not sig_path.is_file():
         return {"status": "NO_SIGNALS_FILE", "delivered": False, "signals_count": 0}
@@ -2428,3 +2392,8 @@ def dispatch_phase14c_prospective_daily_report(
         "quota_before": quota_before,
         "quota_after": notifier.get_quota_status(dt_utc),
     }
+
+def stage_phase18_reviewed_signal(stream, signal, verified_proof, at_utc):
+    """Dedicated, non-delivering gate for a reviewed Phase 13BC cycle."""
+    from .phase18_stream import enqueue_reviewed
+    return enqueue_reviewed(stream, signal, verified_proof, at_utc)
